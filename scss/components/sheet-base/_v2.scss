@@ -37,9 +37,9 @@
  * Neutraliza estilos padrão do v13 para elementos da ApplicationV2 que a ficha clássica não recebia.
  * Especificidade baixa de propósito: as regras dos componentes (.rmrpg-sheet .classe) continuam valendo.
  */
+// Só a altura mínima: zerar a largura mínima deixava os botões das linhas de ataque encolherem e cortarem o texto.
 .rmrpg-sheet button {
   min-height: 0;
-  min-width: 0;
 }
 
 .rmrpg-sheet input[type="checkbox"]::before,
