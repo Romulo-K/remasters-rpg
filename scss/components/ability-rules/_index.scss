@@ -1,3 +1,4 @@
+$chat-guard: ":is(*, #rmrpg-chat-guard)"; // mesma prioridade dos cartões no chat (ver chat/_index.scss)
 // Etapa 4 — habilidades conforme o livro.
 $accent: var(--rm-arcane);
 $warn: var(--rm-danger);
@@ -101,7 +102,7 @@ $muted: var(--rm-text-muted);
   }
 }
 
-.rmrpg-cast-card .rmrpg-cast-info {
+.rmrpg-cast-card#{$chat-guard} .rmrpg-cast-info {
   display: grid;
   font-size: 0.78rem;
   gap: 0.1rem;
@@ -123,6 +124,6 @@ $muted: var(--rm-text-muted);
   }
 }
 
-.rmrpg-damage-card .rmrpg-damage-actions-saves button {
+.rmrpg-damage-card#{$chat-guard} .rmrpg-damage-actions-saves button {
   width: 100%;
 }

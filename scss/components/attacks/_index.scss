@@ -1,3 +1,4 @@
+$chat-guard: ":is(*, #rmrpg-chat-guard)"; // mesma prioridade dos cartões no chat (ver chat/_index.scss)
 // Etapa 3 — ataques, traços, munição e dano por tipo.
 $accent: var(--rm-attack);
 $muted: var(--rm-text-muted);
@@ -132,7 +133,7 @@ $muted: var(--rm-text-muted);
   }
 }
 
-.rmrpg-damage-card {
+.rmrpg-damage-card#{$chat-guard} {
   .rmrpg-damage-parts {
     display: flex;
     flex-wrap: wrap;
@@ -171,7 +172,7 @@ $muted: var(--rm-text-muted);
   }
 }
 
-.rmrpg-damage-result-card {
+.rmrpg-damage-result-card#{$chat-guard} {
   .rmrpg-damage-result-source,
   .rmrpg-damage-result-line {
     color: $muted;

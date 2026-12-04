@@ -1,4 +1,5 @@
 import { normalizeDamageType } from "../../../abilities/normalizers.js";
+import { bindRowTapToggle, foldSection } from "../../../ui/dialogs/mobile-dialog.js";
 import { normalizeModifierKind } from "../../../rules/modifiers.js";
 import { createModifier } from "./modifiers.js";
 import { formatSigned, localize } from "../../global-functions/utils.js";
@@ -108,12 +109,12 @@ export const openDamageRollDialog = async (title, initialData) => {
           <span>${escapeHtml(localize("RMRPG.Dialogs.Roll.Include"))}</span>
         </div>
         <div data-role="damage-rows">${renderDamageRows(entries)}</div>
-        <div class="rmrpg-damage-dialog-add">
+        ${foldSection(escapeHtml(localize("RMRPG.Mobile.Dialog.AddDice")), `<div class="rmrpg-damage-dialog-add">
           <input type="text" data-role="add-damage-label" placeholder="${escapeAttr(localize("RMRPG.Dialogs.Damage.Label"))}" />
           <input type="text" data-role="add-damage-formula" placeholder="1d6" />
           <select data-role="add-damage-type">${damageTypeOptionsHtml}</select>
           <button type="button" data-role="add-damage">${escapeHtml(localize("RMRPG.Dialogs.Roll.Add"))}</button>
-        </div>
+        </div>`)}
       </section>
       <section class="rmrpg-damage-dialog-section">
         <h3>${escapeHtml(localize("RMRPG.Dialogs.Damage.Modifiers"))}</h3>
@@ -124,13 +125,13 @@ export const openDamageRollDialog = async (title, initialData) => {
           <span>${escapeHtml(localize("RMRPG.Dialogs.Roll.Include"))}</span>
         </div>
         <div data-role="modifier-rows">${renderModifierRows(modifiers)}</div>
-        <div class="rmrpg-damage-dialog-add rmrpg-damage-dialog-add-mod">
+        ${foldSection(escapeHtml(localize("RMRPG.Mobile.Dialog.AddModifier")), `<div class="rmrpg-damage-dialog-add rmrpg-damage-dialog-add-mod">
           <input type="text" data-role="add-modifier-name" placeholder="${escapeAttr(localize("RMRPG.Dialogs.Roll.Modifier"))}" />
           <input type="number" data-role="add-modifier-value" placeholder="1" />
           <select data-role="add-modifier-type">${typeOptionsHtml}</select>
           <select data-role="add-modifier-damage-type">${damageTypeOptionsHtml}</select>
           <button type="button" data-role="add-modifier">${escapeHtml(localize("RMRPG.Dialogs.Roll.Add"))}</button>
-        </div>
+        </div>`)}
       </section>
       <section class="rmrpg-damage-dialog-section rmrpg-damage-dialog-extras">
         <label class="rmrpg-damage-extra">
@@ -188,6 +189,7 @@ export const openDamageRollDialog = async (title, initialData) => {
             };
         },
         render: (html) => {
+            bindRowTapToggle(html.get(0), ".rmrpg-damage-dialog-row");
             const addDamageLabel = html.find("[data-role='add-damage-label']");
             const addDamageFormula = html.find("[data-role='add-damage-formula']");
             const addDamageType = html.find("[data-role='add-damage-type']");

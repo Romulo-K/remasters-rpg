@@ -186,38 +186,47 @@ const bindProxies = (root) => {
         });
     }
 };
-const tabOrder = (root) => Array.from(root.querySelectorAll("nav.sheet-tabs[data-group='primary'] .item[data-tab]"))
-    .filter((item) => item.offsetParent !== null || item.classList.contains("active"))
+const PRIMARY_NAV = "nav.sheet-tabs[data-group='primary']";
+const tabOrder = (nav) => Array.from(nav.querySelectorAll(".item[data-tab]"))
+    .filter((item) => item.classList.contains("active") || getComputedStyle(item).display !== "none")
     .map((item) => String(item.dataset.tab ?? ""));
-const activeTab = (root) => String(root.querySelector("nav.sheet-tabs[data-group='primary'] .item.active")?.dataset.tab ?? "");
+const activeTab = (nav) => String(nav.querySelector(".item.active")?.dataset.tab ?? "");
+/** Troca a aba clicando no item da barra (vale para o controle das fichas V2 e V1) e anima a entrada. */
+export const goToNavTab = (nav, tab, direction = 0, scroller, animated) => {
+    const item = nav.querySelector(`.item[data-tab="${tab}"]`);
+    if (!item)
+        return false;
+    item.click();
+    if (scroller)
+        scroller.scrollTop = 0;
+    item.scrollIntoView?.({ block: "nearest", inline: "center" });
+    if (animated && direction) {
+        animated.classList.remove("swipe-from-left", "swipe-from-right");
+        void animated.offsetWidth;
+        animated.classList.add(direction > 0 ? "swipe-from-right" : "swipe-from-left");
+    }
+    return true;
+};
 const scrollToTop = (root) => {
     const scroller = root.querySelector(".rmrpg-actor-sheet");
     if (scroller)
         scroller.scrollTop = 0;
 };
 export const goToTab = (root, tab, direction = 0) => {
-    const item = root.querySelector(`nav.sheet-tabs[data-group='primary'] .item[data-tab="${tab}"]`);
-    if (!item)
+    const nav = root.querySelector(PRIMARY_NAV);
+    if (!nav)
         return false;
-    item.click();
-    scrollToTop(root);
-    item.scrollIntoView?.({ block: "nearest", inline: "center" });
     const sheet = root.querySelector(".rmrpg-actor-sheet");
-    if (sheet && direction) {
-        sheet.classList.remove("swipe-from-left", "swipe-from-right");
-        void sheet.offsetWidth;
-        sheet.classList.add(direction > 0 ? "swipe-from-right" : "swipe-from-left");
-    }
-    return true;
+    return goToNavTab(nav, tab, direction, sheet, sheet);
 };
 /** O toque começou num lugar que já usa gesto horizontal (campo, barra que rola para o lado...). */
-const ignoresSwipe = (target) => {
+const ignoresSwipe = (target, boundary) => {
     let el = target;
     if (!el?.closest)
         return true;
-    if (el.closest("input, textarea, select, [contenteditable='true'], prose-mirror, .sheet-tabs, .mobile-row-menu, .mobile-status, .value-bar"))
+    if (el.closest("input, textarea, select, [contenteditable='true'], prose-mirror, nav.tabs, .mobile-row-menu, .mobile-status, .value-bar"))
         return true;
-    while (el && !el.classList?.contains("rmrpg-actor-sheet")) {
+    while (el && el !== boundary) {
         const style = getComputedStyle(el);
         if (/(auto|scroll)/.test(style.overflowX) && el.scrollWidth > el.clientWidth + 2)
             return true;
@@ -225,13 +234,13 @@ const ignoresSwipe = (target) => {
     }
     return false;
 };
-const bindSwipe = (root) => {
-    const area = root.querySelector(".rmrpg-actor-sheet");
+/** Deslizar o dedo em `area` troca as abas de `nav` (na ordem da barra). */
+export const bindTabSwipe = (area, getNav, onChange) => {
     if (!area)
         return;
     let start = null;
     area.addEventListener("touchstart", (event) => {
-        if (event.touches.length !== 1 || ignoresSwipe(event.target)) {
+        if (event.touches.length !== 1 || ignoresSwipe(event.target, area)) {
             start = null;
             return;
         }
@@ -254,9 +263,12 @@ const bindSwipe = (root) => {
         const touch = event.changedTouches[0];
         const direction = swipeDirection(touch.clientX - start.x, touch.clientY - start.y, Date.now() - start.time);
         start = null;
-        const next = neighborTab(tabOrder(root), activeTab(root), direction);
+        const nav = getNav();
+        if (!nav || !direction)
+            return;
+        const next = neighborTab(tabOrder(nav), activeTab(nav), direction);
         if (next)
-            goToTab(root, next, direction);
+            onChange?.(next, direction);
     }, { passive: true });
 };
 const closeMenu = (root) => root.querySelector(".mobile-row-menu")?.remove();
@@ -374,11 +386,32 @@ export const bindMobileActorSheet = (root) => {
         return;
     buildQuickTab(root);
     bindProxies(root);
-    bindSwipe(root);
+    const sheet = root.querySelector(".rmrpg-actor-sheet");
+    bindTabSwipe(sheet, () => root.querySelector(PRIMARY_NAV), (tab, direction) => goToTab(root, tab, direction));
     bindLongPress(root);
     // Ao trocar de aba pela barra, volta ao topo da ficha.
-    root.querySelector("nav.sheet-tabs[data-group='primary']")?.addEventListener("click", (event) => {
+    root.querySelector(PRIMARY_NAV)?.addEventListener("click", (event) => {
         if (event.target?.closest("[data-tab]"))
             scrollToTop(root);
+    });
+};
+/**
+ * Ficha de item no celular (Etapa 14): deslizar troca as abas internas (Descrição, Detalhes...) e a troca
+ * volta ao topo da ficha. O resto (tela cheia, abas presas, campos grandes) é CSS.
+ */
+export const bindMobileItemSheet = (root) => {
+    const sheet = root?.querySelector(".rmrpg-item-sheet.is-mobile");
+    if (!sheet)
+        return;
+    const body = sheet.querySelector(":scope > .sheet-body");
+    const navOf = () => sheet.querySelector("nav.tabs[data-group]");
+    bindTabSwipe(body, navOf, (tab, direction) => {
+        const nav = navOf();
+        if (nav)
+            goToNavTab(nav, tab, direction, body, sheet);
+    });
+    navOf()?.addEventListener("click", (event) => {
+        if (event.target?.closest("[data-tab]") && body)
+            body.scrollTop = 0;
     });
 };

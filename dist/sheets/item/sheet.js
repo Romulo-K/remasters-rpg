@@ -4,6 +4,7 @@ import { syncAbilitiesForCategoryEffect } from "../../abilities/category-effects
 import { wrapDom } from "../../ui/dom.js";
 import { applySheetTheme } from "../../ui/theme.js";
 import { bindSheetTabs } from "../../ui/tabs.js";
+import { bindMobileItemSheet } from "../../ui/mobile-sheet.js";
 import { enrichItemContext } from "../shared/enrich.js";
 import { submitV2Form } from "../shared/v2-form.js";
 import { safeStep } from "../shared/safe-step.js";
@@ -55,6 +56,7 @@ export const createItemSheetV2 = () => {
             safeStep("abas", () => bindSheetTabs(root, this.tabGroups, ITEM_TAB_DEFAULTS));
             safeStep("ações da ficha", () => activateItemListeners(this, wrapDom(root)));
             safeStep("tema", () => applySheetTheme(this));
+            safeStep("celular", () => bindMobileItemSheet(root));
         }
         _processFormData(_event, _form, formData) {
             const expanded = foundry.utils.expandObject({ ...(formData?.object ?? {}) });
@@ -125,6 +127,7 @@ export const createItemSheetV1 = () => {
             applySheetTheme(this);
             this._restoreScrollPositions(html);
             activateItemListeners(this, wrapDom(html));
+            bindMobileItemSheet(wrapDom(html).get(0));
         }
         async _updateObject(event, formData) {
             const expanded = transformItemSubmit(this.item, foundry.utils.expandObject(formData));

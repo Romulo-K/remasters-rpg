@@ -3165,27 +3165,27 @@
   font-size: 0.85em;
 }
 
-.rmrpg-notice-card .rmrpg-notice-subtitle {
+.rmrpg-notice-card:is(*, #rmrpg-chat-guard) .rmrpg-notice-subtitle {
   color: var(--rm-text-soft);
   font-size: 0.8rem;
   margin-top: -0.2rem;
 }
-.rmrpg-notice-card .rmrpg-notice-description {
+.rmrpg-notice-card:is(*, #rmrpg-chat-guard) .rmrpg-notice-description {
   font-size: 0.85rem;
   margin: 0.3rem 0;
 }
-.rmrpg-notice-card .rmrpg-notice-lines {
+.rmrpg-notice-card:is(*, #rmrpg-chat-guard) .rmrpg-notice-lines {
   list-style: none;
   margin: 0.3rem 0 0;
   padding: 0;
 }
-.rmrpg-notice-card .rmrpg-notice-lines li {
+.rmrpg-notice-card:is(*, #rmrpg-chat-guard) .rmrpg-notice-lines li {
   display: flex;
   font-size: 0.85rem;
   justify-content: space-between;
 }
 
-.rmrpg-check-second-chance-btn {
+.rmrpg-check-second-chance-btn:is(*, #rmrpg-chat-guard) {
   font-weight: 700;
   width: 100%;
 }
@@ -3313,25 +3313,25 @@
   font-weight: 700;
 }
 
-.rmrpg-damage-card .rmrpg-damage-parts {
+.rmrpg-damage-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-parts {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
   justify-content: center;
   margin: 0.2rem 0;
 }
-.rmrpg-damage-card .rmrpg-damage-part {
+.rmrpg-damage-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-part {
   border-radius: 3px;
   font-size: 0.75rem;
   padding: 0.05rem 0.35rem;
 }
-.rmrpg-damage-card .rmrpg-damage-badge {
+.rmrpg-damage-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-badge {
   font-size: 0.72rem;
   font-weight: 700;
   text-align: center;
   text-transform: uppercase;
 }
-.rmrpg-damage-card .rmrpg-damage-badge.is-critical {
+.rmrpg-damage-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-badge.is-critical {
   color: var(--rm-attack);
 }
 
@@ -3346,22 +3346,22 @@
   grid-template-columns: 1fr 4.5rem;
 }
 
-.rmrpg-damage-result-card .rmrpg-damage-result-source,
-.rmrpg-damage-result-card .rmrpg-damage-result-line {
+.rmrpg-damage-result-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-source,
+.rmrpg-damage-result-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-line {
   color: var(--rm-text-muted);
   font-size: 0.75rem;
 }
-.rmrpg-damage-result-card .rmrpg-damage-result-types {
+.rmrpg-damage-result-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-types {
   list-style: none;
   margin: 0.25rem 0;
   padding: 0;
 }
-.rmrpg-damage-result-card .rmrpg-damage-result-types li {
+.rmrpg-damage-result-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-types li {
   display: flex;
   font-size: 0.8rem;
   justify-content: space-between;
 }
-.rmrpg-damage-result-card .rmrpg-damage-result-piercing {
+.rmrpg-damage-result-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-piercing {
   color: var(--rm-text-muted);
   font-size: 0.7rem;
 }
@@ -3448,26 +3448,26 @@
   text-transform: uppercase;
 }
 
-.rmrpg-cast-card .rmrpg-cast-info {
+.rmrpg-cast-card:is(*, #rmrpg-chat-guard) .rmrpg-cast-info {
   display: grid;
   font-size: 0.78rem;
   gap: 0.1rem;
   margin: 0.3rem 0;
 }
-.rmrpg-cast-card .rmrpg-cast-info .rmrpg-cast-info-row {
+.rmrpg-cast-card:is(*, #rmrpg-chat-guard) .rmrpg-cast-info .rmrpg-cast-info-row {
   display: grid;
   gap: 0.4rem;
   grid-template-columns: minmax(5.5rem, auto) 1fr;
 }
-.rmrpg-cast-card .rmrpg-cast-info dt {
+.rmrpg-cast-card:is(*, #rmrpg-chat-guard) .rmrpg-cast-info dt {
   color: var(--rm-text-muted);
   font-weight: 700;
 }
-.rmrpg-cast-card .rmrpg-cast-info dd {
+.rmrpg-cast-card:is(*, #rmrpg-chat-guard) .rmrpg-cast-info dd {
   margin: 0;
 }
 
-.rmrpg-damage-card .rmrpg-damage-actions-saves button {
+.rmrpg-damage-card:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions-saves button {
   width: 100%;
 }
 
@@ -5481,6 +5481,17 @@
   color: var(--rm-on-accent);
 }
 
+/* Etapa 14: partes recolhíveis e o total da rolagem só aparecem no modo celular (scss/components/mobile).
+   No computador a seção recolhível fica aberta e sem título: a aparência é a de sempre. */
+.rmrpg-dialog-content .rmrpg-fold > .rmrpg-fold-summary,
+.rmrpg-dialog-content .rmrpg-roll-total {
+  display: none;
+}
+
+:is(#rmrpg-chat-guard, .rmrpg-check-card, .rmrpg-damage-card, .rmrpg-damage-result-card, .rmrpg-cast-card, .rmrpg-feat-card, .rmrpg-item-card, .rmrpg-reiki-card, .rmrpg-notice-card) :where(div, span, p, h1, h2, h3, h4, h5, li, strong, em, small, label, td, th) {
+  color: inherit;
+}
+
 .chat-message:has(.rmrpg-check-card) {
   background: transparent;
   border: 0;
@@ -5497,7 +5508,7 @@
   padding: 0;
 }
 
-.chat-message .message-content .rmrpg-check-card {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-card {
   background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
   border: var(--rm-card-border-width) solid var(--rm-card-border);
   border-radius: var(--rm-radius);
@@ -5508,24 +5519,24 @@
   padding: 0.55rem 0.58rem;
   position: relative;
 }
-.chat-message .message-content .rmrpg-check-header {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-header {
   align-items: center;
   display: flex;
   gap: 0.45rem;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-check-avatar {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-avatar {
   border: 1px solid var(--rm-border);
   border-radius: 999px;
   height: 32px;
   object-fit: cover;
   width: 32px;
 }
-.chat-message .message-content .rmrpg-check-meta {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-meta {
   display: grid;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-check-name {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-name {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
@@ -5534,7 +5545,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-check-user {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-user {
   color: var(--rm-text-soft);
   font-size: 0.72rem;
   font-weight: 600;
@@ -5543,24 +5554,24 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-check-title {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-title {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.1;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-check-divider {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-divider {
   background: var(--rm-surface-3);
   height: 1px;
   width: 100%;
 }
-.chat-message .message-content .rmrpg-check-tags {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
 }
-.chat-message .message-content .rmrpg-check-tag {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-tag {
   background: var(--rm-surface-2);
   border: 1px solid var(--rm-border);
   border-radius: 999px;
@@ -5571,16 +5582,16 @@
   padding: 0.12rem 0.38rem;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-check-tag-muted {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-tag-muted {
   background: var(--rm-surface-2);
   border-color: var(--rm-border);
   color: var(--rm-text-soft);
 }
-.chat-message .message-content .rmrpg-check-breakdown {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-breakdown {
   display: grid;
   gap: 0.24rem;
 }
-.chat-message .message-content .rmrpg-check-formula {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-formula {
   align-items: center;
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
@@ -5596,22 +5607,22 @@
   list-style: none;
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
-.chat-message .message-content .rmrpg-check-formula::-webkit-details-marker {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-formula::-webkit-details-marker {
   display: none;
 }
-.chat-message .message-content .rmrpg-check-formula::marker {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-formula::marker {
   content: "";
 }
-.chat-message .message-content .rmrpg-check-formula:hover {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-formula:hover {
   background: var(--rm-surface);
   border-color: var(--rm-border-strong);
   box-shadow: 0 0 0 2px var(--rm-accent-ring);
   transform: scale(1.01);
 }
-.chat-message .message-content .rmrpg-check-breakdown[open] .rmrpg-check-formula {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-breakdown[open] .rmrpg-check-formula {
   animation: rmrpg-formula-push 180ms ease-out;
 }
-.chat-message .message-content .rmrpg-check-formula-text {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-formula-text {
   color: var(--rm-text);
   font-size: 1.05rem;
   font-weight: 800;
@@ -5620,11 +5631,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-check-dice-list {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-dice-list {
   display: grid;
   gap: 0.24rem;
 }
-.chat-message .message-content .rmrpg-check-dice-row {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-dice-row {
   align-items: center;
   background: var(--rm-surface-2);
   border: 1px solid var(--rm-border);
@@ -5635,18 +5646,18 @@
   min-height: 1.65rem;
   padding: 0.12rem 0.32rem;
 }
-.chat-message .message-content .rmrpg-check-dice-formula {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-dice-formula {
   color: var(--rm-text);
   font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-check-dice-values {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-dice-values {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.18rem;
 }
-.chat-message .message-content .rmrpg-check-die {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-die {
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
   border-radius: 4px;
@@ -5656,7 +5667,7 @@
   line-height: 1;
   padding: 0.18rem 0.3rem;
 }
-.chat-message .message-content .rmrpg-check-dice-total {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-dice-total {
   align-items: center;
   background: var(--rm-surface);
   border: 1px solid var(--rm-border-strong);
@@ -5669,7 +5680,7 @@
   min-width: 1.6rem;
   padding: 0.1rem 0.38rem;
 }
-.chat-message .message-content .rmrpg-check-total {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-total {
   align-items: center;
   background: linear-gradient(180deg, var(--rm-accent) 0%, var(--rm-accent-strong) 100%);
   border: 1px solid var(--rm-accent);
@@ -5683,7 +5694,7 @@
   min-height: 2rem;
   padding: 0.08rem 0.35rem;
 }
-.chat-message .message-content .rmrpg-check-outcome {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome {
   align-items: center;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -5694,37 +5705,37 @@
   gap: 0.28rem;
   padding: 0.18rem 0.3rem;
 }
-.chat-message .message-content .rmrpg-check-outcome.is-success {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome.is-success {
   background: var(--rm-success-soft);
   border-color: var(--rm-success-border);
   color: var(--rm-success-text);
 }
-.chat-message .message-content .rmrpg-check-outcome.is-failure {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome.is-failure {
   background: var(--rm-danger-soft);
   border-color: var(--rm-danger-border);
   color: var(--rm-danger-text);
 }
-.chat-message .message-content .rmrpg-check-outcome-label {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-label {
   color: inherit;
   font-weight: 700;
   text-transform: uppercase;
 }
-.chat-message .message-content .rmrpg-check-outcome-value {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-value {
   color: inherit;
   font-weight: 800;
 }
-.chat-message .message-content .rmrpg-check-outcome-dc {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-dc {
   font-weight: 700;
 }
-.chat-message .message-content .rmrpg-check-outcome-secret {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-secret {
   display: inline-flex;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-check-outcome-secret .reveal,
-.chat-message .message-content .rmrpg-check-outcome-secret .secret-reveal {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-secret .reveal,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-secret .secret-reveal {
   display: none !important;
 }
-.chat-message .message-content .rmrpg-check-outcome-secret.secret.revealed {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-secret.secret.revealed {
   align-items: center;
   background: var(--rm-surface-3);
   border: 1px solid var(--rm-border-strong);
@@ -5733,15 +5744,15 @@
   margin: 0;
   padding: 0.08rem 0.3rem;
 }
-.chat-message .message-content .rmrpg-check-outcome-secret.secret.revealed .rmrpg-check-outcome-dc {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-outcome-secret.secret.revealed .rmrpg-check-outcome-dc {
   color: var(--rm-text-soft);
   margin: 0;
 }
-.chat-message .message-content .rmrpg-check-actions {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-actions {
   display: flex;
   width: 100%;
 }
-.chat-message .message-content .rmrpg-check-damage-btn {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-damage-btn {
   align-items: center;
   background: var(--rm-accent);
   border: 1px solid var(--rm-accent);
@@ -5758,13 +5769,13 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
   width: 100%;
 }
-.chat-message .message-content .rmrpg-check-damage-btn:hover, .chat-message .message-content .rmrpg-check-damage-btn:focus-visible {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-damage-btn:hover, .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-damage-btn:focus-visible {
   background: var(--rm-accent);
   border-color: var(--rm-accent);
   outline: none;
   transform: scale(1.03);
 }
-.chat-message .message-content .rmrpg-check-delete {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-delete {
   align-items: center;
   background: var(--rm-surface);
   border: 1px solid var(--rm-danger-border);
@@ -5782,7 +5793,7 @@
   z-index: 2;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
-.chat-message .message-content .rmrpg-check-delete:hover, .chat-message .message-content .rmrpg-check-delete:focus-visible {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-delete:hover, .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-delete:focus-visible {
   background: var(--rm-danger);
   border-color: var(--rm-danger);
   color: var(--rm-on-accent);
@@ -5806,7 +5817,7 @@
   padding: 0;
 }
 
-.chat-message .message-content .rmrpg-reiki-card {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-card {
   background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
   border: 1px solid var(--rm-border);
   border-radius: 10px;
@@ -5815,24 +5826,24 @@
   gap: 0.35rem;
   padding: 0.55rem 0.58rem;
 }
-.chat-message .message-content .rmrpg-reiki-header {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-header {
   align-items: center;
   display: flex;
   gap: 0.45rem;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-reiki-avatar {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-avatar {
   border: 1px solid var(--rm-border);
   border-radius: 999px;
   height: 32px;
   object-fit: cover;
   width: 32px;
 }
-.chat-message .message-content .rmrpg-reiki-meta {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-meta {
   display: grid;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-reiki-name {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-name {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
@@ -5841,7 +5852,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-reiki-user {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-user {
   color: var(--rm-text-soft);
   font-size: 0.72rem;
   font-weight: 600;
@@ -5850,14 +5861,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-reiki-title {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-title {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.1;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-reiki-formula {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-formula {
   align-items: center;
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
@@ -5870,7 +5881,7 @@
   min-height: 1.75rem;
   padding: 0.08rem 0.3rem;
 }
-.chat-message .message-content .rmrpg-reiki-total {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-total {
   align-items: center;
   background: linear-gradient(180deg, var(--rm-accent) 0%, var(--rm-accent-strong) 100%);
   border: 1px solid var(--rm-accent);
@@ -5884,7 +5895,7 @@
   min-height: 2rem;
   padding: 0.08rem 0.35rem;
 }
-.chat-message .message-content .rmrpg-reiki-result {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-result {
   align-items: center;
   border-radius: 6px;
   display: flex;
@@ -5895,17 +5906,17 @@
   padding: 0.16rem 0.3rem;
   text-align: center;
 }
-.chat-message .message-content .rmrpg-reiki-result.is-safe {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-result.is-safe {
   background: var(--rm-success-soft);
   border: 1px solid var(--rm-success-border);
   color: var(--rm-success-text);
 }
-.chat-message .message-content .rmrpg-reiki-result.is-loss {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-result.is-loss {
   background: var(--rm-danger-soft);
   border: 1px solid var(--rm-danger-border);
   color: var(--rm-danger-text);
 }
-.chat-message .message-content .rmrpg-reiki-resource {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-reiki-resource {
   align-items: center;
   background: var(--rm-surface-2);
   border: 1px dashed var(--rm-border);
@@ -5935,7 +5946,7 @@
   padding: 0;
 }
 
-.chat-message .message-content .rmrpg-cast-card {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-card {
   background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
   border: var(--rm-card-border-width) solid var(--rm-card-border);
   border-radius: var(--rm-radius);
@@ -5945,24 +5956,24 @@
   gap: 0.4rem;
   padding: 0.55rem 0.58rem;
 }
-.chat-message .message-content .rmrpg-cast-header {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-header {
   align-items: center;
   display: flex;
   gap: 0.45rem;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-cast-avatar {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-avatar {
   border: 1px solid var(--rm-border);
   border-radius: 999px;
   height: 32px;
   object-fit: cover;
   width: 32px;
 }
-.chat-message .message-content .rmrpg-cast-meta {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-meta {
   display: grid;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-cast-name {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-name {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
@@ -5971,7 +5982,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-cast-user {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-user {
   color: var(--rm-text-soft);
   font-size: 0.72rem;
   font-weight: 600;
@@ -5980,24 +5991,24 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-cast-title {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-title {
   color: var(--rm-text);
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.1;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-cast-divider {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-divider {
   background: var(--rm-surface-3);
   height: 1px;
   width: 100%;
 }
-.chat-message .message-content .rmrpg-cast-tags {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
 }
-.chat-message .message-content .rmrpg-cast-tag {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-tag {
   background: var(--rm-surface-2);
   border: 1px solid var(--rm-border);
   border-radius: 999px;
@@ -6008,12 +6019,12 @@
   padding: 0.12rem 0.38rem;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-cast-tag-muted {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-tag-muted {
   background: var(--rm-surface-2);
   border-color: var(--rm-border);
   color: var(--rm-text-soft);
 }
-.chat-message .message-content .rmrpg-cast-description {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-description {
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
   border-radius: 6px;
@@ -6022,18 +6033,18 @@
   line-height: 1.3;
   padding: 0.3rem 0.38rem;
 }
-.chat-message .message-content .rmrpg-cast-description > *:first-child {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-description > *:first-child {
   margin-top: 0;
 }
-.chat-message .message-content .rmrpg-cast-description > *:last-child {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-description > *:last-child {
   margin-bottom: 0;
 }
-.chat-message .message-content .rmrpg-cast-actions {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-actions {
   display: grid;
   gap: 0.24rem;
   grid-template-columns: minmax(0, 1fr);
 }
-.chat-message .message-content .rmrpg-cast-actions button {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-actions button {
   align-items: center;
   background: var(--rm-accent);
   border: 1px solid var(--rm-accent);
@@ -6051,13 +6062,13 @@
   text-transform: uppercase;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
-.chat-message .message-content .rmrpg-cast-actions button:hover, .chat-message .message-content .rmrpg-cast-actions button:focus-visible {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-actions button:hover, .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-actions button:focus-visible {
   background: var(--rm-accent);
   border-color: var(--rm-accent);
   outline: none;
   transform: scale(1.02);
 }
-.chat-message .message-content .rmrpg-cast-actions button:disabled {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-actions button:disabled {
   background: var(--rm-accent-muted);
   border-color: var(--rm-border);
   cursor: default;
@@ -6088,7 +6099,7 @@
   padding: 0;
 }
 
-.chat-message .message-content .rmrpg-damage-card {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-card {
   background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
   border: var(--rm-card-border-width) solid var(--rm-card-border);
   border-radius: var(--rm-radius);
@@ -6099,24 +6110,24 @@
   padding: 0.55rem 0.58rem;
   position: relative;
 }
-.chat-message .message-content .rmrpg-damage-header {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-header {
   align-items: center;
   display: flex;
   gap: 0.45rem;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-damage-avatar {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-avatar {
   border: 1px solid var(--rm-border);
   border-radius: 999px;
   height: 32px;
   object-fit: cover;
   width: 32px;
 }
-.chat-message .message-content .rmrpg-damage-meta {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-meta {
   display: grid;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-damage-name {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-name {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
@@ -6125,7 +6136,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-damage-user {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-user {
   color: var(--rm-text-soft);
   font-size: 0.72rem;
   font-weight: 600;
@@ -6134,24 +6145,24 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-damage-title {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-title {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.1;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-damage-divider {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-divider {
   background: var(--rm-surface-3);
   height: 1px;
   width: 100%;
 }
-.chat-message .message-content .rmrpg-damage-tags {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
 }
-.chat-message .message-content .rmrpg-damage-tag {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-tag {
   background: var(--rm-surface-2);
   border: 1px solid var(--rm-border);
   border-radius: 999px;
@@ -6162,21 +6173,21 @@
   padding: 0.12rem 0.38rem;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-damage-tag-muted {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-tag-muted {
   background: var(--rm-surface-2);
   border-color: var(--rm-border);
   color: var(--rm-text-soft);
 }
-.chat-message .message-content .rmrpg-damage-breakdown-panel {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-breakdown-panel {
   display: grid;
   gap: 0.24rem;
 }
-.chat-message .message-content .rmrpg-damage-details {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-details {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
 }
-.chat-message .message-content .rmrpg-damage-detail {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-detail {
   background: var(--rm-surface-2);
   border: 1px solid var(--rm-border);
   border-radius: 999px;
@@ -6187,10 +6198,10 @@
   padding: 0.12rem 0.38rem;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-damage-detail-empty {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-detail-empty {
   opacity: 0.75;
 }
-.chat-message .message-content .rmrpg-damage-formula {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-formula {
   align-items: center;
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
@@ -6208,49 +6219,49 @@
   padding: 0.08rem 0.3rem;
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
-.chat-message .message-content .rmrpg-damage-formula::-webkit-details-marker {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-formula::-webkit-details-marker {
   display: none;
 }
-.chat-message .message-content .rmrpg-damage-formula::marker {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-formula::marker {
   content: "";
 }
-.chat-message .message-content .rmrpg-damage-formula:hover {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-formula:hover {
   background: var(--rm-surface);
   border-color: var(--rm-border-strong);
   box-shadow: 0 0 0 2px var(--rm-accent-ring);
   transform: scale(1.01);
 }
-.chat-message .message-content .rmrpg-damage-breakdown-panel[open] .rmrpg-damage-formula {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-breakdown-panel[open] .rmrpg-damage-formula {
   animation: rmrpg-formula-push 180ms ease-out;
 }
-.chat-message .message-content .rmrpg-damage-roll-results {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-roll-results {
   display: grid;
   gap: 0.24rem;
 }
-.chat-message .message-content .rmrpg-damage-formula-term {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-formula-term {
   align-items: center;
   display: inline-flex;
   gap: 0.22rem;
 }
-.chat-message .message-content .rmrpg-damage-preview-physical {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-preview-physical {
   color: var(--rm-text);
 }
-.chat-message .message-content .rmrpg-damage-preview-elemental {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-preview-elemental {
   color: var(--rm-warning-text);
 }
-.chat-message .message-content .rmrpg-damage-preview-mental {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-preview-mental {
   color: var(--rm-accent-text);
 }
-.chat-message .message-content .rmrpg-damage-preview-deteriorating {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-preview-deteriorating {
   color: var(--rm-success-text);
 }
-.chat-message .message-content .rmrpg-damage-preview-none {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-preview-none {
   color: var(--rm-text-soft);
 }
-.chat-message .message-content .rmrpg-damage-formula-plus {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-formula-plus {
   opacity: 0.7;
 }
-.chat-message .message-content .rmrpg-damage-critical-badge {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-critical-badge {
   background: color-mix(in srgb, var(--rm-accent) 12%, transparent);
   border-radius: 999px;
   color: var(--rm-text);
@@ -6259,7 +6270,7 @@
   line-height: 1;
   padding: 0.16rem 0.36rem;
 }
-.chat-message .message-content .rmrpg-damage-total {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-total {
   align-items: center;
   background: linear-gradient(180deg, var(--rm-accent) 0%, var(--rm-accent-strong) 100%);
   border: 1px solid var(--rm-accent);
@@ -6274,7 +6285,7 @@
   min-height: 2rem;
   padding: 0.08rem 0.35rem;
 }
-.chat-message .message-content .rmrpg-damage-breakdown {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-breakdown {
   align-items: center;
   background: var(--rm-surface-2);
   border: 1px dashed var(--rm-border);
@@ -6287,12 +6298,12 @@
   min-height: 1.4rem;
   padding: 0.18rem 0.3rem;
 }
-.chat-message .message-content .rmrpg-damage-actions {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions {
   display: grid;
   gap: 0.24rem;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.chat-message .message-content .rmrpg-damage-actions button {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions button {
   align-items: center;
   background: var(--rm-accent);
   border: 1px solid var(--rm-accent);
@@ -6311,18 +6322,18 @@
   text-transform: uppercase;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
-.chat-message .message-content .rmrpg-damage-actions button:hover, .chat-message .message-content .rmrpg-damage-actions button:focus-visible {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions button:hover, .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions button:focus-visible {
   background: var(--rm-accent);
   border-color: var(--rm-accent);
   outline: none;
   transform: scale(1.02);
 }
-.chat-message .message-content .rmrpg-damage-actions button.is-active {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions button.is-active {
   background: var(--rm-accent);
   border-color: var(--rm-accent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rm-surface) 25%, transparent);
 }
-.chat-message .message-content .rmrpg-damage-actions button i {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions button i {
   font-size: 0.9rem;
 }
 
@@ -6342,7 +6353,7 @@
   padding: 0;
 }
 
-.chat-message .message-content .rmrpg-damage-result-card {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-card {
   background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
   border: 1px solid var(--rm-border);
   border-radius: 10px;
@@ -6351,12 +6362,12 @@
   gap: 0.28rem;
   padding: 0.55rem 0.58rem;
 }
-.chat-message .message-content .rmrpg-damage-result-summary {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-summary {
   color: var(--rm-text);
   font-size: 0.75rem;
   line-height: 1.28;
 }
-.chat-message .message-content .rmrpg-damage-result-resource {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-result-resource {
   background: var(--rm-surface-2);
   border: 1px dashed var(--rm-border);
   border-radius: 6px;
@@ -6384,7 +6395,7 @@
   padding: 0;
 }
 
-.chat-message .message-content .rmrpg-feat-card {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-card {
   background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
   border: var(--rm-card-border-width) solid var(--rm-card-border);
   border-radius: var(--rm-radius);
@@ -6395,24 +6406,24 @@
   padding: 0.55rem 0.58rem;
   position: relative;
 }
-.chat-message .message-content .rmrpg-feat-header {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-header {
   align-items: center;
   display: flex;
   gap: 0.45rem;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-feat-avatar {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-avatar {
   border: 1px solid var(--rm-border);
   border-radius: 999px;
   height: 32px;
   object-fit: cover;
   width: 32px;
 }
-.chat-message .message-content .rmrpg-feat-meta {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-meta {
   display: grid;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-feat-name {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-name {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
@@ -6421,7 +6432,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-feat-user {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-user {
   color: var(--rm-text-soft);
   font-size: 0.72rem;
   font-weight: 600;
@@ -6430,24 +6441,24 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-feat-title {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-title {
   color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.1;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-feat-divider {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-divider {
   background: var(--rm-surface-3);
   height: 1px;
   width: 100%;
 }
-.chat-message .message-content .rmrpg-feat-tags {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
 }
-.chat-message .message-content .rmrpg-feat-tag {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-tag {
   align-items: center;
   background: var(--rm-surface-2);
   border: 1px solid var(--rm-border);
@@ -6461,14 +6472,14 @@
   padding: 0.12rem 0.38rem;
   white-space: nowrap;
 }
-.chat-message .message-content .rmrpg-feat-tag-label {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-tag-label {
   color: var(--rm-accent-text);
   text-transform: uppercase;
 }
-.chat-message .message-content .rmrpg-feat-tag-value {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-tag-value {
   color: var(--rm-text);
 }
-.chat-message .message-content .rmrpg-feat-block {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-block {
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
   border-radius: 6px;
@@ -6476,7 +6487,7 @@
   gap: 0.2rem;
   padding: 0.3rem 0.38rem;
 }
-.chat-message .message-content .rmrpg-feat-block-title {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-block-title {
   color: var(--rm-text);
   font-size: 0.66rem;
   font-weight: 700;
@@ -6484,27 +6495,27 @@
   margin: 0;
   text-transform: uppercase;
 }
-.chat-message .message-content .rmrpg-feat-block-text {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-block-text {
   color: var(--rm-text);
   font-size: 0.76rem;
   line-height: 1.28;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-feat-content-divider {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-content-divider {
   background: var(--rm-surface-3);
   height: 1px;
   margin: 0.05rem 0;
   width: 100%;
 }
-.chat-message .message-content .rmrpg-feat-description {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-description {
   color: var(--rm-text);
   font-size: 0.76rem;
   line-height: 1.3;
 }
-.chat-message .message-content .rmrpg-feat-description > :first-child {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-description > :first-child {
   margin-top: 0;
 }
-.chat-message .message-content .rmrpg-feat-description > :last-child {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-feat-description > :last-child {
   margin-bottom: 0;
 }
 
@@ -6524,7 +6535,7 @@
   padding: 0;
 }
 
-.chat-message .message-content .rmrpg-item-card {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card {
   background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
   border: var(--rm-card-border-width) solid var(--rm-card-border);
   border-radius: var(--rm-radius);
@@ -6536,7 +6547,7 @@
   position: relative;
   overflow: hidden;
 }
-.chat-message .message-content .rmrpg-item-card-head {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-head {
   align-items: center;
   background: var(--rm-header-image), var(--rm-header-bg);
   background-size: var(--rm-header-image-size), auto;
@@ -6546,7 +6557,7 @@
   gap: 0.55rem;
   padding: 0.45rem 0.5rem;
 }
-.chat-message .message-content .rmrpg-item-card-icon {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-icon {
   background: var(--rm-surface);
   border: 2px solid var(--rm-on-header-soft);
   border-radius: var(--rm-radius-sm);
@@ -6555,12 +6566,12 @@
   object-fit: cover;
   width: 42px;
 }
-.chat-message .message-content .rmrpg-item-card-titles {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-titles {
   display: grid;
   gap: 0.15rem;
   min-width: 0;
 }
-.chat-message .message-content .rmrpg-item-card-title {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-title {
   border: 0;
   color: var(--rm-on-header);
   font-family: var(--rm-font-display);
@@ -6571,7 +6582,7 @@
   margin: 0;
   padding-right: 0.2em;
 }
-.chat-message .message-content .rmrpg-item-card-subtitle {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-subtitle {
   align-items: center;
   color: var(--rm-on-header-soft);
   display: flex;
@@ -6582,13 +6593,13 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.chat-message .message-content .rmrpg-item-card-stats {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-stats {
   display: grid;
   gap: 0.3rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
 }
-.chat-message .message-content .rmrpg-item-card-stat {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-stat {
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
   border-left: 3px solid var(--rm-accent);
@@ -6597,7 +6608,7 @@
   gap: 0.05rem;
   padding: 0.22rem 0.4rem;
 }
-.chat-message .message-content .rmrpg-item-card-stat dt {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-stat dt {
   color: var(--rm-text-soft);
   font-size: 0.6rem;
   font-weight: 700;
@@ -6605,25 +6616,25 @@
   margin: 0;
   text-transform: uppercase;
 }
-.chat-message .message-content .rmrpg-item-card-stat dt i {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-stat dt i {
   color: var(--rm-accent-text);
 }
-.chat-message .message-content .rmrpg-item-card-stat dd {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-stat dd {
   color: var(--rm-text);
   font-size: 0.8rem;
   font-weight: 700;
   margin: 0;
 }
-.chat-message .message-content .rmrpg-item-card-stat:first-child {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-stat:first-child {
   border-left-color: var(--rm-attack);
   grid-column: 1/-1;
 }
-.chat-message .message-content .rmrpg-item-card-traits {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-traits {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
 }
-.chat-message .message-content .rmrpg-item-card-trait {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-trait {
   background: var(--rm-accent-soft);
   border: 1px solid var(--rm-accent-muted);
   border-radius: 999px;
@@ -6635,12 +6646,12 @@
   padding: 0.14rem 0.5rem;
   text-transform: uppercase;
 }
-.chat-message .message-content .rmrpg-item-card-trait.is-tag {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-trait.is-tag {
   background: var(--rm-surface-2);
   border-color: var(--rm-border);
   color: var(--rm-text-soft);
 }
-.chat-message .message-content .rmrpg-item-card-description {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description {
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
   border-radius: var(--rm-radius-sm);
@@ -6651,14 +6662,14 @@
   line-height: 1.35;
   padding: 0.4rem 0.5rem;
 }
-.chat-message .message-content .rmrpg-item-card-description > * {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description > * {
   margin: 0;
 }
-.chat-message .message-content .rmrpg-item-card-description h1,
-.chat-message .message-content .rmrpg-item-card-description h2,
-.chat-message .message-content .rmrpg-item-card-description h3,
-.chat-message .message-content .rmrpg-item-card-description h4,
-.chat-message .message-content .rmrpg-item-card-description h5 {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description h1,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description h2,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description h3,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description h4,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description h5 {
   border-bottom: 0;
   border-left: 3px solid var(--rm-attack);
   color: var(--rm-text);
@@ -6671,20 +6682,20 @@
   padding: 0 0.25em 0 0.4rem;
   text-transform: var(--rm-display-transform);
 }
-.chat-message .message-content .rmrpg-item-card-description > h1:first-child,
-.chat-message .message-content .rmrpg-item-card-description > h2:first-child,
-.chat-message .message-content .rmrpg-item-card-description > h3:first-child,
-.chat-message .message-content .rmrpg-item-card-description > h4:first-child,
-.chat-message .message-content .rmrpg-item-card-description > h5:first-child {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description > h1:first-child,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description > h2:first-child,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description > h3:first-child,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description > h4:first-child,
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description > h5:first-child {
   margin-top: 0;
 }
-.chat-message .message-content .rmrpg-item-card-description p {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description p {
   color: var(--rm-text);
 }
-.chat-message .message-content .rmrpg-item-card-description strong {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description strong {
   color: var(--rm-accent-text);
 }
-.chat-message .message-content .rmrpg-item-card-description a {
+.chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-item-card-description a {
   color: var(--rm-accent-text);
 }
 
@@ -6844,7 +6855,7 @@ body.rmrpg-mobile .application.rmrpg-dialog:not(.minimized) .rmrpg-damage-dialog
 body.rmrpg-mobile .application.rmrpg {
   letter-spacing: normal;
 }
-body.rmrpg-mobile :where(.application.rmrpg) * {
+html body.rmrpg-mobile :where(.application.rmrpg, .rmrpg-check-card, .rmrpg-damage-card, .rmrpg-damage-result-card, .rmrpg-cast-card, .rmrpg-feat-card, .rmrpg-item-card, .rmrpg-reiki-card, .rmrpg-notice-card) * {
   letter-spacing: inherit;
 }
 body.rmrpg-mobile :is(.rmrpg-sheet, .rmrpg-dialog .window-content) input:not([type=checkbox], [type=radio], [type=range]),
@@ -7115,6 +7126,221 @@ body.rmrpg-mobile .rmrpg-sheet.rmrpg-actor-sheet .casting-select {
   margin-left: 0;
   min-width: 0;
   width: 100%;
+}
+body.rmrpg-mobile .application.rmrpg-dialog .form-footer {
+  gap: 0.5rem;
+}
+body.rmrpg-mobile .application.rmrpg-dialog .form-footer button {
+  flex: 1 1 0;
+  font-size: 1rem;
+}
+body.rmrpg-mobile .application.rmrpg-dialog .form-footer button[data-action=roll],
+body.rmrpg-mobile .application.rmrpg-dialog .form-footer button[data-action=save],
+body.rmrpg-mobile .application.rmrpg-dialog .form-footer button[data-action=yes] {
+  flex: 2 1 0;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-fold {
+  border: 1px dashed var(--rm-border);
+  border-radius: var(--rm-radius-sm);
+  margin-top: 0.45rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-fold[open] {
+  padding: 0 0.5rem 0.5rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-fold > .rmrpg-fold-summary {
+  align-items: center;
+  color: var(--rm-accent-text);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 0.45rem;
+  list-style: none;
+  min-height: 44px;
+  padding: 0 0.6rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-fold > .rmrpg-fold-summary::-webkit-details-marker {
+  display: none;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-fold > .rmrpg-fold-summary i {
+  transition: transform 0.15s ease;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-fold[open] > .rmrpg-fold-summary i {
+  transform: rotate(45deg);
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-total {
+  align-items: baseline;
+  background: var(--rm-header-image), var(--rm-header-bg);
+  background-size: var(--rm-header-image-size), auto;
+  border: var(--rm-card-border-width) solid var(--rm-card-border);
+  border-radius: var(--rm-radius);
+  box-shadow: var(--rm-shadow);
+  color: var(--rm-on-header);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-total strong {
+  font-family: var(--rm-number-font);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-total-label {
+  color: var(--rm-on-header-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table {
+  border: 0;
+  display: block;
+  margin: 0;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table thead {
+  display: none;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table tbody {
+  display: grid;
+  gap: 0.35rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table tr {
+  align-items: center;
+  background: var(--rm-surface-2);
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius-sm);
+  column-gap: 0.7rem;
+  cursor: pointer;
+  display: grid;
+  grid-template-areas: "name value include" "type value include";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  min-height: 52px;
+  padding: 0.4rem 0.6rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table tr:has(.modifier-toggle:not(:checked)) {
+  opacity: 0.6;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table td {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table .rmrpg-roll-name {
+  font-weight: 700;
+  grid-area: name;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table .rmrpg-roll-type {
+  color: var(--rm-text-soft);
+  font-size: 0.72rem;
+  grid-area: type;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table .rmrpg-roll-value {
+  font-family: var(--rm-number-font);
+  font-size: 1.3rem;
+  grid-area: value;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table .rmrpg-roll-include {
+  grid-area: include;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-table .modifier-toggle {
+  height: 24px;
+  margin: 0;
+  width: 24px;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-custom {
+  display: grid;
+  gap: 0.4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-custom [data-role=modifier-name],
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-roll-custom button {
+  grid-column: 1/-1;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-preview {
+  font-size: 1.05rem;
+  min-height: 48px;
+  order: -1;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-head {
+  display: none;
+}
+body.rmrpg-mobile .rmrpg-dialog-content [data-role=damage-rows],
+body.rmrpg-mobile .rmrpg-dialog-content [data-role=modifier-rows] {
+  display: grid;
+  gap: 0.35rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-row {
+  background: var(--rm-surface-2);
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius-sm);
+  column-gap: 0.6rem;
+  cursor: pointer;
+  grid-template-areas: "label type toggle" "formula type toggle";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  min-height: 52px;
+  padding: 0.4rem 0.6rem;
+  row-gap: 0.1rem;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-row:has(input:not(:checked)) {
+  opacity: 0.6;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-label {
+  font-size: 0.95rem;
+  grid-area: label;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-formula {
+  color: var(--rm-text-soft);
+  font-size: 0.8rem;
+  grid-area: formula;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-type {
+  grid-area: type;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-dialog-toggle {
+  grid-area: toggle;
+}
+body.rmrpg-mobile .rmrpg-dialog-content .rmrpg-damage-switch {
+  transform: scale(1.25);
+  transform-origin: right center;
+}
+body.rmrpg-mobile .chat-message .message-content:is(*, #rmrpg-chat-guard) :is(.rmrpg-check-card, .rmrpg-damage-card, .rmrpg-damage-result-card, .rmrpg-cast-card, .rmrpg-feat-card, .rmrpg-item-card, .rmrpg-reiki-card, .rmrpg-notice-card) {
+  letter-spacing: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+body.rmrpg-mobile .chat-message .message-content:is(*, #rmrpg-chat-guard) :is(.rmrpg-check-card, .rmrpg-damage-card, .rmrpg-damage-result-card, .rmrpg-cast-card, .rmrpg-feat-card, .rmrpg-item-card, .rmrpg-reiki-card, .rmrpg-notice-card) :is(button, [data-action]):not(input) {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+body.rmrpg-mobile .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-check-damage-btn,
+body.rmrpg-mobile .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-cast-actions button {
+  font-size: 0.8rem;
+  padding-block: 0.4rem;
+}
+body.rmrpg-mobile .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions {
+  gap: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.rmrpg-mobile .chat-message .message-content:is(*, #rmrpg-chat-guard) .rmrpg-damage-actions button {
+  font-size: 0.74rem;
+  gap: 0.2rem;
+}
+body.rmrpg-mobile .chat-message .message-content:is(*, #rmrpg-chat-guard) :is(.rmrpg-check-card, .rmrpg-damage-card, .rmrpg-damage-result-card, .rmrpg-cast-card, .rmrpg-feat-card, .rmrpg-item-card, .rmrpg-reiki-card, .rmrpg-notice-card) button:hover {
+  transform: none;
 }
 body.rmrpg-mobile .rmrpg-sheet.rmrpg-actor-sheet:has(nav.sheet-tabs .item.active:not([data-tab=main])) > .sheet-header,
 body.rmrpg-mobile .rmrpg-sheet.rmrpg-actor-sheet:has(nav.sheet-tabs .item.active:not([data-tab=main])) .left-column {
@@ -7469,6 +7695,40 @@ body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet .ability-inline-select-row selec
 }
 body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet .weapon-layout > * {
   width: 100%;
+}
+body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet > .sheet-body nav.tabs[data-group] {
+  background: var(--rm-bg);
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.3rem 0;
+  position: sticky;
+  scrollbar-width: none;
+  top: 0;
+  z-index: 3;
+}
+body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet > .sheet-body nav.tabs[data-group]::-webkit-scrollbar {
+  display: none;
+}
+body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet > .sheet-body nav.tabs[data-group] .item {
+  align-items: center;
+  display: inline-flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  line-height: 1.1;
+  min-height: 44px;
+  padding-inline: 0.6rem;
+  text-align: center;
+  white-space: normal;
+}
+body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet .tab[data-tab=description] textarea {
+  min-height: 40dvh;
+}
+body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet.swipe-from-right .tab.active {
+  animation: rmrpg-swipe-in-right 0.18s ease-out;
+}
+body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet.swipe-from-left .tab.active {
+  animation: rmrpg-swipe-in-left 0.18s ease-out;
 }
 body.rmrpg-mobile .rmrpg-sheet.rmrpg-item-sheet .grid-2 {
   grid-template-columns: minmax(0, 1fr);

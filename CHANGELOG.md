@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.5.0-rc.1] - 2026-12-04 — Itens, diálogos e chat no celular (Etapa 14)
+
+### Added
+- **Fichas de item e de habilidade no celular**: as abas internas (Descrição, Detalhes, Configurações) ficam
+  presas no topo ao rolar, dividem a largura (nomes longos quebram linha) e têm área de toque grande;
+  **deslizar o dedo** troca de aba; a descrição ganha altura confortável para digitar.
+- **Diálogo de teste simplificado** no celular: total da rolagem em destaque no topo ("1d20 +7", atualiza ao
+  ligar/desligar), cada modificador vira um cartão (nome, tipo, valor e interruptor) e **tocar no cartão**
+  liga/desliga; "Adicionar modificador" fica recolhido e abre com um toque; botão de rolar maior que o Cancelar.
+- **Diálogo de dano simplificado** no celular: a soma do dano fica presa no topo, dados e modificadores viram
+  cartões que ligam/desligam com um toque, e "Adicionar dado de dano" / "Adicionar modificador" ficam recolhidos.
+- **Cartões de chat para toque**: botões com 44 px, "Aplicar dano" em duas colunas com rótulos legíveis, sem o
+  efeito de passar o mouse que ficava preso depois do toque.
+
+### Fixed
+- Com o **Swipe**, os cartões de chat do sistema perdiam cores (o Swipe pinta de branco todo texto do chat).
+  As regras dos cartões agora têm prioridade suficiente para manter as cores de cada tema, sem `!important`.
+- O espaçamento extra de letras do Swipe agora é desfeito de fato nas janelas e cartões do sistema.
+
 ## [1.4.0-rc.3] - 2026-12-04 — Paletas confortáveis para Heróis e Vilões
 
 ### Changed

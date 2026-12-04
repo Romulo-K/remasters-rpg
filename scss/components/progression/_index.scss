@@ -1,5 +1,7 @@
 @use "../core/mixins" as m;
 
+$chat-guard: ":is(*, #rmrpg-chat-guard)"; // mesma prioridade dos cartões no chat (ver chat/_index.scss)
+
 // Etapa 2 — progressão, recuperação, protagonismo e carga.
 $warn: var(--rm-danger);
 $warn-soft: var(--rm-danger-soft);
@@ -243,7 +245,7 @@ $warn-soft: var(--rm-danger-soft);
 }
 
 // Cartões de aviso (PP, descanso) e Segunda Chance.
-.rmrpg-notice-card {
+.rmrpg-notice-card#{$chat-guard} {
   .rmrpg-notice-subtitle {
     color: var(--rm-text-soft);
     font-size: 0.8rem;
@@ -268,7 +270,7 @@ $warn-soft: var(--rm-danger-soft);
   }
 }
 
-.rmrpg-check-second-chance-btn {
+.rmrpg-check-second-chance-btn#{$chat-guard} {
   font-weight: 700;
   width: 100%;
 }

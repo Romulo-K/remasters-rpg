@@ -375,3 +375,12 @@
     }
   }
 }
+
+/* Etapa 14: partes recolhíveis e o total da rolagem só aparecem no modo celular (scss/components/mobile).
+   No computador a seção recolhível fica aberta e sem título: a aparência é a de sempre. */
+.rmrpg-dialog-content {
+  .rmrpg-fold > .rmrpg-fold-summary,
+  .rmrpg-roll-total {
+    display: none;
+  }
+}

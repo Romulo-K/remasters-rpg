@@ -2,6 +2,7 @@ import { formatSigned, localize } from "../../global-functions/utils.js";
 import { openFormDialog } from "../../../ui/dialogs/form-dialog.js";
 import { escapeHtml } from "../item-summary.js";
 import { normalizeModifierKind } from "../../../rules/modifiers.js";
+import { bindRowTapToggle, foldSection } from "../../../ui/dialogs/mobile-dialog.js";
 import { appliedModifierFlags, getCustomModifierKindOptions, getModifierKindLabel, totalModifiers } from "./modifiers.js";
 export const openRollDialog = async (title, modifiers, allowCustom = true) => {
     const rollLabel = localize("RMRPG.Common.Roll");
@@ -26,10 +27,10 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
             const ignored = modifier.checked && modifier.value !== 0 && !applied[index];
             return `
             <tr class="${ignored ? "is-ignored" : ""}">
-              <td>${escapeHtml(modifier.name)}${ignored ? ` <em class="rmrpg-roll-ignored">(${escapeHtml(ignoredLabel)})</em>` : ""}</td>
-              <td>${escapeHtml(modifier.type)}</td>
-              <td>${valueLabel}</td>
-              <td><input type="checkbox" class="modifier-toggle" data-index="${index}" ${modifier.checked ? "checked" : ""} /></td>
+              <td class="rmrpg-roll-name">${escapeHtml(modifier.name)}${ignored ? ` <em class="rmrpg-roll-ignored">(${escapeHtml(ignoredLabel)})</em>` : ""}</td>
+              <td class="rmrpg-roll-type">${escapeHtml(modifier.type)}</td>
+              <td class="rmrpg-roll-value">${valueLabel}</td>
+              <td class="rmrpg-roll-include"><input type="checkbox" class="modifier-toggle" data-index="${index}" ${modifier.checked ? "checked" : ""} /></td>
             </tr>
           `;
         })
@@ -40,6 +41,10 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
         .join("");
     const content = `
       <div class="rmrpg-roll-dialog">
+        <div class="rmrpg-roll-total" aria-live="polite">
+          <span class="rmrpg-roll-total-label">${localize("RMRPG.Mobile.Dialog.RollTotal")}</span>
+          <strong data-role="roll-total">1d20 ${formatSigned(totalModifiers(state))}</strong>
+        </div>
         <table class="rmrpg-roll-table">
           <thead>
             <tr>
@@ -54,7 +59,7 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
           </tbody>
         </table>
         ${allowCustom
-        ? `
+        ? foldSection(localize("RMRPG.Mobile.Dialog.AddModifier"), `
           <div class="rmrpg-roll-custom">
             <input type="text" data-role="modifier-name" placeholder="${localize("RMRPG.Dialogs.Roll.ModifierPlaceholder")}" />
             <input type="number" data-role="modifier-value" placeholder="1" />
@@ -63,13 +68,14 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
             </select>
             <button type="button" data-role="modifier-add">${localize("RMRPG.Dialogs.Roll.Add")}</button>
           </div>
-        `
+        `)
         : ""}
       </div>
     `;
     let appRoot = null;
-    const updateRollLabel = (_html) => {
+    const updateRollLabel = (html) => {
         const total = totalModifiers(state);
+        html.find("[data-role='roll-total']").text(`1d20 ${formatSigned(total)}`);
         const label = `${rollLabel} (${formatSigned(total)})`;
         const button = appRoot?.find("button[data-action='roll']");
         if (!button?.length)
@@ -110,6 +116,7 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
         render: (html, root) => {
             appRoot = root;
             syncTable(html);
+            bindRowTapToggle(html.get(0), "#modifier-table tr");
             if (!allowCustom)
                 return;
             const nameInput = html.find("[data-role='modifier-name']");

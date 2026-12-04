@@ -8,6 +8,8 @@
 $touch: 44px;
 $touch-icon: 40px;
 // Campos compactos que já têm tamanho próprio (números de barra, atributos, perícias).
+// Cartões de chat do sistema.
+$chat-cards: ".rmrpg-check-card, .rmrpg-damage-card, .rmrpg-damage-result-card, .rmrpg-cast-card, .rmrpg-feat-card, .rmrpg-item-card, .rmrpg-reiki-card, .rmrpg-notice-card";
 $compact-inputs: ".bar-input, .attribute-value-input, .stat-input, .temp-input, .skill-trained-toggle";
 
 body.rmrpg-mobile {
@@ -108,7 +110,9 @@ body.rmrpg-mobile {
     letter-spacing: normal;
   }
 
-  :where(.application.rmrpg) * {
+  // "html &": um pouco mais específico que a regra do Swipe (body.swipe-vtt *), que é carregada depois,
+  // e ainda menos que qualquer regra do sistema que defina o espaçamento de propósito.
+  html & :where(.application.rmrpg, #{$chat-cards}) * {
     letter-spacing: inherit;
   }
 
@@ -422,6 +426,283 @@ body.rmrpg-mobile {
       margin-left: 0;
       min-width: 0;
       width: 100%;
+    }
+  }
+
+  // ---------- Etapa 14: diálogos de teste e dano simplificados ----------
+  .application.rmrpg-dialog {
+    // Botão de rolar/confirmar maior que o Cancelar.
+    .form-footer {
+      gap: 0.5rem;
+
+      button {
+        flex: 1 1 0;
+        font-size: 1rem;
+      }
+
+      button[data-action="roll"],
+      button[data-action="save"],
+      button[data-action="yes"] {
+        flex: 2 1 0;
+      }
+    }
+  }
+
+  .rmrpg-dialog-content {
+    // "Adicionar modificador/dado": recolhido, abre com um toque.
+    .rmrpg-fold {
+      border: 1px dashed var(--rm-border);
+      border-radius: var(--rm-radius-sm);
+      margin-top: 0.45rem;
+
+      &[open] {
+        padding: 0 0.5rem 0.5rem;
+      }
+    }
+
+    .rmrpg-fold > .rmrpg-fold-summary {
+      align-items: center;
+      color: var(--rm-accent-text);
+      cursor: pointer;
+      display: flex;
+      font-size: 0.9rem;
+      font-weight: 700;
+      gap: 0.45rem;
+      list-style: none;
+      min-height: $touch;
+      padding: 0 0.6rem;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      i {
+        transition: transform 0.15s ease;
+      }
+    }
+
+    .rmrpg-fold[open] > .rmrpg-fold-summary i {
+      transform: rotate(45deg);
+    }
+
+    // Total da rolagem em destaque, preso no topo.
+    .rmrpg-roll-total {
+      align-items: baseline;
+      background: var(--rm-header-image), var(--rm-header-bg);
+      background-size: var(--rm-header-image-size), auto;
+      border: var(--rm-card-border-width) solid var(--rm-card-border);
+      border-radius: var(--rm-radius);
+      box-shadow: var(--rm-shadow);
+      color: var(--rm-on-header);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+
+      strong {
+        font-family: var(--rm-number-font);
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+    }
+
+    .rmrpg-roll-total-label {
+      color: var(--rm-on-header-soft);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    // Modificadores do teste: um cartão por modificador; tocar no cartão liga/desliga.
+    .rmrpg-roll-table {
+      border: 0;
+      display: block;
+      margin: 0;
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      tr {
+        align-items: center;
+        background: var(--rm-surface-2);
+        border: 1px solid var(--rm-border);
+        border-radius: var(--rm-radius-sm);
+        column-gap: 0.7rem;
+        cursor: pointer;
+        display: grid;
+        grid-template-areas:
+          "name value include"
+          "type value include";
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        min-height: 52px;
+        padding: 0.4rem 0.6rem;
+      }
+
+      tr:has(.modifier-toggle:not(:checked)) {
+        opacity: 0.6;
+      }
+
+      td {
+        background: none;
+        border: 0;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rmrpg-roll-name {
+        font-weight: 700;
+        grid-area: name;
+      }
+
+      .rmrpg-roll-type {
+        color: var(--rm-text-soft);
+        font-size: 0.72rem;
+        grid-area: type;
+      }
+
+      .rmrpg-roll-value {
+        font-family: var(--rm-number-font);
+        font-size: 1.3rem;
+        grid-area: value;
+      }
+
+      .rmrpg-roll-include {
+        grid-area: include;
+      }
+
+      .modifier-toggle {
+        height: 24px;
+        margin: 0;
+        width: 24px;
+      }
+    }
+
+    .rmrpg-roll-custom {
+      display: grid;
+      gap: 0.4rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      [data-role="modifier-name"],
+      button {
+        grid-column: 1 / -1;
+      }
+    }
+
+    // Dano: a soma fica no topo; dados e modificadores viram cartões com o interruptor à direita.
+    .rmrpg-damage-dialog {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .rmrpg-damage-dialog-preview {
+      font-size: 1.05rem;
+      min-height: 48px;
+      order: -1;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .rmrpg-damage-dialog-head {
+      display: none;
+    }
+
+    [data-role="damage-rows"],
+    [data-role="modifier-rows"] {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .rmrpg-damage-dialog-row {
+      background: var(--rm-surface-2);
+      border: 1px solid var(--rm-border);
+      border-radius: var(--rm-radius-sm);
+      column-gap: 0.6rem;
+      cursor: pointer;
+      grid-template-areas:
+        "label type toggle"
+        "formula type toggle";
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      min-height: 52px;
+      padding: 0.4rem 0.6rem;
+      row-gap: 0.1rem;
+    }
+
+    .rmrpg-damage-dialog-row:has(input:not(:checked)) {
+      opacity: 0.6;
+    }
+
+    .rmrpg-damage-dialog-label {
+      font-size: 0.95rem;
+      grid-area: label;
+    }
+
+    .rmrpg-damage-dialog-formula {
+      color: var(--rm-text-soft);
+      font-size: 0.8rem;
+      grid-area: formula;
+    }
+
+    .rmrpg-damage-dialog-type {
+      grid-area: type;
+    }
+
+    .rmrpg-damage-dialog-toggle {
+      grid-area: toggle;
+    }
+
+    .rmrpg-damage-switch {
+      transform: scale(1.25);
+      transform-origin: right center;
+    }
+  }
+
+  // ---------- Etapa 14: cartões de chat para toque (também na gaveta de chat do Swipe) ----------
+  // ":is(*, #rmrpg-chat-guard)": mesma prioridade das regras dos cartões (ver chat/_index.scss).
+  .chat-message .message-content:is(*, #rmrpg-chat-guard) {
+    :is(#{$chat-cards}) {
+      letter-spacing: normal;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    :is(#{$chat-cards}) :is(button, [data-action]):not(input) {
+      min-height: $touch;
+      touch-action: manipulation;
+    }
+
+    .rmrpg-check-damage-btn,
+    .rmrpg-cast-actions button {
+      font-size: 0.8rem;
+      padding-block: 0.4rem;
+    }
+
+    // Aplicar dano: duas colunas com rótulos legíveis em vez de quatro espremidas.
+    .rmrpg-damage-actions {
+      gap: 0.35rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      button {
+        font-size: 0.74rem;
+        gap: 0.2rem;
+      }
+    }
+
+    // Sem o efeito de "crescer" ao passar o mouse, que fica preso depois do toque.
+    :is(#{$chat-cards}) button:hover {
+      transform: none;
     }
   }
 
@@ -845,6 +1126,50 @@ body.rmrpg-mobile {
 
     .weapon-layout > * {
       width: 100%;
+    }
+
+    // Etapa 14: abas internas (Descrição, Detalhes...) presas no topo ao rolar, com área de toque grande.
+    > .sheet-body nav.tabs[data-group] {
+      background: var(--rm-bg);
+      flex-wrap: nowrap;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.3rem 0;
+      position: sticky;
+      scrollbar-width: none;
+      top: 0;
+      z-index: 3;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      // As abas dividem a largura; nomes longos ("Configurações adicionais") quebram em duas linhas.
+      .item {
+        align-items: center;
+        display: inline-flex;
+        flex: 1 1 auto;
+        justify-content: center;
+        line-height: 1.1;
+        min-height: $touch;
+        padding-inline: 0.6rem;
+        text-align: center;
+        white-space: normal;
+      }
+    }
+
+    // Descrição com altura confortável para digitar no celular.
+    .tab[data-tab="description"] textarea {
+      min-height: 40dvh;
+    }
+
+    // Troca de aba deslizando o dedo.
+    &.swipe-from-right .tab.active {
+      animation: rmrpg-swipe-in-right 0.18s ease-out;
+    }
+
+    &.swipe-from-left .tab.active {
+      animation: rmrpg-swipe-in-left 0.18s ease-out;
     }
 
     .grid-2 {

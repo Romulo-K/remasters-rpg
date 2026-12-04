@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Remasters RPG 1.4.0-rc.3
+# Roteiro de teste manual — Remasters RPG 1.5.0-rc.1
 
 Siga na ordem num **mundo novo** e depois repita os blocos 1 e 2 num **mundo antigo** (para conferir a migração).
 Deixe o console aberto (F12) o tempo todo: qualquer erro vermelho com `remasters-rpg` é falha, mesmo que a tela
@@ -10,7 +10,7 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 0. Instalação e abertura
 
-- [ ] O sistema aparece como **Remasters RPG 1.4.0-rc.3** em Sistemas de Jogo, sem aviso de compatibilidade.
+- [ ] O sistema aparece como **Remasters RPG 1.5.0-rc.1** em Sistemas de Jogo, sem aviso de compatibilidade.
 - [ ] Ao abrir o mundo como Narrador, nenhum erro no console.
 - [ ] A barra lateral de compêndios mostra a pasta **Remasters RPG** com Equipamentos, Personagem e Regras.
 - [ ] Os 9 compêndios abrem e têm itens (Armas 41, Explosivos 7, Equipamentos 25, Veículos 13, Venenos 8,
@@ -140,6 +140,10 @@ No celular (ou no computador, com **Modo celular = Sempre ligado** e a janela do
 - [ ] Aba **Rápido**: Atacar, Dano, Conjurar e cada treinamento rolam igual aos botões das outras abas.
 - [ ] Segurar o dedo num item do inventário abre o menu; escolher "Editar item" abre a ficha do item.
 - [ ] Segurar o dedo num treinamento personalizado mostra "Excluir treinamento"; Cancelar fecha sem fazer nada.
+- [ ] Ficha de habilidade: abas presas no topo ao rolar; deslizar o dedo troca Descrição/Detalhes/Configurações.
+- [ ] Teste de perícia: o total aparece no topo e muda ao tocar num modificador; "Adicionar modificador" abre com um toque.
+- [ ] Rolar dano: a soma fica no topo; tocar num dado o desliga; "Adicionar dado de dano" abre com um toque.
+- [ ] Chat (com e sem o Swipe): cartões de teste, dano, habilidade e item com as cores do tema; botões fáceis de tocar.
 - [ ] Com **Modo celular = Desligado**, o celular mostra a ficha como no computador.
 - [ ] No computador (Automático), nada muda.
 

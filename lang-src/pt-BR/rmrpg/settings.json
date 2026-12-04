@@ -50,6 +50,11 @@
       "LongPressHint": "Dica: segure o dedo numa linha (item, ataque, vantagem, treinamento) para ver as ações dela; deslize para os lados para trocar de aba.",
       "Menu": {
         "Cancel": "Cancelar"
+      },
+      "Dialog": {
+        "RollTotal": "Rolagem",
+        "AddModifier": "Adicionar modificador",
+        "AddDice": "Adicionar dado de dano"
       }
     }
   }

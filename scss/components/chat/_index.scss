@@ -1,8 +1,20 @@
 @use "../core/components" as c;
 
+// Reforço de prioridade dos cartões do sistema no chat. O módulo Swipe (celular) pinta de branco todo texto
+// do chat com seletores muito específicos; ":is(*, #rmrpg-chat-guard)" casa com qualquer elemento mas conta
+// como um id, então as regras dos cartões vencem as dele sem precisar de !important.
+$guard: ":is(*, #rmrpg-chat-guard)";
+$chat-cards: ".rmrpg-check-card, .rmrpg-damage-card, .rmrpg-damage-result-card, .rmrpg-cast-card, .rmrpg-feat-card, .rmrpg-item-card, .rmrpg-reiki-card, .rmrpg-notice-card";
+
+// Dentro dos cartões, o texto herda a cor do cartão (prioridade de um id: acima do Swipe, abaixo das regras
+// dos cartões, que definem as cores de cada parte).
+:is(#rmrpg-chat-guard, #{$chat-cards}) :where(div, span, p, h1, h2, h3, h4, h5, li, strong, em, small, label, td, th) {
+  color: inherit;
+}
+
 @include c.chat-message-reset(".rmrpg-check-card");
 
-.chat-message .message-content {
+.chat-message .message-content#{$guard} {
   .rmrpg-check-card {
     @include c.chat-card-frame(0.4rem, true);
   }
@@ -314,7 +326,7 @@
   padding: 0;
 }
 
-.chat-message .message-content {
+.chat-message .message-content#{$guard} {
   .rmrpg-reiki-card {
     background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
     border: 1px solid var(--rm-border);
@@ -443,7 +455,7 @@
 
 @include c.chat-message-reset(".rmrpg-cast-card");
 
-.chat-message .message-content {
+.chat-message .message-content#{$guard} {
   .rmrpg-cast-card {
     @include c.chat-card-frame(0.4rem);
   }
@@ -564,7 +576,7 @@
 
 @include c.chat-message-reset(".rmrpg-damage-card");
 
-.chat-message .message-content {
+.chat-message .message-content#{$guard} {
   .rmrpg-damage-card {
     @include c.chat-card-frame(0.4rem, true);
   }
@@ -816,7 +828,7 @@
   padding: 0;
 }
 
-.chat-message .message-content {
+.chat-message .message-content#{$guard} {
   .rmrpg-damage-result-card {
     background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
     border: 1px solid var(--rm-border);
@@ -848,7 +860,7 @@
 
 @include c.chat-message-reset(".rmrpg-feat-card");
 
-.chat-message .message-content {
+.chat-message .message-content#{$guard} {
   .rmrpg-feat-card {
     @include c.chat-card-frame(0.38rem, true);
   }
@@ -965,7 +977,7 @@
 // ---------- Cartão de item no chat (Etapa 11) ----------
 @include c.chat-message-reset(".rmrpg-item-card");
 
-.chat-message .message-content {
+.chat-message .message-content#{$guard} {
   .rmrpg-item-card {
     @include c.chat-card-frame(0.45rem, true);
     overflow: hidden;
