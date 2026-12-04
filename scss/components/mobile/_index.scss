@@ -1,0 +1,465 @@
+// =====================================================================
+// Modo celular (Etapa 12)
+// Ativo quando o <body> tem "rmrpg-mobile" (src/ui/mobile.ts): no celular, em tablets
+// pequenos e quando o Swipe (swipe-vtt) está em modo celular.
+// Só cores por token: este arquivo também passa pela trava de temas.
+// =====================================================================
+
+$touch: 44px;
+$touch-icon: 40px;
+// Campos compactos que já têm tamanho próprio (números de barra, atributos, perícias).
+$compact-inputs: ".bar-input, .attribute-value-input, .stat-input, .temp-input, .skill-trained-toggle";
+
+body.rmrpg-mobile {
+  // ---------- Janelas das fichas em tela cheia ----------
+  // Vence o posicionamento em linha do Foundry e as regras do Swipe
+  // (form.sheet { max-height: 90% }, .window-content { overflow: auto }).
+  .application.rmrpg.sheet:not(.minimized),
+  .window-app.rmrpg.sheet:not(.minimized) {
+    border-radius: 0 !important;
+    height: auto !important;
+    inset: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0) !important;
+    margin: 0 !important;
+    max-height: none !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    position: fixed !important;
+    transform: none !important;
+    width: auto !important;
+
+    > .window-header {
+      min-height: $touch;
+      padding-inline: 0.5rem;
+
+      // Sem arrastar nem redimensionar: a janela ocupa a tela.
+      cursor: default;
+
+      .header-control,
+      .header-button {
+        align-items: center;
+        display: inline-flex;
+        justify-content: center;
+        min-height: $touch;
+        min-width: $touch;
+      }
+    }
+
+    > .window-content {
+      overflow: hidden !important;
+      padding: 0.35rem;
+    }
+
+    .window-resize-handle,
+    .window-resizable-handle {
+      display: none;
+    }
+  }
+
+  // ---------- Diálogos do sistema: centralizados e na largura da tela ----------
+  .application.rmrpg-dialog:not(.minimized) {
+    height: auto !important;
+    left: 50% !important;
+    max-height: calc(100dvh - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    min-width: 0 !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(calc(100vw - 16px), 520px) !important;
+
+    > .window-header {
+      min-height: $touch;
+
+      .header-control {
+        min-height: $touch;
+        min-width: $touch;
+      }
+    }
+
+    > .window-content {
+      max-height: calc(100dvh - 16px - #{$touch}) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+    }
+
+    .form-footer button,
+    footer button {
+      min-height: $touch;
+    }
+
+    // Linhas de "adicionar" do diálogo de dano: duas colunas e o botão na largura toda.
+    .rmrpg-damage-dialog-add,
+    .rmrpg-damage-dialog-add-mod {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      button {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  // O Swipe aumenta o espaçamento das letras em tudo; nas janelas do sistema
+  // voltamos ao normal para os títulos e números não estourarem as caixas.
+  .application.rmrpg {
+    letter-spacing: normal;
+  }
+
+  :where(.application.rmrpg) * {
+    letter-spacing: inherit;
+  }
+
+  // ---------- Toque: áreas de 44 px e nada escondido atrás do "passar o mouse" ----------
+  :is(.rmrpg-sheet, .rmrpg-dialog .window-content) {
+    // Fonte mínima de 16 px nos campos: abaixo disso o iOS dá zoom ao tocar.
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea {
+      font-size: max(16px, 1em);
+    }
+
+    button:not(#{$compact-inputs}),
+    select:not(#{$compact-inputs}),
+    input:not([type="checkbox"], [type="radio"], [type="range"], #{$compact-inputs}) {
+      min-height: $touch-icon;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      height: 22px;
+      width: 22px;
+    }
+
+    a[data-action],
+    button[data-action],
+    .item-control,
+    .card-cog {
+      min-height: $touch-icon;
+      min-width: $touch-icon;
+    }
+
+    // Controles que só apareciam com o mouse em cima.
+    .card-cog,
+    .tag-remove,
+    .qty-controls,
+    .feat-actions,
+    .skill-remove,
+    .portrait-edit-hint {
+      opacity: 1 !important;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    // O ícone da câmera fica num canto do retrato, sem escurecer a imagem toda.
+    .portrait-frame .portrait-edit-hint {
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 50%;
+      font-size: 0.7rem;
+      height: 22px;
+      inset: auto 3px 3px auto;
+      pointer-events: none;
+      width: 22px;
+    }
+
+    // Toque não tem "hover": sem o zoom que ficaria preso depois do toque.
+    .portrait-frame.is-editable:hover {
+      transform: none;
+    }
+  }
+
+  // ---------- Ficha de personagem: uma coluna e rolagem única ----------
+  .rmrpg-sheet.rmrpg-actor-sheet {
+    display: block;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.1rem 0.1rem 1.5rem;
+    -webkit-overflow-scrolling: touch;
+
+    > * + * {
+      margin-top: 0.6rem;
+    }
+
+    .sheet-columns {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .left-column {
+      overflow: visible;
+      padding: 0;
+    }
+
+    .right-column,
+    .sheet-body {
+      min-height: auto;
+      overflow: visible;
+    }
+
+    .tab {
+      height: auto;
+      overflow: visible;
+      padding: 0;
+    }
+
+    // Abas presas no topo ao rolar; com rótulo curto embaixo do ícone.
+    .sheet-tabs {
+      overflow-x: auto;
+      position: sticky;
+      scrollbar-width: none;
+      top: 0;
+      z-index: 5;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      gap: 0.15rem;
+      padding: 0.25rem;
+
+      .item {
+        flex: 1 0 auto;
+        flex-direction: column;
+        font-size: 0.6rem;
+        gap: 0.15rem;
+        min-height: $touch;
+        min-width: $touch;
+        padding: 0.3rem 0.2rem;
+
+        i {
+          font-size: 1rem;
+        }
+
+        span {
+          display: block;
+          line-height: 1.1;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    // Cabeçalho: retrato e nome em cima, Iniciativa/Deslocamento/VD numa linha inteira embaixo.
+    .sheet-header {
+      gap: 0.6rem 0.75rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      padding: 0.6rem;
+    }
+
+    .portrait-frame {
+      height: 72px;
+      width: 72px;
+    }
+
+    .profile-portrait {
+      height: 100%;
+      width: 100%;
+    }
+
+    .header-stats {
+      grid-column: 1 / -1;
+    }
+
+    .stat-tile {
+      flex: 1 1 0;
+      min-height: 72px;
+      width: auto;
+    }
+
+    // Engrenagem do VD: área de toque menor, para não cobrir o rótulo do quadro.
+    .stat-tile .card-cog {
+      min-height: 28px;
+      min-width: 28px;
+    }
+
+    .attributes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tab[data-tab="main"] .skills-list,
+    .main-sections {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .skill-row {
+      min-height: $touch;
+    }
+
+    // Botões de ataque (Atacar, Dano, Dano crítico) quebram linha em vez de se espremer.
+    .attack-actions {
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      max-width: none;
+    }
+
+    .attack-btn {
+      flex: 0 0 auto;
+      font-size: 0.68rem;
+      min-height: 36px;
+      padding-inline: 0.6rem;
+    }
+
+    .status-rail {
+      display: flex;
+      max-height: none;
+    }
+
+    // Tablets (600 px ou mais): cabeçalho volta a ter três colunas e as grades se abrem.
+    @media (min-width: 600px) {
+      .sheet-header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+
+      .portrait-frame {
+        height: 88px;
+        width: 88px;
+      }
+
+      .header-stats {
+        grid-column: auto;
+      }
+
+      .stat-tile {
+        width: 100px;
+      }
+
+      .attributes-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .tab[data-tab="main"] .skills-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    // Inventário: nome numa linha; quantidade, peso e botões na de baixo.
+    .equipment-header {
+      display: none;
+    }
+
+    .equipment-row {
+      column-gap: 0.35rem;
+      row-gap: 0.3rem;
+    }
+
+    .equipment-row:not(.ability-row) {
+      grid-template-areas:
+        "icon name name name name name"
+        "icon qty weight status edit delete"
+        "details details details details details details";
+      grid-template-columns: 36px auto minmax(0, 1fr) $touch-icon $touch-icon $touch-icon;
+
+      > .item-icon-button { grid-area: icon; }
+      > .item-name { grid-area: name; }
+      > .item-qty { grid-area: qty; }
+      > .item-status { grid-area: status; }
+      > .item-edit { grid-area: edit; }
+      > .item-delete { grid-area: delete; }
+      > .item-details { grid-area: details; }
+
+      > .item-weight {
+        font-size: 0.78rem;
+        grid-area: weight;
+        white-space: nowrap;
+
+        &::before {
+          color: var(--rm-text-soft);
+          content: attr(data-label) " ";
+          font-size: 0.62rem;
+          text-transform: uppercase;
+        }
+      }
+    }
+
+    .qty-btn {
+      height: 34px;
+      min-height: 34px;
+      min-width: 34px;
+      width: 34px;
+    }
+
+    // Habilidades: nome em cima; custo, Conjurar e botões embaixo.
+    .equipment-row.ability-row {
+      grid-template-areas:
+        "icon name name name name"
+        "icon cost cast edit delete"
+        "details details details details details";
+      grid-template-columns: 36px minmax(0, 1fr) auto $touch-icon $touch-icon;
+
+      > .item-icon { grid-area: icon; }
+      > .item-name { grid-area: name; }
+      > .item-cost { grid-area: cost; }
+      > .ability-cast { grid-area: cast; }
+      > .item-edit { grid-area: edit; }
+      > .item-delete { grid-area: delete; }
+      > .item-details { grid-area: details; }
+    }
+
+    .pc-card-inline {
+      flex-wrap: wrap;
+    }
+
+    .casting-select {
+      margin-left: 0;
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
+  // ---------- Ficha de item ----------
+  .rmrpg-sheet.rmrpg-item-sheet {
+    > .sheet-body {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    > nav.tabs {
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      .item {
+        align-items: center;
+        display: inline-flex;
+        flex: 0 0 auto;
+        justify-content: center;
+        min-height: $touch;
+      }
+    }
+
+    .sheet-header {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sheet-header .profile-img {
+      height: 56px;
+      width: 56px;
+    }
+
+    // Habilidade: uma coluna; rótulo em cima do campo quando não cabe ao lado.
+    .ability-details {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ability-inline-select-row {
+      flex-wrap: wrap;
+      row-gap: 0.3rem;
+
+      .ability-section-title {
+        flex: 1 1 100%;
+      }
+
+      select {
+        flex: 1 1 100%;
+      }
+    }
+
+    .weapon-layout > * {
+      width: 100%;
+    }
+
+    .grid-2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

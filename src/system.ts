@@ -27,6 +27,7 @@ import { registerSummonHooks } from "./actions/summon.js";
 import { registerCompendiaHooks, registerCompendiaSettings } from "./compendia/seed.js";
 import { CONDITION_AUTOMATION_SETTING, RMRPGCombat } from "./documents/combat.js";
 import { initThemes, registerThemeSettings } from "./ui/theme.js";
+import { initMobileMode, registerMobileSettings } from "./ui/mobile.js";
 
 const deleteLinkedCategoryEffectsForAbility = async (abilityItem: any) => {
   if (!abilityItem || abilityItem.type !== "ability") return;
@@ -113,6 +114,7 @@ Hooks.once("init", () => {
   registerSystemSheets();
 
   registerThemeSettings();
+  registerMobileSettings();
 
   registerMigrationSetting();
   // Compêndios do livro: preenchidos/atualizados pelo Narrador ao abrir o mundo.
@@ -171,6 +173,7 @@ Hooks.once("setup", () => {
 Hooks.once("ready", () => {
   console.log(`${SYSTEM_ID} | Ready`);
   void initThemes();
+  initMobileMode();
   registerDamageSocket();
   registerConditionSocket();
   void runPendingMigrations();

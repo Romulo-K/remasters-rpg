@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.3.0-rc.1] - 2026-12-04 — Modo celular (Etapa 12)
+
+### Added
+- **Modo celular** dentro do sistema, sem depender de módulos. Configuração por pessoa **Modo celular**
+  (Automático / Sempre ligado / Desligado). No automático liga em celulares e tablets pequenos com tela de toque,
+  e também quando o módulo **Swipe** está em modo celular (usa a classe que ele põe na página e o detector
+  público dele). Acompanha rotação da tela, redimensionamento e o Swipe ligando/desligando.
+- Fichas de personagem e de item abrem em **tela cheia** no modo celular, com uma coluna só e rolagem única;
+  as abas ficam presas no topo ao rolar, com ícone e rótulo curto.
+- Cabeçalho da ficha reorganizado no celular (retrato e nome em cima; Iniciativa, Movimento e VD numa linha
+  inteira). Em tablets (600 px ou mais) volta às três colunas, com atributos em 6 colunas e treinamentos em 2.
+- Inventário e lista de habilidades em duas linhas no celular: nome em cima; quantidade, peso, situação,
+  Conjurar e botões embaixo.
+- Diálogos do sistema centralizados e na largura da tela; as linhas de "adicionar" do diálogo de dano viram
+  duas colunas.
+- **Toque**: botões e campos com área mínima de 40–44 px, fonte de 16 px nos campos (o iOS não dá mais zoom ao
+  tocar) e os controles que só apareciam ao passar o mouse (engrenagens, +/- da quantidade, remover tag,
+  ações de vantagem, excluir treinamento, câmera do retrato) ficam sempre visíveis.
+
+### Changed
+- Com o Swipe ativo, as regras dele que cortavam a ficha (altura máxima de 90% e rolagem na janela) e o
+  espaçamento extra das letras não valem nas janelas do sistema.
+
 ## [1.2.0-rc.2] - 2026-12-04 — Tema Vilões
 
 ### Added

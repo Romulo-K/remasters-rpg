@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Remasters RPG 1.2.0-rc.2
+# Roteiro de teste manual — Remasters RPG 1.3.0-rc.1
 
 Siga na ordem num **mundo novo** e depois repita os blocos 1 e 2 num **mundo antigo** (para conferir a migração).
 Deixe o console aberto (F12) o tempo todo: qualquer erro vermelho com `remasters-rpg` é falha, mesmo que a tela
@@ -10,7 +10,7 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 0. Instalação e abertura
 
-- [ ] O sistema aparece como **Remasters RPG 1.2.0-rc.2** em Sistemas de Jogo, sem aviso de compatibilidade.
+- [ ] O sistema aparece como **Remasters RPG 1.3.0-rc.1** em Sistemas de Jogo, sem aviso de compatibilidade.
 - [ ] Ao abrir o mundo como Narrador, nenhum erro no console.
 - [ ] A barra lateral de compêndios mostra a pasta **Remasters RPG** com Equipamentos, Personagem e Regras.
 - [ ] Os 9 compêndios abrem e têm itens (Armas 41, Explosivos 7, Equipamentos 25, Veículos 13, Venenos 8,
@@ -118,6 +118,22 @@ Comportamento:
 - [ ] Janela estreita (redimensionar a ficha): abas só com ícones, nada cortado.
 - [ ] Clicar no retrato (ficha e item) abre a troca de imagem; ao passar o mouse aparece a câmera.
 - [ ] Ficha clássica: em "Configurar ficha" escolher a versão **(clássica)** — abre e salva sem erro.
+
+## 9a. Modo celular
+
+No celular (ou no computador, com **Modo celular = Sempre ligado** e a janela do navegador estreita):
+- [ ] A ficha de PJ abre em tela cheia; rola de uma vez só com o dedo; as abas ficam presas no topo.
+- [ ] Nenhuma aba corta texto para a direita (Principal, Ações, Inventário, Habilidades, Pessoal, Evoluções, Efeitos).
+- [ ] Inventário: +/- da quantidade, situação, editar e excluir aparecem sem passar o mouse e respondem ao toque.
+- [ ] Habilidades: Conjurar, editar e excluir em cada linha; o atributo de conjuração cabe na tela.
+- [ ] Ficha de habilidade (aba Detalhes) e de arma: uma coluna, sem rolar para o lado.
+- [ ] Diálogo de dano e de teste: centralizados, botões grandes, tocar num campo não dá zoom (iOS).
+- [ ] Virar o celular (deitado/em pé): a ficha se ajusta sem fechar.
+- [ ] Fechar a ficha pelo X do topo volta ao mapa.
+- [ ] Tablet em pé: cabeçalho em três colunas e atributos numa linha só.
+- [ ] Com o **Swipe** ativo: tocar duas vezes num token e abrir pelo carrossel abre a ficha do sistema em tela cheia.
+- [ ] Com **Modo celular = Desligado**, o celular mostra a ficha como no computador.
+- [ ] No computador (Automático), nada muda.
 
 ## 10. Jogador (segundo navegador ou janela anônima)
 

@@ -6,10 +6,12 @@ import { applyNpcContext } from "../npc/sheet.js";
 import { applySummonContext } from "../summon/sheet.js";
 import { applyEffectsContext } from "./effects/context.js";
 import { themeClasses } from "../../ui/theme.js";
+import { isMobileMode } from "../../ui/mobile.js";
 
 export const buildActorContext = async (sheet: any, context: any) => {
   context.system = context.actor.system;
   context.themeClass = themeClasses();
+  context.isMobile = isMobileMode();
 
   context.isPlayer = context.actor.type === "player";
   context.isNPC = context.actor.type === "npc";

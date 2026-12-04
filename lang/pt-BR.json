@@ -995,6 +995,15 @@
       "MultipleRestrictions": {
         "Name": "Várias restrições por habilidade (regra da casa)",
         "Hint": "Permite adicionar mais de uma restrição a uma habilidade. Pelo livro, cada habilidade pode ter apenas uma restrição; desligue para seguir o livro."
+      },
+      "Mobile": {
+        "Name": "Modo celular",
+        "Hint": "Abre as fichas em tela cheia, ajusta os diálogos à largura da tela e aumenta os botões para o toque. \"Automático\" liga em celulares e tablets pequenos, e também quando o módulo Swipe está em modo celular.",
+        "Choices": {
+          "auto": "Automático",
+          "always": "Sempre ligado",
+          "never": "Desligado"
+        }
       }
     },
     "Dialogs": {
