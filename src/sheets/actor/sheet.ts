@@ -3,6 +3,7 @@ import { ActorSheetV1, ActorSheetV2, HandlebarsApplicationMixin } from "../../fo
 import { wrapDom } from "../../ui/dom.js";
 import { applySheetTheme } from "../../ui/theme.js";
 import { bindSheetTabs } from "../../ui/tabs.js";
+import { bindMobileActorSheet } from "../../ui/mobile-sheet.js";
 import { enrichActorContext } from "../shared/enrich.js";
 import { submitV2Form } from "../shared/v2-form.js";
 import { safeStep } from "../shared/safe-step.js";
@@ -62,6 +63,7 @@ export const createActorSheetV2 = (): any => {
       safeStep("abas", () => bindSheetTabs(root, this.tabGroups, ACTOR_TAB_DEFAULTS));
       safeStep("ações da ficha", () => activateActorListeners(this, wrapDom(root)));
       safeStep("tema", () => applySheetTheme(this));
+      safeStep("celular", () => bindMobileActorSheet(root));
     }
 
     _processFormData(_event: Event, _form: HTMLFormElement, formData: any) {
@@ -122,6 +124,7 @@ export const createActorSheetV1 = (): any => {
       super.activateListeners(html);
       applySheetTheme(this);
       activateActorListeners(this, wrapDom(html));
+      bindMobileActorSheet(wrapDom(html).get(0));
     }
   };
 };

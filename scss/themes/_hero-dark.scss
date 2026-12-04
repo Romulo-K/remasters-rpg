@@ -1,12 +1,12 @@
-// Tema Heróis (escuro): quadrinho/mangá de herói em tons fechados — azul-marinho profundo, verde-azulado de
-// uniforme, vermelho tijolo e dourado envelhecido. Cores pouco saturadas, tinta preta e retícula discreta.
+// Tema Heróis (escuro): quadrinho/mangá de herói em tons fechados — azul-marinho profundo degradê até azul
+// royal, vermelho tijolo e dourado envelhecido (sem verdes decorativos). Cores pouco saturadas, tinta preta e retícula discreta.
 // Contraste: textos ≥ 7,5:1; branco em botões e abas ≥ 6:1.
 .rmrpg-theme-hero-dark {
   color-scheme: dark;
 
   --rm-bg: #0a1120;
-  // Luz suave verde-azulada no alto + retícula de mangá. Um tamanho por camada.
-  --rm-bg-image: radial-gradient(ellipse 75% 45% at 50% -8%, rgba(50, 170, 145, 0.2), transparent 70%),
+  // Luz suave azul no alto + retícula de mangá. Um tamanho por camada.
+  --rm-bg-image: radial-gradient(ellipse 75% 45% at 50% -8%, rgba(70, 130, 225, 0.22), transparent 70%),
     radial-gradient(rgba(170, 195, 230, 0.07) 1.1px, transparent 1.3px);
   --rm-bg-size: 100% 100%, 9px 9px;
   --rm-surface: #131b2e;
@@ -51,7 +51,7 @@
   --rm-hp-to: #57c879;
   --rm-reiki-from: #dca42c;
   --rm-reiki-to: #e3742e;
-  --rm-temp: #5ed6b5;
+  --rm-temp: #7fb4ff;
   --rm-bar-track: #070b14;
   --rm-bar-text: #ffffff;
   --rm-bar-text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
@@ -59,8 +59,8 @@
   --rm-input-bg: #0d1320;
   --rm-input-border: #000000;
 
-  // Cabeçalho: diagonal azul-marinho → verde-azulado, com raios dourados suaves.
-  --rm-header-bg: linear-gradient(120deg, #0e1b3a 0%, #193a6a 50%, #126052 100%);
+  // Cabeçalho: diagonal azul-marinho → azul royal, com raios dourados suaves.
+  --rm-header-bg: linear-gradient(120deg, #0b1733 0%, #163a73 50%, #2562b0 100%);
   --rm-header-image: repeating-conic-gradient(from 0deg at 84% 50%, rgba(240, 194, 74, 0.12) 0deg 4deg, transparent 4deg 11deg);
   --rm-on-header: #f2c64c;
   --rm-on-header-soft: #eef1f6;
@@ -123,7 +123,7 @@
     }
 
     .derived-item i {
-      color: #5ed6b5;
+      color: #7fb4ff;
     }
 
     .stat-tile {

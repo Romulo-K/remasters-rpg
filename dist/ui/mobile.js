@@ -76,6 +76,9 @@ export const refreshMobileMode = (options = {}) => {
     const changed = next !== current;
     current = next;
     document.body?.classList.toggle(MOBILE_BODY_CLASS, next);
+    // Sem "voltar página" ao deslizar para o lado (o gesto troca de aba na ficha).
+    if (document.documentElement)
+        document.documentElement.style.overscrollBehaviorX = next ? "none" : "";
     if (changed && options.rerender !== false) {
         for (const app of openApplications()) {
             const classes = Array.from(app?.options?.classes ?? []);

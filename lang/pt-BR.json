@@ -1207,6 +1207,23 @@
         "Full": "As cargas de reiki já estão cheias."
       }
     },
+    "Mobile": {
+      "Status": "Resumo do personagem",
+      "Quick": {
+        "Tab": "Rápido",
+        "Title": "Ações rápidas",
+        "Checks": "Testes",
+        "Attacks": "Ataques",
+        "Abilities": "Habilidades",
+        "Skills": "Treinamentos",
+        "Cost": "PC",
+        "Empty": "Nada para rolar ainda."
+      },
+      "LongPressHint": "Dica: segure o dedo numa linha (item, ataque, vantagem, treinamento) para ver as ações dela; deslize para os lados para trocar de aba.",
+      "Menu": {
+        "Cancel": "Cancelar"
+      }
+    },
     "Sheets": {
       "Actor": "Ficha de Personagem Remasters",
       "ActorClassic": "Ficha de Personagem Remasters (clássica)",

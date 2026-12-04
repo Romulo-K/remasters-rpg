@@ -1,0 +1,28 @@
+{{!-- Barra de status do celular (Etapa 13): aparece no topo das abas que não são a Principal.
+      Cada toque aciona o botão correspondente da ficha (data-proxy). --}}
+<div class="mobile-status" role="group" aria-label="{{localize 'RMRPG.Mobile.Status'}}">
+  <div class="ms-name">{{actor.name}}</div>
+  <div class="ms-row">
+    <button type="button" class="ms-chip ms-hp" data-proxy="[data-action='set-hp']" title="{{localize 'RMRPG.Actor.HitPoints'}}">
+      <span class="ms-bar"><span class="ms-fill hp-fill" style="width: {{hpPercent}}%;"></span></span>
+      <span class="ms-text"><i class="fas fa-heart" aria-hidden="true"></i> {{hpValue}}/{{hpMax}}{{#if hpTemp}} <small>+{{hpTemp}}</small>{{/if}}</span>
+    </button>
+    {{#if isCharacter}}
+    <button type="button" class="ms-chip ms-reiki" data-proxy="[data-action='set-reiki']" title="{{localize 'RMRPG.Actor.Player.ReikiCharges'}}">
+      <span class="ms-bar"><span class="ms-fill reiki-fill" style="width: {{reikiPercent}}%;"></span></span>
+      <span class="ms-text"><i class="fas fa-dice-d6" aria-hidden="true"></i> {{reikiCurrent}}/{{reikiMax}}</span>
+    </button>
+    {{/if}}
+    {{#if isPlayer}}
+    <button type="button" class="ms-chip ms-pp" data-proxy="[data-action='use-protagonism']" title="{{localize 'RMRPG.Actor.Player.ProtagonismPoints'}}" {{#unless hasProtagonism}}disabled{{/unless}}>
+      <i class="fas fa-star" aria-hidden="true"></i> {{protagonismPoints}}
+    </button>
+    {{/if}}
+    <span class="ms-chip ms-vd" title="{{localize 'RMRPG.Actor.Defense.Title'}}">
+      <small>{{localize "RMRPG.Actor.Defense.Title"}}</small> {{defenseCalculated}}
+    </span>
+    <button type="button" class="ms-chip ms-init" data-proxy="[data-action='roll-derived'][data-derived='iniciativa']" title="{{localize 'RMRPG.Common.Roll'}} {{localize 'RMRPG.Actor.Derived.Iniciativa'}}">
+      <i class="fas fa-dice-d20" aria-hidden="true"></i> +{{derivedIniciativa}}
+    </button>
+  </div>
+</div>

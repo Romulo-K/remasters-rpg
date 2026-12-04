@@ -60,6 +60,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/items/item-sheet-body.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/left-column.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/header.hbs`,
+    `systems/${SYSTEM_ID}/templates/actors/partials/mobile-status.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/nav-tabs.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/components/section-header.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/components/item-row.hbs`,

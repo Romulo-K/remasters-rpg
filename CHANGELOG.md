@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.0-rc.1] - 2026-12-04 — Ficha de celular (Etapa 13)
+
+### Added
+- **Ficha de celular** para PJ, PN e Aliado (no modo celular):
+  - **Abas no rodapé**, como um app, com ícone e rótulo curto; as 8 abas do PJ cabem numa tela de 360 px.
+  - **Uma tela por aba**: a aba Principal mostra o cabeçalho e os recursos; as outras mostram só uma
+    **barra de status** fixa no topo com nome, HP (com temporário), Reiki, Pontos de Protagonismo, VD e
+    Iniciativa. Tocar no HP ou no Reiki abre o ajuste; no PP, o uso de Protagonismo; na Iniciativa, rola.
+  - **Deslizar o dedo** para os lados troca de aba (com animação curta; respeita "reduzir movimento"). O gesto
+    não é confundido com "voltar página" do navegador.
+  - Aba **Rápido**: testes (Iniciativa, atributos secundários, Reiki, comando do Aliado), ataques com Atacar /
+    Dano / Dano crítico, habilidades com Conjurar e todos os treinamentos em botões grandes. Cada botão aciona o
+    botão original da ficha: regras, diálogos e cartões de chat são os mesmos.
+  - **Toque longo** numa linha (item, ataque, ação, vantagem, treinamento, condição) abre um menu que sobe do
+    rodapé com as ações dela (enviar ao chat, quantidade, situação, editar, excluir...).
+
+### Changed
+- Tema **Heróis (escuro)**: sem detalhes esverdeados. Cabeçalho em degradê de azul-marinho para azul royal,
+  luz de fundo azul, ícones dos atributos secundários e PV temporário em azul-claro. Nos dois temas Heróis, o
+  selo de categoria das habilidades passou de verde para azul-claro.
+
 ## [1.3.0-rc.1] - 2026-12-04 — Modo celular (Etapa 12)
 
 ### Added
