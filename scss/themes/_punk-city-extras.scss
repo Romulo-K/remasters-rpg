@@ -1,0 +1,42 @@
+// Tema Punk City — brilho neon.
+.rmrpg-theme-punk-city {
+  .rmrpg-sheet {
+    .status-card h3,
+    .attributes-title,
+    .section-header h3,
+    .section-title {
+      color: #ff7c89;
+      text-shadow: 0 0 8px rgba(228, 70, 85, 0.55);
+    }
+
+    .stat-value,
+    .attribute-value-input,
+    .derived-value,
+    .resistance-value {
+      text-shadow: 0 0 10px rgba(255, 72, 125, 0.45);
+    }
+
+    .value-bar {
+      box-shadow: 0 0 10px rgba(228, 70, 85, 0.18);
+    }
+  }
+
+  .rmrpg-sheet.rmrpg-actor-sheet {
+    .charname input {
+      text-shadow: 0 0 12px rgba(255, 72, 125, 0.65);
+    }
+
+    .attribute-card::before {
+      background: linear-gradient(90deg, #e44655, #ff48a8);
+      box-shadow: 0 0 8px rgba(255, 72, 125, 0.6);
+    }
+
+    .sheet-tabs .item.active {
+      box-shadow: 0 0 14px rgba(255, 72, 125, 0.45);
+    }
+  }
+}
+
+.rmrpg-theme-punk-city .rmrpg-sheet.rmrpg-item-sheet .sheet-header .charname input {
+  text-shadow: 0 0 12px rgba(255, 72, 125, 0.65);
+}

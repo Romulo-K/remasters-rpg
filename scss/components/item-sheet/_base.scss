@@ -44,7 +44,7 @@
     }
 
     .profile-img {
-      border: 1px solid var(--rmrpg-border);
+      border: 1px solid var(--rm-border);
       border-radius: 0;
       height: 64px;
       object-fit: cover;
@@ -72,11 +72,11 @@
 
     .tabs .item {
       align-items: center;
-      background: #fff;
-      border: 1px solid var(--rmrpg-border);
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-border);
       border-radius: 999px;
       box-shadow: none;
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       cursor: pointer;
       display: inline-flex;
       font-size: 0.78rem;
@@ -94,10 +94,10 @@
     }
 
     .tabs .item.active {
-      background: #123a63;
-      border-color: #123a63;
+      background: var(--rm-accent);
+      border-color: var(--rm-accent);
       box-shadow: none;
-      color: #fff;
+      color: var(--rm-on-accent);
     }
 
     .tabs .item:focus,
@@ -109,14 +109,14 @@
 
     .tabs .item:hover,
     .tabs .item:focus-visible {
-      border-color: var(--rmrpg-accent);
-      box-shadow: 0 0 0 2px var(--rmrpg-accent-ring);
+      border-color: var(--rm-accent);
+      box-shadow: 0 0 0 2px var(--rm-accent-ring);
     }
 
     .tabs .item.active:hover,
     .tabs .item.active:focus-visible {
-      border-color: #123a63;
-      box-shadow: 0 0 0 2px var(--rmrpg-accent-ring);
+      border-color: var(--rm-accent);
+      box-shadow: 0 0 0 2px var(--rm-accent-ring);
     }
 
     .tab {
@@ -133,10 +133,10 @@
     .sheet-body input[type="number"],
     .sheet-body select,
     .sheet-body textarea {
-      background: #f2f8ff;
-      border: 1px solid #9fc5e4;
+      background: var(--rm-surface-2);
+      border: 1px solid var(--rm-border);
       border-radius: 6px;
-      color: #1c3a52;
+      color: var(--rm-text);
     }
 
     .sheet-body input[type="text"],
@@ -154,8 +154,8 @@
     .sheet-body input[type="number"]:focus,
     .sheet-body select:focus,
     .sheet-body textarea:focus {
-      border-color: #5fa8d8;
-      box-shadow: 0 0 0 1px #5fa8d8;
+      border-color: var(--rm-border-strong);
+      box-shadow: 0 0 0 1px var(--rm-accent);
       outline: none;
     }
   }

@@ -1,11 +1,11 @@
 // Etapa 3 — ataques, traços, munição e dano por tipo.
-$accent: #b5492f;
-$muted: rgba(0, 0, 0, 0.55);
+$accent: var(--rm-attack);
+$muted: var(--rm-text-muted);
 
 .rmrpg-sheet {
   .attack-pra-counter {
-    background: rgba(181, 73, 47, 0.12);
-    border: 1px solid rgba(181, 73, 47, 0.35);
+    background: color-mix(in srgb, var(--rm-danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rm-danger) 35%, transparent);
     border-radius: 4px;
     font-size: 0.75rem;
     margin-bottom: 0.35rem;
@@ -35,14 +35,14 @@ $muted: rgba(0, 0, 0, 0.55);
   }
 
   .attack-trait {
-    background: rgba(0, 0, 0, 0.08);
+    background: color-mix(in srgb, var(--rm-accent) 8%, transparent);
     border-radius: 3px;
     font-size: 0.68rem;
     padding: 0.05rem 0.35rem;
 
     &.is-active {
       background: $accent;
-      color: #fff;
+      color: var(--rm-on-accent);
     }
 
     &.is-improvised {
@@ -69,7 +69,7 @@ $muted: rgba(0, 0, 0, 0.55);
 
   .weapon-control-btn.is-active {
     background: $accent;
-    color: #fff;
+    color: var(--rm-on-accent);
   }
 
   .vd-parry {

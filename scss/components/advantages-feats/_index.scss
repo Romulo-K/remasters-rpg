@@ -17,9 +17,9 @@
 
   .feat-drop-zone {
     align-items: center;
-    border: 1px dashed var(--rmrpg-border);
+    border: 1px dashed var(--rm-border);
     border-radius: 8px;
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     display: flex;
     font-size: 0.8rem;
     justify-content: center;
@@ -28,7 +28,7 @@
   }
 
   .feat-drop-label {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -43,7 +43,7 @@
 
   .feat-row {
     align-items: center;
-    border: 1px solid #e1e7ea;
+    border: 1px solid var(--rm-border);
     border-radius: 8px;
     cursor: grab;
     display: grid;
@@ -57,7 +57,7 @@
   }
 
   .feat-icon {
-    border: 1px solid var(--rmrpg-border);
+    border: 1px solid var(--rm-border);
     @include m.media-thumb(32px, 6px);
   }
 
@@ -66,7 +66,7 @@
   }
 
   .feat-icon-button:hover .feat-icon {
-    border-color: var(--rmrpg-accent);
+    border-color: var(--rm-accent);
   }
 
   .feat-icon-button:hover .feat-chat-overlay,
@@ -90,12 +90,12 @@
     white-space: nowrap;
 
     &:hover {
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
     }
   }
 
   .feat-row.is-expanded .feat-name {
-    color: var(--rmrpg-accent);
+    color: var(--rm-accent);
   }
 
   .feat-actions {
@@ -116,17 +116,17 @@
   .feat-edit,
   .feat-remove {
     @include c.icon-action-button(1.8rem, 6px);
-    color: var(--rmrpg-accent);
+    color: var(--rm-accent);
   }
 
   .feat-remove {
-    border-color: #d7a8a8;
-    color: #a64646;
+    border-color: var(--rm-danger-border);
+    color: var(--rm-danger-text);
   }
 
   .feat-details {
-    background: #f8fbfc;
-    border: 1px dashed var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px dashed var(--rm-border);
     border-radius: 6px;
     cursor: auto;
     display: none;
@@ -151,7 +151,7 @@
   }
 
   .feat-detail-label {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -165,7 +165,7 @@
   }
 
   .feat-details-divider {
-    background: #d9e3e8;
+    background: var(--rm-surface-3);
     height: 1px;
     width: 100%;
   }
@@ -175,7 +175,7 @@
     background: t.$brand-blue;
     border: 1px solid t.$brand-blue;
     border-radius: 6px;
-    color: #fff;
+    color: var(--rm-on-accent);
     font-size: 0.72rem;
     font-weight: 700;
     min-height: 1.9rem;
@@ -186,7 +186,7 @@
     &:focus-visible {
       background: t.$brand-blue-dark;
       border-color: t.$brand-blue-dark;
-      color: #fff;
+      color: var(--rm-on-accent);
       outline: none;
     }
   }

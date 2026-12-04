@@ -6,6 +6,7 @@ termos do livro (Narrador, Treinamento, PJ/PN, Aliado, Vantagem…).
 - Fichas de **PJ**, **PN** e **Aliado** (ApplicationV2, com a ficha clássica como alternativa).
 - Testes, ataques, dano, reiki, habilidades com categorias e características, condições, morte, carga,
   progressão e Pontos de Protagonismo, seguindo as regras do livro.
+- Temas Claro, Escuro, Punk City e Heróis, escolhidos pela mesa e por cada pessoa.
 - Compêndios com o conteúdo do livro: armas, explosivos, equipamentos, veículos, venenos, vantagens, posturas e
   golpes especiais, efeitos de categoria e diários de regras.
 
@@ -38,6 +39,8 @@ Organização do código:
 - `src/foundry/compat.ts` — **único** ponto de contato com APIs que mudam entre versões do Foundry.
   O lint e o teste de varredura (`tests/deprecations.test.ts`) recusam APIs obsoletas fora dele.
 - `src/actions/`, `src/sheets/`, `src/ui/` — ações, fichas e interface.
+- `scss/themes/` — temas: cada um só define tokens (`--rm-*`); os componentes não têm cores fixas
+  (o teste `tests/themes.test.ts` garante).
 - `lang-src/pt-BR/` — textos, juntados em `lang/pt-BR.json` pelo build.
 - `compendia/` — conteúdo dos compêndios (gerado por `scripts/compendia/`).
 

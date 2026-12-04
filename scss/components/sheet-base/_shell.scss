@@ -1,0 +1,937 @@
+// Estrutura da ficha de ator (Etapa 11): cabeçalho largo, coluna de recursos, abas com nome.
+// Só tokens de tema (var(--rm-*)): nenhuma cor fixa aqui.
+
+@mixin display-title {
+  color: var(--rm-text-soft);
+  font-family: var(--rm-font-display);
+  font-size: var(--rm-title-size);
+  font-weight: var(--rm-display-weight);
+  letter-spacing: var(--rm-display-spacing);
+  line-height: 1.1;
+  margin: 0;
+  text-transform: var(--rm-display-transform);
+}
+
+@mixin card {
+  background: var(--rm-surface);
+  border: var(--rm-card-border-width) solid var(--rm-card-border);
+  border-radius: var(--rm-radius);
+  box-shadow: var(--rm-shadow);
+}
+
+// ---------- Janela e base ----------
+.application.rmrpg.sheet .window-content,
+.rmrpg.sheet .window-content {
+  background-color: var(--rm-bg);
+  background-image: var(--rm-bg-image);
+  background-size: auto;
+  color: var(--rm-text);
+}
+
+.rmrpg-theme-hero.application.rmrpg .window-content,
+.rmrpg-theme-hero .rmrpg.sheet .window-content {
+  background-size: 9px 9px;
+}
+
+.rmrpg-sheet {
+  color: var(--rm-text);
+  font-family: var(--rm-font-body);
+
+  // Números sem as setinhas do navegador (ocupam espaço e desalinham os valores).
+  input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  // Campos: sempre com as cores do tema (o tema do Foundry não vaza para dentro da ficha).
+  :where(input[type="text"], input[type="number"], input:not([type]), select, textarea) {
+    background: var(--rm-input-bg);
+    border: 1px solid var(--rm-input-border);
+    border-radius: var(--rm-radius-sm);
+    color: var(--rm-input-text);
+
+    &:focus {
+      border-color: var(--rm-accent);
+      box-shadow: 0 0 0 2px var(--rm-accent-ring);
+      outline: none;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  :where(select) option {
+    background: var(--rm-surface);
+    color: var(--rm-text);
+  }
+
+  :where(a) {
+    color: var(--rm-accent-text);
+  }
+
+  :where(hr) {
+    border-color: var(--rm-border);
+  }
+
+  ::placeholder {
+    color: var(--rm-text-muted);
+  }
+
+  // Botões padrão da ficha.
+  button {
+    background: var(--rm-accent);
+    border: 1px solid var(--rm-accent);
+    border-radius: var(--rm-radius-sm);
+    box-shadow: var(--rm-button-shadow);
+    color: var(--rm-on-accent);
+    text-shadow: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+
+    &:hover,
+    &:focus,
+    &:focus-visible,
+    &:active {
+      outline: none;
+      text-shadow: none;
+    }
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus-visible {
+      background: var(--rm-accent-hover);
+      border-color: var(--rm-accent-hover);
+      box-shadow: var(--rm-button-shadow), 0 0 0 2px var(--rm-accent-ring);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  h3,
+  .section-title,
+  .attributes-title {
+    @include display-title;
+  }
+}
+
+// ---------- Ficha de ator ----------
+.rmrpg-sheet.rmrpg-actor-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 0;
+  padding: 0.1rem;
+
+  .sheet-columns {
+    display: grid;
+    flex: 1 1 auto;
+    gap: 0.6rem;
+    grid-template-columns: 268px minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .left-column {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 0.3rem 0.4rem 0;
+  }
+
+  .status-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 0;
+  }
+
+  .sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .tab {
+    height: 100%;
+    overflow-y: auto;
+    padding: 0 0.3rem 0.5rem 0.1rem;
+  }
+
+  // ---------- Cabeçalho ----------
+  .sheet-header {
+    align-items: center;
+    background: var(--rm-header-bg);
+    border: var(--rm-card-border-width) solid var(--rm-card-border);
+    border-radius: var(--rm-radius);
+    box-shadow: var(--rm-shadow-raised);
+    color: var(--rm-on-header);
+    display: grid;
+    flex: none;
+    gap: 1rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+    padding: 0.7rem 0.9rem;
+    position: relative;
+  }
+
+  .header-art {
+    background-image: var(--rm-header-image);
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .header-art ~ * {
+    position: relative;
+  }
+
+  .portrait-frame {
+    background: var(--rm-surface);
+    border: 2px solid var(--rm-on-header-soft);
+    border-radius: var(--rm-radius);
+    box-shadow: var(--rm-shadow);
+    cursor: pointer;
+    height: 96px;
+    overflow: hidden;
+    padding: 0;
+    width: 96px;
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus-visible {
+      background: var(--rm-surface);
+      border-color: var(--rm-on-header);
+      transform: scale(1.03);
+    }
+  }
+
+  .profile-portrait {
+    border: 0;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .header-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .charname {
+    border: 0;
+    margin: 0;
+
+    input {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      box-shadow: none;
+      color: var(--rm-on-header);
+      font-family: var(--rm-font-display);
+      font-size: var(--rm-name-size);
+      font-weight: var(--rm-display-weight);
+      height: auto;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      padding: 0;
+      width: 100%;
+
+      &:hover {
+        border-bottom-color: var(--rm-on-header-soft);
+      }
+
+      &:focus {
+        border-bottom-color: var(--rm-on-header);
+        box-shadow: none;
+      }
+    }
+  }
+
+  .header-badges {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .rank-pill,
+  .bonus-pill,
+  .type-pill {
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    padding: 0.28rem 0.65rem;
+    text-transform: uppercase;
+  }
+
+  .rank-pill {
+    background: var(--rm-on-header);
+    color: var(--rm-accent-strong);
+  }
+
+  .bonus-pill,
+  .type-pill {
+    background: color-mix(in srgb, var(--rm-on-header) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rm-on-header) 35%, transparent);
+    color: var(--rm-on-header);
+  }
+
+  .protagonism-track {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+
+    .track-label {
+      color: var(--rm-on-header-soft);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .track-dots {
+      display: inline-flex;
+      gap: 0.3rem;
+    }
+
+    .dot {
+      align-items: center;
+      background: transparent;
+      border: 2px solid var(--rm-on-header-soft);
+      border-radius: 999px;
+      box-shadow: none;
+      cursor: pointer;
+      display: inline-flex;
+      height: 1.15rem;
+      justify-content: center;
+      padding: 0;
+      width: 1.15rem;
+
+      &:not(:disabled):hover {
+        background: color-mix(in srgb, var(--rm-on-header) 20%, transparent);
+        border-color: var(--rm-on-header);
+      }
+
+      &.is-active {
+        background: var(--rm-on-header);
+        border-color: var(--rm-on-header);
+        color: var(--rm-accent-strong);
+
+        &::before {
+          content: "★";
+          font-size: 0.7rem;
+          line-height: 1;
+        }
+      }
+    }
+  }
+
+  .protagonism-use {
+    background: var(--rm-on-header);
+    border-color: var(--rm-on-header);
+    color: var(--rm-accent-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    height: 1.6rem;
+    padding: 0 0.6rem;
+
+    &:not(:disabled):hover {
+      background: var(--rm-on-header);
+      border-color: var(--rm-on-header);
+      color: var(--rm-accent);
+    }
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .stat-tile {
+    align-items: center;
+    background: var(--rm-surface);
+    border: var(--rm-card-border-width) solid var(--rm-card-border);
+    border-radius: var(--rm-radius);
+    box-shadow: var(--rm-shadow);
+    color: var(--rm-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    justify-content: center;
+    min-height: 84px;
+    padding: 0.45rem 0.6rem;
+    position: relative;
+    width: 96px;
+
+    small {
+      color: var(--rm-text-soft);
+      font-size: 0.66rem;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .is-immobile {
+      color: var(--rm-danger-text);
+    }
+  }
+
+  .stat-label {
+    @include display-title;
+    font-size: calc(var(--rm-title-size) * 0.95);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .stat-value,
+  .stat-tile .stat-input {
+    color: var(--rm-text);
+    font-family: var(--rm-number-font);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat-tile .stat-input {
+    background: transparent;
+    border: 1px dashed transparent;
+    height: 2rem;
+    padding: 0;
+    text-align: center;
+    width: 4rem;
+
+    &:hover {
+      border-color: var(--rm-border-strong);
+    }
+  }
+
+  .stat-roll {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--rm-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 0;
+    width: 100%;
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus-visible {
+      background: transparent;
+      box-shadow: none;
+      color: var(--rm-accent-text);
+
+      .stat-label,
+      .stat-value {
+        color: var(--rm-accent-text);
+      }
+    }
+  }
+
+  // ---------- Abas ----------
+  .sheet-tabs {
+    background: var(--rm-surface);
+    border: var(--rm-card-border-width) solid var(--rm-card-border);
+    border-radius: var(--rm-radius);
+    box-shadow: var(--rm-shadow);
+    display: flex;
+    flex: none;
+    gap: 0.25rem;
+    padding: 0.3rem;
+
+    .item {
+      align-items: center;
+      background: var(--rm-tab-bg);
+      border: 1px solid transparent;
+      border-radius: var(--rm-radius-sm);
+      color: var(--rm-tab-text);
+      cursor: pointer;
+      display: inline-flex;
+      flex: 1 1 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      gap: 0.4rem;
+      justify-content: center;
+      min-width: 0;
+      padding: 0.42rem 0.5rem;
+      text-shadow: none;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      &:hover {
+        background: var(--rm-tab-hover-bg);
+        color: var(--rm-text);
+      }
+
+      &.active {
+        background: var(--rm-tab-active-bg);
+        color: var(--rm-tab-active-text);
+        box-shadow: var(--rm-button-shadow);
+      }
+    }
+  }
+
+  // ---------- Cartões da coluna ----------
+  .status-card {
+    @include card;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.6rem 0.7rem;
+    position: relative;
+
+    h3 {
+      align-items: center;
+      border: 0;
+      display: flex;
+      gap: 0.35rem;
+      padding: 0;
+
+      i {
+        color: var(--rm-accent-text);
+        font-size: 0.85em;
+      }
+    }
+
+    select {
+      height: 2rem;
+      width: 100%;
+    }
+  }
+
+  .card-cog {
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    box-shadow: none;
+    color: var(--rm-text-muted);
+    display: inline-flex;
+    font-size: 0.75rem;
+    height: 1.5rem;
+    justify-content: center;
+    opacity: 0.55;
+    padding: 0;
+    position: absolute;
+    right: 0.35rem;
+    top: 0.35rem;
+    width: 1.5rem;
+    z-index: 2;
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus-visible {
+      background: var(--rm-surface-3);
+      border-color: var(--rm-border);
+      box-shadow: none;
+      color: var(--rm-text);
+      opacity: 1;
+    }
+  }
+
+  .status-card:hover .card-cog,
+  .stat-tile:hover .card-cog {
+    opacity: 1;
+  }
+
+  .stat-tile .card-cog {
+    right: 0.15rem;
+    top: 0.15rem;
+  }
+
+  // Barras de HP e Reiki
+  .bar-row {
+    align-items: center;
+    display: grid;
+    gap: 0.45rem;
+    grid-template-columns: minmax(0, 1fr) 62px;
+  }
+
+  .value-bar {
+    background: var(--rm-bar-track);
+    border: 1px solid var(--rm-border);
+    border-radius: 999px;
+    height: 1.6rem;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .value-fill {
+    height: 100%;
+    transition: width 0.2s ease-out;
+  }
+
+  .hp-fill {
+    background: linear-gradient(90deg, var(--rm-hp-from), var(--rm-hp-to));
+  }
+
+  .reiki-fill {
+    background: linear-gradient(90deg, var(--rm-reiki-from), var(--rm-reiki-to));
+  }
+
+  .value-text {
+    align-items: center;
+    color: var(--rm-bar-text);
+    display: inline-flex;
+    font-family: var(--rm-number-font);
+    font-size: 0.9rem;
+    font-weight: 700;
+    gap: 0.25rem;
+    inset: 0;
+    justify-content: center;
+    position: absolute;
+    text-shadow: var(--rm-bar-text-shadow);
+    white-space: nowrap;
+  }
+
+  .bar-input {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--rm-radius-sm);
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    height: 1.25rem;
+    padding: 0 0.15rem;
+    text-align: right;
+    text-shadow: inherit;
+    width: 2.6rem;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--rm-bar-text) 40%, transparent);
+    }
+
+    &:focus {
+      background: var(--rm-input-bg);
+      border-color: var(--rm-accent);
+      color: var(--rm-input-text);
+      text-shadow: none;
+    }
+  }
+
+  .temp-box {
+    align-items: center;
+    background: var(--rm-surface-2);
+    border: 1px solid var(--rm-border);
+    border-radius: var(--rm-radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    padding: 0.15rem 0.2rem;
+  }
+
+  .temp-label {
+    color: var(--rm-temp);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .temp-input {
+    background: transparent;
+    border: 0;
+    color: var(--rm-text);
+    font-family: var(--rm-number-font);
+    font-size: 1rem;
+    font-weight: 700;
+    height: 1.2rem;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+    box-shadow: none;
+
+  }
+
+  .reiki-roll {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--rm-accent-text);
+      outline: none;
+    }
+  }
+
+  // Atributos secundários
+  .derived-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .derived-item {
+    align-items: center;
+    background: var(--rm-surface-2);
+    border: 1px solid var(--rm-border);
+    border-radius: var(--rm-radius-sm);
+    box-shadow: none;
+    color: var(--rm-text);
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    height: 2.1rem;
+    padding: 0 0.6rem;
+
+    i {
+      color: var(--rm-accent-text);
+    }
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus-visible {
+      background: var(--rm-accent-soft);
+      border-color: var(--rm-accent);
+      box-shadow: none;
+      color: var(--rm-text);
+    }
+  }
+
+  .derived-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .derived-value {
+    font-family: var(--rm-number-font);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  // Resistências
+  .resistance-grid {
+    display: grid;
+    gap: 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resistance-item {
+    align-items: center;
+    background: var(--rm-surface-2);
+    border: 1px solid var(--rm-border);
+    border-radius: var(--rm-radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.35rem 0.2rem;
+  }
+
+  .resistance-value {
+    font-family: var(--rm-number-font);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .resistance-label {
+    color: var(--rm-text-soft);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  // Recuperação
+  .recovery-actions {
+    display: grid;
+    gap: 0.3rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .recovery-btn {
+    flex-direction: column;
+    font-size: 0.72rem;
+    gap: 0.15rem;
+    height: auto;
+    line-height: 1.1;
+    padding: 0.4rem 0.2rem;
+
+    i {
+      font-size: 0.95rem;
+    }
+  }
+
+  // ---------- Atributos ----------
+  .attributes-section {
+    @include card;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    padding: 0.6rem 0.7rem 0.7rem;
+  }
+
+  .attributes-header {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .attributes-title {
+    margin: 0;
+  }
+
+  .attributes-grid {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .attribute-card {
+    align-items: center;
+    background: var(--rm-surface-2);
+    border: 1px solid var(--rm-border);
+    border-radius: var(--rm-radius);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.5rem 0.25rem 0.45rem;
+    position: relative;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--rm-accent);
+      box-shadow: 0 0 0 2px var(--rm-accent-ring);
+    }
+
+    &::before {
+      background: var(--rm-accent);
+      border-radius: var(--rm-radius) var(--rm-radius) 0 0;
+      content: "";
+      height: 3px;
+      inset: 0 0 auto;
+      position: absolute;
+    }
+  }
+
+  .attribute-value-input {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--rm-text);
+    font-family: var(--rm-number-font);
+    font-size: 2rem;
+    font-weight: 700;
+    height: 2.4rem;
+    line-height: 1;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .attribute-label {
+    color: var(--rm-text-soft);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin: 0;
+    text-align: center;
+    text-transform: uppercase;
+  }
+}
+
+// Fichas estreitas (janela redimensionada): coluna e cabeçalho se reorganizam.
+.application.rmrpg.sheet.actor .window-content {
+  container-type: inline-size;
+}
+
+@container (max-width: 900px) {
+  .rmrpg-sheet.rmrpg-actor-sheet {
+    .sheet-columns {
+      grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .sheet-tabs .item span {
+      display: none;
+    }
+
+    .attributes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat-tile {
+      width: 78px;
+    }
+  }
+}
+
+// ---------- Ficha de item: cabeçalho no mesmo padrão da ficha de ator ----------
+.rmrpg-sheet.rmrpg-item-sheet .sheet-header {
+  background: var(--rm-header-image), var(--rm-header-bg);
+  border: var(--rm-card-border-width) solid var(--rm-card-border);
+  border-radius: var(--rm-radius);
+  box-shadow: var(--rm-shadow-raised);
+  color: var(--rm-on-header);
+  padding: 0.65rem 0.8rem;
+
+  .profile-img {
+    background: var(--rm-surface);
+    border: 2px solid var(--rm-on-header-soft);
+    border-radius: var(--rm-radius);
+    box-shadow: var(--rm-shadow);
+    cursor: pointer;
+    height: 64px;
+    width: 64px;
+  }
+
+  .charname {
+    border: 0;
+    margin: 0;
+  }
+
+  .charname input {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--rm-on-header);
+    font-family: var(--rm-font-display);
+    font-size: calc(var(--rm-name-size) * 0.85);
+    font-weight: var(--rm-display-weight);
+    height: auto;
+    line-height: 1.15;
+    padding: 0;
+
+    &:hover {
+      border-bottom-color: var(--rm-on-header-soft);
+    }
+
+    &:focus {
+      border-bottom-color: var(--rm-on-header);
+      box-shadow: none;
+    }
+  }
+}

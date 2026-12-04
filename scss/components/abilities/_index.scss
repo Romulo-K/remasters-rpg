@@ -13,8 +13,8 @@
   }
 
   .pc-card {
-    background: var(--rmrpg-surface);
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 10px;
     display: grid;
     gap: 0.35rem;
@@ -28,7 +28,7 @@
     justify-content: space-between;
 
     h3 {
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -58,7 +58,7 @@
   }
 
   .pc-label-inline {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -71,7 +71,7 @@
   }
 
   .pc-meta-inline {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.65rem;
     font-weight: 600;
   }
@@ -86,8 +86,8 @@
   }
 
   .casting-attr-select {
-    background: #fff;
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 6px;
     color: inherit;
     height: 1.7rem;
@@ -96,7 +96,7 @@
   }
 
   .pc-label {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -110,7 +110,7 @@
   }
 
   .pc-meta {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.65rem;
     font-weight: 600;
   }
@@ -141,8 +141,8 @@
   }
 
   .abilities-list-section {
-    background: var(--rmrpg-surface);
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 10px;
     display: flex;
     flex-direction: column;
@@ -161,10 +161,10 @@
   }
 
   .ability-cast {
-    background: var(--rmrpg-accent-soft);
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-accent-soft);
+    border: 1px solid var(--rm-border);
     border-radius: 6px;
-    color: var(--rmrpg-accent);
+    color: var(--rm-accent);
     font-size: 0.72rem;
     font-weight: 700;
     height: 2rem;
@@ -174,9 +174,9 @@
 
     &:hover,
     &:focus-visible {
-      background: #123a63;
-      border-color: #123a63;
-      color: #fff;
+      background: var(--rm-accent);
+      border-color: var(--rm-accent);
+      color: var(--rm-on-accent);
     }
   }
 

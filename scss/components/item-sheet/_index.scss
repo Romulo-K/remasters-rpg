@@ -8,7 +8,7 @@
 
 // Custo de ação nos títulos de ações especiais (descrições vindas dos compêndios).
 .rmrpg-action-cost {
-  color: var(--rmrpg-accent, #205f78);
+  color: var(--rm-accent, var(--rm-text));
   font-size: 0.85em;
   font-weight: 700;
   margin-left: 0.35rem;

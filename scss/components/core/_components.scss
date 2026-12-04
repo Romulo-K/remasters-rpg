@@ -12,13 +12,15 @@
   cursor: pointer;
   padding: 0;
   position: relative;
+  box-shadow: none;
+
 }
 
 @mixin overlay-icon-layer {
   align-items: center;
-  background: rgba(255, 255, 255, 0.8);
+  background: color-mix(in srgb, var(--rm-surface) 80%, transparent);
   border-radius: t.$radius-sm;
-  color: var(--rmrpg-accent);
+  color: var(--rm-accent);
   display: inline-flex;
   inset: 0;
   justify-content: center;
@@ -30,15 +32,16 @@
 
 @mixin icon-action-button($size, $radius: t.$radius-sm) {
   @include m.icon-button-box($size, $radius);
-  background: #fff;
-  border: 1px solid var(--rmrpg-border);
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
 }
 
 @mixin chat-card-shell {
-  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
-  border: 1px solid #b8c8d0;
-  border-radius: t.$radius-lg;
-  box-shadow: t.$chat-card-shadow;
+  background: linear-gradient(180deg, var(--rm-surface) 0%, var(--rm-surface-2) 100%);
+  border: var(--rm-card-border-width) solid var(--rm-card-border);
+  border-radius: var(--rm-radius);
+  box-shadow: var(--rm-shadow);
+  color: var(--rm-text);
 }
 
 @mixin chat-message-reset($card-selector) {

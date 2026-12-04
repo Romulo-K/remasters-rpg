@@ -26,7 +26,7 @@
 }
 
 @mixin chat-card-avatar {
-  border: 1px solid #c5d2d8;
+  border: 1px solid var(--rm-border);
   @include m.media-thumb(32px, 999px);
 }
 
@@ -36,7 +36,7 @@
 }
 
 @mixin chat-card-name {
-  color: #17344a;
+  color: var(--rm-text);
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.05;
@@ -46,7 +46,7 @@
 }
 
 @mixin chat-card-user {
-  color: #5a6f7b;
+  color: var(--rm-text-soft);
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.05;
@@ -62,10 +62,10 @@
 }
 
 @mixin chat-tag-pill {
-  background: #e6f0f5;
-  border: 1px solid #c7d9e3;
+  background: var(--rm-surface-2);
+  border: 1px solid var(--rm-border);
   border-radius: 999px;
-  color: #1f4d69;
+  color: var(--rm-text);
   font-size: 0.66rem;
   font-weight: 700;
   line-height: 1.1;
@@ -74,7 +74,7 @@
 }
 
 @mixin chat-tag-muted {
-  background: #f0f3f5;
-  border-color: #d7e0e5;
-  color: #5d717c;
+  background: var(--rm-surface-2);
+  border-color: var(--rm-border);
+  color: var(--rm-text-soft);
 }

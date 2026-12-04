@@ -2,10 +2,10 @@
   &.rmrpg-item-sheet,
   .rmrpg-item-sheet {
     .sheet-body .editor {
-      background: #f1f1f1;
-      border: 1px solid #c8cdd6;
+      background: var(--rm-surface-2);
+      border: 1px solid var(--rm-border);
       border-radius: 8px;
-      color: #111;
+      color: var(--rm-text);
       display: flex;
       flex-direction: column;
       min-height: 220px;
@@ -13,8 +13,8 @@
 
     .sheet-body .editor .editor-content,
     .sheet-body .editor .editor-content .ProseMirror {
-      background: #f1f1f1;
-      color: #111;
+      background: var(--rm-surface-2);
+      color: var(--rm-text);
     }
 
     .sheet-body .editor .editor-content {

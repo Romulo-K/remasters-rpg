@@ -2,6 +2,36 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.0-rc.1] - 2026-12-04 — Etapa 11: Ficha moderna e temas
+
+### Changed
+- **Ficha de ator redesenhada**, com as mesmas funções:
+  - Cabeçalho largo com retrato, nome, Rank, Bônus de Rank, tipo e Pontos de Protagonismo, e os números
+    consultados a toda hora em destaque: VD, Movimento e Iniciativa.
+  - Abas com ícone **e nome** (Principal, Ações, Inventário, Habilidades, Pessoal, Evoluções, Efeitos…).
+  - Coluna lateral organizada pela ordem de uso: HP, Reiki, condições, Atributos Secundários (um clique rola),
+    Resistências, Recuperação.
+  - Os seis atributos numa linha só; treinamentos mais limpos; aba Efeitos em cartões.
+  - Em janelas estreitas, as abas mostram só os ícones e os atributos vão para duas linhas.
+- "Derivados" passou a se chamar **Atributos Secundários**, como no livro.
+- Ficha de item com o mesmo cabeçalho da ficha de ator.
+- Organização dos estilos: todas as ~430 cores fixas viraram tokens de tema (`--rm-*`); cada tema só define
+  tokens (`scss/themes/`) e a estrutura da ficha fica em `scss/components/sheet-base/_shell.scss`.
+
+### Added
+- **Temas**: Claro, **Escuro** (completo: fichas, itens, diálogos e cartões de chat), **Punk City** (refeito, agora
+  em toda a ficha, com fonte neon) e o novo tema **Heróis** (estilo quadrinho de super-herói: papel com retícula,
+  contorno de tinta, cores primárias, títulos em caixa de legenda, sombras duras e explosão de ação no cabeçalho).
+- Configurações **Tema padrão da mesa** (Narrador) e **Seu tema** (cada pessoa), com a opção **Automático**, que
+  segue o esquema claro/escuro do Foundry.
+- Fontes Bangers e Bebas Neue incluídas no sistema (licença SIL OFL, ver `assets/fonts/OFL.md`).
+- Testes dos temas: escolha, migração, classes aplicadas e guardas do SCSS (nenhuma cor fixa fora dos temas;
+  todo token usado existe; cada tema redefine as cores principais).
+
+### Removed
+- Configuração "Tema Punk City" (liga/desliga). Mundos com ela ligada passam a ter Punk City como tema padrão da
+  mesa automaticamente.
+
 ## [1.0.0-rc.1] - 2026-12-04 — Etapa 10: Blindagem
 
 Primeira versão candidata: todas as regras do livro das Etapas 1–9 implementadas, com proteções para que

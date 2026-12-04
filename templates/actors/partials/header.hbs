@@ -1,51 +1,89 @@
+{{!-- Cabeçalho (Etapa 11): retrato, identidade, Protagonismo e os números consultados a toda hora. --}}
 <header class="sheet-header">
-  <div class="header-top">
+  <div class="header-art" aria-hidden="true"></div>
+
+  <button type="button" class="portrait-frame" data-action="editImage" data-edit="img" title="{{localize 'RMRPG.Actor.ChangePortrait'}}">
+    <img class="profile-portrait" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
+  </button>
+
+  <div class="header-identity">
     <h1 class="charname">
       <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'RMRPG.Actor.Name'}}" />
     </h1>
 
     <div class="header-badges">
-      <div class="rank-meta">
-        <div class="rank-column">
-          <span class="rank-pill">
-            {{localize "RMRPG.Actor.Rank"}} {{system.rank.value}}
-          </span>
-        </div>
-        <div class="rank-values">
-          <span class="meta-label">{{localize "RMRPG.Actor.RankBonus"}}</span>
-          <span class="meta-label">+{{rankBonus}}</span>
-        </div>
-      </div>
-      {{#unless isPlayer}}
+      <span class="rank-pill">{{localize "RMRPG.Actor.Rank"}} {{system.rank.value}}</span>
+      <span class="bonus-pill" title="{{localize 'RMRPG.Actor.RankBonus'}}">{{localize "RMRPG.Actor.RankBonus"}} +{{rankBonus}}</span>
       <span class="type-pill">{{typeLabel}}</span>
-      {{/unless}}
     </div>
-  </div>
 
-  {{#if isPlayer}}
-  <div class="protagonism-track" role="group" aria-label="{{localize 'RMRPG.Actor.Player.ProtagonismPoints'}}">
-    <span class="track-label">{{localize "RMRPG.Actor.Player.ProtagonismPoints"}}</span>
-    <div class="track-dots">
-      {{#each protagonismSlots}}
+    {{#if isPlayer}}
+    <div class="protagonism-track" role="group" aria-label="{{localize 'RMRPG.Actor.Player.ProtagonismPoints'}}">
+      <span class="track-label">{{localize "RMRPG.Actor.Player.ProtagonismPoints"}}</span>
+      <div class="track-dots">
+        {{#each protagonismSlots}}
+        <button
+          type="button"
+          class="dot {{#if this.active}}is-active{{/if}}"
+          data-action="set-protagonism"
+          data-value="{{this.value}}"
+          aria-label="{{localize 'RMRPG.Actor.Player.ProtagonismPoints'}} {{this.value}}"
+          title="{{localize 'RMRPG.Common.Aria.ProtagonismClick'}}"
+        ></button>
+        {{/each}}
+      </div>
       <button
         type="button"
-        class="dot {{#if this.active}}is-active{{/if}}"
-        data-action="set-protagonism"
-        data-value="{{this.value}}"
-        aria-label="{{localize 'RMRPG.Actor.Player.ProtagonismPoints'}} {{this.value}}"
-        title="{{localize 'RMRPG.Common.Aria.ProtagonismClick'}}"
-      ></button>
-      {{/each}}
+        class="protagonism-use"
+        data-action="use-protagonism"
+        title="{{localize 'RMRPG.Protagonism.DialogTitle'}}"
+        {{#unless hasProtagonism}}disabled{{/unless}}
+      >
+        <i class="fas fa-star" aria-hidden="true"></i> {{localize "RMRPG.Protagonism.Use"}}
+      </button>
     </div>
-    <button
-      type="button"
-      class="protagonism-use"
-      data-action="use-protagonism"
-      title="{{localize 'RMRPG.Protagonism.DialogTitle'}}"
-      {{#unless hasProtagonism}}disabled{{/unless}}
-    >
-      <i class="fas fa-star" aria-hidden="true"></i> {{localize "RMRPG.Protagonism.Use"}}
-    </button>
+    {{/if}}
   </div>
-  {{/if}}
+
+  <div class="header-stats">
+    <section class="stat-tile vd-card">
+      <button type="button" class="card-cog" data-action="set-defense" aria-label="{{localize 'RMRPG.Common.Aria.SetDefense'}}" title="{{localize 'RMRPG.Common.Aria.SetDefense'}}"><i class="fas fa-gear" aria-hidden="true"></i></button>
+      <span class="stat-label">{{localize "RMRPG.Actor.Defense.Title"}}</span>
+      <span class="stat-value">{{defenseCalculated}}</span>
+      {{#if hasManualDefense}}
+      <small>{{localize "RMRPG.Actor.Defense.ManualValue"}} {{defenseManual}}</small>
+      {{/if}}
+      {{#if defenseParry}}
+      <small class="vd-parry">{{localize "RMRPG.Attack.ParryBonus" value=defenseParry}}</small>
+      {{/if}}
+    </section>
+
+    <section class="stat-tile movement-card">
+      <span class="stat-label">{{localize "RMRPG.Actor.Derived.MovementShort"}}</span>
+      <input type="number" class="stat-input" name="system.movement.rate" value="{{movementRate}}" step="1" aria-label="{{localize 'RMRPG.Actor.Derived.MovementRate'}}" />
+      {{#if movementAuto}}
+      <small class="movement-effective">{{localize "RMRPG.Summon.Moves.veloz"}}</small>
+      {{/if}}
+      {{#if movementReduced}}
+      <small class="movement-effective {{#if isImmobile}}is-immobile{{/if}}">
+        {{localize "RMRPG.Actor.Movement.Effective"}} {{movementEffective}}
+        ({{#if isImmobile}}{{localize "RMRPG.Actor.Movement.Immobile"}}{{else}}{{localize "RMRPG.Conditions.Overloaded"}}{{/if}})
+      </small>
+      {{/if}}
+    </section>
+
+    <section class="stat-tile initiative-card">
+      <button
+        type="button"
+        class="stat-roll derived-name"
+        data-action="roll-derived"
+        data-derived="iniciativa"
+        aria-label="{{localize 'RMRPG.Common.Roll'}} {{localize 'RMRPG.Actor.Derived.Iniciativa'}}"
+        title="{{localize 'RMRPG.Common.Roll'}} {{localize 'RMRPG.Actor.Derived.Iniciativa'}}"
+      >
+        <span class="stat-label"><i class="fas fa-dice-d20" aria-hidden="true"></i> {{localize "RMRPG.Actor.Derived.Iniciativa"}}</span>
+        <span class="stat-value derived-value">+{{derivedIniciativa}}</span>
+      </button>
+    </section>
+  </div>
 </header>

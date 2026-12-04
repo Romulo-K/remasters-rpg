@@ -1,0 +1,75 @@
+// Tema Punk City: noite neon, vermelho e magenta.
+.rmrpg-theme-punk-city {
+  color-scheme: dark;
+
+  --rm-bg: #0e0a0f;
+  --rm-bg-image: radial-gradient(circle at 15% 0%, rgba(228, 70, 85, 0.16), transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(255, 72, 168, 0.12), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+  --rm-surface: #160f17;
+  --rm-surface-2: #1d141f;
+  --rm-surface-3: #2a1b26;
+  --rm-border: #45222d;
+  --rm-border-strong: #6e3542;
+
+  --rm-text: #f4dde2;
+  --rm-text-soft: #c9939e;
+  --rm-text-muted: #8f6670;
+
+  --rm-accent: #e44655;
+  --rm-accent-strong: #b8323f;
+  --rm-accent-hover: #f05866;
+  --rm-accent-muted: #5a2430;
+  --rm-accent-soft: #34131b;
+  --rm-accent-text: #ff7c89;
+  --rm-on-accent: #ffffff;
+  --rm-accent-ring: rgba(255, 72, 125, 0.4);
+
+  --rm-attack: #ff9e3d;
+  --rm-arcane: #d07bff;
+
+  --rm-danger: #ff4d6d;
+  --rm-danger-soft: #3a1220;
+  --rm-danger-border: #7a2338;
+  --rm-danger-text: #ff8fa3;
+  --rm-success: #2ee59d;
+  --rm-success-soft: #0f2c22;
+  --rm-success-border: #1e5c45;
+  --rm-success-text: #7dffc9;
+  --rm-warning: #ffb347;
+  --rm-warning-soft: #33240f;
+  --rm-warning-border: #6e4c1c;
+  --rm-warning-text: #ffd08a;
+
+  --rm-hp-from: #10c47c;
+  --rm-hp-to: #5ff2b6;
+  --rm-reiki-from: #b44dff;
+  --rm-reiki-to: #ff48a8;
+  --rm-temp: #ffd34d;
+  --rm-bar-track: #07050a;
+  --rm-bar-text: #ffffff;
+  --rm-bar-text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+
+  --rm-input-bg: #100a11;
+  --rm-input-border: #4a2530;
+
+  --rm-header-bg: linear-gradient(115deg, #22090f 0%, #3d0f1f 55%, #2a0b2c 100%);
+  --rm-header-image: repeating-linear-gradient(90deg, rgba(255, 72, 125, 0.07) 0 1px, transparent 1px 22px);
+  --rm-on-header: #ffe9ee;
+  --rm-on-header-soft: rgba(255, 210, 220, 0.72);
+  --rm-tab-hover-bg: #2a1320;
+  --rm-tab-active-bg: linear-gradient(135deg, #e44655, #ff48a8);
+
+  --rm-radius: 4px;
+  --rm-radius-sm: 3px;
+  --rm-shadow: 0 0 0 1px rgba(255, 72, 125, 0.06), 0 6px 18px rgba(0, 0, 0, 0.45);
+  --rm-shadow-raised: 0 0 18px rgba(228, 70, 85, 0.25), 0 8px 24px rgba(0, 0, 0, 0.5);
+  --rm-button-shadow: 0 0 10px rgba(228, 70, 85, 0.35);
+
+  --rm-font-display: "RMRPG Bebas Neue", var(--font-primary, "Signika"), sans-serif;
+  --rm-display-weight: 400;
+  --rm-display-spacing: 0.1em;
+  --rm-title-size: 0.95rem;
+  --rm-name-size: 2.2rem;
+  --rm-number-font: "RMRPG Bebas Neue", var(--font-primary, "Signika"), sans-serif;
+}

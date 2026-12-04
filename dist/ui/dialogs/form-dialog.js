@@ -1,14 +1,6 @@
 import { DialogV2 } from "../../foundry/compat.js";
-import { SYSTEM_ID } from "../../constants.js";
+import { themeClasses } from "../theme.js";
 import { firstElement, wrapDom } from "../dom.js";
-const isPunkCity = () => {
-    try {
-        return Boolean(game.settings.get(SYSTEM_ID, "punkCityTheme"));
-    }
-    catch {
-        return false;
-    }
-};
 /** O DialogV2 já embrulha o conteúdo num <form>: formulários internos viram <div>. */
 const unwrapForms = (content) => content.replace(/<form\b([^>]*)>/gi, "<div$1>").replace(/<\/form>/gi, "</div>");
 const iconClass = (icon, fallback) => {
@@ -25,8 +17,8 @@ export const openFormDialog = async (config) => {
     const submitLabel = config.submitButton?.label ?? game.i18n.localize("RMRPG.Common.Save");
     const cancelLabel = config.cancelButton?.label ?? game.i18n.localize("RMRPG.Common.Cancel");
     const wrapperClass = "rmrpg-dialog-content";
-    // Tema claro dentro do diálogo (o v13 usa o escuro por padrão); no Punk City fica o escuro do sistema.
-    const themeClass = isPunkCity() ? "" : " themed theme-light";
+    // Tema do sistema dentro do diálogo (tokens + esquema claro/escuro), independente do tema do Foundry.
+    const themeClass = ` ${themeClasses()}`;
     const content = `<div class="${wrapperClass}${themeClass}">${unwrapForms(config.content)}</div>`;
     const contentOf = (root) => {
         const wrapper = root?.querySelector(`.${wrapperClass}`) ?? root;
@@ -81,7 +73,7 @@ export const openFormDialog = async (config) => {
 /** Confirmação sim/não (DialogV2.confirm). */
 export const confirmDialog = async (title, content) => {
     try {
-        const themeClass = isPunkCity() ? "" : " themed theme-light";
+        const themeClass = ` ${themeClasses()}`;
         const result = await DialogV2.confirm({
             window: { title },
             content: `<div class="rmrpg-dialog-content${themeClass}">${unwrapForms(content)}</div>`,

@@ -33,8 +33,8 @@
 
   .action-item-row {
     align-items: center;
-    background: #f2f8ff;
-    border: 1px solid #cfe0f0;
+    background: var(--rm-surface-2);
+    border: 1px solid var(--rm-border);
     border-radius: t.$radius-md;
     cursor: grab;
     display: grid;
@@ -47,9 +47,11 @@
   .attack-list .attack-item-row {
     align-items: start;
     background: transparent;
-    border: 1px solid #eef2f4;
+    border: 1px solid var(--rm-border);
     grid-template-columns: 36px minmax(0, 1fr);
     padding: 0.4rem t.$gap-sm;
+    box-shadow: none;
+
   }
 
   .attack-item-row.is-stowed .item-icon {
@@ -58,7 +60,7 @@
 
   .attack-item-row.is-stowed .attack-item-body,
   .attack-item-row.is-stowed .action-item-name {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
   }
 
   .attack-item-body {
@@ -82,10 +84,10 @@
 
   .attack-btn {
     align-items: center;
-    background: var(--rmrpg-accent);
-    border: 1px solid var(--rmrpg-accent);
+    background: var(--rm-accent);
+    border: 1px solid var(--rm-accent);
     border-radius: t.$radius-sm;
-    color: #fff;
+    color: var(--rm-on-accent);
     cursor: pointer;
     display: inline-flex;
     font-size: 0.56rem;
@@ -97,18 +99,18 @@
   }
 
   .attack-btn-secondary {
-    background: #234b7d;
-    border-color: #234b7d;
+    background: var(--rm-accent);
+    border-color: var(--rm-accent);
   }
 
   .attack-btn-damage {
-    background: #8b1b1b;
-    border-color: #8b1b1b;
+    background: var(--rm-danger);
+    border-color: var(--rm-danger);
   }
 
   .attack-btn-critical {
-    background: #6f1515;
-    border-color: #6f1515;
+    background: var(--rm-danger);
+    border-color: var(--rm-danger);
   }
 
   .attack-btn:disabled {
@@ -124,10 +126,10 @@
 
   .weapon-control-btn {
     align-items: center;
-    background: #fff;
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: t.$radius-sm;
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     cursor: pointer;
     display: inline-flex;
     font-size: 0.55rem;
@@ -145,12 +147,14 @@
   .action-item-name {
     background: transparent;
     border: 0;
-    color: #1c3a52;
+    color: var(--rm-text);
     cursor: pointer;
     font-size: 0.85rem;
     font-weight: 700;
     padding: 0;
     text-align: left;
+    box-shadow: none;
+
   }
 
   .action-item-controls {
@@ -162,7 +166,7 @@
   .action-item-handle {
     @extend %inline-center;
     @include cm.icon-action-button(t.$control-sm, t.$control-sm, t.$radius-sm);
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.8rem;
   }
 
@@ -173,7 +177,7 @@
   }
 
   .action-empty {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.75rem;
     margin: 0;
   }
@@ -184,19 +188,20 @@
     justify-content: space-between;
 
     h3 {
-      color: var(--rmrpg-text-soft);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      color: var(--rm-text-soft);
+      font-family: var(--rm-font-display);
+      font-size: var(--rm-title-size);
+      font-weight: var(--rm-display-weight);
+      letter-spacing: var(--rm-display-spacing);
       margin: 0;
-      text-transform: uppercase;
+      text-transform: var(--rm-display-transform);
     }
   }
 
   .section-action {
     @extend %inline-center;
     @include cm.icon-action-button(t.$control-lg, t.$control-lg, t.$radius-pill);
-    color: var(--rmrpg-accent);
+    color: var(--rm-accent);
     padding: 0;
   }
 }

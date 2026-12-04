@@ -5,9 +5,11 @@ import { applyPlayerContext } from "../player/context.js";
 import { applyNpcContext } from "../npc/sheet.js";
 import { applySummonContext } from "../summon/sheet.js";
 import { applyEffectsContext } from "./effects/context.js";
+import { themeClasses } from "../../ui/theme.js";
 
 export const buildActorContext = async (sheet: any, context: any) => {
   context.system = context.actor.system;
+  context.themeClass = themeClasses();
 
   context.isPlayer = context.actor.type === "player";
   context.isNPC = context.actor.type === "npc";

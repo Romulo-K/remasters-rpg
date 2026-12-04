@@ -1,7 +1,7 @@
 // Etapa 4 — habilidades conforme o livro.
-$accent: #6b4fb5;
-$warn: #a64646;
-$muted: rgba(0, 0, 0, 0.55);
+$accent: var(--rm-arcane);
+$warn: var(--rm-danger);
+$muted: var(--rm-text-muted);
 
 .rmrpg.sheet.item {
   .ability-reiki-plan {
@@ -11,14 +11,14 @@ $muted: rgba(0, 0, 0, 0.55);
   }
 
   .ability-category-condition {
-    background: rgba(107, 79, 181, 0.12);
+    background: color-mix(in srgb, var(--rm-accent) 12%, transparent);
     border-radius: 3px;
     font-size: 0.72rem;
     margin-left: 0.4rem;
     padding: 0.05rem 0.35rem;
 
     &.is-warning {
-      background: rgba(166, 70, 70, 0.15);
+      background: color-mix(in srgb, var(--rm-danger) 15%, transparent);
       color: $warn;
     }
   }
@@ -49,8 +49,8 @@ $muted: rgba(0, 0, 0, 0.55);
 
 .rmrpg-sheet {
   .pc-overspent-warning {
-    background: rgba(166, 70, 70, 0.12);
-    border: 1px solid rgba(166, 70, 70, 0.4);
+    background: color-mix(in srgb, var(--rm-danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rm-danger) 40%, transparent);
     border-radius: 4px;
     color: $warn;
     font-size: 0.8rem;
@@ -59,7 +59,7 @@ $muted: rgba(0, 0, 0, 0.55);
   }
 
   .active-abilities {
-    border: 1px solid rgba(107, 79, 181, 0.35);
+    border: 1px solid color-mix(in srgb, var(--rm-accent) 35%, transparent);
     border-radius: 4px;
     display: grid;
     gap: 0.25rem;
@@ -94,7 +94,7 @@ $muted: rgba(0, 0, 0, 0.55);
   .ability-active-badge {
     background: $accent;
     border-radius: 3px;
-    color: #fff;
+    color: var(--rm-on-accent);
     font-size: 0.65rem;
     padding: 0 0.3rem;
     text-transform: uppercase;

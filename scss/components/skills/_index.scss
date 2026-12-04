@@ -21,7 +21,7 @@
 
   .skill-row {
     align-items: center;
-    border: 1px solid #e6edf1;
+    border: 1px solid var(--rm-border);
     border-radius: 8px;
     display: grid;
     gap: 0.35rem;
@@ -33,7 +33,7 @@
     align-items: center;
     background: transparent;
     border: 0;
-    color: #17344a;
+    color: var(--rm-text);
     display: inline-flex;
     font-size: 0.82rem;
     font-weight: 600;
@@ -48,7 +48,7 @@
     &:focus-visible {
       background: transparent;
       box-shadow: none;
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
       outline: none;
     }
   }
@@ -74,7 +74,7 @@
     display: inline-flex;
     gap: 0.24rem;
     justify-content: center;
-    color: #123a63;
+    color: var(--rm-text);
     font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
@@ -82,35 +82,42 @@
 
   .skill-attribute-select {
     appearance: none;
-    background: t.$brand-blue;
-    border: 1px solid t.$brand-blue;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff' d='M1.41.59 6 5.17 10.59.59 12 2l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-color: var(--rm-accent-soft);
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 0.65rem center, right 0.4rem center;
     background-repeat: no-repeat;
-    background-position: right 0.5rem center;
-    background-size: 0.56rem 0.36rem;
-    border-radius: t.$radius-pill;
-    color: #fff;
+    background-size: 0.25rem 0.25rem, 0.25rem 0.25rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--rm-accent-text);
+    cursor: pointer;
     font-size: 0.66rem;
     font-weight: 700;
-    height: 1.55rem;
-    line-height: 1.55rem;
+    height: 1.5rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5rem;
     min-width: 0;
-    padding: 0 1.35rem 0 1.35rem;
+    padding: 0 1.2rem 0 0.7rem;
     text-align: center;
     text-align-last: center;
     text-transform: uppercase;
 
+    &:hover {
+      border-color: var(--rm-accent);
+    }
+
     &:focus {
-      border-color: t.$brand-blue;
-      box-shadow: 0 0 0 2px rgba(18, 58, 99, 0.2);
+      border-color: var(--rm-accent);
+      box-shadow: 0 0 0 2px var(--rm-accent-ring);
       outline: none;
     }
   }
 
   .skill-trained-toggle {
     appearance: none;
-    background: #fff;
-    border: 1px solid #8ea0ad;
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border-strong);
     border-radius: t.$radius-pill;
     cursor: pointer;
     height: 1.05rem;
@@ -122,13 +129,14 @@
     &:hover,
     &:focus-visible {
       border-color: t.$brand-blue;
-      box-shadow: 0 0 0 2px rgba(18, 58, 99, 0.15);
+      box-shadow: 0 0 0 2px var(--rm-accent-ring);
       outline: none;
     }
 
     &:checked {
-      background: t.$brand-blue;
-      border-color: t.$brand-blue;
+      background: var(--rm-accent);
+      border-color: var(--rm-accent);
+      box-shadow: inset 0 0 0 3px var(--rm-surface);
     }
   }
 

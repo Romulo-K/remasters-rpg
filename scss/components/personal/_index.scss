@@ -7,8 +7,8 @@
   }
 
   .personal-section {
-    background: var(--rmrpg-surface);
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 8px;
     display: grid;
     gap: 0.75rem;
@@ -17,7 +17,7 @@
     box-sizing: border-box;
 
     h3 {
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -28,7 +28,7 @@
     }
 
     h4 {
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -72,7 +72,7 @@
     min-width: 0;
 
     label {
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -80,10 +80,10 @@
     }
 
     input {
-      background: #fff;
-      border: 1px solid var(--rmrpg-border);
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-border);
       border-radius: 8px;
-      color: #234;
+      color: var(--rm-text);
       height: 1.9rem;
       padding: 0 0.45rem;
       width: 100%;
@@ -95,10 +95,10 @@
   }
 
   .personal-editor .editor {
-    background: #fff;
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 8px;
-    color: #234;
+    color: var(--rm-text);
     display: flex;
     flex-direction: column;
     min-height: 110px;
@@ -106,8 +106,8 @@
 
   .personal-editor .editor .editor-content,
   .personal-editor .editor .editor-content .ProseMirror {
-    background: #fff;
-    color: #234;
+    background: var(--rm-surface);
+    color: var(--rm-text);
   }
 
   .personal-editor .editor .editor-content {
@@ -136,8 +136,8 @@
 
   .personal-editor .editor:focus-within,
   .personal-field input:focus {
-    border-color: var(--rmrpg-accent);
-    box-shadow: 0 0 0 1px var(--rmrpg-accent);
+    border-color: var(--rm-accent);
+    box-shadow: 0 0 0 1px var(--rm-accent);
     outline: none;
   }
 }

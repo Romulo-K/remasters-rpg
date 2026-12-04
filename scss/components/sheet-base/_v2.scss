@@ -25,14 +25,9 @@
 
   // Ficha sem tema do Foundry (themes: null): cor base própria (só herança, nada forçado nos campos).
   .rmrpg-sheet {
-    color: #234;
+    color: var(--rm-text);
   }
 }
-
-.punk-city.application.rmrpg.sheet .rmrpg-sheet {
-  color: #f1d6dc;
-}
-
 /*
  * Neutraliza estilos padrão do v13 para elementos da ApplicationV2 que a ficha clássica não recebia.
  * Especificidade baixa de propósito: as regras dos componentes (.rmrpg-sheet .classe) continuam valendo.
@@ -57,10 +52,10 @@
 
 // Editor de texto rico (<prose-mirror>) com a mesma aparência do editor clássico.
 .rmrpg-sheet prose-mirror.rmrpg-prose {
-  background: #fff;
-  border: 1px solid var(--rmrpg-border);
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
   border-radius: 8px;
-  color: #234;
+  color: var(--rm-text);
   display: flex;
   flex-direction: column;
   min-height: 110px;
@@ -79,9 +74,9 @@
 }
 
 .rmrpg-sheet.rmrpg-item-sheet .sheet-body prose-mirror.rmrpg-prose {
-  background: #f1f1f1;
-  border-color: #c8cdd6;
-  color: #111;
+  background: var(--rm-surface-2);
+  border-color: var(--rm-border);
+  color: var(--rm-text);
   min-height: 220px;
 
   .editor-content {
@@ -91,11 +86,4 @@
 
 .rmrpg-sheet .rmrpg-editor-readonly .editor-content {
   padding: 0.45rem 0.55rem;
-}
-
-.punk-city .rmrpg-sheet prose-mirror.rmrpg-prose,
-.punk-city .rmrpg-sheet.rmrpg-item-sheet .sheet-body prose-mirror.rmrpg-prose {
-  background: #120d12;
-  border: 1px solid var(--rmrpg-border);
-  color: #f1d6dc;
 }

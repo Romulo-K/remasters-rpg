@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Remasters RPG 1.0.0-rc.1
+# Roteiro de teste manual — Remasters RPG 1.1.0-rc.1
 
 Siga na ordem num **mundo novo** e depois repita os blocos 1 e 2 num **mundo antigo** (para conferir a migração).
 Deixe o console aberto (F12) o tempo todo: qualquer erro vermelho com `remasters-rpg` é falha, mesmo que a tela
@@ -10,14 +10,14 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 0. Instalação e abertura
 
-- [ ] O sistema aparece como **Remasters RPG 1.0.0-rc.1** em Sistemas de Jogo, sem aviso de compatibilidade.
+- [ ] O sistema aparece como **Remasters RPG 1.1.0-rc.1** em Sistemas de Jogo, sem aviso de compatibilidade.
 - [ ] Ao abrir o mundo como Narrador, nenhum erro no console.
 - [ ] A barra lateral de compêndios mostra a pasta **Remasters RPG** com Equipamentos, Personagem e Regras.
 - [ ] Os 9 compêndios abrem e têm itens (Armas 41, Explosivos 7, Equipamentos 25, Veículos 13, Venenos 8,
       Vantagens 93, Posturas e Golpes 24, Efeitos de Categoria 75, Regras 5).
 - [ ] Recarregar a página (F5) não duplica nada nos compêndios.
-- [ ] Configurações do sistema: **Automatizar turnos**, **Aplicar regras de carga**, **Tema Punk City**,
-      **Ocultar o alvo no resultado da rolagem** e **Reinstalar compêndios do livro** aparecem em português.
+- [ ] Configurações do sistema: **Automatizar turnos**, **Aplicar regras de carga**, **Tema padrão da mesa**,
+      **Seu tema**, **Ocultar o alvo no resultado da rolagem** e **Reinstalar compêndios do livro** aparecem em português.
 
 ## 1. Ficha de PJ — criação e progressão
 
@@ -95,11 +95,22 @@ Foundry: ______  Data: ______  Testador: ______
 - [ ] Aliado não entra no rastreador de combate.
 - [ ] A 0 HP: de habilidade se dissipa; de vantagem com Inquebrável entra em Torpor ou foge.
 
-## 9. Diálogos e tema
+## 9. Temas e diálogos
 
-- [ ] Todos os diálogos (rolagem, dano, descanso, Protagonismo, Treinamentos, confirmação de exclusão) legíveis
-      no tema claro e no escuro do Foundry.
-- [ ] Ligar **Tema Punk City**: fichas e diálogos abertos mudam na hora, texto legível.
+Para cada tema (**Claro**, **Escuro**, **Punk City**, **Heróis**) em "Seu tema":
+- [ ] Ficha de PJ: todas as abas legíveis, nenhum texto escuro sobre fundo escuro (ou claro sobre claro).
+- [ ] Campos (HP, Reiki, atributos, seletores de treinamento) mostram o valor com contraste.
+- [ ] Ficha de item (arma, habilidade, vantagem) e ficha de Aliado.
+- [ ] Diálogos (rolagem, dano, descanso, Protagonismo, Treinamentos, confirmação de exclusão).
+- [ ] Cartões de chat (teste, dano, conjuração) e seus botões.
+
+Comportamento:
+- [ ] Trocar o tema muda fichas e diálogos já abertos, sem recarregar.
+- [ ] **Automático**: com o esquema de cores do Foundry escuro a ficha fica escura; com o claro, clara.
+- [ ] "Seu tema" = "Padrão da mesa" segue o tema escolhido pelo Narrador; um jogador pode escolher outro só para ele.
+- [ ] Mundo que tinha o antigo "Tema Punk City" ligado abre com Punk City como tema padrão da mesa.
+- [ ] Janela estreita (redimensionar a ficha): abas só com ícones, nada cortado.
+- [ ] Clicar no retrato (ficha e item) troca a imagem.
 - [ ] Ficha clássica: em "Configurar ficha" escolher a versão **(clássica)** — abre e salva sem erro.
 
 ## 10. Jogador (segundo navegador ou janela anônima)

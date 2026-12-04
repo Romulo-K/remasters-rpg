@@ -1,0 +1,103 @@
+// Tema Claro (padrão). Todos os outros temas redefinem estes mesmos tokens.
+:root,
+.rmrpg-theme-light {
+  color-scheme: light;
+
+  // Fundos e superfícies
+  --rm-bg: #eef2f5;
+  --rm-bg-image: none;
+  --rm-surface: #ffffff;
+  --rm-surface-2: #f5f8fa;
+  --rm-surface-3: #e5ecf1;
+  --rm-border: #d5dee4;
+  --rm-border-strong: #9fb3bf;
+
+  // Texto
+  --rm-text: #16303f;
+  --rm-text-soft: #4b6371;
+  --rm-text-muted: #7a8e99;
+
+  // Destaque (cor da marca)
+  --rm-accent: #1d4f7a;
+  --rm-accent-strong: #133a5c;
+  --rm-accent-hover: #255f91;
+  --rm-accent-muted: #a9c4d8;
+  --rm-accent-soft: #e0edf6;
+  --rm-accent-text: #1d5b8c;
+  --rm-on-accent: #ffffff;
+  --rm-accent-ring: rgba(29, 79, 122, 0.25);
+
+  // Cores de apoio (ataques e habilidades)
+  --rm-attack: #b5492f;
+  --rm-arcane: #6b4fb5;
+
+  // Estados
+  --rm-danger: #b23a3a;
+  --rm-danger-soft: #fbeaea;
+  --rm-danger-border: #e6b3b3;
+  --rm-danger-text: #9b2c2c;
+  --rm-on-danger: #ffffff;
+  --rm-success: #2f7a45;
+  --rm-success-soft: #e6f4ea;
+  --rm-success-border: #b9dcc3;
+  --rm-success-text: #276b3b;
+  --rm-on-success: #ffffff;
+  --rm-warning: #b7791f;
+  --rm-warning-soft: #fdf3dc;
+  --rm-warning-border: #ecd18f;
+  --rm-warning-text: #8a5a12;
+  --rm-on-warning: #ffffff;
+
+  // Barras de HP e Reiki
+  --rm-hp-from: #1f9d55;
+  --rm-hp-to: #3cc27a;
+  --rm-reiki-from: #2a6f97;
+  --rm-reiki-to: #4fa3d1;
+  --rm-temp: #d9a521;
+  --rm-bar-track: #dde5eb;
+  --rm-bar-text: #10202a;
+  --rm-bar-text-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+
+  // Campos
+  --rm-input-bg: #ffffff;
+  --rm-input-border: #c7d3da;
+
+  // Cabeçalho e abas
+  --rm-header-bg: linear-gradient(120deg, #1d4f7a 0%, #2a6f97 100%);
+  --rm-header-image: none;
+  --rm-on-header: #ffffff;
+  --rm-on-header-soft: rgba(255, 255, 255, 0.78);
+  --rm-tab-bg: transparent;
+
+  // Forma
+  --rm-radius: 10px;
+  --rm-radius-sm: 6px;
+  --rm-card-border-width: 1px;
+  --rm-shadow: 0 1px 2px rgba(16, 40, 60, 0.06), 0 4px 12px rgba(16, 40, 60, 0.06);
+  --rm-shadow-raised: 0 2px 4px rgba(16, 40, 60, 0.08), 0 8px 20px rgba(16, 40, 60, 0.1);
+  --rm-button-shadow: none;
+
+  // Tipografia
+  --rm-font-body: var(--font-primary, "Signika", sans-serif);
+  --rm-font-display: var(--font-primary, "Signika", sans-serif);
+  --rm-display-weight: 700;
+  --rm-display-transform: uppercase;
+  --rm-display-spacing: 0.06em;
+  --rm-title-size: 0.72rem;
+  --rm-name-size: 1.7rem;
+}
+
+// Tokens derivados: recalculados dentro de cada tema (var() é resolvido onde a propriedade é declarada).
+:root,
+.rmrpg-theme-light,
+.rmrpg-theme-dark,
+.rmrpg-theme-punk-city,
+.rmrpg-theme-hero {
+  --rm-input-text: var(--rm-text);
+  --rm-card-border: var(--rm-border);
+  --rm-tab-text: var(--rm-text-soft);
+  --rm-tab-hover-bg: var(--rm-surface-3);
+  --rm-tab-active-bg: var(--rm-accent);
+  --rm-tab-active-text: var(--rm-on-accent);
+  --rm-number-font: var(--rm-font-body);
+}

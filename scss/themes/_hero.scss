@@ -1,0 +1,80 @@
+// Tema Heróis: quadrinho de super-herói — papel jornal, retícula, tinta preta e cores primárias.
+.rmrpg-theme-hero {
+  color-scheme: light;
+
+  --rm-bg: #fff4d6;
+  --rm-bg-image: radial-gradient(rgba(30, 20, 0, 0.09) 1.1px, transparent 1.3px);
+  --rm-surface: #ffffff;
+  --rm-surface-2: #fffaeb;
+  --rm-surface-3: #ffedb0;
+  --rm-border: #d8c79a;
+  --rm-border-strong: #151515;
+  --rm-card-border: #151515;
+
+  --rm-text: #121212;
+  --rm-text-soft: #3a3a3a;
+  --rm-text-muted: #6a6a6a;
+
+  --rm-accent: #1d5ad6;
+  --rm-accent-strong: #123f9f;
+  --rm-accent-hover: #2a6bea;
+  --rm-accent-muted: #9db9f3;
+  --rm-accent-soft: #dfe9ff;
+  --rm-accent-text: #1749b5;
+  --rm-on-accent: #ffffff;
+  --rm-accent-ring: rgba(29, 90, 214, 0.35);
+
+  --rm-attack: #e3241f;
+  --rm-arcane: #7b38c9;
+
+  --rm-danger: #e3241f;
+  --rm-danger-soft: #ffe0de;
+  --rm-danger-text: #b5120e;
+  --rm-success: #1f9d3a;
+  --rm-success-soft: #ddf6e2;
+  --rm-success-text: #157a2b;
+  --rm-warning: #f2b400;
+  --rm-warning-soft: #fff1bf;
+  --rm-warning-border: #c99500;
+  --rm-warning-text: #7d5c00;
+  --rm-on-warning: #121212;
+
+  --rm-hp-from: #1fae45;
+  --rm-hp-to: #7ad94a;
+  --rm-reiki-from: #ffcf00;
+  --rm-reiki-to: #ff8a00;
+  --rm-temp: #1d5ad6;
+  --rm-bar-track: #ffffff;
+  --rm-bar-text: #121212;
+  --rm-bar-text-shadow: 0 0 2px #fff, 0 0 2px #fff;
+
+  --rm-input-bg: #ffffff;
+  --rm-input-border: #151515;
+  --rm-danger-border: #f0a19e;
+  --rm-success-border: #8fd09d;
+
+  // Explosão de ação atrás do nome, em amarelo.
+  --rm-header-bg: #ffd400;
+  --rm-header-image: repeating-conic-gradient(from 0deg at 82% 55%, rgba(255, 255, 255, 0.55) 0deg 5deg, transparent 5deg 12deg);
+  --rm-on-header: #121212;
+  --rm-on-header-soft: #3a3000;
+  --rm-tab-text: #121212;
+  --rm-tab-hover-bg: #ffedb0;
+  --rm-tab-active-bg: #e3241f;
+  --rm-tab-active-text: #ffffff;
+
+  --rm-radius: 4px;
+  --rm-radius-sm: 3px;
+  --rm-card-border-width: 2px;
+  --rm-shadow: 4px 4px 0 #151515;
+  --rm-shadow-raised: 6px 6px 0 #151515;
+  --rm-button-shadow: 2px 2px 0 #151515;
+
+  --rm-font-display: "RMRPG Bangers", "Impact", sans-serif;
+  --rm-display-weight: 400;
+  --rm-display-transform: uppercase;
+  --rm-display-spacing: 0.06em;
+  --rm-title-size: 1.05rem;
+  --rm-name-size: 2.4rem;
+  --rm-number-font: "RMRPG Bangers", "Impact", sans-serif;
+}

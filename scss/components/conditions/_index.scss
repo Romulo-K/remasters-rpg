@@ -1,7 +1,7 @@
 // Etapa 5 — condições, incapacitação e morte.
-$danger: #a64646;
-$ok: #3f7d4a;
-$muted: rgba(0, 0, 0, 0.55);
+$danger: var(--rm-danger);
+$ok: var(--rm-success);
+$muted: var(--rm-text-muted);
 
 .rmrpg-sheet {
   .conditions-card {
@@ -16,8 +16,8 @@ $muted: rgba(0, 0, 0, 0.55);
 
   .condition-chip {
     align-items: center;
-    background: rgba(166, 70, 70, 0.12);
-    border: 1px solid rgba(166, 70, 70, 0.35);
+    background: color-mix(in srgb, var(--rm-danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rm-danger) 35%, transparent);
     border-radius: 3px;
     display: inline-flex;
     font-size: 0.7rem;
@@ -92,13 +92,23 @@ $muted: rgba(0, 0, 0, 0.55);
   .effects-panel {
     display: grid;
     gap: 0.6rem;
-    padding: 0.4rem;
+  }
+
+  .effects-section {
+    background: var(--rm-surface);
+    border: var(--rm-card-border-width) solid var(--rm-card-border);
+    border-radius: var(--rm-radius);
+    box-shadow: var(--rm-shadow);
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.6rem 0.7rem;
   }
 
   .death-panel {
-    border: 1px solid rgba(166, 70, 70, 0.4);
-    border-radius: 4px;
-    padding: 0.4rem 0.6rem;
+    background: var(--rm-danger-soft);
+    border: 1px solid var(--rm-danger-border);
+    border-radius: var(--rm-radius);
+    padding: 0.5rem 0.7rem;
 
     h3 {
       margin: 0 0 0.2rem;
@@ -136,7 +146,7 @@ $muted: rgba(0, 0, 0, 0.55);
 
   .condition-row {
     align-items: center;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid color-mix(in srgb, var(--rm-accent) 10%, transparent);
     display: grid;
     gap: 0.2rem 0.4rem;
     grid-template-columns: 24px minmax(6rem, 1fr) auto minmax(5rem, 9rem) 24px;

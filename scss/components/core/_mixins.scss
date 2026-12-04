@@ -1,9 +1,10 @@
 @use "tokens" as t;
 
 @mixin surface-panel($radius: t.$radius-lg) {
-  background: var(--rmrpg-surface);
-  border: 1px solid var(--rmrpg-border);
-  border-radius: $radius;
+  background: var(--rm-surface);
+  border: var(--rm-card-border-width) solid var(--rm-card-border);
+  border-radius: var(--rm-radius);
+  box-shadow: var(--rm-shadow);
 }
 
 @mixin icon-button-box($size, $radius: t.$radius-sm) {
@@ -24,10 +25,10 @@
 
 @mixin icon-action-button($height, $width: $height, $radius: t.$radius-sm) {
   align-items: center;
-  background: #fff;
-  border: 1px solid var(--rmrpg-border);
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
   border-radius: $radius;
-  color: var(--rmrpg-text-soft);
+  color: var(--rm-text-soft);
   display: inline-flex;
   height: $height;
   justify-content: center;
@@ -36,6 +37,6 @@
 
 @mixin icon-danger-button($height, $width: $height, $radius: t.$radius-sm) {
   @include icon-action-button($height, $width, $radius);
-  border-color: #d7a8a8;
-  color: #a64646;
+  border-color: var(--rm-danger-border);
+  color: var(--rm-danger-text);
 }

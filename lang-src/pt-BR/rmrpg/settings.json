@@ -1,13 +1,23 @@
 {
   "RMRPG": {
     "Settings": {
-      "PunkCity": {
-        "Name": "Tema Punk City",
-        "Hint": "Ativa o tema cyberpunk vermelho/escuro nas fichas."
-      },
       "GMSecretTargetInfo": {
         "Name": "Ocultar o alvo no resultado da rolagem",
         "Hint": "Quando ligado, o texto do alvo (ex.: \"Boneco VD 14\") no resultado da rolagem fica visível só para o Narrador."
+      },
+      "Theme": {
+        "WorldName": "Tema padrão da mesa",
+        "WorldHint": "Tema das fichas, diálogos e cartões de chat para todos. Cada pessoa pode escolher outro em \"Seu tema\".",
+        "UserName": "Seu tema",
+        "UserHint": "Tema que só você vê. \"Padrão da mesa\" usa o tema escolhido pelo Narrador.",
+        "Choices": {
+          "world": "Padrão da mesa",
+          "auto": "Automático (segue o Foundry)",
+          "light": "Claro",
+          "dark": "Escuro",
+          "punk-city": "Punk City",
+          "hero": "Heróis"
+        }
       }
     }
   }

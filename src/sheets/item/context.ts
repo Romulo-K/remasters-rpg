@@ -4,11 +4,13 @@ import { applyAbilityItemContext } from "./context/ability.js";
 import { applyCategoryEffectItemContext } from "./context/category-effect.js";
 import { applyFeatItemContext } from "./context/feat.js";
 import { applyActionItemContext } from "./context/action.js";
+import { themeClasses } from "../../ui/theme.js";
 
 export const buildItemContext = async (sheet: any, context: any) => {
   const item = context.item ?? sheet.item ?? sheet.document ?? sheet.object;
   if (!item) return context;
 
+  context.themeClass = themeClasses();
   applyBaseItemContext(context, item);
   applyFeatItemContext(context);
   applyActionItemContext(context);

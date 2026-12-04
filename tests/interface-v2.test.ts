@@ -132,23 +132,6 @@ describe("envio de formulário", () => {
   });
 });
 
-describe("tema Punk City nas fichas", () => {
-  it("não quebra quando as opções da ficha V2 são somente-leitura (regressão Etapa 7)", async () => {
-    const { applySheetTheme } = await import("../src/ui/theme");
-    (globalThis as any).game = { settings: { get: () => true } };
-    document.body.innerHTML = `<form id="sheet"></form>`;
-    const element = document.getElementById("sheet") as HTMLElement;
-    const options = Object.freeze({ classes: Object.freeze(["rmrpg", "sheet"]) });
-    const sheet = { options, element };
-    expect(() => applySheetTheme(sheet)).not.toThrow();
-    expect(element.classList.contains("punk-city")).toBe(true);
-
-    const v1 = { options: { classes: ["rmrpg"] }, element };
-    applySheetTheme(v1);
-    expect(v1.options.classes).toContain("punk-city");
-  });
-});
-
 describe("diálogos DialogV2", () => {
   it("nunca passa opções com valor undefined (regressão: rolagens não abriam)", async () => {
     vi.resetModules();

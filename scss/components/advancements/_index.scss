@@ -15,7 +15,7 @@
     font-weight: 700;
   }
   .advancement-empty {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-style: italic;
   }
 
@@ -36,7 +36,7 @@
   }
 
   .advancement-code {
-    color: var(--rmrpg-accent);
+    color: var(--rm-accent);
     font-size: 0.86rem;
     font-weight: 700;
     text-align: right;
@@ -47,10 +47,10 @@
   }
 
   .add-advancement {
-    background: #123a63;
-    border: 1px solid #123a63;
+    background: var(--rm-accent);
+    border: 1px solid var(--rm-accent);
     border-radius: 6px;
-    color: #fff;
+    color: var(--rm-on-accent);
     font-size: 0.72rem;
     font-weight: 700;
     min-height: 1.9rem;
@@ -59,9 +59,9 @@
 
     &:hover,
     &:focus-visible {
-      background: #0f3154;
-      border-color: #0f3154;
-      color: #fff;
+      background: var(--rm-accent-strong);
+      border-color: var(--rm-accent);
+      color: var(--rm-on-accent);
       outline: none;
     }
   }

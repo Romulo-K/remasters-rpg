@@ -3,10 +3,10 @@
   .rmrpg-item-sheet {
     .tag-pill {
       align-items: center;
-      background: #eef5f7;
-      border: 1px solid var(--rmrpg-border);
+      background: var(--rm-surface-2);
+      border: 1px solid var(--rm-border);
       border-radius: 5px;
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
       display: inline-flex;
       font-size: 0.62rem;
       font-weight: 700;
@@ -18,26 +18,26 @@
     }
 
     .tag-pill.is-locked {
-      background: var(--rmrpg-accent-soft);
-      color: var(--rmrpg-accent);
+      background: var(--rm-accent-soft);
+      color: var(--rm-accent);
     }
 
     .tag-pill.is-category {
-      background: #e7f6e8;
-      border-color: #8fd3a1;
-      color: #2a7a39;
+      background: var(--rm-success-soft);
+      border-color: var(--rm-success-border);
+      color: var(--rm-success-text);
     }
 
     .tag-pill.is-category.is-careful {
-      background: #e3f8ea;
-      border-color: #78c98f;
-      color: #1f7a38;
+      background: var(--rm-success-soft);
+      border-color: var(--rm-success);
+      color: var(--rm-success-text);
     }
 
     .tag-pill.offensive-trait {
-      background: #fbeaea;
-      border-color: #c96d6d;
-      color: #7a1f1f;
+      background: var(--rm-danger-soft);
+      border-color: var(--rm-danger);
+      color: var(--rm-danger-text);
     }
 
     .tag-text {
@@ -46,10 +46,10 @@
 
     .tag-remove {
       align-items: center;
-      background: #fff;
-      border: 1px solid #d7a8a8;
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-danger-border);
       border-radius: 999px;
-      color: #a64646;
+      color: var(--rm-danger-text);
       cursor: pointer;
       display: inline-flex;
       font-size: 0.55rem;
@@ -72,10 +72,10 @@
 
     .tag-add {
       align-items: center;
-      background: #fff;
-      border: 1px dashed var(--rmrpg-border);
+      background: var(--rm-surface);
+      border: 1px dashed var(--rm-border);
       border-radius: 999px;
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
       cursor: pointer;
       display: inline-flex;
       height: 1.4rem;
@@ -99,7 +99,7 @@
     }
 
     .tag-input {
-      border: 1px solid var(--rmrpg-border);
+      border: 1px solid var(--rm-border);
       border-radius: 8px;
       font-size: 0.75rem;
       font-weight: 600;
@@ -109,8 +109,8 @@
     }
 
     .tag-suggestions {
-      background: #fff;
-      border: 1px solid var(--rmrpg-border);
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-border);
       border-radius: 8px;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
       display: none;
@@ -137,16 +137,18 @@
       gap: 0.15rem;
       padding: 0.25rem 0.35rem;
       text-align: left;
+      box-shadow: none;
+
     }
 
     .tag-suggestion:hover,
     .tag-suggestion:focus {
-      background: var(--rmrpg-accent-soft);
-      border-color: var(--rmrpg-border);
+      background: var(--rm-accent-soft);
+      border-color: var(--rm-border);
     }
 
     .tag-suggestion-name {
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
       font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -154,7 +156,7 @@
     }
 
     .tag-suggestion-tip {
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       font-size: 0.62rem;
       font-weight: 600;
       letter-spacing: 0.01em;

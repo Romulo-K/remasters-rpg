@@ -50,8 +50,8 @@
   }
 
   .equipment-category {
-    background: #fff;
-    border: 1px solid #e1e7ea;
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -76,7 +76,7 @@
     &::after {
       content: "▾";
       font-size: 0.75rem;
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       transition: transform 0.15s ease;
     }
   }
@@ -93,9 +93,9 @@
   }
 
   .category-count {
-    background: var(--rmrpg-accent-soft);
+    background: var(--rm-accent-soft);
     border-radius: 999px;
-    color: var(--rmrpg-accent);
+    color: var(--rm-accent);
     font-size: 0.7rem;
     font-weight: 700;
     padding: 0.1rem 0.5rem;
@@ -105,7 +105,7 @@
     @include m.icon-action-button(1.55rem, 1.55rem, 6px);
 
     &:hover {
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
     }
   }
 
@@ -125,7 +125,7 @@
   }
 
   .equipment-header {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -133,7 +133,7 @@
   }
 
   .equipment-row {
-    border: 1px solid #eef2f4;
+    border: 1px solid var(--rm-border);
     border-radius: 8px;
     cursor: grab;
     padding: 0.35rem 0.4rem;
@@ -141,11 +141,11 @@
   }
 
   .equipment-row.is-expanded {
-    border-color: var(--rmrpg-accent-soft);
+    border-color: var(--rm-accent-soft);
   }
 
   .item-icon {
-    border: 1px solid var(--rmrpg-border);
+    border: 1px solid var(--rm-border);
     @include m.media-thumb(32px, 6px);
   }
 
@@ -154,7 +154,7 @@
   }
 
   .item-icon-button:hover .item-icon {
-    border-color: var(--rmrpg-accent);
+    border-color: var(--rm-accent);
   }
 
   .item-chat-overlay {
@@ -185,7 +185,7 @@
     white-space: nowrap;
 
     &:hover {
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
     }
   }
 
@@ -211,7 +211,7 @@
 
   .qty-btn {
     @include m.icon-action-button(1.6rem, 1.6rem, 6px);
-    color: var(--rmrpg-accent);
+    color: var(--rm-accent);
   }
 
   .item-weight {
@@ -221,10 +221,10 @@
 
   .item-status {
     align-items: center;
-    background: #fff;
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 6px;
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     display: inline-flex;
     height: 2rem;
     justify-content: center;
@@ -232,20 +232,20 @@
   }
 
   .item-status.status-hand {
-    border-color: var(--rmrpg-accent);
-    color: var(--rmrpg-accent);
+    border-color: var(--rm-accent);
+    color: var(--rm-accent);
   }
 
   .item-status.status-dropped {
-    border-color: #d7a8a8;
-    color: #a64646;
+    border-color: var(--rm-danger-border);
+    color: var(--rm-danger-text);
   }
 
   .item-edit {
     @include m.icon-action-button(2rem, 2rem, 6px);
 
     &:hover {
-      color: var(--rmrpg-accent);
+      color: var(--rm-accent);
     }
   }
 
@@ -254,8 +254,8 @@
   }
 
   .item-details {
-    background: #f8fbfc;
-    border: 1px dashed var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px dashed var(--rm-border);
     border-radius: 6px;
     cursor: auto;
     display: none;
@@ -285,8 +285,8 @@
   }
 
   .item-tag {
-    background: #fff;
-    border: 1px solid #dde5e9;
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 999px;
     font-size: 0.68rem;
     font-weight: 600;
@@ -294,14 +294,14 @@
   }
 
   .equipment-empty {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     font-size: 0.75rem;
     padding: 0.35rem 0;
   }
 
   .carry-capacity {
-    background: var(--rmrpg-surface);
-    border: 1px solid var(--rmrpg-border);
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
     border-radius: 10px;
     display: grid;
     gap: 0.4rem;
@@ -309,7 +309,7 @@
   }
 
   .carry-meta {
-    color: var(--rmrpg-text-soft);
+    color: var(--rm-text-soft);
     display: flex;
     font-size: 0.65rem;
     font-weight: 700;
@@ -319,14 +319,14 @@
   }
 
   .carry-bar {
-    background: #e8edf0;
+    background: var(--rm-surface-3);
     border-radius: 999px;
     height: 0.6rem;
     overflow: hidden;
   }
 
   .carry-fill {
-    background: var(--rmrpg-accent);
+    background: var(--rm-accent);
     height: 100%;
     width: 0;
   }

@@ -7,9 +7,10 @@
 }
 
 %surface-card {
-  background: var(--rmrpg-surface);
-  border: 1px solid var(--rmrpg-border);
-  border-radius: t.$radius-lg;
+  background: var(--rm-surface);
+  border: var(--rm-card-border-width) solid var(--rm-card-border);
+  border-radius: var(--rm-radius);
+  box-shadow: var(--rm-shadow);
 }
 
 %pill {

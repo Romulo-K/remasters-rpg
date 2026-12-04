@@ -1,5 +1,4 @@
 import { registerTagLabelHelper } from "./ui/tag-labels.js";
-import { openApplications } from "./foundry/compat.js";
 import { registerDataModels } from "./data/models.js";
 import {
   ActorDocument,
@@ -27,10 +26,7 @@ import { registerHpThresholdHooks } from "./actions/death.js";
 import { registerSummonHooks } from "./actions/summon.js";
 import { registerCompendiaHooks, registerCompendiaSettings } from "./compendia/seed.js";
 import { CONDITION_AUTOMATION_SETTING, RMRPGCombat } from "./documents/combat.js";
-
-const applyPunkCityTheme = (enabled: boolean) => {
-  document.body?.classList.toggle("punk-city", enabled);
-};
+import { initThemes, registerThemeSettings } from "./ui/theme.js";
 
 const deleteLinkedCategoryEffectsForAbility = async (abilityItem: any) => {
   if (!abilityItem || abilityItem.type !== "ability") return;
@@ -116,20 +112,7 @@ Hooks.once("init", () => {
 
   registerSystemSheets();
 
-  game.settings.register(SYSTEM_ID, "punkCityTheme", {
-    name: "RMRPG.Settings.PunkCity.Name",
-    hint: "RMRPG.Settings.PunkCity.Hint",
-    scope: "world",
-    config: true,
-    type: Boolean,
-    default: false,
-    onChange: (value: unknown) => {
-      applyPunkCityTheme(Boolean(value));
-      for (const app of openApplications()) {
-        if (app?.rendered && typeof app.render === "function") app.render();
-      }
-    }
-  });
+  registerThemeSettings();
 
   registerMigrationSetting();
   // Compêndios do livro: preenchidos/atualizados pelo Narrador ao abrir o mundo.
@@ -177,7 +160,7 @@ Hooks.once("setup", () => {
 
 Hooks.once("ready", () => {
   console.log(`${SYSTEM_ID} | Ready`);
-  applyPunkCityTheme(Boolean(game.settings.get(SYSTEM_ID, "punkCityTheme")));
+  void initThemes();
   registerDamageSocket();
   registerConditionSocket();
   void runPendingMigrations();

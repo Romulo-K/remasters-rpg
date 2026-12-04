@@ -1,0 +1,135 @@
+// Tema Heróis — acabamento de quadrinho que não cabe em tokens.
+.rmrpg-theme-hero {
+  .rmrpg-sheet {
+    // Botões sólidos "afundam" ao clicar, como um painel pressionado.
+    button:not(:disabled):active {
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    // Títulos de seção em caixa de legenda amarela, inclinada.
+    .status-card h3,
+    .attributes-title,
+    .section-header h3,
+    .section-title {
+      align-self: flex-start;
+      background: #ffd400;
+      border: 2px solid #151515;
+      box-shadow: 2px 2px 0 #151515;
+      color: #121212;
+      padding: 0.12rem 0.5rem 0.05rem;
+      transform: skewX(-8deg);
+
+      i {
+        color: #e3241f;
+      }
+    }
+
+    .value-bar {
+      border: 2px solid #151515;
+    }
+
+    .derived-item,
+    .resistance-item,
+    .attribute-card,
+    .temp-box {
+      border: 2px solid #151515;
+    }
+  }
+
+  .rmrpg-sheet.rmrpg-actor-sheet {
+    .charname input {
+      text-shadow: 3px 3px 0 #ffffff;
+    }
+
+    .rank-pill {
+      background: #e3241f;
+      border: 2px solid #151515;
+      color: #ffffff;
+    }
+
+    .bonus-pill,
+    .type-pill {
+      background: #ffffff;
+      border: 2px solid #151515;
+      color: #121212;
+    }
+
+    .protagonism-use {
+      background: #1d5ad6;
+      border: 2px solid #151515;
+      box-shadow: 2px 2px 0 #151515;
+      color: #ffffff;
+    }
+
+    .protagonism-track .dot {
+      background: #ffffff;
+      border-color: #151515;
+
+      &.is-active {
+        background: #e3241f;
+        border-color: #151515;
+        color: #ffffff;
+      }
+    }
+
+    .portrait-frame {
+      border: 3px solid #151515;
+      box-shadow: 4px 4px 0 #151515;
+      transform: rotate(-2deg);
+    }
+
+    .stat-tile:nth-child(2) {
+      transform: rotate(1.5deg);
+    }
+
+    .stat-value,
+    .stat-tile .stat-input {
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    .sheet-tabs .item {
+      font-weight: 700;
+
+      &.active {
+        border: 2px solid #151515;
+        transform: skewX(-8deg);
+      }
+    }
+
+    // Faixas de cor alternadas nos atributos (vermelho, azul, amarelo).
+    .attribute-card::before {
+      height: 5px;
+    }
+
+    .attribute-card:nth-child(3n + 1)::before {
+      background: #e3241f;
+    }
+
+    .attribute-card:nth-child(3n + 2)::before {
+      background: #1d5ad6;
+    }
+
+    .attribute-card:nth-child(3n)::before {
+      background: #ffd400;
+    }
+
+    .attribute-value-input {
+      font-weight: 400;
+      font-size: 2.3rem;
+    }
+  }
+}
+
+.rmrpg-theme-hero .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
+  .profile-img {
+    border: 3px solid #151515;
+    box-shadow: 3px 3px 0 #151515;
+    transform: rotate(-2deg);
+  }
+
+  .charname input {
+    text-shadow: 2px 2px 0 #ffffff;
+  }
+}

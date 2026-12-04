@@ -1,0 +1,24 @@
+// Ponte com o Foundry: as regras nativas de campos e botões (v13/v14) leem estas variáveis.
+// Dentro das fichas e diálogos do sistema elas apontam para os tokens do tema.
+.rmrpg-sheet.rmrpg-theme,
+.rmrpg-dialog-content.rmrpg-theme,
+.application.rmrpg-theme-window {
+  --color-text-primary: var(--rm-text);
+  --color-text-secondary: var(--rm-text-soft);
+  --color-text-subtle: var(--rm-text-muted);
+  --color-form-label: var(--rm-text-soft);
+  --color-form-hint: var(--rm-text-muted);
+  --color-border: var(--rm-border);
+  --input-background-color: var(--rm-input-bg);
+  --input-border-color: var(--rm-input-border);
+  --input-text-color: var(--rm-input-text);
+  --input-placeholder-color: var(--rm-text-muted);
+  --input-focus-outline-color: var(--rm-accent);
+  --button-background-color: var(--rm-surface-2);
+  --button-border-color: var(--rm-border-strong);
+  --button-text-color: var(--rm-text);
+  --button-hover-background-color: var(--rm-surface-3);
+  --button-hover-border-color: var(--rm-accent);
+  --button-hover-text-color: var(--rm-text);
+  --button-focus-outline-color: var(--rm-accent);
+}

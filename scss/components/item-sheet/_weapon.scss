@@ -13,8 +13,8 @@
     }
 
     .weapon-summary {
-      background: var(--rmrpg-surface);
-      border: 1px solid var(--rmrpg-border);
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-border);
       border-radius: 10px;
       display: flex;
       flex: 1 1 220px;
@@ -24,7 +24,7 @@
       padding: 0.6rem;
 
       h3 {
-        color: var(--rmrpg-text-soft);
+        color: var(--rm-text-soft);
         font-size: 0.62rem;
         font-weight: 700;
         letter-spacing: 0.04em;
@@ -41,7 +41,7 @@
     .weapon-summary-grid label,
     .weapon-field label,
     .weapon-bonus-header {
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -93,7 +93,7 @@
     }
 
     .weapon-section-title {
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -166,10 +166,10 @@
 
     .weapon-add {
       align-items: center;
-      background: #fff;
-      border: 1px dashed var(--rmrpg-border);
+      background: var(--rm-surface);
+      border: 1px dashed var(--rm-border);
       border-radius: 6px;
-      color: var(--rmrpg-text-soft);
+      color: var(--rm-text-soft);
       display: inline-flex;
       gap: 0.35rem;
       height: 2rem;
@@ -177,7 +177,7 @@
       padding: 0 0.6rem;
 
       &:hover {
-        color: var(--rmrpg-accent);
+        color: var(--rm-accent);
       }
     }
 
