@@ -1,0 +1,20 @@
+<div class="death-tracker">
+  {{#if deathTracker.dead}}
+  <div class="death-state is-dead"><i class="fas fa-skull" aria-hidden="true"></i> {{localize "RMRPG.Death.DeadLabel"}}</div>
+  {{else if deathTracker.stable}}
+  <div class="death-state is-stable">{{localize "RMRPG.Death.StableLabel"}}</div>
+  <button type="button" class="death-btn" data-action="death-recover" title="{{localize 'RMRPG.Death.RecoverHint'}}">{{localize "RMRPG.Death.Recover"}}</button>
+  {{else}}
+  <div class="death-pips">
+    <span class="death-pips-label">{{localize "RMRPG.Death.Successes"}}</span>
+    {{#each deathTracker.successes}}<span class="death-pip is-success {{#if this.filled}}is-filled{{/if}}"></span>{{/each}}
+  </div>
+  <div class="death-pips">
+    <span class="death-pips-label">{{localize "RMRPG.Death.Failures"}}</span>
+    {{#each deathTracker.failures}}<span class="death-pip is-failure {{#if this.filled}}is-filled{{/if}}"></span>{{/each}}
+  </div>
+  {{#if deathTracker.canRoll}}
+  <button type="button" class="death-btn" data-action="death-check"><i class="fas fa-dice-d20" aria-hidden="true"></i> {{localize "RMRPG.Death.Roll"}}</button>
+  {{/if}}
+  {{/if}}
+</div>

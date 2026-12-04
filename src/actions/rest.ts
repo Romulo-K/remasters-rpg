@@ -2,6 +2,10 @@ import { localize } from "../sheets/global-functions/utils.js";
 import { openFormDialog } from "../ui/dialogs/form-dialog.js";
 import { healHp, maxPausesPerDay, MEDITATION_REIKI, pauseHealing, restDiceCount } from "../rules/rest.js";
 import { postNotice } from "./notice.js";
+import { applyRotting } from "../rules/condition-effects.js";
+import { readActorConditions, removeCondition } from "./conditions.js";
+
+const REST_ENDS_CONDITIONS = ["drenado", "fadigado"];
 
 const getVigor = (actor: any) => Math.floor(Number(actor?.system?.derived?.vigor ?? 0));
 const getRankBonus = (actor: any) => Math.floor(Number(actor?.system?.rank?.bonus ?? 0));
@@ -26,10 +30,13 @@ export const performRest = async (actor: any) => {
 
   const dice = restDiceCount(getVigor(actor), safe);
   const roll = dice > 0 ? await new Roll(`${dice}d6`).evaluate() : null;
-  const healed = Math.max(0, Math.floor(Number(roll?.total ?? 0)));
+  const rolled = Math.max(0, Math.floor(Number(roll?.total ?? 0)));
+  // Apodrecimento reduz a cura (no 4º grau ela vira dano deteriorante).
+  const rotting = applyRotting(rolled, readActorConditions(actor));
+  const healed = rotting.heal;
   const hp = actor.system?.hp ?? {};
   const before = Math.floor(Number(hp.value ?? 0));
-  const after = healHp(before, Number(hp.max ?? 0), healed);
+  const after = rotting.damage > 0 ? Math.max(0, before - rotting.damage) : healHp(before, Number(hp.max ?? 0), healed);
 
   const updates: Record<string, unknown> = { "system.hp.value": after };
   const lines = [
@@ -44,7 +51,13 @@ export const performRest = async (actor: any) => {
     lines.push({ label: localize("RMRPG.Actor.Player.ReikiCharges"), value: `${reiki.current} → ${reiki.max}/${reiki.max}` });
   }
 
+  if (rolled !== healed || rotting.damage) {
+    lines.push({ label: localize("RMRPG.Conditions.Names.apodrecimento"), value: rotting.damage ? `−${rotting.damage}` : `${rolled} → ${healed}` });
+  }
+
   await actor.update(updates);
+  // Drenado e Fadigado duram até um Descanso.
+  for (const id of REST_ENDS_CONDITIONS) await removeCondition(actor, id);
   await postNotice(actor, {
     title: localize("RMRPG.Rest.Rest.Name"),
     subtitle: safe ? localize("RMRPG.Rest.Rest.Safe") : localize("RMRPG.Rest.Rest.Unsafe"),
@@ -65,10 +78,12 @@ export const performPause = async (actor: any) => {
     return;
   }
 
-  const amount = pauseHealing(getVigor(actor), br);
+  const base = pauseHealing(getVigor(actor), br);
+  const rotting = applyRotting(base, readActorConditions(actor));
+  const amount = rotting.heal;
   const hp = actor.system?.hp ?? {};
   const before = Math.floor(Number(hp.value ?? 0));
-  const after = healHp(before, Number(hp.max ?? 0), amount);
+  const after = rotting.damage > 0 ? Math.max(0, before - rotting.damage) : healHp(before, Number(hp.max ?? 0), amount);
   const updates: Record<string, unknown> = { "system.hp.value": after };
   const lines = [
     { label: localize("RMRPG.Rest.Pause.Healing"), value: amount },

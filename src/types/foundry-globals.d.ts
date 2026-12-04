@@ -17,3 +17,4 @@ declare const ui: any;
 declare const fromUuid: any;
 declare const loadTemplates: any;
 type JQuery = any;
+declare const Combat: any;

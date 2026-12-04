@@ -1,0 +1,208 @@
+// Etapa 5 — condições, incapacitação e morte.
+$danger: #a64646;
+$ok: #3f7d4a;
+$muted: rgba(0, 0, 0, 0.55);
+
+.rmrpg-sheet {
+  .conditions-card {
+    padding: 0.35rem;
+  }
+
+  .condition-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+
+  .condition-chip {
+    align-items: center;
+    background: rgba(166, 70, 70, 0.12);
+    border: 1px solid rgba(166, 70, 70, 0.35);
+    border-radius: 3px;
+    display: inline-flex;
+    font-size: 0.7rem;
+    gap: 0.2rem;
+    padding: 0.05rem 0.3rem;
+
+    img {
+      border: none;
+      height: 14px;
+      width: 14px;
+    }
+  }
+
+  .death-tracker {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.6rem;
+    margin-top: 0.35rem;
+  }
+
+  .death-pips {
+    align-items: center;
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .death-pips-label {
+    color: $muted;
+    font-size: 0.72rem;
+    margin-right: 0.15rem;
+  }
+
+  .death-pip {
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    display: inline-block;
+    height: 0.75rem;
+    width: 0.75rem;
+
+    &.is-success {
+      color: $ok;
+    }
+
+    &.is-failure {
+      color: $danger;
+    }
+
+    &.is-filled {
+      background: currentColor;
+    }
+  }
+
+  .death-btn {
+    flex: 1 1 100%;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  .death-state {
+    font-weight: 700;
+
+    &.is-dead {
+      color: $danger;
+    }
+
+    &.is-stable {
+      color: $ok;
+    }
+  }
+
+  .effects-panel {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.4rem;
+  }
+
+  .death-panel {
+    border: 1px solid rgba(166, 70, 70, 0.4);
+    border-radius: 4px;
+    padding: 0.4rem 0.6rem;
+
+    h3 {
+      margin: 0 0 0.2rem;
+    }
+  }
+
+  .effects-section-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+
+    h3 {
+      margin: 0;
+    }
+
+    .effects-check-all {
+      flex: 0 0 auto;
+      font-size: 0.75rem;
+      width: auto;
+    }
+  }
+
+  .effects-note,
+  .effects-empty {
+    color: $muted;
+    font-size: 0.8rem;
+    margin: 0.3rem 0;
+  }
+
+  .condition-list {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.4rem 0;
+  }
+
+  .condition-row {
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: grid;
+    gap: 0.2rem 0.4rem;
+    grid-template-columns: 24px minmax(6rem, 1fr) auto minmax(5rem, 9rem) 24px;
+    padding-bottom: 0.25rem;
+
+    &.other-effect-row {
+      grid-template-columns: 24px 1fr auto 24px;
+    }
+
+    &.is-disabled {
+      opacity: 0.55;
+    }
+
+    button {
+      line-height: 1.2;
+      padding: 0 0.3rem;
+      width: auto;
+    }
+  }
+
+  .condition-icon {
+    border: none;
+    height: 24px;
+    width: 24px;
+  }
+
+  .condition-name {
+    font-weight: 700;
+  }
+
+  .condition-grade {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+
+  .condition-grade-special {
+    color: $muted;
+    font-size: 0.72rem;
+  }
+
+  .condition-hint {
+    color: $muted;
+    font-size: 0.72rem;
+    grid-column: 2 / -1;
+  }
+
+  .condition-add-row {
+    display: grid;
+    gap: 0.3rem;
+    grid-template-columns: 1fr 4rem auto;
+
+    button {
+      width: auto;
+    }
+  }
+
+  .effects-relevant {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+
+    small {
+      color: $muted;
+      flex-basis: 100%;
+    }
+  }
+}

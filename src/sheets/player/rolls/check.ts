@@ -27,6 +27,8 @@ export type RollCheckOptions = {
     category: string;
     itemId?: string;
   } | null;
+  /** Alvo Incapacitado: um acerto vira sucesso crítico. */
+  upgradeSuccessToCritical?: boolean;
   /** Valor mínimo do d20 (Segunda Chance: 9 ou menos conta como 10). */
   minDie?: number | null;
   /** Indica que esta rolagem já é a Segunda Chance (não oferece outra). */
@@ -174,7 +176,8 @@ export const rollSkillOrDerivedCheck = async ({
   damageButton = null,
   minDie = null,
   isSecondChance = false,
-  attack = null
+  attack = null,
+  upgradeSuccessToCritical = false
 }: RollCheckOptions): Promise<CheckResult> => {
   const total = Number.isFinite(Number(totalModifier)) ? Math.floor(Number(totalModifier)) : 0;
   const safeMinDie = Number.isFinite(Number(minDie)) && Number(minDie) > 1 ? Math.min(20, Math.floor(Number(minDie))) : null;
@@ -195,6 +198,7 @@ export const rollSkillOrDerivedCheck = async ({
       successSteps,
       failureSteps
     });
+    if (upgradeSuccessToCritical && outcome === "success") outcome = "critical-success";
   }
 
   // Segunda Chance (PP): oferecida a personagens jogadores em falhas ou em testes sem CD conhecida.

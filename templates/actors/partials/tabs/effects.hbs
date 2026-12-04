@@ -1,1 +1,98 @@
-<div class="tab" data-group="primary" data-tab="effects"></div>
+<div class="tab" data-group="primary" data-tab="effects">
+  <section class="effects-panel">
+    {{#if deathTracker.show}}
+    <div class="death-panel {{#if deathTracker.dead}}is-dead{{/if}}">
+      <h3>{{localize "RMRPG.Death.CheckTitle"}}</h3>
+      {{> "systems/remasters-rpg/templates/actors/partials/components/death-tracker.hbs"}}
+    </div>
+    {{/if}}
+
+    <div class="effects-section">
+      <div class="effects-section-header">
+        <h3>{{localize "RMRPG.Conditions.Title"}}</h3>
+        <button type="button" class="effects-check-all" data-action="condition-check-all" title="{{localize 'RMRPG.Conditions.Check.ManualHint'}}">
+          <i class="fas fa-dice-d20" aria-hidden="true"></i> {{localize "RMRPG.Conditions.Check.Manual"}}
+        </button>
+      </div>
+      {{#unless conditionAutomation}}
+      <p class="effects-note">{{localize "RMRPG.Conditions.AutomationOff"}}</p>
+      {{/unless}}
+
+      {{#if conditionRows.length}}
+      <div class="condition-list">
+        {{#each conditionRows}}
+        <div class="condition-row" data-id="{{this.id}}" title="{{this.hint}}">
+          <img class="condition-icon" src="{{this.img}}" alt="" />
+          <span class="condition-name">{{this.name}}</span>
+          {{#if this.graded}}
+          <span class="condition-grade">
+            <button type="button" data-action="condition-grade-down" data-id="{{this.id}}" aria-label="−">−</button>
+            <span>{{this.grade}}º</span>
+            <button type="button" data-action="condition-grade-up" data-id="{{this.id}}" aria-label="+" {{#unless this.canIncrease}}disabled{{/unless}}>+</button>
+          </span>
+          {{else}}
+          <span class="condition-grade condition-grade-special">{{localize "RMRPG.Conditions.Special"}}</span>
+          {{/if}}
+          <span class="condition-detail">
+            {{#if this.detailIsSelect}}
+            <select data-role="condition-detail" data-id="{{this.id}}">
+              {{selectOptions this.detailOptions selected=this.detail valueAttr="value" labelAttr="label"}}
+            </select>
+            {{/if}}
+            {{#if this.detailIsNumber}}
+            <input type="number" min="0" step="1" data-role="condition-detail" data-id="{{this.id}}" value="{{this.detail}}" placeholder="HP" />
+            {{/if}}
+            {{#if this.detailIsText}}
+            <input type="text" data-role="condition-detail" data-id="{{this.id}}" value="{{this.detail}}" placeholder="{{localize 'RMRPG.Conditions.SourcePlaceholder'}}" />
+            {{/if}}
+          </span>
+          <button type="button" class="condition-remove" data-action="condition-remove" data-id="{{this.id}}" aria-label="{{localize 'RMRPG.Conditions.Remove'}}" title="{{localize 'RMRPG.Conditions.Remove'}}">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="condition-hint">{{this.hint}}</div>
+        </div>
+        {{/each}}
+      </div>
+      {{else}}
+      <p class="effects-empty">{{localize "RMRPG.Conditions.None"}}</p>
+      {{/if}}
+
+      <div class="condition-add-row">
+        <select data-role="condition-add-id">
+          {{selectOptions addConditionOptions valueAttr="value" labelAttr="label"}}
+        </select>
+        <select data-role="condition-add-grade" title="{{localize 'RMRPG.Item.AbilityCategory.GradeLabel'}}">
+          <option value="1">1º</option>
+          <option value="2">2º</option>
+          <option value="3">3º</option>
+          <option value="4">4º</option>
+        </select>
+        <button type="button" data-action="condition-add"><i class="fas fa-plus"></i> {{localize "RMRPG.Conditions.Add"}}</button>
+      </div>
+    </div>
+
+    {{#if showRelevantToggle}}
+    <label class="effects-relevant">
+      <input type="checkbox" name="system.relevant" {{checked isRelevant}} />
+      <span>{{localize "RMRPG.Death.RelevantNpc"}}</span>
+      <small>{{localize "RMRPG.Death.RelevantNpcHint"}}</small>
+    </label>
+    {{/if}}
+
+    {{#if otherEffects.length}}
+    <div class="effects-section">
+      <h3>{{localize "RMRPG.Conditions.OtherEffects"}}</h3>
+      {{#each otherEffects}}
+      <div class="condition-row other-effect-row {{#if this.disabled}}is-disabled{{/if}}">
+        <img class="condition-icon" src="{{this.img}}" alt="" />
+        <span class="condition-name">{{this.name}}</span>
+        <button type="button" data-action="effect-toggle" data-id="{{this.id}}">
+          {{#if this.disabled}}{{localize "RMRPG.Conditions.Enable"}}{{else}}{{localize "RMRPG.Conditions.Disable"}}{{/if}}
+        </button>
+        <button type="button" class="condition-remove" data-action="effect-delete" data-id="{{this.id}}"><i class="fas fa-trash"></i></button>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+  </section>
+</div>

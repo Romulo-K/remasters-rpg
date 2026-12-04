@@ -105,7 +105,7 @@ const buildCheckChatContent = async (params) => {
         secondChanceLabel: localize("RMRPG.Protagonism.SecondChance.Button")
     });
 };
-export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc = null, targetInfoLabel = "", passosDeSucessos = 0, passosDeFalha = 0, breakdownTags = [], damageButton = null, minDie = null, isSecondChance = false, attack = null }) => {
+export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc = null, targetInfoLabel = "", passosDeSucessos = 0, passosDeFalha = 0, breakdownTags = [], damageButton = null, minDie = null, isSecondChance = false, attack = null, upgradeSuccessToCritical = false }) => {
     const total = Number.isFinite(Number(totalModifier)) ? Math.floor(Number(totalModifier)) : 0;
     const safeMinDie = Number.isFinite(Number(minDie)) && Number(minDie) > 1 ? Math.min(20, Math.floor(Number(minDie))) : null;
     const dieFormula = safeMinDie ? `1d20min${safeMinDie}` : "1d20";
@@ -124,6 +124,8 @@ export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc 
             successSteps,
             failureSteps
         });
+        if (upgradeSuccessToCritical && outcome === "success")
+            outcome = "critical-success";
     }
     // Segunda Chance (PP): oferecida a personagens jogadores em falhas ou em testes sem CD conhecida.
     const failed = outcome === "failure" || outcome === "critical-failure";

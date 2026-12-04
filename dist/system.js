@@ -9,6 +9,9 @@ import { registerDamageSocket, setupDamageCardInteractions } from "./sheets/play
 import { setupAbilityCastChatInteractions } from "./sheets/player/abilities/chat.js";
 import { INITIATIVE_DECIMALS, INITIATIVE_FORMULA } from "./rules/initiative.js";
 import { registerMigrationSetting, runPendingMigrations } from "./migrations/runner.js";
+import { registerConditionHooks, registerConditionSocket, registerStatusEffects } from "./actions/conditions.js";
+import { registerHpThresholdHooks } from "./actions/death.js";
+import { CONDITION_AUTOMATION_SETTING, RMRPGCombat } from "./documents/combat.js";
 const applyPunkCityTheme = (enabled) => {
     document.body?.classList.toggle("punk-city", enabled);
 };
@@ -43,6 +46,7 @@ Hooks.once("init", () => {
         `systems/${SYSTEM_ID}/templates/actors/partials/components/section-header.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/components/item-row.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/components/item-row-actions.hbs`,
+        `systems/${SYSTEM_ID}/templates/actors/partials/components/death-tracker.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/tabs/main.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/tabs/actions.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/tabs/inventory.hbs`,
@@ -65,6 +69,11 @@ Hooks.once("init", () => {
         `systems/${SYSTEM_ID}/templates/chat/cards/notice.hbs`
     ]);
     // Iniciativa: d20 + Atenção, com desempate por Atenção e PJ antes de PN (livro, Cap. 6).
+    // Condições do livro como efeitos de status; combate com início/fim de turno automáticos.
+    registerStatusEffects();
+    CONFIG.Combat.documentClass = RMRPGCombat;
+    registerConditionHooks();
+    registerHpThresholdHooks();
     CONFIG.Combat.initiative = {
         formula: INITIATIVE_FORMULA,
         decimals: INITIATIVE_DECIMALS
@@ -99,6 +108,14 @@ Hooks.once("init", () => {
         }
     });
     registerMigrationSetting();
+    game.settings.register(SYSTEM_ID, CONDITION_AUTOMATION_SETTING, {
+        name: "RMRPG.Settings.ConditionAutomation.Name",
+        hint: "RMRPG.Settings.ConditionAutomation.Hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: true
+    });
     game.settings.register(SYSTEM_ID, ENCUMBRANCE_SETTING, {
         name: "RMRPG.Settings.Encumbrance.Name",
         hint: "RMRPG.Settings.Encumbrance.Hint",
@@ -130,6 +147,7 @@ Hooks.once("ready", () => {
     console.log(`${SYSTEM_ID} | Ready`);
     applyPunkCityTheme(Boolean(game.settings.get(SYSTEM_ID, "punkCityTheme")));
     registerDamageSocket();
+    registerConditionSocket();
     void runPendingMigrations();
 });
 Hooks.on("updateItem", (item) => {

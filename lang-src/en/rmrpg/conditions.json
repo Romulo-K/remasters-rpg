@@ -1,0 +1,92 @@
+{
+  "RMRPG": {
+    "Conditions": {
+      "Dead": "Dead",
+      "Title": "Conditions",
+      "None": "No active conditions.",
+      "Add": "Add",
+      "Remove": "Remove condition",
+      "Special": "special",
+      "Target": "Target",
+      "AutoFail": "{name} automatically fails {test} (Incapacitated).",
+      "AutomationOff": "Turn automation off: use the checks button at the end of the turn.",
+      "SourcePlaceholder": "Source / choice",
+      "OtherEffects": "Other effects",
+      "Enable": "Enable",
+      "Disable": "Disable",
+      "Hints": {
+        "apodrecimento": "1st–3rd: healing reduced by 5/10/15. 4th: all healing becomes deteriorating damage.",
+        "atordoado": "1st: −1 to Resolve. 2nd: no reactions. 3rd: −1 action. 4th: −2 actions.",
+        "desprotegido": "Resistance of the source's chosen type reduced by 1/2/3/4.",
+        "dormindo": "1st: −1 to Observe. 2nd: −2 Defense. 3rd: no actions/reactions (may wake on damage, loud noise or being shaken). 4th: can't be woken.",
+        "efeito-continuo": "Takes 5/10/15/20 damage of the chosen type at the end of its turn.",
+        "enfraquecido": "The source's chosen secondary attribute is reduced by 1/2/3/4 (min 1).",
+        "enfurecido": "1st: −2 to attacks not against the source. 2nd: can't move away from the source. 3rd/4th: spends 1/2 actions against the source.",
+        "lentidao": "1st: movement −1. 2nd: everything is difficult terrain. 3rd: no reactions. 4th: −1 action.",
+        "marcado": "1st: +1 to track. 2nd: −2 to Stealth. 3rd: −3 Defense against ranged attacks. 4th: can't hide from the source.",
+        "medo": "1st: −1 to attacks. 2nd: −2 to Resolve. 3rd: −3 to tests with mental attributes. 4th: spends 1 action moving away from the source.",
+        "pesado": "1st: test at −2 against Control (Position/Teleport). 2nd: immune to those effects. 3rd: only moves by land.",
+        "cego": "1st: −2 to ranged attacks. 2nd: −2 to simple tests. 3rd: −3 to attacks. 4th: fails sight tests and can't declare targets.",
+        "surdo": "1st: −1 to initiative. 2nd: −2 to Observe (hearing). 3rd: −3 to Charisma tests. 4th: fails hearing tests.",
+        "confusao": "Rolls 1d6 at the start of its turn for the effect.",
+        "derrubado": "−2 to melee attacks, movement 1; melee attacks against it get +2.",
+        "desajeitado": "−2 to attacks and Reflex tests.",
+        "desprevenido": "−2 Defense.",
+        "drenado": "Max HP reduced by the source's value until a Rest.",
+        "invisivel": "+2 Defense against those who can't observe it; can hide without cover.",
+        "indetectado": "Can't be targeted; attacking, casting or speaking ends it.",
+        "preso": "Movement 0; attacks against it get +2.",
+        "incapacitado": "No actions or reactions; hits against it are critical; fails Reflex.",
+        "sobrecarregado": "−2 to simple tests with physical attributes; half movement.",
+        "fadigado": "−2 to attribute tests until a Rest.",
+        "condenado": "−2 to Death Checks."
+      },
+      "Confusion": {
+        "1": "1 — Takes no actions this turn.",
+        "2": "2 — Spends an action moving in a random direction.",
+        "3": "3 — One fewer action this round.",
+        "4": "4 — −2 to attacks, simple tests and attribute tests.",
+        "5": "5 — Needs a check to declare a target; on a failure the action is lost.",
+        "6": "6 — Acts normally."
+      },
+      "Check": {
+        "Title": "Condition checks",
+        "Subtitle": "End of turn · 1d20, DC 10",
+        "Ended": "ended",
+        "Reduced": "down to {grade}",
+        "Kept": "kept",
+        "Manual": "Check conditions",
+        "ManualHint": "Makes a check (1d20, DC 10) for each graded condition and applies Persistent Effect."
+      }
+    },
+    "Death": {
+      "Title": "Incapacitation",
+      "SecondaryNpcDown": "{name} (secondary NPC) dropped to 0 HP and was defeated.",
+      "DroppedToZero": "{name} dropped to 0 HP: Prone and Incapacitated. Makes Death Checks at the start of its turns.",
+      "DroppedItems": "Dropped items",
+      "NoCheckNeeded": "No Death Check to make.",
+      "Died": "{name} died.",
+      "Stabilized": "{name} stabilized (Incapacitated for 30 minutes).",
+      "Success": "{name}: Death Check success.",
+      "Failure": "{name}: Death Check failure.",
+      "CheckTitle": "Death Check",
+      "Successes": "Successes",
+      "Failures": "Failures",
+      "DamageFailure": "{name} took damage while dying: one failure.",
+      "Recovered": "{name} recovers 1 HP and is no longer Incapacitated.",
+      "DeadLabel": "Dead",
+      "StableLabel": "Stable — Incapacitated for 30 minutes",
+      "Recover": "Recover 1 HP",
+      "RecoverHint": "After 30 minutes stable: recovers 1 HP and loses Incapacitated.",
+      "Roll": "Death Check",
+      "RelevantNpc": "Relevant NPC",
+      "RelevantNpcHint": "Makes Death Checks at 0 HP. Unchecked: defeated immediately."
+    },
+    "Settings": {
+      "ConditionAutomation": {
+        "Name": "Automate turns (conditions and death)",
+        "Hint": "In combat: Death Check and Confusion at the start of the turn; Persistent Effect and condition checks at the end of the turn."
+      }
+    }
+  }
+}

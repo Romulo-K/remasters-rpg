@@ -4,6 +4,7 @@ import { rollReikiSurge } from "./reiki.js";
 import { getDamageTypeLabel, toSafeInteger } from "./damage-eval.js";
 import { bindChatCardActions, registerChatMessageHook } from "../../../ui/chat/hooks.js";
 import { CAST_FLAG, SYSTEM_ID } from "../../../constants.js";
+import { registerDamageWhileDying } from "../../../actions/death.js";
 import { areaDamageMultiplier, type SaveOutcome } from "../../../rules/ability-rules.js";
 import { DAMAGE_FLAG, type DamageCardFlag } from "./damage.js";
 import {
@@ -107,6 +108,11 @@ export const applyDamageToActor = async (targetActor: any, request: ApplyDamageR
     speaker: ChatMessage.getSpeaker({ actor: sourceActor ?? targetActor }),
     content: buildResultContent(targetActor, request, application)
   });
+
+  // Dano enquanto faz Checagens de Morte: falha instantânea.
+  if (application.hpBefore <= 0 && application.afterSoak > 0) {
+    await registerDamageWhileDying(targetActor);
+  }
 
   // Absorver é uma opção do Surto de Reiki: exige a checagem de reiki do alvo.
   if (request.soak) {

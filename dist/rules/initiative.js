@@ -4,7 +4,8 @@
  * O desempate é codificado nas casas decimais (Atenção/100 + 0,001 para PJs), que não alteram
  * a parte inteira exibida da iniciativa.
  */
-export const INITIATIVE_FORMULA = "1d20 + @attributes.atencao.value + @initiativeTiebreak";
+/** "@initiativeConditions" soma penalidades de condições (ex.: Surdo −1). */
+export const INITIATIVE_FORMULA = "1d20 + @attributes.atencao.value + @initiativeConditions + @initiativeTiebreak";
 export const INITIATIVE_DECIMALS = 3;
 export const computeInitiativeTiebreak = (atencao, isPlayer) => {
     const value = Number(atencao);

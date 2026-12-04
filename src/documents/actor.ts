@@ -1,5 +1,20 @@
 import { computeParryBonus, normalizeTraits } from "../rules/attacks.js";
 import { dayDurationReikiPenalty } from "../rules/ability-rules.js";
+import {
+  applyWeakened,
+  autoFailsDerived,
+  conditionMovement,
+  conditionRollModifiers,
+  defensePenalty,
+  drainedReduction,
+  exposedReduction,
+  isOverloadedByCondition,
+  normalizeDeathState,
+  weakenedReduction
+} from "../rules/condition-effects.js";
+import { readActorConditions } from "../actions/conditions.js";
+import { autoFailsDerivedTest, conditionModifiersFor, conditionTotalFor } from "../actions/condition-modifiers.js";
+import { postNotice } from "../actions/notice.js";
 import { ACTIVE_ABILITY_FLAG, RANK_BONUS_BY_RANK, RANKS, SYSTEM_ID } from "../constants.js";
 import { calculateAbilityCost, normalizeAbilityData, sanitizeAbilityData } from "../abilities/rules.js";
 import { resolveAbilityCategories } from "../abilities/category-links.js";
@@ -75,8 +90,16 @@ class RMRPGGenericActor extends Actor {
     const safeHpValue = Number.isFinite(rawHpValue) ? Math.max(0, Math.floor(rawHpValue)) : safeHpMax;
     const rawHpTemp = Number(system.hp.temp);
     const safeHpTemp = Number.isFinite(rawHpTemp) ? Math.max(0, Math.floor(rawHpTemp)) : 0;
-    system.hp.max = safeHpMax;
-    system.hp.value = Math.min(safeHpValue, safeHpMax);
+    // Condições ativas (efeitos com status do sistema) e seus efeitos mecânicos.
+    const conditions = readActorConditions(this);
+    system.conditions = conditions;
+    system.death = normalizeDeathState(system.death);
+    // Drenado: HP máximo reduzido até um Descanso.
+    const drained = drainedReduction(conditions);
+    const effectiveHpMax = Math.max(1, safeHpMax - drained);
+    system.hp.drained = drained;
+    system.hp.max = effectiveHpMax;
+    system.hp.value = Math.min(safeHpValue, effectiveHpMax);
     system.hp.temp = safeHpTemp;
 
     const attributes = system.attributes ?? {};
@@ -113,6 +136,9 @@ class RMRPGGenericActor extends Actor {
     system.derived.determinacao = determinacao;
     system.derived.vigor = vigor;
     system.derived.iniciativa = iniciativa;
+    // Enfraquecido: o atributo secundário escolhido cai pelo grau (mínimo 1).
+    const weakened = weakenedReduction(conditions);
+    if (weakened) system.derived[weakened.key] = applyWeakened(system.derived[weakened.key], weakened.value);
 
     system.movement ??= {};
     const rawMovementRate = Number(system.movement.rate);
@@ -130,9 +156,14 @@ class RMRPGGenericActor extends Actor {
     const carriedWeight = computeCarriedWeight(carriedItems);
     // Opções para ignorar a carga: regra desligada no mundo ou marcada na ficha.
     const ignoreEncumbrance = Boolean(system.ignoreEncumbrance) || !isEncumbranceRuleEnabled();
-    const encumbrance = ignoreEncumbrance
+    const weightEncumbrance = ignoreEncumbrance
       ? { overloaded: false, immobile: false }
       : resolveEncumbrance(carriedWeight, carryCapacity);
+    // A condição Sobrecarregado tem o mesmo efeito da carga excedida.
+    const encumbrance = {
+      overloaded: weightEncumbrance.overloaded || isOverloadedByCondition(conditions),
+      immobile: weightEncumbrance.immobile
+    };
     system.encumbrance = {
       value: carriedWeight,
       max: carryCapacity,
@@ -140,7 +171,7 @@ class RMRPGGenericActor extends Actor {
       immobile: encumbrance.immobile,
       ignored: ignoreEncumbrance
     };
-    system.movement.effective = computeEffectiveMovement(system.movement.rate, encumbrance);
+    system.movement.effective = conditionMovement(computeEffectiveMovement(system.movement.rate, encumbrance), conditions);
 
     const manualDefense = this.asNumber(system.defense?.value);
     // Aparar: bônus de estado na VD enquanto a arma está empunhada (não acumula; vale o maior).
@@ -149,10 +180,13 @@ class RMRPGGenericActor extends Actor {
       .map((item: any) => normalizeTraits(item.system?.weapon?.traits));
     const parryBonus = computeParryBonus(wieldedTraits);
     const baseDefense = manualDefense > 0 ? this.roundDown(manualDefense) : this.roundDown(12 + reflexo);
-    const calculatedDefense = baseDefense + parryBonus;
+    // Dormindo 2º+ e Desprevenido: penalidade situacional na VD (vale a maior).
+    const conditionDefense = defensePenalty(conditions);
+    const calculatedDefense = baseDefense + parryBonus + conditionDefense;
 
     system.defense ??= {};
     system.defense.parry = parryBonus;
+    system.defense.conditionPenalty = conditionDefense;
     system.defense.calculated = calculatedDefense;
 
     const resistance = system.resistance ?? {};
@@ -166,6 +200,11 @@ class RMRPGGenericActor extends Actor {
     system.resistance.elemental = this.roundDown(elementalRes);
     system.resistance.mental = this.roundDown(mentalRes);
     system.resistance.deteriorating = this.roundDown(deterioratingRes);
+    // Desprotegido: resistência do tipo escolhido reduzida pelo grau (mínimo 0).
+    const exposed = exposedReduction(conditions);
+    if (exposed && exposed.type in system.resistance) {
+      system.resistance[exposed.type] = Math.max(0, system.resistance[exposed.type] - exposed.value);
+    }
 
     // Resolve linked category-effect items before ability totals are consumed elsewhere.
     const abilityItems = this.items?.filter((item: any) => item.type === "ability") ?? [];
@@ -221,7 +260,11 @@ class RMRPGGenericActor extends Actor {
     const data = super.getRollData() ?? {};
     return {
       ...data,
-      initiativeTiebreak: computeInitiativeTiebreak(this.system?.attributes?.atencao?.value, this.type === "player")
+      initiativeTiebreak: computeInitiativeTiebreak(this.system?.attributes?.atencao?.value, this.type === "player"),
+      initiativeConditions: conditionRollModifiers(readActorConditions(this), { type: "initiative" }).reduce(
+        (sum, entry) => sum + entry.value,
+        0
+      )
     };
   }
 
@@ -243,21 +286,32 @@ class RMRPGGenericActor extends Actor {
 
     const value = this.asNumber(this.system.derived?.[derivedKey]);
 
+    // Incapacitado: falha automática em testes de Reflexo.
+    if (autoFailsDerivedTest(this, derivedKey)) {
+      await postNotice(this, {
+        title: derivedLabel,
+        description: game.i18n.format("RMRPG.Conditions.AutoFail", { name: this.name, test: derivedLabel })
+      });
+      return null;
+    }
+
     if (options.skipDialog) {
+      const conditionTotal = conditionTotalFor(this, { type: "derived", derivedKey });
       const result = await rollSkillOrDerivedCheck({
         actor: this,
         label: `${derivedLabel}`,
-        totalModifier: value,
+        totalModifier: value + conditionTotal.total,
         dc: options.dc,
         passosDeSucessos: options.passosDeSucessos,
         passosDeFalha: options.passosDeFalha,
-        breakdownTags: [`${derivedLabel} ${formatSigned(value)}`]
+        breakdownTags: [`${derivedLabel} ${formatSigned(value)}`, ...conditionTotal.tags]
       });
       return result.roll;
     }
 
     const modifiers = [
       createModifier({ key: "derived", name: derivedLabel, kind: "attribute", value }),
+      ...conditionModifiersFor(this, { type: "derived", derivedKey }),
       createSurgeModifier(this)
     ];
 

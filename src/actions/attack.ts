@@ -15,6 +15,7 @@ import {
   type AttackCategory
 } from "../rules/attacks.js";
 import { normalizeWeaponData, type NormalizedWeapon } from "../rules/weapon-data.js";
+import { conditionModifiersFor, targetConditionModifiers, targetMakesHitsCritical } from "./condition-modifiers.js";
 
 export const PRA_FLAG = "pra";
 export const OSCILLATING_FLAG = "oscillating";
@@ -177,6 +178,10 @@ export const buildWeaponAttackModifiers = (
     });
   }
 
+  // Condições do atacante e do alvo (Medo, Cego, Derrubado, Desajeitado; alvo Preso/Derrubado).
+  modifiers.push(...conditionModifiersFor(actor, { type: "attack", category: weapon.category }));
+  modifiers.push(...targetConditionModifiers(weapon.category));
+
   modifiers.push(createSurgeModifier(actor));
   return { weapon, modifiers };
 };
@@ -213,6 +218,7 @@ export const rollWeaponAttack = async (params: {
       category: weapon.category,
       itemId: item ? String(item.id ?? "") : UNARMED_ATTACK_ID
     },
+    upgradeSuccessToCritical: targetMakesHitsCritical(),
     reikiSurge: { sheet: sheet ?? { actor }, triggerModifierKey: REIKI_SURGE_MODIFIER_KEY }
   });
   if (!result) return null;

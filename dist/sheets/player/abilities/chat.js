@@ -17,6 +17,8 @@ import { DURATION_LEVEL, NOXIOUS_SELF_DAMAGE, resolveAbilityFeatures, resolveCas
 import { COVER_PENALTIES } from "../../../rules/attacks.js";
 import { postNotice } from "../../../actions/notice.js";
 import { applyDamageToActor } from "../rolls/damage-apply.js";
+import { autoFailsDerivedTest, conditionModifiersFor, conditionTotalFor, targetConditionModifiers, targetMakesHitsCritical } from "../../../actions/condition-modifiers.js";
+import { conditionLabel, setCondition } from "../../../actions/conditions.js";
 export { ACTIVE_ABILITY_FLAG, CAST_FLAG };
 const DESTRUCTION_DIE_BY_LEVEL = {
     1: "",
@@ -212,6 +214,9 @@ const buildAttackModifiers = (actor, config, item) => {
             });
         }
     }
+    const ranged = item ? getAbilityFeatureState(item).isRanged : false;
+    modifiers.push(...conditionModifiersFor(actor, { type: "attack", category: "ability", ranged }));
+    modifiers.push(...targetConditionModifiers(ranged ? "ranged" : "melee"));
     modifiers.push(createSurgeModifier(actor));
     return modifiers;
 };
@@ -349,6 +354,7 @@ const rollAbilityAttack = async (actor, item) => {
         damageButton,
         // Ataques de habilidade não sofrem nem contam para o P.R.A.
         attack: { category: "ability", itemId: String(item?.id ?? "") },
+        upgradeSuccessToCritical: targetMakesHitsCritical(),
         reikiSurge: {
             triggerModifierKey: REIKI_SURGE_MODIFIER_KEY
         }
@@ -358,6 +364,22 @@ const tokenDisposition = (actor) => {
     const token = actor?.token ?? actor?.getActiveTokens?.()[0]?.document ?? null;
     const value = Number(token?.disposition ?? actor?.prototypeToken?.disposition ?? 0);
     return Number.isFinite(value) ? value : 0;
+};
+/** Falhou no teste contra a CDE: aplica as condições da categoria Condição (via Mestre se preciso). */
+const applyAbilityConditions = async (target, entries) => {
+    const applied = [];
+    for (const entry of entries) {
+        if (!entry.condition)
+            continue;
+        await setCondition(target, entry.condition, { grade: Number(entry.grade ?? 1), detail: String(entry.conditionDetail ?? "") });
+        applied.push(conditionLabel(entry.condition, Number(entry.grade ?? 1), String(entry.conditionDetail ?? "")));
+    }
+    if (!applied.length)
+        return;
+    await postNotice(target, {
+        title: localize("RMRPG.Item.Ability.ConditionInflicted.Title"),
+        description: localize("RMRPG.Item.Ability.ConditionInflicted.Body", { name: target.name, conditions: applied.join(", ") })
+    });
 };
 const rollAbilitySecondaryForSelectedTargets = async (caster, item, castMessage) => {
     const config = normalizeAbilityConfig(item.system?.abilityConfig);
@@ -386,15 +408,26 @@ const rollAbilitySecondaryForSelectedTargets = async (caster, item, castMessage)
         if (!actor)
             continue;
         const value = Math.floor(Number(actor.system?.derived?.[secondaryKey] ?? 0));
+        // Incapacitado falha automaticamente em Reflexo.
+        if (autoFailsDerivedTest(actor, secondaryKey)) {
+            await postNotice(actor, {
+                title: label,
+                description: localize("RMRPG.Conditions.AutoFail", { name: actor.name, test: secondaryLabel })
+            });
+            saves.push({ uuid: String(actor.uuid ?? ""), name: String(actor.name ?? ""), outcome: "failure" });
+            await applyAbilityConditions(actor, conditionEntries);
+            continue;
+        }
+        const conditionTotal = conditionTotalFor(actor, { type: "derived", derivedKey: secondaryKey });
         // Conjuração Cuidadosa: aliados melhoram o resultado em um passo.
         const isAlly = careful && casterDisposition !== 0 && Number(token?.document?.disposition ?? 0) === casterDisposition;
-        const tags = [`${secondaryLabel} ${formatSigned(value)}`];
+        const tags = [`${secondaryLabel} ${formatSigned(value)}`, ...conditionTotal.tags];
         if (isAlly)
             tags.push(localize("RMRPG.Item.Ability.Tags.Cuidadosa"));
         const result = await rollSkillOrDerivedCheck({
             actor,
             label,
-            totalModifier: value,
+            totalModifier: value + conditionTotal.total,
             dc,
             passosDeSucessos: isAlly ? 1 : 0,
             breakdownTags: tags
@@ -402,15 +435,8 @@ const rollAbilitySecondaryForSelectedTargets = async (caster, item, castMessage)
         const outcome = String(result?.outcome ?? "");
         saves.push({ uuid: String(actor.uuid ?? ""), name: String(actor.name ?? ""), outcome });
         const failed = outcome === "failure" || outcome === "critical-failure";
-        if (failed && conditionEntries.length) {
-            const summary = conditionEntries
-                .map((entry) => `${entry.condition ? localize(`RMRPG.Conditions.Names.${entry.condition}`) : "?"} ${Number(entry.grade ?? 1)}º`)
-                .join(", ");
-            await postNotice(caster, {
-                title: localize("RMRPG.Item.Ability.ConditionInflicted.Title"),
-                description: localize("RMRPG.Item.Ability.ConditionInflicted.Body", { name: actor.name, conditions: summary })
-            });
-        }
+        if (failed && conditionEntries.length)
+            await applyAbilityConditions(actor, conditionEntries);
     }
     if (castMessage?.isOwner) {
         try {

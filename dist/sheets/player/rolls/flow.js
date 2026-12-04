@@ -23,7 +23,8 @@ export const runCheckFlow = async (input) => {
         passosDeFalha: input.passosDeFalha,
         breakdownTags: input.breakdownTags ?? buildBreakdownTags(result.modifiers),
         damageButton: input.damageButton ?? null,
-        attack: input.attack ?? null
+        attack: input.attack ?? null,
+        upgradeSuccessToCritical: Boolean(input.upgradeSuccessToCritical)
     });
     if (input.reikiSurge) {
         const triggerModifierKey = String(input.reikiSurge.triggerModifierKey ?? "reiki-surge");

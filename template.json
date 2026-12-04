@@ -63,7 +63,14 @@
           "mental": 0,
           "deteriorating": 0
         },
-        "ignoreEncumbrance": false
+        "ignoreEncumbrance": false,
+        "death": {
+          "successes": 0,
+          "failures": 0,
+          "stable": false,
+          "dead": false
+        },
+        "relevant": false
       }
     },
     "player": {

@@ -2,6 +2,31 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.8.0-alpha] - 2026-12-04 — Etapa 5: Condições e morte
+
+### Added
+- As 25 condições do livro (13 com graus e 12 especiais) como efeitos de status: aparecem no HUD e no token, com
+  grau 1º–4º, escolha da fonte (tipo de dano, atributo secundário, valor do Drenado) e textos de ajuda.
+- Aba Efeitos para todos os tipos de ator: adicionar, subir/descer grau, remover, checar condições e outros efeitos.
+  Resumo das condições ativas abaixo do HP.
+- Efeitos automáticos:
+  - Rolagens: Medo, Cego, Enfurecido (opcional), Derrubado e Desajeitado em ataques; Cego, Medo, Surdo, Dormindo
+    e Marcado em testes simples; Atordoado, Medo, Desajeitado e Fadigado em testes de atributo; Surdo na
+    iniciativa; Condenado na Checagem de Morte. Seguem a regra de acúmulo por tipo.
+  - Contra o alvo: Preso (+2) e Derrubado (+2 corpo a corpo); acerto contra Incapacitado vira sucesso crítico;
+    Incapacitado falha automaticamente em Reflexo.
+  - Valores: VD (Dormindo 2º+, Desprevenido), movimento (Lentidão, Derrubado, Preso, Sobrecarregado),
+    Enfraquecido, Desprotegido (resistência), Drenado (HP máximo).
+  - Cura com Apodrecimento (Descanso e Pausa). O Descanso encerra Drenado e Fadigado.
+- Turnos automáticos no combate (configuração do mundo, ligada por padrão): Checagem de Morte e Confusão (1d6) no
+  início do turno; dano de Efeito Contínuo e uma checagem (1d20, CD 10) por condição com graus no fim do turno.
+- Incapacitação e morte: a 0 HP o personagem fica Derrubado e Incapacitado e solta o que empunha; Checagens de Morte
+  (CD 10) com marcadores na ficha; 3 sucessos estabilizam, 3 falhas matam (status Morto e derrotado no combate);
+  dano enquanto agoniza conta como falha; recuperar HP estabiliza; botão "Recuperar 1 HP" após 30 minutos estável.
+- PN relevante (opção na aba Efeitos): faz Checagens de Morte. PNs secundários são derrotados ao chegar a 0 HP.
+- Habilidades com a categoria Condição aplicam a condição no alvo que falhar no teste (pelo Mestre quando o jogador
+  não é dono do alvo).
+
 ## [0.7.0-alpha] - 2026-12-03 — Etapa 4: Habilidades
 
 ### Changed

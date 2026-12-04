@@ -19,7 +19,20 @@
           <input type="number" class="temp-input" data-action="inline-hp-temp" value="{{hpTemp}}" />
         </div>
       </div>
+      {{#if deathTracker.show}}
+      {{> "systems/remasters-rpg/templates/actors/partials/components/death-tracker.hbs"}}
+      {{/if}}
     </section>
+
+    {{#if hasConditions}}
+    <section class="status-card conditions-card">
+      <div class="condition-chips">
+        {{#each conditionChips}}
+        <span class="condition-chip" title="{{this.label}}"><img src="{{this.img}}" alt="" />{{this.label}}</span>
+        {{/each}}
+      </div>
+    </section>
+    {{/if}}
 
     {{#if isPlayer}}
     <section class="status-card reiki-card">

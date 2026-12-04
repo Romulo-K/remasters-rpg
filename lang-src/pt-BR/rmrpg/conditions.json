@@ -1,0 +1,92 @@
+{
+  "RMRPG": {
+    "Conditions": {
+      "Dead": "Morto",
+      "Title": "Condições",
+      "None": "Nenhuma condição ativa.",
+      "Add": "Adicionar",
+      "Remove": "Remover condição",
+      "Special": "especial",
+      "Target": "Alvo",
+      "AutoFail": "{name} falha automaticamente em {test} (Incapacitado).",
+      "AutomationOff": "Automação de turno desligada: use o botão de checagens no fim do turno.",
+      "SourcePlaceholder": "Fonte / escolha",
+      "OtherEffects": "Outros efeitos",
+      "Enable": "Ativar",
+      "Disable": "Desativar",
+      "Hints": {
+        "apodrecimento": "1º–3º: cura reduzida em 5/10/15. 4º: toda cura vira dano deteriorante.",
+        "atordoado": "1º: −1 em Determinação. 2º: sem reações. 3º: −1 ação. 4º: −2 ações.",
+        "desprotegido": "Resistência do tipo escolhido pela fonte reduzida em 1/2/3/4.",
+        "dormindo": "1º: −1 em Observar. 2º: −2 na VD. 3º: sem ações/reações (pode acordar com dano, som alto ou sendo sacudido). 4º: não pode ser acordado.",
+        "efeito-continuo": "Sofre 5/10/15/20 de dano do tipo escolhido no fim do turno.",
+        "enfraquecido": "Atributo secundário escolhido pela fonte reduzido em 1/2/3/4 (mínimo 1).",
+        "enfurecido": "1º: −2 em ataques que não sejam contra a fonte. 2º: não se afasta da fonte. 3º/4º: gasta 1/2 ações contra a fonte.",
+        "lentidao": "1º: movimento −1. 2º: tudo é terreno difícil. 3º: sem reações. 4º: −1 ação.",
+        "marcado": "1º: +1 para rastrear. 2º: −2 em Furtividade. 3º: −3 de VD contra ataques à distância. 4º: não se esconde da fonte.",
+        "medo": "1º: −1 em ataques. 2º: −2 em Determinação. 3º: −3 em testes com atributos mentais. 4º: gasta 1 ação para se afastar da fonte.",
+        "pesado": "1º: teste com −2 contra Controle (Posição/Teleporte). 2º: imune a esses efeitos. 3º: só se desloca por terra.",
+        "cego": "1º: −2 em ataques à distância. 2º: −2 em testes simples. 3º: −3 em ataques. 4º: falha em testes de visão e não declara alvos.",
+        "surdo": "1º: −1 em iniciativa. 2º: −2 em Observar (audição). 3º: −3 em testes com Carisma. 4º: falha em testes de audição.",
+        "confusao": "No início do turno rola 1d6 para o efeito.",
+        "derrubado": "−2 em ataques corpo a corpo, movimento 1; ataques corpo a corpo contra ele têm +2.",
+        "desajeitado": "−2 em ataques e testes de Reflexo.",
+        "desprevenido": "−2 na VD.",
+        "drenado": "HP máximo reduzido pelo valor da fonte até um Descanso.",
+        "invisivel": "+2 na VD contra quem não pode observá-lo; pode se esconder sem cobertura.",
+        "indetectado": "Não pode ser alvo; atacar, conjurar ou falar encerra.",
+        "preso": "Movimento 0; ataques contra ele têm +2.",
+        "incapacitado": "Sem ações ou reações; acertos contra ele são críticos; falha em Reflexo.",
+        "sobrecarregado": "−2 em testes simples com atributos físicos; movimento pela metade.",
+        "fadigado": "−2 em testes de atributo até um Descanso.",
+        "condenado": "−2 em Checagens de Morte."
+      },
+      "Confusion": {
+        "1": "1 — Não realiza ações neste turno.",
+        "2": "2 — Gasta uma ação para se mover em direção aleatória.",
+        "3": "3 — Uma ação a menos nesta rodada.",
+        "4": "4 — −2 em ataques, testes simples e testes de atributo.",
+        "5": "5 — Para declarar um alvo, precisa de uma checagem; na falha a ação é perdida.",
+        "6": "6 — Age normalmente."
+      },
+      "Check": {
+        "Title": "Checagens de condição",
+        "Subtitle": "Fim do turno · 1d20, CD 10",
+        "Ended": "encerrou",
+        "Reduced": "caiu para {grade}º",
+        "Kept": "mantida",
+        "Manual": "Checar condições",
+        "ManualHint": "Faz uma checagem (1d20, CD 10) para cada condição com graus e aplica o Efeito Contínuo."
+      }
+    },
+    "Death": {
+      "Title": "Incapacitação",
+      "SecondaryNpcDown": "{name} (PN secundário) caiu a 0 HP e foi derrotado.",
+      "DroppedToZero": "{name} caiu a 0 HP: Derrubado e Incapacitado. Faz Checagens de Morte no início dos turnos.",
+      "DroppedItems": "Itens soltos",
+      "NoCheckNeeded": "Não há Checagem de Morte a fazer.",
+      "Died": "{name} morreu.",
+      "Stabilized": "{name} estabilizou (Incapacitado por 30 minutos).",
+      "Success": "{name}: sucesso na Checagem de Morte.",
+      "Failure": "{name}: falha na Checagem de Morte.",
+      "CheckTitle": "Checagem de Morte",
+      "Successes": "Sucessos",
+      "Failures": "Falhas",
+      "DamageFailure": "{name} sofreu dano enquanto agonizava: uma falha.",
+      "Recovered": "{name} recupera 1 HP e deixa de estar Incapacitado.",
+      "DeadLabel": "Morto",
+      "StableLabel": "Estável — Incapacitado por 30 minutos",
+      "Recover": "Recuperar 1 HP",
+      "RecoverHint": "Depois de 30 minutos estável: recupera 1 HP e perde Incapacitado.",
+      "Roll": "Checagem de Morte",
+      "RelevantNpc": "PN relevante",
+      "RelevantNpcHint": "Faz Checagens de Morte a 0 HP. Desmarcado: é derrotado na hora."
+    },
+    "Settings": {
+      "ConditionAutomation": {
+        "Name": "Automatizar turnos (condições e morte)",
+        "Hint": "No combate: Checagem de Morte e Confusão no início do turno; Efeito Contínuo e checagens de condição no fim do turno."
+      }
+    }
+  }
+}

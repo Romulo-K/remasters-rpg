@@ -4,6 +4,7 @@ import { localize } from "../global-functions/utils.js";
 import { applyPlayerContext } from "../player/context.js";
 import { applyNpcContext } from "../npc/sheet.js";
 import { applySummonContext } from "../summon/sheet.js";
+import { applyEffectsContext } from "./effects/context.js";
 export const buildActorContext = async (sheet, context) => {
     context.system = context.actor.system;
     context.isPlayer = context.actor.type === "player";
@@ -71,6 +72,7 @@ export const buildActorContext = async (sheet, context) => {
     context.carryCapacity = 0;
     context.carryWeight = 0;
     context.carryPercent = 0;
+    applyEffectsContext(context);
     if (context.isPlayer) {
         applyPlayerContext(sheet, context);
     }

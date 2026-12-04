@@ -3,6 +3,7 @@ import { localize } from "../../global-functions/utils.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
 import { openSkillSettings } from "./dialogs.js";
 import { runCheckFlow } from "../rolls/flow.js";
+import { conditionModifiersFor } from "../../../actions/condition-modifiers.js";
 import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../rolls/modifiers.js";
 import { OVERLOADED_PENALTY, PHYSICAL_ATTRIBUTES } from "../../../rules/encumbrance.js";
 
@@ -56,6 +57,11 @@ export const bindPlayerSkillListeners = (sheet: any, html: JQuery) => {
         })
       );
     }
+
+    // Condições (Cego, Medo, Surdo, Dormindo, Marcado…).
+    modifiers.push(
+      ...conditionModifiersFor(sheet.actor, { type: "skill", attribute, skillKey: String(button.dataset.key ?? "") })
+    );
 
     const title = localize("RMRPG.Dialogs.Roll.Title", { label: label || localize("RMRPG.Actor.Skills.Title") });
     await runCheckFlow({
