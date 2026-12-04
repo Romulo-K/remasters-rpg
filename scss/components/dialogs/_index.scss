@@ -1,4 +1,5 @@
-.dialog .rmrpg-dialog-form {
+.dialog .rmrpg-dialog-form,
+.rmrpg-dialog .rmrpg-dialog-form {
   .form-group {
     display: grid;
     gap: 0.3rem;
@@ -50,7 +51,8 @@
   }
 }
 
-.dialog .rmrpg-damage-dialog {
+.dialog .rmrpg-damage-dialog,
+.rmrpg-dialog .rmrpg-damage-dialog {
   display: grid;
   gap: 0.6rem;
 
@@ -285,4 +287,20 @@
   display: inline-block;
   text-decoration: none;
   font-size: 0.85em;
+}
+
+/* DialogV2 (Etapa 7): conteúdo rolável e botões alinhados. */
+.application.rmrpg-dialog {
+  .window-content {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .rmrpg-dialog-content {
+    display: block;
+  }
+
+  .form-footer button {
+    flex: 1 1 0;
+  }
 }

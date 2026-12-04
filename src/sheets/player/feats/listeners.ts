@@ -33,7 +33,7 @@ export const bindPlayerFeatListeners = (sheet: any, html: JQuery) => {
       event.preventDefault();
       const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
-      item.sheet?.render(true);
+      item.sheet?.render({ force: true });
     },
     "feat-delete": async (event, trigger) => {
       event.preventDefault();

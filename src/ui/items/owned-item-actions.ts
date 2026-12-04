@@ -1,4 +1,4 @@
-import { DialogV1 } from "../../foundry/compat.js";
+import { confirmDialog } from "../dialogs/form-dialog.js";
 type DeleteConfig = {
   title?: string;
   content?: string;
@@ -41,8 +41,5 @@ export const confirmDeleteItem = async (item: any, config: DeleteConfig = {}): P
       ? `<p>${game.i18n.format(config.bodyKey, { name: item.name, ...(config.bodyData ?? {}) })}</p>`
       : `<p>${game.i18n.format("RMRPG.Actor.Inventory.DeleteConfirmBody", { name: item.name })}</p>`);
 
-  return DialogV1.confirm({
-    title,
-    content
-  });
+  return confirmDialog(title, content);
 };

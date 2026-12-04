@@ -1,3 +1,4 @@
+import { saveSheetForm } from "../../shared/save-form.js";
 import { buildAbilityOptions, normalizeAbilityData, calculateAbilityCost, sanitizeAbilityData } from "../../../abilities/rules.js";
 const isActorOwnedAbility = (sheet) => sheet.item.type === "ability" && sheet.item.parent?.documentName === "Actor";
 const getActorRank = (sheet) => isActorOwnedAbility(sheet) ? String(sheet.item.parent.system?.rank?.value ?? "") : null;
@@ -14,7 +15,7 @@ export const setupAbilityEnhancementListeners = (sheet, html) => {
     const options = buildAbilityOptions(localize);
     html.find("[data-action='ability-enhancement-add']").on("click", async (event) => {
         event.preventDefault();
-        await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+        await saveSheetForm(sheet, event);
         const ability = normalizeAbilityData(sheet.item.system?.ability);
         ability.enhancements.push({ id: options.enhancements[0]?.value ?? "" });
         await persistAbilityWithCost(sheet, ability);
@@ -24,7 +25,7 @@ export const setupAbilityEnhancementListeners = (sheet, html) => {
         const index = Number(event.currentTarget.dataset.index);
         if (!Number.isFinite(index) || index < 0)
             return;
-        await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+        await saveSheetForm(sheet, event);
         const ability = normalizeAbilityData(sheet.item.system?.ability);
         if (index >= ability.enhancements.length)
             return;

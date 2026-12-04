@@ -18,7 +18,7 @@ export const bindPlayerAbilityListeners = (sheet, html) => {
             ]);
             const ability = created?.[0];
             if (ability) {
-                ability.sheet?.render(true);
+                ability.sheet?.render({ force: true });
             }
         },
         "item-toggle-details": (event, trigger) => {

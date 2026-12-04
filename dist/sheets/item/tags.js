@@ -1,3 +1,4 @@
+import { saveSheetForm } from "../shared/save-form.js";
 import { tagLabel } from "../../ui/tag-labels.js";
 import { MAJOR_TAGS } from "../../data/major-tags.js";
 import { dedupeTagEntries, normalizeTagEntries } from "../../utils/tags.js";
@@ -73,7 +74,7 @@ export const setupTagSystem = (sheet, html) => {
     };
     const updateTags = async (event, next) => {
         if (event) {
-            await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+            await saveSheetForm(sheet, event);
         }
         await sheet.item.update({ "system.tags": next });
     };

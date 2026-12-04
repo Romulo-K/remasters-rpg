@@ -7,7 +7,7 @@
   <div class="ability-tab-content">
     <div class="tab" data-group="ability" data-tab="description">
       <div class="description-block">
-        {{editor system.description target="system.description" button=true editable=editable engine="prosemirror"}}
+        {{rmrpgEditor name="system.description" value=system.description enriched=enriched.description editable=editable v2=isV2Sheet documentUUID=documentUuid}}
       </div>
     </div>
     <div class="tab" data-group="ability" data-tab="details">
@@ -230,15 +230,7 @@
           {{/if}}
           <div class="ability-restrictions-layout">
             <div class="ability-restrictions-description">
-              {{editor
-                ability.restrictions.description
-                target="system.ability.restrictions.description"
-                button=true
-                editable=editable
-                engine="prosemirror"
-                placeholder=abilityRestrictionsPlaceholder
-                class="ability-restrictions-editor"
-              }}
+              {{rmrpgEditor name="system.ability.restrictions.description" value=ability.restrictions.description enriched=enriched.restrictions editable=editable v2=isV2Sheet documentUUID=documentUuid class="ability-restrictions-editor"}}
             </div>
             <div class="ability-restrictions-controls">
               <div class="ability-field-group ability-field-group--inline-title">

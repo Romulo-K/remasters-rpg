@@ -1,3 +1,4 @@
+import { saveSheetForm } from "../../shared/save-form.js";
 import { fromUuid, getDragEventData } from "../../../foundry/compat.js";
 import {
   buildAbilityOptions,
@@ -129,7 +130,7 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
 
   html.find("[data-action='ability-category-add']").on("click", async (event: any) => {
     event.preventDefault();
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     const ability = normalizeAbilityData(sheet.item.system?.ability);
     const defaultCategory = options.categories[0]?.value ?? "";
     const rule = getAbilityCategoryRule(defaultCategory);
@@ -143,7 +144,7 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
         description: ""
       });
       if (created?.sheet) {
-        created.sheet.render(true);
+        created.sheet.render({ force: true });
       }
       await persistAbility(ability);
       return;
@@ -168,7 +169,7 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
     event.preventDefault();
     const index = Number(event.currentTarget.dataset.index);
     if (!Number.isFinite(index) || index < 0) return;
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     const ability = normalizeAbilityData(sheet.item.system?.ability);
     const resolvedCategories = resolveAbilityCategories(sheet.item, ability);
     if (index >= resolvedCategories.length) return;
@@ -187,7 +188,7 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
     if (id && isActorOwnedAbility(sheet)) {
       const item = sheet.item.parent.items?.get(id);
       if (item?.sheet) {
-        item.sheet.render(true);
+        item.sheet.render({ force: true });
       }
       return;
     }
@@ -195,7 +196,7 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
     if (!uuid) return;
     const item = await fromUuid(uuid);
     if (item?.sheet) {
-      item.sheet.render(true);
+      item.sheet.render({ force: true });
     }
   });
 
@@ -214,7 +215,8 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
     const data = getDragEventData(dragEvent);
     if (!data || data.type !== "Item") return;
     event.preventDefault();
-    await sheet._onSubmit(dragEvent, { preventClose: true, preventRender: true });
+    event.stopPropagation();
+    await saveSheetForm(sheet, dragEvent);
 
     let itemData = data.data;
     let uuid = String(data.uuid ?? "");

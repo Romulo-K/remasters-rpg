@@ -1,15 +1,11 @@
+import { firstElement } from "../dom.js";
 type DataActionHandler = (event: Event, trigger: HTMLElement) => void | Promise<void>;
 
 type DataActionHandlerMap = Record<string, DataActionHandler>;
 
 const ROUTER_KEY = "__rmrpgDataActionRouter";
 
-const resolveRootElement = (root: JQuery | HTMLElement) => {
-  if ((root as any)?.jquery) {
-    return (root as JQuery).get(0) ?? null;
-  }
-  return root as HTMLElement;
-};
+const resolveRootElement = (root: JQuery | HTMLElement) => firstElement(root);
 
 const getRouterState = (root: HTMLElement): { handlers: DataActionHandlerMap } => {
   const existing = (root as any)[ROUTER_KEY] as { handlers: DataActionHandlerMap } | undefined;

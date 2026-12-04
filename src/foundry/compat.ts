@@ -33,6 +33,14 @@ export const ActorSheetV1: any = pick(() => ns().appv1?.sheets?.ActorSheet, () =
 export const ItemSheetV1: any = pick(() => ns().appv1?.sheets?.ItemSheet, () => g.ItemSheet);
 export const DialogV1: any = pick(() => ns().appv1?.api?.Dialog, () => g.Dialog);
 
+/* --------------------------- Application V2 --------------------------- */
+
+export const ApplicationV2Api: any = pick(() => ns().applications?.api);
+export const DialogV2: any = pick(() => ns().applications?.api?.DialogV2);
+export const HandlebarsApplicationMixin: any = pick(() => ns().applications?.api?.HandlebarsApplicationMixin);
+export const ActorSheetV2: any = pick(() => ns().applications?.sheets?.ActorSheetV2);
+export const ItemSheetV2: any = pick(() => ns().applications?.sheets?.ItemSheetV2);
+
 /* ------------------------------ Utilitários ------------------------------ */
 
 export const renderTemplate = (path: string, data: Record<string, unknown>): Promise<string> => {
@@ -89,3 +97,26 @@ export const fromUuidSync = (uuid: string): any => {
   const fn = pick(() => ns().utils?.fromUuidSync, () => g.fromUuidSync);
   return fn ? fn(uuid) : null;
 };
+
+/* ------------------------------ Editor de texto rico ------------------------------ */
+
+/** Elemento <prose-mirror> (v13+). */
+export const ProseMirrorElement: any = pick(() => ns().applications?.elements?.HTMLProseMirrorElement);
+
+/** Helper Handlebars clássico {{editor}} (fichas V1). */
+export const legacyEditorHelper = (): any =>
+  pick(() => ns().applications?.handlebars?.editor, () => (g as any).HandlebarsHelpers?.editor);
+
+/** Todas as janelas abertas (V1 em ui.windows e V2 em foundry.applications.instances). */
+export const openApplications = (): any[] => {
+  const apps = new Set<any>(Object.values((g.ui?.windows ?? {}) as Record<string, any>));
+  const instances = ns().applications?.instances;
+  if (instances?.values) for (const app of instances.values()) apps.add(app);
+  return Array.from(apps);
+};
+
+/** FormDataExtended (v13+: foundry.applications.ux). */
+export const FormDataExtendedClass: any = pick(
+  () => ns().applications?.ux?.FormDataExtended,
+  () => g.FormDataExtended
+);

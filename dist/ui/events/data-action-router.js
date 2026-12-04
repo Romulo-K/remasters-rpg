@@ -1,10 +1,6 @@
+import { firstElement } from "../dom.js";
 const ROUTER_KEY = "__rmrpgDataActionRouter";
-const resolveRootElement = (root) => {
-    if (root?.jquery) {
-        return root.get(0) ?? null;
-    }
-    return root;
-};
+const resolveRootElement = (root) => firstElement(root);
 const getRouterState = (root) => {
     const existing = root[ROUTER_KEY];
     if (existing)

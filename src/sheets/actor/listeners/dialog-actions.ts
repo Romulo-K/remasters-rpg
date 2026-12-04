@@ -44,7 +44,7 @@ export const bindActorDialogActions = (sheet: any, html: JQuery) => {
       if (!id) return;
       const item = sheet.actor.items?.get(id);
       if (!item) return;
-      item.sheet?.render(true);
+      item.sheet?.render({ force: true });
     }
   });
 };

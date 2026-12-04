@@ -183,7 +183,7 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
       const created = await sheet.actor.createEmbeddedDocuments("Item", [itemData]);
       const item = created?.[0];
       if (item) {
-        item.sheet?.render(true);
+        item.sheet?.render({ force: true });
       }
     }
   });

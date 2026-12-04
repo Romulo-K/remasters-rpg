@@ -7,7 +7,7 @@ export const bindInlineIntegerInput = (sheet, html, selector, onCommit) => {
         const parsed = parseNumericInput(input.value);
         if (parsed === null) {
             ui.notifications.warn(localize("RMRPG.Dialogs.InvalidNumber"));
-            sheet.render(false);
+            sheet.render();
             return;
         }
         await onCommit(Math.floor(parsed));

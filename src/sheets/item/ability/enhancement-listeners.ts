@@ -1,3 +1,4 @@
+import { saveSheetForm } from "../../shared/save-form.js";
 import {
   buildAbilityOptions,
   normalizeAbilityData,
@@ -26,7 +27,7 @@ export const setupAbilityEnhancementListeners = (sheet: any, html: JQuery) => {
 
   html.find("[data-action='ability-enhancement-add']").on("click", async (event: any) => {
     event.preventDefault();
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     const ability = normalizeAbilityData(sheet.item.system?.ability);
     ability.enhancements.push({ id: options.enhancements[0]?.value ?? "" });
     await persistAbilityWithCost(sheet, ability);
@@ -36,7 +37,7 @@ export const setupAbilityEnhancementListeners = (sheet: any, html: JQuery) => {
     event.preventDefault();
     const index = Number(event.currentTarget.dataset.index);
     if (!Number.isFinite(index) || index < 0) return;
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     const ability = normalizeAbilityData(sheet.item.system?.ability);
     if (index >= ability.enhancements.length) return;
     ability.enhancements.splice(index, 1);

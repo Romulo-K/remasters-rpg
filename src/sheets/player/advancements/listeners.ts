@@ -1,9 +1,10 @@
+import { saveSheetForm } from "../../shared/save-form.js";
 import { extractAdvancementIndex } from "./helpers.js";
 
 export const bindPlayerAdvancementListeners = (sheet: any, html: JQuery) => {
   html.find("[data-action='add-advancement']").on("click", async (event: any) => {
     event.preventDefault();
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
 
     const advancements = sheet.actor.system.player?.advancements ?? {};
     const existingKeys = Object.keys(advancements);
@@ -20,7 +21,7 @@ export const bindPlayerAdvancementListeners = (sheet: any, html: JQuery) => {
     const key = String(event.currentTarget.dataset.key ?? "");
     if (!key) return;
 
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     await sheet.actor.update({ [`system.player.advancements.-=${key}`]: null });
   });
 };

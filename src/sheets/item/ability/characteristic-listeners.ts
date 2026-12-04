@@ -1,3 +1,4 @@
+import { saveSheetForm } from "../../shared/save-form.js";
 import {
   buildAbilityOptions,
   getAbilityCharacteristicRule,
@@ -29,7 +30,7 @@ export const setupAbilityCharacteristicListeners = (sheet: any, html: JQuery) =>
 
   html.find("[data-action='ability-characteristic-add']").on("click", async (event: any) => {
     event.preventDefault();
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     const ability = normalizeAbilityData(sheet.item.system?.ability);
     const defaultId = options.characteristics[0]?.value ?? "";
     const rule = getAbilityCharacteristicRule(defaultId);
@@ -46,7 +47,7 @@ export const setupAbilityCharacteristicListeners = (sheet: any, html: JQuery) =>
     event.preventDefault();
     const index = Number(event.currentTarget.dataset.index);
     if (!Number.isFinite(index) || index < 0) return;
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     const ability = normalizeAbilityData(sheet.item.system?.ability);
     if (index >= ability.characteristics.length) return;
     ability.characteristics.splice(index, 1);
@@ -58,7 +59,7 @@ export const setupAbilityCharacteristicListeners = (sheet: any, html: JQuery) =>
     const index = Number(event.currentTarget.dataset.index);
     if (!Number.isFinite(index) || index < 0) return;
 
-    await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+    await saveSheetForm(sheet, event);
     const ability = normalizeAbilityData(sheet.item.system?.ability);
     if (index >= ability.characteristics.length) return;
 

@@ -1,4 +1,4 @@
-import { DialogV1 } from "../../foundry/compat.js";
+import { confirmDialog } from "../dialogs/form-dialog.js";
 /**
  * Resolve o item do ator a partir do elemento clicado.
  * Os cliques chegam por delegação (o ouvinte fica na aba inteira), então `event.currentTarget`
@@ -27,8 +27,5 @@ export const confirmDeleteItem = async (item, config = {}) => {
         (config.bodyKey
             ? `<p>${game.i18n.format(config.bodyKey, { name: item.name, ...(config.bodyData ?? {}) })}</p>`
             : `<p>${game.i18n.format("RMRPG.Actor.Inventory.DeleteConfirmBody", { name: item.name })}</p>`);
-    return DialogV1.confirm({
-        title,
-        content
-    });
+    return confirmDialog(title, content);
 };

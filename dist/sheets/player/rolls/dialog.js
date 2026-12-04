@@ -67,10 +67,18 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
         : ""}
       </div>
     `;
-    const updateRollLabel = (html) => {
+    let appRoot = null;
+    const updateRollLabel = (_html) => {
         const total = totalModifiers(state);
         const label = `${rollLabel} (${formatSigned(total)})`;
-        html.closest(".dialog").find(".dialog-button.roll").html(label);
+        const button = appRoot?.find("button[data-action='roll']");
+        if (!button?.length)
+            return;
+        const textNode = button.find("span");
+        if (textNode.length)
+            textNode.text(label);
+        else
+            button.html(`<i class="fas fa-dice-d20"></i> ${label}`);
     };
     const bindToggleEvents = (html) => {
         html.find(".modifier-toggle").on("change", (event) => {
@@ -99,7 +107,8 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
             total: totalModifiers(state),
             modifiers: state.map((modifier) => ({ ...modifier }))
         }),
-        render: (html) => {
+        render: (html, root) => {
+            appRoot = root;
             syncTable(html);
             if (!allowCustom)
                 return;

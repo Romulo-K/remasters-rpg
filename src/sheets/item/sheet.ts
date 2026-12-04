@@ -1,203 +1,157 @@
-import { ItemSheetV1 } from "../../foundry/compat.js";
 import { SYSTEM_ID } from "../../constants.js";
-import { normalizeAbilityConfig } from "../../abilities/normalizers.js";
-import { normalizeBonusArray } from "../global-functions/utils.js";
-import { calculateAbilityCost, sanitizeAbilityData } from "../../abilities/rules.js";
+import { HandlebarsApplicationMixin, ItemSheetV1, ItemSheetV2 } from "../../foundry/compat.js";
 import { syncAbilitiesForCategoryEffect } from "../../abilities/category-effects.js";
-import { resolveAbilityCategories } from "../../abilities/category-links.js";
-import { applyItemThemeClass } from "./theme.js";
+import { wrapDom } from "../../ui/dom.js";
+import { applySheetTheme } from "../../ui/theme.js";
+import { bindSheetTabs } from "../../ui/tabs.js";
+import { enrichItemContext } from "../shared/enrich.js";
+import { submitV2Form } from "../shared/v2-form.js";
 import { buildItemContext } from "./context.js";
 import { activateItemListeners } from "./listeners.js";
-import { mergeManagedTags } from "../../utils/tags.js";
-import { traitsFromForm } from "./context/weapon.js";
+import { transformItemSubmit } from "./submit.js";
 
-const coerceIndexedCollection = (value: unknown) => {
-  if (Array.isArray(value)) return value;
-  if (!value || typeof value !== "object") return null;
-  return Object.entries(value as Record<string, unknown>)
-    .filter(([key]) => /^\d+$/.test(key))
-    .sort((a, b) => Number(a[0]) - Number(b[0]))
-    .map(([, entry]) => entry);
+export const ITEM_SHEET_BODY = `systems/${SYSTEM_ID}/templates/items/item-sheet-body.hbs`;
+const ITEM_SHEET_V1_TEMPLATE = `systems/${SYSTEM_ID}/templates/items/item-sheet.hbs`;
+const ITEM_TAB_DEFAULTS = { weapon: "description", ability: "description" };
+
+const SCROLL_SELECTORS = [
+  ".sheet-body",
+  ".weapon-tab-content > .tab[data-tab='details']",
+  ".ability-tab-content > .tab[data-tab='details']",
+  ".ability-tab-content > .tab[data-tab='additional-settings']"
+];
+
+/** Ficha de item ApplicationV2 (padrão no Foundry v13/v14). */
+export const createItemSheetV2 = (): any => {
+  if (!ItemSheetV2 || !HandlebarsApplicationMixin) return null;
+  const Base = HandlebarsApplicationMixin(ItemSheetV2);
+
+  return class RMRPGItemSheetV2 extends Base {
+    static DEFAULT_OPTIONS = {
+      classes: ["rmrpg", "sheet", "item", "rmrpg-v2"],
+      position: { width: 620, height: 620 },
+      window: { resizable: true },
+      form: { submitOnChange: true, closeOnSubmit: false }
+    };
+
+    static PARTS = {
+      sheet: { template: ITEM_SHEET_BODY, scrollable: SCROLL_SELECTORS }
+    };
+
+    tabGroups: Record<string, string> = { ...ITEM_TAB_DEFAULTS };
+
+    async _prepareContext(options: any) {
+      const base = await super._prepareContext(options);
+      const item = (this as any).item;
+      const context = Object.assign(base ?? {}, {
+        item,
+        document: item,
+        owner: Boolean(item?.isOwner),
+        editable: Boolean((this as any).isEditable),
+        isV2Sheet: true
+      });
+      await buildItemContext(this, context);
+      await enrichItemContext(item, context);
+      return context;
+    }
+
+    async _onRender(context: any, options: any) {
+      await super._onRender?.(context, options);
+      const root = (this as any).element as HTMLElement;
+      applySheetTheme(this);
+      bindSheetTabs(root, this.tabGroups, ITEM_TAB_DEFAULTS);
+      activateItemListeners(this, wrapDom(root));
+    }
+
+    _processFormData(_event: Event, _form: HTMLFormElement, formData: any) {
+      const expanded = foundry.utils.expandObject({ ...(formData?.object ?? {}) });
+      return transformItemSubmit((this as any).item, expanded);
+    }
+
+    async _processSubmitData(event: Event, form: HTMLFormElement, submitData: any, options?: any) {
+      const result = await super._processSubmitData(event, form, submitData, options);
+      const item = (this as any).item;
+      if (item?.type === "category-effect") await syncAbilitiesForCategoryEffect(item);
+      return result;
+    }
+
+    async saveForm() {
+      await submitV2Form(this);
+    }
+  };
 };
 
-const syncAbilityAutoTags = (rawTags: unknown, ability: any) => {
-  const managedNames = new Set(["ataque", "area", "condicao", "destruicao"]);
+/** Ficha de item clássica (Application V1), registrada como alternativa. */
+export const createItemSheetV1 = (): any => {
+  if (!ItemSheetV1) return null;
 
-  const characteristics = Array.isArray(ability?.characteristics) ? ability.characteristics : [];
-  const hasDestruction = characteristics.some((entry: any) => String(entry?.id ?? "") === "destruicao");
-  const hasArea = characteristics.some((entry: any) => String(entry?.id ?? "") === "area");
-  const categories = Array.isArray(ability?.categories) ? ability.categories : [];
-  const hasCondition =
-    characteristics.some((entry: any) => String(entry?.id ?? "") === "condicao") ||
-    categories.some((entry: any) => String(entry?.category ?? "") === "condicao");
+  return class RMRPGItemSheetV1 extends ItemSheetV1 {
+    _pendingScrollPositions: Record<string, number> = {};
 
-  const autoTags = [];
-  // Afetar outra criatura de forma negativa exige Ataque de Habilidade (exceto em Área: teste contra CDE).
-  if (hasDestruction) {
-    autoTags.push({ name: "destruicao", tooltip: "" });
-  }
-  if ((hasDestruction || hasCondition) && !hasArea) {
-    autoTags.push({ name: "ataque", tooltip: "" });
-  }
-  if (hasArea) {
-    autoTags.push({ name: "area", tooltip: "" });
-  }
-  if (hasCondition) {
-    autoTags.push({ name: "condicao", tooltip: "" });
-  }
+    static get defaultOptions() {
+      return foundry.utils.mergeObject(super.defaultOptions, {
+        classes: ["rmrpg", "sheet", "item", "rmrpg-v1"],
+        width: 620,
+        height: 620,
+        scrollY: SCROLL_SELECTORS,
+        tabs: [
+          { navSelector: ".weapon-tabs", contentSelector: ".weapon-tab-content", initial: "description" },
+          { navSelector: ".ability-tabs", contentSelector: ".ability-tab-content", initial: "description" }
+        ]
+      });
+    }
 
-  return mergeManagedTags({
-    current: rawTags,
-    managed: autoTags,
-    managedNames
-  });
+    get template() {
+      return ITEM_SHEET_V1_TEMPLATE;
+    }
+
+    _captureScrollPositions() {
+      const root = wrapDom((this as any).element).get(0);
+      if (!root) return;
+      const next: Record<string, number> = {};
+      for (const selector of SCROLL_SELECTORS) {
+        const element = root.querySelector(selector) as HTMLElement | null;
+        if (element) next[selector] = Number(element.scrollTop ?? 0);
+      }
+      this._pendingScrollPositions = next;
+    }
+
+    _restoreScrollPositions(html: JQuery) {
+      const root = wrapDom(html).get(0);
+      if (!root) return;
+      for (const [selector, top] of Object.entries(this._pendingScrollPositions)) {
+        const element = root.querySelector(selector) as HTMLElement | null;
+        if (element) element.scrollTop = Number(top ?? 0);
+      }
+    }
+
+    render(force = false, options = {}) {
+      this._captureScrollPositions();
+      applySheetTheme(this);
+      return super.render(force, options);
+    }
+
+    activateListeners(html: JQuery) {
+      super.activateListeners(html);
+      applySheetTheme(this);
+      this._restoreScrollPositions(html);
+      activateItemListeners(this, wrapDom(html));
+    }
+
+    async _updateObject(event: Event, formData: Record<string, any>) {
+      const expanded = transformItemSubmit((this as any).item, foundry.utils.expandObject(formData));
+      const result = await (super._updateObject as any).call(this, event, expanded);
+      const item = (this as any).item;
+      if (item?.type === "category-effect") await syncAbilitiesForCategoryEffect(item);
+      return result;
+    }
+
+    async getData(options = {}) {
+      const context = await super.getData(options);
+      context.isV2Sheet = false;
+      await buildItemContext(this, context);
+      await enrichItemContext((this as any).item, context);
+      return context;
+    }
+  };
 };
-
-export class RMRPGItemSheet extends ItemSheetV1 {
-  private _pendingScrollPositions: Record<string, number> = {};
-
-  private static readonly SCROLL_SELECTORS = [
-    ".sheet-body",
-    ".weapon-tab-content > .tab[data-tab='details']",
-    ".ability-tab-content > .tab[data-tab='details']",
-    ".ability-tab-content > .tab[data-tab='additional-settings']"
-  ];
-
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["rmrpg", "sheet", "item"],
-      width: 620,
-      height: 620,
-      scrollY: RMRPGItemSheet.SCROLL_SELECTORS,
-      tabs: [
-        {
-          navSelector: ".weapon-tabs",
-          contentSelector: ".weapon-tab-content",
-          initial: "description"
-        },
-        {
-          navSelector: ".ability-tabs",
-          contentSelector: ".ability-tab-content",
-          initial: "description"
-        }
-      ]
-    });
-  }
-
-  private _captureScrollPositions(html?: JQuery) {
-    const root = (html?.[0] as HTMLElement | undefined) ?? (this.element?.[0] as HTMLElement | undefined);
-    if (!root) return;
-
-    const nextPositions: Record<string, number> = {};
-    for (const selector of RMRPGItemSheet.SCROLL_SELECTORS) {
-      const element = root.querySelector(selector) as HTMLElement | null;
-      if (!element) continue;
-      nextPositions[selector] = Number(element.scrollTop ?? 0);
-    }
-    this._pendingScrollPositions = nextPositions;
-  }
-
-  private _restoreScrollPositions(html: JQuery) {
-    const root = html?.[0] as HTMLElement | undefined;
-    if (!root) return;
-
-    for (const [selector, top] of Object.entries(this._pendingScrollPositions)) {
-      const element = root.querySelector(selector) as HTMLElement | null;
-      if (!element) continue;
-      element.scrollTop = Number(top ?? 0);
-    }
-  }
-
-  render(force = false, options = {}) {
-    this._captureScrollPositions(this.element);
-    applyItemThemeClass(this);
-    return super.render(force, options);
-  }
-
-  activateListeners(html: JQuery) {
-    super.activateListeners(html);
-    applyItemThemeClass(this);
-    this._restoreScrollPositions(html);
-    activateItemListeners(this, html);
-  }
-
-  protected async _updateObject(event: Event, formData: Record<string, any>) {
-    const expanded = foundry.utils.expandObject(formData);
-    const weapon = expanded?.system?.weapon;
-    if (weapon?.hit?.bonuses && !Array.isArray(weapon.hit.bonuses)) {
-      weapon.hit.bonuses = normalizeBonusArray(weapon.hit.bonuses);
-    }
-    if (weapon?.damage?.bonuses && !Array.isArray(weapon.damage.bonuses)) {
-      weapon.damage.bonuses = normalizeBonusArray(weapon.damage.bonuses);
-    }
-    // Editor de traços: converte o mapa do formulário na lista estruturada system.weapon.traits.
-    if (expanded?.rmrpgTraits && this.item.type === "weapon") {
-      expanded.system ??= {};
-      expanded.system.weapon ??= {};
-      expanded.system.weapon.traits = traitsFromForm(expanded.rmrpgTraits);
-    }
-    delete expanded.rmrpgTraits;
-    if (this.item.type === "ability") {
-      expanded.system = expanded.system ?? {};
-      const submittedAbility = expanded.system?.ability;
-      if (submittedAbility && typeof submittedAbility === "object") {
-        const submittedCategories = coerceIndexedCollection((submittedAbility as any).categories);
-        const submittedCharacteristics = coerceIndexedCollection((submittedAbility as any).characteristics);
-        const submittedEnhancements = coerceIndexedCollection((submittedAbility as any).enhancements);
-        if (submittedCategories) {
-          (submittedAbility as any).categories = submittedCategories;
-        }
-        if (submittedCharacteristics) {
-          (submittedAbility as any).characteristics = submittedCharacteristics;
-        }
-        if (submittedEnhancements) {
-          (submittedAbility as any).enhancements = submittedEnhancements;
-        }
-      }
-      const currentAbility = this.item.system?.ability ?? {};
-      const mergedAbility = foundry.utils.mergeObject(currentAbility, expanded.system?.ability ?? {}, {
-        inplace: false,
-        overwrite: true
-      });
-      const actorRank = this.item.parent?.documentName === "Actor" ? String(this.item.parent.system?.rank?.value ?? "") : null;
-      const ability = sanitizeAbilityData(mergedAbility, { actorRank });
-      const resolvedCategories = resolveAbilityCategories(this.item, ability);
-      const resolvedAbility = sanitizeAbilityData({ ...ability, categories: resolvedCategories }, { actorRank });
-      expanded.system.ability = resolvedAbility;
-      expanded.system.cost = calculateAbilityCost(resolvedAbility, { actorRank }).totalCost;
-
-      const submittedAbilityConfig = expanded.system?.abilityConfig;
-      if (submittedAbilityConfig && typeof submittedAbilityConfig === "object") {
-        const submittedAttackBonuses = coerceIndexedCollection((submittedAbilityConfig as any).attack?.bonuses);
-        const submittedDamageBonuses = coerceIndexedCollection((submittedAbilityConfig as any).damage?.bonuses);
-        if (submittedAttackBonuses) {
-          (submittedAbilityConfig as any).attack.bonuses = submittedAttackBonuses;
-        }
-        if (submittedDamageBonuses) {
-          (submittedAbilityConfig as any).damage.bonuses = submittedDamageBonuses;
-        }
-      }
-      const currentAbilityConfig = this.item.system?.abilityConfig ?? {};
-      const mergedAbilityConfig = foundry.utils.mergeObject(currentAbilityConfig, submittedAbilityConfig ?? {}, {
-        inplace: false,
-        overwrite: true
-      });
-      expanded.system.abilityConfig = normalizeAbilityConfig(mergedAbilityConfig);
-      expanded.system.tags = syncAbilityAutoTags(expanded.system.tags ?? this.item.system?.tags, resolvedAbility);
-    }
-    const result = await super._updateObject(event, expanded);
-    if (this.item.type === "category-effect") {
-      await syncAbilitiesForCategoryEffect(this.item);
-    }
-    return result;
-  }
-
-  get template() {
-    return `systems/${SYSTEM_ID}/templates/items/item-sheet.hbs`;
-  }
-
-  async getData(options = {}) {
-    const context = await super.getData(options);
-    return buildItemContext(this, context);
-  }
-}

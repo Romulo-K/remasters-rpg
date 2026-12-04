@@ -2,6 +2,32 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.10.0-alpha] - 2026-12-04 — Etapa 7: Interface v14
+
+### Changed
+- Fichas de personagem e de item em ApplicationV2 (`HandlebarsApplicationMixin` + `ActorSheetV2`/`ItemSheetV2`),
+  a interface nativa do v13/v14. Mesmo visual, mesmos templates e mesmas ações da ficha anterior.
+- A ficha clássica (V1) continua registrada como alternativa em "Configurar ficha" → "(clássica)", como rede de
+  segurança. Ela só é criada se o Foundry ainda tiver o framework V1.
+- Diálogos (rolagem, dano, descanso, Protagonismo, Treinamentos, confirmações) passam a usar `DialogV2`.
+- Cartões de chat ligados pelo gancho `renderChatMessageHTML` (o `renderChatMessage` com jQuery sai no v15):
+  os botões continuam funcionando após recarregar a página.
+- As fichas não dependem mais do jQuery do Foundry: um invólucro próprio de DOM (`src/ui/dom.ts`) atende os
+  listeners, com verificação de tipos pelo TypeScript.
+- Editores de texto rico via `<prose-mirror>` (helper `{{rmrpgEditor}}`), com o texto enriquecido (links e rolagens).
+- Abas com controle próprio que guarda a aba ativa entre re-renders.
+- Retrato e imagem do item editáveis pela ação nativa `editImage`.
+- Ficha sem o tema claro/escuro do Foundry (`themes: null`): mantém as cores do sistema e o tema Punk City.
+
+### Fixed
+- Soltar uma Vantagem na área de Vantagens, reordenar listas ou soltar um Efeito de Categoria numa Habilidade
+  não cria mais o item em dobro (o drop nativo da ficha não processa de novo o mesmo arraste).
+- Mudar o tema Punk City redesenha também as janelas V2.
+
+### Added
+- Testes: invólucro de DOM (incluindo delegação de eventos), abas, montagem dos Treinamentos personalizados e
+  salvamento de formulário V1/V2.
+
 ## [0.9.0-alpha] - 2026-12-04 — Etapa 6: Migração v14 (dados) e sistema 100% em português
 
 ### Changed

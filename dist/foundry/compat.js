@@ -30,6 +30,12 @@ export const CombatDocument = pick(() => ns().documents?.Combat, () => g.Combat)
 export const ActorSheetV1 = pick(() => ns().appv1?.sheets?.ActorSheet, () => g.ActorSheet);
 export const ItemSheetV1 = pick(() => ns().appv1?.sheets?.ItemSheet, () => g.ItemSheet);
 export const DialogV1 = pick(() => ns().appv1?.api?.Dialog, () => g.Dialog);
+/* --------------------------- Application V2 --------------------------- */
+export const ApplicationV2Api = pick(() => ns().applications?.api);
+export const DialogV2 = pick(() => ns().applications?.api?.DialogV2);
+export const HandlebarsApplicationMixin = pick(() => ns().applications?.api?.HandlebarsApplicationMixin);
+export const ActorSheetV2 = pick(() => ns().applications?.sheets?.ActorSheetV2);
+export const ItemSheetV2 = pick(() => ns().applications?.sheets?.ItemSheetV2);
 /* ------------------------------ Utilitários ------------------------------ */
 export const renderTemplate = (path, data) => {
     const fn = pick(() => ns().applications?.handlebars?.renderTemplate, () => g.renderTemplate);
@@ -73,3 +79,19 @@ export const fromUuidSync = (uuid) => {
     const fn = pick(() => ns().utils?.fromUuidSync, () => g.fromUuidSync);
     return fn ? fn(uuid) : null;
 };
+/* ------------------------------ Editor de texto rico ------------------------------ */
+/** Elemento <prose-mirror> (v13+). */
+export const ProseMirrorElement = pick(() => ns().applications?.elements?.HTMLProseMirrorElement);
+/** Helper Handlebars clássico {{editor}} (fichas V1). */
+export const legacyEditorHelper = () => pick(() => ns().applications?.handlebars?.editor, () => g.HandlebarsHelpers?.editor);
+/** Todas as janelas abertas (V1 em ui.windows e V2 em foundry.applications.instances). */
+export const openApplications = () => {
+    const apps = new Set(Object.values((g.ui?.windows ?? {})));
+    const instances = ns().applications?.instances;
+    if (instances?.values)
+        for (const app of instances.values())
+            apps.add(app);
+    return Array.from(apps);
+};
+/** FormDataExtended (v13+: foundry.applications.ux). */
+export const FormDataExtendedClass = pick(() => ns().applications?.ux?.FormDataExtended, () => g.FormDataExtended);

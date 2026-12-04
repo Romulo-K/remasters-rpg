@@ -45,6 +45,8 @@ export const bindReorderList = (sheet, listElement, rowSelector, group) => {
         if (!data || data.group !== group)
             return;
         event.preventDefault();
+        // Reordenação tratada aqui: impede que a ficha (drop nativo) processe o mesmo arraste.
+        event.stopPropagation();
         const rows = Array.from(listElement.querySelectorAll(rowSelector));
         const draggedIndex = rows.findIndex((row) => row.dataset.id === data.id);
         if (draggedIndex === -1)

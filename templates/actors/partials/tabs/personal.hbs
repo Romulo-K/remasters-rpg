@@ -23,13 +23,7 @@
     <section class="personal-section personal-section--appearance">
       <h3>{{localize "RMRPG.Actor.Personal.Appearance.Title"}}</h3>
       <div class="personal-editor">
-        {{editor
-          system.player.personal.appearance.description
-          target="system.player.personal.appearance.description"
-          button=true
-          editable=editable
-          engine="prosemirror"
-        }}
+        {{rmrpgEditor name="system.player.personal.appearance.description" value=system.player.personal.appearance.description enriched=enriched.appearance editable=editable v2=isV2Sheet documentUUID=documentUuid}}
       </div>
       <div class="personal-grid personal-grid-4">
         <div class="personal-field">
@@ -54,13 +48,7 @@
     <section class="personal-section personal-section--history">
       <h3>{{localize "RMRPG.Actor.Personal.History.Title"}}</h3>
       <div class="personal-editor">
-        {{editor
-          system.player.personal.history.description
-          target="system.player.personal.history.description"
-          button=true
-          editable=editable
-          engine="prosemirror"
-        }}
+        {{rmrpgEditor name="system.player.personal.history.description" value=system.player.personal.history.description enriched=enriched.history editable=editable v2=isV2Sheet documentUUID=documentUuid}}
       </div>
       <div class="personal-grid personal-grid-2">
         <div class="personal-field">
@@ -100,49 +88,25 @@
         <div class="personal-note">
           <h4>{{localize "RMRPG.Actor.Personal.Notes.Campaign"}}</h4>
           <div class="personal-editor">
-            {{editor
-              system.player.personal.notes.campaign
-              target="system.player.personal.notes.campaign"
-              button=true
-              editable=editable
-              engine="prosemirror"
-            }}
+            {{rmrpgEditor name="system.player.personal.notes.campaign" value=system.player.personal.notes.campaign enriched=enriched.campaign editable=editable v2=isV2Sheet documentUUID=documentUuid}}
           </div>
         </div>
         <div class="personal-note">
           <h4>{{localize "RMRPG.Actor.Personal.Notes.Allies"}}</h4>
           <div class="personal-editor">
-            {{editor
-              system.player.personal.notes.allies
-              target="system.player.personal.notes.allies"
-              button=true
-              editable=editable
-              engine="prosemirror"
-            }}
+            {{rmrpgEditor name="system.player.personal.notes.allies" value=system.player.personal.notes.allies enriched=enriched.allies editable=editable v2=isV2Sheet documentUUID=documentUuid}}
           </div>
         </div>
         <div class="personal-note">
           <h4>{{localize "RMRPG.Actor.Personal.Notes.Enemies"}}</h4>
           <div class="personal-editor">
-            {{editor
-              system.player.personal.notes.enemies
-              target="system.player.personal.notes.enemies"
-              button=true
-              editable=editable
-              engine="prosemirror"
-            }}
+            {{rmrpgEditor name="system.player.personal.notes.enemies" value=system.player.personal.notes.enemies enriched=enriched.enemies editable=editable v2=isV2Sheet documentUUID=documentUuid}}
           </div>
         </div>
         <div class="personal-note">
           <h4>{{localize "RMRPG.Actor.Personal.Notes.Places"}}</h4>
           <div class="personal-editor">
-            {{editor
-              system.player.personal.notes.places
-              target="system.player.personal.notes.places"
-              button=true
-              editable=editable
-              engine="prosemirror"
-            }}
+            {{rmrpgEditor name="system.player.personal.notes.places" value=system.player.personal.notes.places enriched=enriched.places editable=editable v2=isV2Sheet documentUUID=documentUuid}}
           </div>
         </div>
       </div>

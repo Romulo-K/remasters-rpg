@@ -1145,8 +1145,10 @@
       }
     },
     "Sheets": {
-      "Actor": "Ficha de Ator Remasters",
-      "Item": "Ficha de Item Remasters"
+      "Actor": "Ficha de Personagem Remasters",
+      "ActorClassic": "Ficha de Personagem Remasters (clássica)",
+      "Item": "Ficha de Item Remasters",
+      "ItemClassic": "Ficha de Item Remasters (clássica)"
     }
   },
   "TYPES": {

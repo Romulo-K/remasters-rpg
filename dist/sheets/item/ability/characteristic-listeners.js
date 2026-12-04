@@ -1,3 +1,4 @@
+import { saveSheetForm } from "../../shared/save-form.js";
 import { buildAbilityOptions, getAbilityCharacteristicRule, getCharacteristicLevelChoices, normalizeAbilityData, calculateAbilityCost, sanitizeAbilityData } from "../../../abilities/rules.js";
 import { openSelectPrompt } from "../../../ui/dialogs/form-dialog.js";
 const isActorOwnedAbility = (sheet) => sheet.item.type === "ability" && sheet.item.parent?.documentName === "Actor";
@@ -15,7 +16,7 @@ export const setupAbilityCharacteristicListeners = (sheet, html) => {
     const options = buildAbilityOptions(localize);
     html.find("[data-action='ability-characteristic-add']").on("click", async (event) => {
         event.preventDefault();
-        await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+        await saveSheetForm(sheet, event);
         const ability = normalizeAbilityData(sheet.item.system?.ability);
         const defaultId = options.characteristics[0]?.value ?? "";
         const rule = getAbilityCharacteristicRule(defaultId);
@@ -32,7 +33,7 @@ export const setupAbilityCharacteristicListeners = (sheet, html) => {
         const index = Number(event.currentTarget.dataset.index);
         if (!Number.isFinite(index) || index < 0)
             return;
-        await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+        await saveSheetForm(sheet, event);
         const ability = normalizeAbilityData(sheet.item.system?.ability);
         if (index >= ability.characteristics.length)
             return;
@@ -44,7 +45,7 @@ export const setupAbilityCharacteristicListeners = (sheet, html) => {
         const index = Number(event.currentTarget.dataset.index);
         if (!Number.isFinite(index) || index < 0)
             return;
-        await sheet._onSubmit(event, { preventClose: true, preventRender: true });
+        await saveSheetForm(sheet, event);
         const ability = normalizeAbilityData(sheet.item.system?.ability);
         if (index >= ability.characteristics.length)
             return;

@@ -1,47 +1,79 @@
-import { DialogV1 } from "../../foundry/compat.js";
-export const openFormDialog = async (config) => new Promise((resolve) => {
-    let resolved = false;
+import { DialogV2 } from "../../foundry/compat.js";
+import { firstElement, wrapDom } from "../dom.js";
+/** O DialogV2 já embrulha o conteúdo num <form>: formulários internos viram <div>. */
+const unwrapForms = (content) => content.replace(/<form\b([^>]*)>/gi, "<div$1>").replace(/<\/form>/gi, "</div>");
+const iconClass = (icon, fallback) => {
+    const match = String(icon ?? "").match(/class=['"]([^'"]+)['"]/);
+    return match ? match[1] : icon && !icon.includes("<") ? icon : fallback;
+};
+/**
+ * Diálogo de formulário sobre o DialogV2 (Foundry v13/v14).
+ * Resolve com o retorno de `submit` ou `null` se o diálogo for fechado/cancelado.
+ */
+export const openFormDialog = async (config) => {
     const submitKey = String(config.submitButton?.key ?? "save");
     const cancelKey = String(config.cancelButton?.key ?? "cancel");
     const submitLabel = config.submitButton?.label ?? game.i18n.localize("RMRPG.Common.Save");
     const cancelLabel = config.cancelButton?.label ?? game.i18n.localize("RMRPG.Common.Cancel");
-    const submitIcon = config.submitButton?.icon ?? "<i class='fas fa-check'></i>";
-    const cancelIcon = config.cancelButton?.icon ?? "<i class='fas fa-times'></i>";
-    new DialogV1({
-        title: config.title,
-        content: config.content,
-        buttons: {
-            [cancelKey]: {
-                icon: cancelIcon,
-                label: cancelLabel,
-                callback: () => {
-                    resolved = true;
-                    resolve(null);
-                }
-            },
-            [submitKey]: {
-                icon: submitIcon,
-                label: submitLabel,
-                callback: async (dialogHtml) => {
-                    resolved = true;
-                    if (config.submit) {
-                        resolve(await config.submit(dialogHtml));
-                        return;
+    const wrapperClass = "rmrpg-dialog-content";
+    const content = `<div class="${wrapperClass}">${unwrapForms(config.content)}</div>`;
+    const contentOf = (root) => {
+        const wrapper = root?.querySelector(`.${wrapperClass}`) ?? root;
+        return wrapDom(wrapper);
+    };
+    const rootOf = (arg) => firstElement(arg?.element ?? arg);
+    try {
+        const result = await DialogV2.wait({
+            window: { title: config.title },
+            classes: ["rmrpg", "rmrpg-dialog"],
+            position: config.width ? { width: config.width } : undefined,
+            content,
+            rejectClose: false,
+            buttons: [
+                {
+                    action: cancelKey,
+                    label: cancelLabel,
+                    icon: iconClass(config.cancelButton?.icon, "fas fa-times"),
+                    callback: () => null
+                },
+                {
+                    action: submitKey,
+                    label: submitLabel,
+                    icon: iconClass(config.submitButton?.icon, "fas fa-check"),
+                    default: (config.defaultButton ?? submitKey) === submitKey,
+                    callback: async (_event, button, dialog) => {
+                        const root = rootOf(dialog) ?? button?.form ?? null;
+                        const html = contentOf(root);
+                        if (config.submit)
+                            return { value: await config.submit(html) };
+                        return { value: html };
                     }
-                    resolve(dialogHtml);
                 }
+            ],
+            render: (_event, dialog) => {
+                const root = rootOf(dialog);
+                config.render?.(contentOf(root), wrapDom(root));
             }
-        },
-        default: config.defaultButton ?? submitKey,
-        render: (dialogHtml) => {
-            config.render?.(dialogHtml);
-        },
-        close: () => {
-            if (!resolved)
-                resolve(null);
-        }
-    }).render(true);
-});
+        });
+        if (result && typeof result === "object" && "value" in result)
+            return result.value;
+        return null;
+    }
+    catch (error) {
+        console.error("remasters-rpg | Falha no diálogo", error);
+        return null;
+    }
+};
+/** Confirmação sim/não (DialogV2.confirm). */
+export const confirmDialog = async (title, content) => {
+    try {
+        const result = await DialogV2.confirm({ window: { title }, content: unwrapForms(content), classes: ["rmrpg", "rmrpg-dialog"], rejectClose: false });
+        return result === true;
+    }
+    catch (_error) {
+        return false;
+    }
+};
 export const openSelectPrompt = async (config) => {
     const inputName = String(config.inputName ?? "value").trim() || "value";
     const optionsHtml = config.options

@@ -2,10 +2,10 @@
   "id": "remasters-rpg",
   "title": "Remasters RPG",
   "description": "Sistema Remasters RPG (Edição Gold Revisada) para Foundry VTT — fichas, rolagens, habilidades, condições e combate conforme o livro.",
-  "version": "0.9.0-alpha",
+  "version": "0.10.0-alpha",
   "url": "https://github.com/Dehrangerz9/remasters-rpg",
   "manifest": "https://github.com/Dehrangerz9/remasters-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.9.0-alpha/remasters-rpg-0.9.0-alpha.zip",
+  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.10.0-alpha/remasters-rpg-0.10.0-alpha.zip",
   "changelog": "https://github.com/Dehrangerz9/remasters-rpg/blob/main/CHANGELOG.md",
   "compatibility": {
     "minimum": "13",

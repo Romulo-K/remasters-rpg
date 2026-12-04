@@ -72,6 +72,74 @@
   box-shadow: 0 0 10px rgba(228, 70, 85, 0.35);
 }
 
+/* Fichas ApplicationV2 (Etapa 7) e ficha clássica V1. */
+.rmrpg .tab[data-group]:not(.active) {
+  display: none !important;
+}
+
+.rmrpg .rmrpg-v1-form {
+  height: 100%;
+}
+
+.application.rmrpg.sheet .window-content {
+  padding: 0.5rem;
+  overflow: hidden;
+}
+.application.rmrpg.sheet .window-content > .rmrpg-sheet {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+.application.rmrpg.sheet .rmrpg-sheet {
+  color: #234;
+}
+
+.punk-city.application.rmrpg.sheet .rmrpg-sheet {
+  color: #f1d6dc;
+}
+
+.rmrpg-sheet prose-mirror.rmrpg-prose {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  color: #234;
+  display: flex;
+  flex-direction: column;
+  min-height: 110px;
+  position: relative;
+}
+.rmrpg-sheet prose-mirror.rmrpg-prose .editor-content {
+  flex: 1 1 auto;
+  min-height: 96px;
+  overflow-y: auto;
+  padding: 0.45rem 0.55rem;
+}
+
+.rmrpg-sheet .personal-editor prose-mirror.rmrpg-prose .editor-content {
+  max-height: 220px;
+}
+
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body prose-mirror.rmrpg-prose {
+  background: #f1f1f1;
+  border-color: #c8cdd6;
+  color: #111;
+  min-height: 220px;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body prose-mirror.rmrpg-prose .editor-content {
+  min-height: 200px;
+}
+
+.rmrpg-sheet .rmrpg-editor-readonly .editor-content {
+  padding: 0.45rem 0.55rem;
+}
+
+.punk-city .rmrpg-sheet prose-mirror.rmrpg-prose,
+.punk-city .rmrpg-sheet.rmrpg-item-sheet .sheet-body prose-mirror.rmrpg-prose {
+  background: #120d12;
+  border: 1px solid var(--rmrpg-border);
+  color: #f1d6dc;
+}
+
 .rmrpg-sheet .card-cog, .rmrpg-sheet .derived-roll, .rmrpg-sheet .action-item-handle, .rmrpg-sheet .action-item-delete, .rmrpg-sheet .section-action {
   align-items: center;
   display: inline-flex;
@@ -3733,12 +3801,14 @@
     justify-self: end;
   }
 }
-.dialog .rmrpg-dialog-form .form-group {
+.dialog .rmrpg-dialog-form .form-group,
+.rmrpg-dialog .rmrpg-dialog-form .form-group {
   display: grid;
   gap: 0.3rem;
   margin-bottom: 0.55rem;
 }
-.dialog .rmrpg-dialog-form .dialog-section-title {
+.dialog .rmrpg-dialog-form .dialog-section-title,
+.rmrpg-dialog .rmrpg-dialog-form .dialog-section-title {
   color: var(--rmrpg-text-soft);
   font-size: 0.8rem;
   font-weight: 700;
@@ -3746,17 +3816,20 @@
   margin: 0.6rem 0 0.35rem;
   text-transform: uppercase;
 }
-.dialog .rmrpg-dialog-form .skill-settings-list {
+.dialog .rmrpg-dialog-form .skill-settings-list,
+.rmrpg-dialog .rmrpg-dialog-form .skill-settings-list {
   display: grid;
   gap: 0.45rem;
 }
-.dialog .rmrpg-dialog-form .skill-settings-row {
+.dialog .rmrpg-dialog-form .skill-settings-row,
+.rmrpg-dialog .rmrpg-dialog-form .skill-settings-row {
   align-items: center;
   display: grid;
   gap: 0.4rem;
   grid-template-columns: 1fr 1fr auto;
 }
-.dialog .rmrpg-dialog-form .skill-remove-toggle {
+.dialog .rmrpg-dialog-form .skill-remove-toggle,
+.rmrpg-dialog .rmrpg-dialog-form .skill-remove-toggle {
   align-items: center;
   background: #fff;
   border: 1px solid #d7a8a8;
@@ -3768,33 +3841,39 @@
   justify-content: center;
   width: 1.8rem;
 }
-.dialog .rmrpg-dialog-form .skill-remove-toggle input {
+.dialog .rmrpg-dialog-form .skill-remove-toggle input,
+.rmrpg-dialog .rmrpg-dialog-form .skill-remove-toggle input {
   display: none;
 }
-.dialog .rmrpg-dialog-form .notes {
+.dialog .rmrpg-dialog-form .notes,
+.rmrpg-dialog .rmrpg-dialog-form .notes {
   color: #666;
   font-size: 0.8rem;
   margin: 0;
 }
 
-.dialog .rmrpg-damage-dialog {
+.dialog .rmrpg-damage-dialog,
+.rmrpg-dialog .rmrpg-damage-dialog {
   display: grid;
   gap: 0.6rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section {
   border: 1px solid #c7c0b1;
   border-radius: 6px;
   display: grid;
   gap: 0.4rem;
   padding: 0.4rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section h3 {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section h3,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section h3 {
   color: #2b241b;
   font-size: 0.9rem;
   font-weight: 700;
   margin: 0;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-head {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-head,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-head {
   align-items: center;
   color: #6b5e4d;
   display: grid;
@@ -3804,7 +3883,8 @@
   grid-template-columns: 1.4fr 1fr 1fr auto;
   text-transform: uppercase;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-row {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-row,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-row {
   align-items: center;
   border-top: 1px solid #ded5c6;
   display: grid;
@@ -3813,10 +3893,12 @@
   min-height: 2rem;
   padding-top: 0.25rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-cell {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-cell,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-cell {
   min-width: 0;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-label {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-label,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-label {
   color: #2e2a22;
   font-size: 0.85rem;
   font-weight: 600;
@@ -3824,15 +3906,18 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-formula {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-formula,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-formula {
   color: #1d2f3f;
   font-size: 0.85rem;
   font-weight: 700;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-type {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-type,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-type {
   display: flex;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-type-badge {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-badge,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-type-badge {
   align-items: center;
   border-radius: 4px;
   display: inline-flex;
@@ -3843,41 +3928,50 @@
   padding: 0.16rem 0.3rem;
   white-space: nowrap;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-type-physical {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-physical,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-type-physical {
   background: #ece8df;
   color: #4f4636;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-type-elemental {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-elemental,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-type-elemental {
   background: #f6e2d5;
   color: #9c4e1f;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-type-mental {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-mental,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-type-mental {
   background: #dbebfb;
   color: #275c8b;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-type-deteriorating {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-deteriorating,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-type-deteriorating {
   background: #dcefd9;
   color: #356837;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-type-none {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-none,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-type-none {
   background: #ebebeb;
   color: #5c5c5c;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-toggle {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-toggle,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-toggle {
   display: flex;
   justify-content: flex-end;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-switch {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-switch {
   align-items: center;
   display: inline-flex;
   position: relative;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-switch input {
   opacity: 0;
   pointer-events: none;
   position: absolute;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-switch span {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch span,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-switch span {
   background: #c5c5c5;
   border-radius: 999px;
   display: inline-flex;
@@ -3886,7 +3980,8 @@
   transition: background-color 0.15s ease;
   width: 2.05rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-switch span::after {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch span::after,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-switch span::after {
   background: #fff;
   border-radius: 999px;
   content: "";
@@ -3897,28 +3992,36 @@
   transition: transform 0.15s ease;
   width: 0.9rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span {
   background: #1a3e8c;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span::after {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span::after,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span::after {
   transform: translateX(0.88rem);
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add {
   display: grid;
   gap: 0.35rem;
   grid-template-columns: 1.4fr 1fr 1fr auto;
 }
 .dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add input,
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add select {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add select,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add input,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add select {
   min-width: 0;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add button {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add button,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add button {
   white-space: nowrap;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add-mod {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add-mod,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add-mod {
   grid-template-columns: 1fr 80px 1fr 1fr auto;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-preview {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-preview,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-preview {
   align-items: center;
   background: #182f82;
   border: 1px solid #0f255f;
@@ -3933,37 +4036,46 @@
   min-height: 2rem;
   padding: 0.2rem 0.3rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-term {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-term,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-term {
   align-items: center;
   display: inline-flex;
   gap: 0.22rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-physical {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-physical,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-physical {
   color: #e8ddd0;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-elemental {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-elemental,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-elemental {
   color: #ffd4ab;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mental {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mental,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mental {
   color: #b9dbff;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-deteriorating {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-deteriorating,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-deteriorating {
   color: #bde9b7;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-none {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-none,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-none {
   color: #e9e9e9;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-sep {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-sep,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-sep {
   opacity: 0.8;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mult {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mult,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mult {
   background: rgba(255, 255, 255, 0.18);
   border-radius: 4px;
   font-size: 0.76rem;
   line-height: 1;
   padding: 0.16rem 0.28rem;
 }
-.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-empty {
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-empty,
+.rmrpg-dialog .rmrpg-damage-dialog .rmrpg-damage-preview-empty {
   opacity: 0.75;
 }
 
@@ -3976,6 +4088,18 @@
   display: inline-block;
   text-decoration: none;
   font-size: 0.85em;
+}
+
+/* DialogV2 (Etapa 7): conteúdo rolável e botões alinhados. */
+.application.rmrpg-dialog .window-content {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.application.rmrpg-dialog .rmrpg-dialog-content {
+  display: block;
+}
+.application.rmrpg-dialog .form-footer button {
+  flex: 1 1 0;
 }
 
 .chat-message:has(.rmrpg-check-card) {

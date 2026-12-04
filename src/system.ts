@@ -1,4 +1,5 @@
 import { registerTagLabelHelper } from "./ui/tag-labels.js";
+import { openApplications } from "./foundry/compat.js";
 import { registerDataModels } from "./data/models.js";
 import {
   ActorDocument,
@@ -12,8 +13,9 @@ import {
 import { ABILITY_PARENT_FLAG, SYSTEM_ID } from "./constants.js";
 import { ENCUMBRANCE_SETTING, RMRPGActor } from "./documents/actor.js";
 import { RMRPGItem } from "./documents/item.js";
-import { RMRPGActorSheet } from "./sheets/actor/sheet.js";
-import { RMRPGItemSheet } from "./sheets/item/sheet.js";
+import { createActorSheetV1, createActorSheetV2 } from "./sheets/actor/sheet.js";
+import { createItemSheetV1, createItemSheetV2 } from "./sheets/item/sheet.js";
+import { registerEditorHelper } from "./ui/editor-helper.js";
 import { syncAbilitiesForCategoryEffect } from "./abilities/category-effects.js";
 import { setupCheckChatInteractions } from "./sheets/player/rolls/chat.js";
 import { registerDamageSocket, setupDamageCardInteractions } from "./sheets/player/rolls/damage-apply.js";
@@ -55,6 +57,8 @@ Hooks.once("init", () => {
   setupDamageCardInteractions();
 
   loadTemplates([
+    `systems/${SYSTEM_ID}/templates/actors/actor-sheet-body.hbs`,
+    `systems/${SYSTEM_ID}/templates/items/item-sheet-body.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/left-column.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/header.hbs`,
     `systems/${SYSTEM_ID}/templates/actors/partials/nav-tabs.hbs`,
@@ -97,23 +101,14 @@ Hooks.once("init", () => {
   };
 
   registerTagLabelHelper();
+  registerEditorHelper();
 
   // Modelos de dados (substituem o template.json, obrigatório para o v14).
   registerDataModels();
   CONFIG.Actor.documentClass = RMRPGActor;
   CONFIG.Item.documentClass = RMRPGItem;
 
-  unregisterSheet(ActorDocument, "core", ActorSheetV1);
-  registerSheet(ActorDocument, SYSTEM_ID, RMRPGActorSheet, {
-    makeDefault: true,
-    label: "RMRPG.Sheets.Actor"
-  });
-
-  unregisterSheet(ItemDocument, "core", ItemSheetV1);
-  registerSheet(ItemDocument, SYSTEM_ID, RMRPGItemSheet, {
-    makeDefault: true,
-    label: "RMRPG.Sheets.Item"
-  });
+  registerSystemSheets();
 
   game.settings.register(SYSTEM_ID, "punkCityTheme", {
     name: "RMRPG.Settings.PunkCity.Name",
@@ -124,11 +119,8 @@ Hooks.once("init", () => {
     default: false,
     onChange: (value) => {
       applyPunkCityTheme(Boolean(value));
-      const windows = (ui.windows ?? {}) as Record<string, any>;
-      for (const app of Object.values(windows)) {
-        if (app?.render) {
-          app.render(false);
-        }
+      for (const app of openApplications()) {
+        if (app?.rendered && typeof app.render === "function") app.render();
       }
     }
   });
@@ -155,7 +147,7 @@ Hooks.once("init", () => {
       // Recalcula todos os atores e redesenha as fichas abertas.
       for (const actor of game.actors?.contents ?? []) {
         actor.prepareData();
-        actor.sheet?.rendered && actor.sheet.render(false);
+        actor.sheet?.rendered && actor.sheet.render();
       }
     }
   });
@@ -194,3 +186,30 @@ Hooks.on("deleteItem", (item: any) => {
   void syncAbilitiesForCategoryEffect(item);
   void deleteLinkedCategoryEffectsForAbility(item);
 });
+
+/**
+ * Fichas: a V2 (ApplicationV2) é a padrão; a clássica V1 fica disponível em
+ * "Configurar ficha" como alternativa de segurança enquanto o Foundry ainda a suportar.
+ */
+function registerSystemSheets() {
+  const actorV2 = createActorSheetV2();
+  const actorV1 = createActorSheetV1();
+  const itemV2 = createItemSheetV2();
+  const itemV1 = createItemSheetV1();
+
+  unregisterSheet(ActorDocument, "core", ActorSheetV1);
+  unregisterSheet(ItemDocument, "core", ItemSheetV1);
+
+  if (actorV2) {
+    registerSheet(ActorDocument, SYSTEM_ID, actorV2, { makeDefault: true, label: "RMRPG.Sheets.Actor", themes: null });
+  }
+  if (actorV1) {
+    registerSheet(ActorDocument, SYSTEM_ID, actorV1, { makeDefault: !actorV2, label: "RMRPG.Sheets.ActorClassic" });
+  }
+  if (itemV2) {
+    registerSheet(ItemDocument, SYSTEM_ID, itemV2, { makeDefault: true, label: "RMRPG.Sheets.Item", themes: null });
+  }
+  if (itemV1) {
+    registerSheet(ItemDocument, SYSTEM_ID, itemV1, { makeDefault: !itemV2, label: "RMRPG.Sheets.ItemClassic" });
+  }
+}

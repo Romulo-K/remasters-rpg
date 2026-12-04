@@ -7,7 +7,7 @@ export const bindInlineIntegerInput = (sheet: any, html: JQuery, selector: strin
     const parsed = parseNumericInput(input.value);
     if (parsed === null) {
       ui.notifications.warn(localize("RMRPG.Dialogs.InvalidNumber"));
-      sheet.render(false);
+      sheet.render();
       return;
     }
 
