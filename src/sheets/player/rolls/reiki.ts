@@ -1,3 +1,4 @@
+import { Roll, ChatMessage } from "../../../foundry/compat.js";
 import { localize } from "../../global-functions/utils.js";
 import { escapeHtml } from "../item-summary.js";
 import { isReikiCheckFailure, REIKI_CHECK_DC } from "../../../rules/reiki.js";

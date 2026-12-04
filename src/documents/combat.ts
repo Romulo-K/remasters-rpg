@@ -1,3 +1,4 @@
+import { ChatMessage, CombatDocument, Roll } from "../foundry/compat.js";
 import { SYSTEM_ID } from "../constants.js";
 import { localize } from "../sheets/global-functions/utils.js";
 import { postNotice } from "../actions/notice.js";
@@ -99,7 +100,7 @@ export const runEndOfTurn = async (actor: any) => {
 /** Checagens manuais (botão na aba Efeitos) quando a automação estiver desligada. */
 export const runManualConditionChecks = async (actor: any) => runEndOfTurn(actor);
 
-export class RMRPGCombat extends Combat {
+export class RMRPGCombat extends CombatDocument {
   async _onStartTurn(combatant: any, ...rest: any[]) {
     await (super._onStartTurn as any)?.call(this, combatant, ...rest);
     if (!isConditionAutomationEnabled() || !isActiveGM()) return;

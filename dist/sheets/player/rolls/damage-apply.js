@@ -1,3 +1,4 @@
+import { ChatMessage, fromUuidSync } from "../../../foundry/compat.js";
 import { localize } from "../../global-functions/utils.js";
 import { escapeHtml } from "../item-summary.js";
 import { rollReikiSurge } from "./reiki.js";
@@ -13,7 +14,7 @@ const resolveUuid = (uuid) => {
     if (!uuid)
         return null;
     try {
-        const doc = globalThis.fromUuidSync?.(uuid);
+        const doc = fromUuidSync(uuid);
         if (!doc)
             return null;
         return doc.documentName === "Actor" ? doc : doc.actor ?? null;

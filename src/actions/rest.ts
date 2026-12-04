@@ -1,3 +1,4 @@
+import { Roll } from "../foundry/compat.js";
 import { localize } from "../sheets/global-functions/utils.js";
 import { openFormDialog } from "../ui/dialogs/form-dialog.js";
 import { healHp, maxPausesPerDay, MEDITATION_REIKI, pauseHealing, restDiceCount } from "../rules/rest.js";

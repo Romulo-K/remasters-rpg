@@ -1,3 +1,4 @@
+import { ChatMessage, enrichHTML, fromUuid } from "../../../foundry/compat.js";
 import { DERIVED_CONFIG, RollModifier } from "../../actor/config.js";
 import { normalizeAbilityConfig, type AbilityConfigData } from "../../../abilities/normalizers.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
@@ -331,7 +332,7 @@ const buildCastChatContent = async (actor: any, item: any) => {
   const features = getAbilityFeatureState(item);
   const config = normalizeAbilityConfig(item.system?.abilityConfig);
   const tags = collectItemTags(item).map((tag) => String(tag ?? "").trim().toUpperCase()).filter(Boolean);
-  const description = await TextEditor.enrichHTML(String(item.system?.description ?? ""), { async: true });
+  const description = await enrichHTML(String(item.system?.description ?? ""), { async: true });
   const secondaryAttribute = resolveSecondaryAttribute(config);
   const secondaryLabel = resolveSecondaryLabel(secondaryAttribute);
   const secondaryDc = resolveSecondaryDc(actor, config);

@@ -1,3 +1,4 @@
+import { fromUuid, getDragEventData } from "../../../foundry/compat.js";
 import {
   buildAbilityOptions,
   getAbilityCategoryRule,
@@ -203,14 +204,14 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
 
   categoryTable.addEventListener("dragover", (event) => {
     const dragEvent = event as DragEvent;
-    const data = TextEditor.getDragEventData(dragEvent);
+    const data = getDragEventData(dragEvent);
     if (data?.type !== "Item") return;
     event.preventDefault();
   });
 
   categoryTable.addEventListener("drop", async (event) => {
     const dragEvent = event as DragEvent;
-    const data = TextEditor.getDragEventData(dragEvent);
+    const data = getDragEventData(dragEvent);
     if (!data || data.type !== "Item") return;
     event.preventDefault();
     await sheet._onSubmit(dragEvent, { preventClose: true, preventRender: true });

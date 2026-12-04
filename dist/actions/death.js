@@ -1,3 +1,4 @@
+import { Roll, ChatMessage } from "../foundry/compat.js";
 import { SYSTEM_ID } from "../constants.js";
 import { localize } from "../sheets/global-functions/utils.js";
 import { postNotice } from "./notice.js";

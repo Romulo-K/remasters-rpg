@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.9.0-alpha] - 2026-12-04 — Etapa 6: Migração v14 (dados) e sistema 100% em português
+
+### Changed
+- Compatível com Foundry VTT v13 e v14 (`compatibility.verified: 14`).
+- Modelos de dados (TypeDataModel) substituem o `template.json`, como o v14 exige. Os campos são tolerantes:
+  valores estranhos de mundos antigos viram o padrão em vez de invalidar o personagem ou o item.
+  `system.json` declara os campos de HTML (`documentTypes.htmlFields`).
+- Nenhum uso direto de globais obsoletos: fichas, diálogos, templates, editor de texto, rolagens, chat e UUIDs
+  passam por uma camada única de compatibilidade (`src/foundry/compat.ts`).
+- Sistema totalmente em português, com os termos do livro: o arquivo de idioma é sempre o pt-BR, mesmo com o
+  Foundry em inglês. "Mestre" virou "Narrador", "Perícia" virou "Treinamento", "tags" viraram "etiquetas".
+- Tipos de documento traduzidos: Personagem Jogador (PJ), Personagem do Narrador (PN), Aliado, Arma, Habilidade,
+  Efeito de Categoria, Vantagem, Ação, Item, Consumível e Diversos.
+- Etiquetas internas exibidas em português (arma, habilidade, ação, reação, destruição, área…), sem mudar os
+  dados salvos. Botões e dicas que estavam em inglês nos templates foram traduzidos.
+
+### Removed
+- `template.json` e o idioma inglês (`lang/en.json`, `lang-src/en`).
+
+### Added
+- Testes: modelos de dados idênticos ao antigo `template.json`; toda chave de tradução usada existe; tipos traduzidos;
+  nenhum texto fixo em inglês nos templates.
+
 ## [0.8.0-alpha] - 2026-12-04 — Etapa 5: Condições e morte
 
 ### Added

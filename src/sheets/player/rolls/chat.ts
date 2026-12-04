@@ -1,3 +1,4 @@
+import { fromUuid } from "../../../foundry/compat.js";
 import { rollDamageWithDialog } from "./damage.js";
 import { bindChatCardActions, registerChatMessageHook } from "../../../ui/chat/hooks.js";
 import { CHECK_FLAG, rollSkillOrDerivedCheck } from "./check.js";
@@ -81,8 +82,8 @@ export const setupCheckChatInteractions = () => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "rmrpg-check-delete";
-    button.setAttribute("aria-label", game.i18n.localize("Delete"));
-    button.setAttribute("title", game.i18n.localize("Delete"));
+    button.setAttribute("aria-label", game.i18n.localize("RMRPG.Common.Delete"));
+    button.setAttribute("title", game.i18n.localize("RMRPG.Common.Delete"));
     button.innerHTML = `<i class="fas fa-trash"></i>`;
     button.addEventListener("click", async (event) => {
       event.preventDefault();

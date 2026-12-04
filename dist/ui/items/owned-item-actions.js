@@ -1,3 +1,4 @@
+import { DialogV1 } from "../../foundry/compat.js";
 /**
  * Resolve o item do ator a partir do elemento clicado.
  * Os cliques chegam por delegação (o ouvinte fica na aba inteira), então `event.currentTarget`
@@ -21,12 +22,12 @@ export const confirmDeleteItem = async (item, config = {}) => {
     if (!item)
         return false;
     const title = config.title ??
-        (config.titleKey ? game.i18n.localize(config.titleKey) : game.i18n.localize("Delete"));
+        (config.titleKey ? game.i18n.localize(config.titleKey) : game.i18n.localize("RMRPG.Common.Delete"));
     const content = config.content ??
         (config.bodyKey
             ? `<p>${game.i18n.format(config.bodyKey, { name: item.name, ...(config.bodyData ?? {}) })}</p>`
             : `<p>${game.i18n.format("RMRPG.Actor.Inventory.DeleteConfirmBody", { name: item.name })}</p>`);
-    return Dialog.confirm({
+    return DialogV1.confirm({
         title,
         content
     });

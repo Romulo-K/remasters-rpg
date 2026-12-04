@@ -6,8 +6,8 @@
         "Hint": "Ativa o tema cyberpunk vermelho/escuro nas fichas."
       },
       "GMSecretTargetInfo": {
-        "Name": "Ocultar alvo no resultado do roll",
-        "Hint": "Quando ligado, a string do alvo (ex.: \"Dummy VD 14\") no resultado do roll fica em segredo de GM."
+        "Name": "Ocultar o alvo no resultado da rolagem",
+        "Hint": "Quando ligado, o texto do alvo (ex.: \"Boneco VD 14\") no resultado da rolagem fica visível só para o Narrador."
       }
     }
   }

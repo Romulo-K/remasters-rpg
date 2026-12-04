@@ -57,7 +57,7 @@
         "CastingCost": {
           "Default": "Padrão (Checagem de Reiki)",
           "Charge": "Custo em carga (consome 1 carga)",
-          "Free": "Sem custo (Mestre/PN)"
+          "Free": "Sem custo (Narrador/PN)"
         },
         "Category": {
           "Condicao": "Condição",
@@ -119,7 +119,7 @@
             },
             "estilhacamento": {
               "Name": "Estilhaçamento",
-              "Desc": "Cada uso destrói permanentemente 2 de taxa de peso da sua bag."
+              "Desc": "Cada uso destrói permanentemente 2 de capacidade de carga da sua mochila."
             },
             "exclusiva": {
               "Name": "Exclusiva",

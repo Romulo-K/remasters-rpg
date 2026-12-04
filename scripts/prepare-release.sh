@@ -26,7 +26,6 @@ zip -r "$ZIP_PATH" \
   dist \
   lang \
   templates \
-  template.json \
   system.json \
   -x "*.DS_Store" \
   -x "__MACOSX/*"

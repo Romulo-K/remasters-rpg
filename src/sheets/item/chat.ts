@@ -1,5 +1,6 @@
+import { ChatMessage, enrichHTML } from "../../foundry/compat.js";
 export const sendItemToChat = async (sheet: any) => {
-  const description = await TextEditor.enrichHTML(String(sheet.item.system?.description ?? ""), { async: true });
+  const description = await enrichHTML(String(sheet.item.system?.description ?? ""), { async: true });
   const content = `
       <div class="rmrpg-item-chat">
         <h2>${sheet.item.name}</h2>

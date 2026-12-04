@@ -1,9 +1,10 @@
+import { ChatMessage, enrichHTML } from "../../../foundry/compat.js";
 import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
 
 export const sendFeatToChat = async (sheet: any, item: any) => {
   const requirements = String(item.system?.requirements ?? "").trim();
   const rank = String(item.system?.rank ?? "").trim();
-  const description = await TextEditor.enrichHTML(String(item.system?.description ?? ""), { async: true });
+  const description = await enrichHTML(String(item.system?.description ?? ""), { async: true });
 
   const content = await renderChatCard("feat", {
     ...getChatMeta(sheet.actor),

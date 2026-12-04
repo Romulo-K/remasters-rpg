@@ -1,7 +1,7 @@
 <div class="{{containerClass}}">
   {{#if hasTags}}
     {{#each tags}}
-      <span class="{{../tagClass}}{{#if this.muted}} {{../mutedClass}}{{/if}}"{{#if this.tooltip}} title="{{this.tooltip}}"{{/if}}>{{#if this.label}}{{this.label}}{{else}}{{this}}{{/if}}</span>
+      <span class="{{../tagClass}}{{#if this.muted}} {{../mutedClass}}{{/if}}"{{#if this.tooltip}} title="{{this.tooltip}}"{{/if}}>{{#if this.label}}{{this.label}}{{else}}{{rmrpgTag this}}{{/if}}</span>
     {{/each}}
   {{else}}
     <span class="{{tagClass}} {{mutedClass}}">{{emptyLabel}}</span>

@@ -1,5 +1,6 @@
+import { getTextEditor, ItemDocument } from "../foundry/compat.js";
 const ABILITY_DEFAULT_IMG = "systems/remasters-rpg/assets/icons/spiky-explosion.png";
-export class RMRPGItem extends Item {
+export class RMRPGItem extends ItemDocument {
     async _preCreate(data, options, user) {
         await super._preCreate(data, options, user);
         const itemType = String(data?.type ?? this.type ?? "");
@@ -11,7 +12,7 @@ export class RMRPGItem extends Item {
         this.updateSource({ img: ABILITY_DEFAULT_IMG });
     }
     get chatData() {
-        const description = TextEditor.enrichHTML(this.system.description || "", {
+        const description = getTextEditor().enrichHTML(this.system.description || "", {
             async: false
         });
         return {

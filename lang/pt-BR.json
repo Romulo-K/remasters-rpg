@@ -182,10 +182,10 @@
       "Skills": {
         "Title": "Treinamentos",
         "Add": "Adicionar Treinamento",
-        "CustomDefault": "Nova Perícia",
-        "CustomLabel": "Perícia",
+        "CustomDefault": "Novo Treinamento",
+        "CustomLabel": "Treinamento",
         "SettingsTitle": "Treinamentos",
-        "NamesTitle": "Nomes de Perícias",
+        "NamesTitle": "Nomes dos Treinamentos",
         "OficiosSpecialization": "Especialização de Ofícios",
         "Acrobatismo": "Acrobatismo",
         "Atletismo": "Atletismo",
@@ -281,8 +281,8 @@
       "SoakApplied": "Absorver: −{value}",
       "TempAbsorbed": "HP temporário absorveu {value} ({before} → {after})",
       "DamageTaken": "{name} sofreu {damage} de dano.",
-      "NoActiveGM": "Nenhum Mestre ativo para aplicar o dano neste alvo.",
-      "SentToGM": "Dano em {name} enviado ao Mestre para aplicação.",
+      "NoActiveGM": "Nenhum Narrador ativo para aplicar o dano neste alvo.",
+      "SentToGM": "Dano em {name} enviado ao Narrador para aplicação.",
       "NotOwner": "Só o dono do personagem pode rolar este dano.",
       "ParryBonus": "Aparar +{value}",
       "Traits": {
@@ -370,7 +370,7 @@
         }
       },
       "Name": "Nome do Item",
-      "Chat": "Chat",
+      "Chat": "Enviar ao chat",
       "Feat": {
         "RequirementField": "Requisito de vantagem",
         "Requirements": "Requisitos",
@@ -398,9 +398,9 @@
         }
       },
       "Tags": {
-        "Add": "Adicionar tag",
-        "Remove": "Remover tag",
-        "Placeholder": "Nova tag"
+        "Add": "Adicionar etiqueta",
+        "Remove": "Remover etiqueta",
+        "Placeholder": "Nova etiqueta"
       },
       "Ability": {
         "Cost": "Custo",
@@ -424,7 +424,7 @@
           "Title": "Custo da Habilidade",
           "Default": "Padrão (Checagem de Reiki)",
           "EnhancedCheck": "Checagem aprimorada",
-          "Free": "Sem custo (Mestre/PN)",
+          "Free": "Sem custo (Narrador/PN)",
           "Charge": "Custo em carga (consome 1 carga)"
         },
         "Categories": {
@@ -624,7 +624,7 @@
             },
             "estilhacamento": {
               "Name": "Estilhaçamento",
-              "Desc": "Cada uso destrói permanentemente 2 de taxa de peso da sua bag."
+              "Desc": "Cada uso destrói permanentemente 2 de capacidade de carga da sua mochila."
             },
             "exclusiva": {
               "Name": "Exclusiva",
@@ -709,7 +709,7 @@
           },
           "Damage": {
             "Title": "Dano",
-            "OverrideToggle": "Usar fórmula de dano override",
+            "OverrideToggle": "Substituir a fórmula de dano",
             "Formula": "Fórmula base",
             "Type": "Tipo base",
             "AddBonus": "Adicionar parte de dano"
@@ -774,7 +774,47 @@
     "Common": {
       "Roll": "Rolar",
       "Description": "Descrição",
-      "Tags": "Tags"
+      "Tags": "Etiquetas",
+      "Aria": {
+        "SetHp": "Ajustar HP",
+        "SetReiki": "Ajustar cargas de reiki",
+        "SetDefense": "Ajustar VD",
+        "ProtagonismClick": "Clique: definir · Botão direito: −1",
+        "Decrease": "Diminuir",
+        "Increase": "Aumentar",
+        "Remove": "Remover"
+      },
+      "Save": "Salvar",
+      "Cancel": "Cancelar",
+      "Delete": "Excluir"
+    },
+    "Tags": {
+      "weapon": "arma",
+      "ability": "habilidade",
+      "category-effect": "efeito de categoria",
+      "feat": "vantagem",
+      "acao": "ação",
+      "ataque": "ataque",
+      "reacao": "reação",
+      "item": "item",
+      "consumable": "consumível",
+      "misc": "diversos",
+      "destruicao": "destruição",
+      "area": "área",
+      "condicao": "condição",
+      "cuidadosa": "cuidadosa"
+    },
+    "TagHints": {
+      "weapon": "Itens do tipo arma.",
+      "ability": "Itens do tipo habilidade.",
+      "category-effect": "Efeitos de categoria das habilidades.",
+      "feat": "Vantagens.",
+      "acao": "Ações.",
+      "ataque": "Ações de ataque.",
+      "reacao": "Reações.",
+      "item": "Etiqueta genérica de item.",
+      "consumable": "Consumíveis e recursos.",
+      "misc": "Itens diversos."
     },
     "Conditions": {
       "Dead": "Morto",
@@ -900,8 +940,8 @@
         "Hint": "Ativa o tema cyberpunk vermelho/escuro nas fichas."
       },
       "GMSecretTargetInfo": {
-        "Name": "Ocultar alvo no resultado do roll",
-        "Hint": "Quando ligado, a string do alvo (ex.: \"Dummy VD 14\") no resultado do roll fica em segredo de GM."
+        "Name": "Ocultar o alvo no resultado da rolagem",
+        "Hint": "Quando ligado, o texto do alvo (ex.: \"Boneco VD 14\") no resultado da rolagem fica visível só para o Narrador."
       }
     },
     "Dialogs": {
@@ -947,7 +987,7 @@
         "Include": "Incluir",
         "Add": "Adicionar",
         "ModifierPlaceholder": "Modificador",
-        "SkillBonus": "Bônus de Perícia",
+        "SkillBonus": "Bônus de Treinamento",
         "AttackBonus": "Modificador de Ataque",
         "BonusFallback": "Bônus {index}",
         "InvalidModifier": "Insira um nome e valor numérico válidos para o modificador.",
@@ -988,7 +1028,7 @@
     "Errors": {
       "SelectSingleTarget": "Selecione exatamente um alvo ou token controlado.",
       "SelectOneOrMoreTargets": "Selecione um ou mais alvos ou tokens controlados.",
-      "CastSourceNotFound": "Nao foi possivel resolver a origem da conjuracao neste card do chat.",
+      "CastSourceNotFound": "Não foi possível encontrar a origem da conjuração neste cartão do chat.",
       "NoReikiToCast": "Sem cargas de reiki: não é possível conjurar habilidades."
     },
     "Migration": {
@@ -1110,8 +1150,20 @@
     }
   },
   "TYPES": {
+    "Actor": {
+      "player": "Personagem Jogador (PJ)",
+      "npc": "Personagem do Narrador (PN)",
+      "summon": "Aliado"
+    },
     "Item": {
-      "category-effect": "Efeito de Categoria"
+      "weapon": "Arma",
+      "ability": "Habilidade",
+      "category-effect": "Efeito de Categoria",
+      "feat": "Vantagem",
+      "acao": "Ação",
+      "item": "Item",
+      "consumable": "Consumível",
+      "misc": "Diversos"
     }
   }
 }

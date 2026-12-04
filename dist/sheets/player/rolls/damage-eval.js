@@ -1,3 +1,4 @@
+import { Roll } from "../../../foundry/compat.js";
 import { normalizeDamageType } from "../../../abilities/normalizers.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
 import { localize, normalizeBonusArray } from "../../global-functions/utils.js";

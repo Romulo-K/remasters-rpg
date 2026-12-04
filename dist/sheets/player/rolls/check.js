@@ -1,3 +1,4 @@
+import { Roll, ChatMessage } from "../../../foundry/compat.js";
 import { localize } from "../../global-functions/utils.js";
 import { SYSTEM_ID } from "../../../constants.js";
 import { formatSigned } from "../../../utils/text.js";

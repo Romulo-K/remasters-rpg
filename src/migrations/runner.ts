@@ -51,7 +51,7 @@ const collectItemUpdates = (source: any, fromVersion: number) => {
 
 export const registerMigrationSetting = () => {
   game.settings.register(SYSTEM_ID, MIGRATION_SETTING, {
-    name: "Remasters RPG migration version",
+    name: "Versão de migração do Remasters RPG",
     scope: "world",
     config: false,
     type: Number,

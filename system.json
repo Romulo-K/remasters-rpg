@@ -1,19 +1,19 @@
 {
   "id": "remasters-rpg",
   "title": "Remasters RPG",
-  "description": "A starter system scaffold for Foundry VTT v13.",
-  "version": "0.8.0-alpha",
+  "description": "Sistema Remasters RPG (Edição Gold Revisada) para Foundry VTT — fichas, rolagens, habilidades, condições e combate conforme o livro.",
+  "version": "0.9.0-alpha",
   "url": "https://github.com/Dehrangerz9/remasters-rpg",
   "manifest": "https://github.com/Dehrangerz9/remasters-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.8.0-alpha/remasters-rpg-0.8.0-alpha.zip",
-  "changelog": "https://github.com/Dehrangerz9/remasters-rpg/releases/tag/v0.5.1-alpha",
+  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.9.0-alpha/remasters-rpg-0.9.0-alpha.zip",
+  "changelog": "https://github.com/Dehrangerz9/remasters-rpg/blob/main/CHANGELOG.md",
   "compatibility": {
     "minimum": "13",
-    "verified": "13"
+    "verified": "14"
   },
   "authors": [
     {
-      "name": "Your Name"
+      "name": "Dehrangerz9"
     }
   ],
   "esmodules": [
@@ -25,30 +25,72 @@
   "languages": [
     {
       "lang": "pt-BR",
-      "name": "Portugues (Brasil)",
+      "name": "Português (Brasil)",
       "path": "lang/pt-BR.json"
     },
     {
       "lang": "en",
-      "name": "English",
-      "path": "lang/en.json"
+      "name": "Português (Brasil) — o sistema é sempre em português",
+      "path": "lang/pt-BR.json"
     }
   ],
   "documentTypes": {
     "Actor": {
-      "player": {},
+      "player": {
+        "htmlFields": [
+          "player.personal.appearance.description",
+          "player.personal.history.description",
+          "player.personal.notes.campaign",
+          "player.personal.notes.allies",
+          "player.personal.notes.enemies",
+          "player.personal.notes.places"
+        ]
+      },
       "npc": {},
       "summon": {}
     },
     "Item": {
-      "weapon": {},
-      "ability": {},
-      "category-effect": {},
-      "feat": {},
-      "acao": {},
-      "item": {},
-      "consumable": {},
-      "misc": {}
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "ability": {
+        "htmlFields": [
+          "description",
+          "ability.restrictions.description"
+        ]
+      },
+      "category-effect": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "feat": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "acao": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "item": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "consumable": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "misc": {
+        "htmlFields": [
+          "description"
+        ]
+      }
     }
   },
   "initiative": "1d20 + @attributes.atencao.value",

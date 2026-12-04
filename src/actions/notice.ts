@@ -1,3 +1,4 @@
+import { ChatMessage } from "../foundry/compat.js";
 import { getChatMeta, renderChatCard } from "../ui/chat/render.js";
 
 export type NoticeLine = { label: string; value: string | number };

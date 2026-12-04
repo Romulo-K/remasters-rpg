@@ -1,7 +1,7 @@
 import { SYSTEM_ID } from "../../constants.js";
+import { renderTemplate } from "../../foundry/compat.js";
 
 const CHAT_CARD_TEMPLATE_ROOT = `systems/${SYSTEM_ID}/templates/chat/cards`;
-const renderTemplateFn = (globalThis as any).renderTemplate as (template: string, data: Record<string, unknown>) => Promise<string>;
 
 export const getChatMeta = (actor: any) => ({
   actorName: String(actor?.name ?? "-"),
@@ -10,4 +10,4 @@ export const getChatMeta = (actor: any) => ({
 });
 
 export const renderChatCard = async (templateName: string, data: Record<string, unknown>) =>
-  renderTemplateFn(`${CHAT_CARD_TEMPLATE_ROOT}/${templateName}.hbs`, data);
+  renderTemplate(`${CHAT_CARD_TEMPLATE_ROOT}/${templateName}.hbs`, data);

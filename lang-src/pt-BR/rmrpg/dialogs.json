@@ -37,7 +37,7 @@
         "Include": "Incluir",
         "Add": "Adicionar",
         "ModifierPlaceholder": "Modificador",
-        "SkillBonus": "Bônus de Perícia",
+        "SkillBonus": "Bônus de Treinamento",
         "AttackBonus": "Modificador de Ataque",
         "BonusFallback": "Bônus {index}",
         "InvalidModifier": "Insira um nome e valor numérico válidos para o modificador.",

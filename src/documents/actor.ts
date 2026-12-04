@@ -1,3 +1,4 @@
+import { ActorDocument, ChatMessage, Roll } from "../foundry/compat.js";
 import { computeParryBonus, normalizeTraits } from "../rules/attacks.js";
 import { dayDurationReikiPenalty } from "../rules/ability-rules.js";
 import {
@@ -61,7 +62,7 @@ const isEncumbranceRuleEnabled = () => {
 type Rank = (typeof RANKS)[number];
 const DERIVED_LABEL_BY_KEY = new Map(DERIVED_CONFIG.map((entry) => [entry.key, entry.labelKey]));
 
-class RMRPGGenericActor extends Actor {
+class RMRPGGenericActor extends ActorDocument {
   prepareDerivedData() {
     super.prepareDerivedData();
 

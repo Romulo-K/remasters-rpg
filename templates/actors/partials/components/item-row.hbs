@@ -17,10 +17,10 @@
   <div class="item-qty">
     <span class="qty-value">{{quantity}}</span>
     <div class="qty-controls">
-      <button type="button" class="qty-btn" data-action="item-qty" data-delta="-1" data-id="{{id}}" aria-label="Decrease">
+      <button type="button" class="qty-btn" data-action="item-qty" data-delta="-1" data-id="{{id}}" aria-label="{{localize 'RMRPG.Common.Aria.Decrease'}}">
         <i class="fas fa-minus"></i>
       </button>
-      <button type="button" class="qty-btn" data-action="item-qty" data-delta="1" data-id="{{id}}" aria-label="Increase">
+      <button type="button" class="qty-btn" data-action="item-qty" data-delta="1" data-id="{{id}}" aria-label="{{localize 'RMRPG.Common.Aria.Increase'}}">
         <i class="fas fa-plus"></i>
       </button>
     </div>
@@ -61,7 +61,7 @@
       <div class="item-tags-list">
         {{#if tags.length}}
         {{#each tags}}
-        <span class="item-tag">{{this}}</span>
+        <span class="item-tag">{{rmrpgTag this}}</span>
         {{/each}}
         {{else}}
         <span class="item-tag item-tag-empty">-</span>
@@ -113,7 +113,7 @@
       <div class="item-tags-list">
         {{#if tags.length}}
         {{#each tags}}
-        <span class="item-tag">{{this}}</span>
+        <span class="item-tag">{{rmrpgTag this}}</span>
         {{/each}}
         {{else}}
         <span class="item-tag item-tag-empty">-</span>

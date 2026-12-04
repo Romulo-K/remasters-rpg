@@ -3,16 +3,16 @@ export type MajorTag = {
   tooltip: string;
 };
 
-// Edit this list to control autocomplete suggestions and tooltips for tags.
+// Sugestões de etiquetas (o tooltip é uma chave de tradução).
 export const MAJOR_TAGS: MajorTag[] = [
-  { name: "weapon", tooltip: "Marks weapon items." },
-  { name: "ability", tooltip: "Marks ability items." },
-  { name: "category-effect", tooltip: "Marks category effect items." },
-  { name: "feat", tooltip: "Marks feat items." },
-  { name: "acao", tooltip: "Marks action items." },
-  { name: "ataque", tooltip: "Marks attack actions." },
-  { name: "reacao", tooltip: "Marks reaction actions." },
-  { name: "item", tooltip: "Generic item tag." },
-  { name: "consumable", tooltip: "Consumable items and resources." },
-  { name: "misc", tooltip: "Miscellaneous items." }
+  { name: "weapon", tooltip: "RMRPG.TagHints.weapon" },
+  { name: "ability", tooltip: "RMRPG.TagHints.ability" },
+  { name: "category-effect", tooltip: "RMRPG.TagHints.category-effect" },
+  { name: "feat", tooltip: "RMRPG.TagHints.feat" },
+  { name: "acao", tooltip: "RMRPG.TagHints.acao" },
+  { name: "ataque", tooltip: "RMRPG.TagHints.ataque" },
+  { name: "reacao", tooltip: "RMRPG.TagHints.reacao" },
+  { name: "item", tooltip: "RMRPG.TagHints.item" },
+  { name: "consumable", tooltip: "RMRPG.TagHints.consumable" },
+  { name: "misc", tooltip: "RMRPG.TagHints.misc" }
 ];

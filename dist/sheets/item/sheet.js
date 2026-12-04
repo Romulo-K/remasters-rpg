@@ -1,3 +1,4 @@
+import { ItemSheetV1 } from "../../foundry/compat.js";
 import { SYSTEM_ID } from "../../constants.js";
 import { normalizeAbilityConfig } from "../../abilities/normalizers.js";
 import { normalizeBonusArray } from "../global-functions/utils.js";
@@ -47,7 +48,7 @@ const syncAbilityAutoTags = (rawTags, ability) => {
         managedNames
     });
 };
-export class RMRPGItemSheet extends ItemSheet {
+export class RMRPGItemSheet extends ItemSheetV1 {
     _pendingScrollPositions = {};
     static SCROLL_SELECTORS = [
         ".sheet-body",

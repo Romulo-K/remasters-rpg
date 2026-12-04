@@ -1,7 +1,13 @@
+import { tagLabel } from "../../ui/tag-labels.js";
 import { MAJOR_TAGS } from "../../data/major-tags.js";
 import { dedupeTagEntries, normalizeTagEntries } from "../../utils/tags.js";
 
-const MAJOR_TAG_MAP = new Map(MAJOR_TAGS.map((tag) => [tag.name.toLowerCase(), tag.tooltip]));
+const MAJOR_TAG_MAP = {
+  get: (name: string) => {
+    const key = MAJOR_TAGS.find((tag) => tag.name.toLowerCase() === name)?.tooltip;
+    return key ? game.i18n.localize(key) : undefined;
+  }
+};
 const MAX_TAG_SUGGESTIONS = 8;
 
 export const buildTagContext = (item: any, system: any) => {
@@ -132,7 +138,9 @@ export const setupTagSystem = (sheet: any, html: JQuery) => {
       return;
     }
 
-    const matches = MAJOR_TAGS.filter((tag) => tag.name.toLowerCase().includes(query)).slice(0, MAX_TAG_SUGGESTIONS);
+    const matches = MAJOR_TAGS.filter(
+      (tag) => tag.name.toLowerCase().includes(query) || tagLabel(tag.name).toLowerCase().includes(query)
+    ).slice(0, MAX_TAG_SUGGESTIONS);
     if (!matches.length) {
       suggestions.removeClass("is-visible");
       return;
@@ -146,11 +154,11 @@ export const setupTagSystem = (sheet: any, html: JQuery) => {
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "tag-suggestion-name";
-      nameSpan.textContent = tag.name;
+      nameSpan.textContent = tagLabel(tag.name);
 
       const tipSpan = document.createElement("span");
       tipSpan.className = "tag-suggestion-tip";
-      tipSpan.textContent = tag.tooltip;
+      tipSpan.textContent = game.i18n.localize(tag.tooltip);
 
       button.append(nameSpan, tipSpan);
       suggestions.append(button);

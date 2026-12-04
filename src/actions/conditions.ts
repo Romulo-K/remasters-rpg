@@ -1,3 +1,4 @@
+import { fromUuidSync } from "../foundry/compat.js";
 import { SYSTEM_ID } from "../constants.js";
 import { localize } from "../sheets/global-functions/utils.js";
 import {
@@ -215,7 +216,7 @@ export const registerConditionSocket = () => {
     if (!gm || gm.id !== game.user?.id) return;
     let doc: any = null;
     try {
-      doc = (globalThis as any).fromUuidSync?.(message.payload.actorUuid);
+      doc = fromUuidSync(message.payload.actorUuid);
     } catch (_error) {
       doc = null;
     }

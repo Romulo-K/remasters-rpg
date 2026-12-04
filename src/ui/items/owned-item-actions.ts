@@ -1,3 +1,4 @@
+import { DialogV1 } from "../../foundry/compat.js";
 type DeleteConfig = {
   title?: string;
   content?: string;
@@ -32,7 +33,7 @@ export const confirmDeleteItem = async (item: any, config: DeleteConfig = {}): P
 
   const title =
     config.title ??
-    (config.titleKey ? game.i18n.localize(config.titleKey) : game.i18n.localize("Delete"));
+    (config.titleKey ? game.i18n.localize(config.titleKey) : game.i18n.localize("RMRPG.Common.Delete"));
 
   const content =
     config.content ??
@@ -40,7 +41,7 @@ export const confirmDeleteItem = async (item: any, config: DeleteConfig = {}): P
       ? `<p>${game.i18n.format(config.bodyKey, { name: item.name, ...(config.bodyData ?? {}) })}</p>`
       : `<p>${game.i18n.format("RMRPG.Actor.Inventory.DeleteConfirmBody", { name: item.name })}</p>`);
 
-  return Dialog.confirm({
+  return DialogV1.confirm({
     title,
     content
   });

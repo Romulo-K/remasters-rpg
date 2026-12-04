@@ -2,7 +2,7 @@
   "RMRPG": {
     "Item": {
       "Name": "Nome do Item",
-      "Chat": "Chat",
+      "Chat": "Enviar ao chat",
       "Feat": {
         "RequirementField": "Requisito de vantagem",
         "Requirements": "Requisitos",
@@ -66,9 +66,9 @@
         }
       },
       "Tags": {
-        "Add": "Adicionar tag",
-        "Remove": "Remover tag",
-        "Placeholder": "Nova tag"
+        "Add": "Adicionar etiqueta",
+        "Remove": "Remover etiqueta",
+        "Placeholder": "Nova etiqueta"
       },
       "Ability": {
         "Cost": "Custo",
@@ -88,7 +88,7 @@
         },
         "CastingCost": {
           "Title": "Custo da Habilidade",
-          "Default": "Default (1 checagem de reiki)",
+          "Default": "Padrão (1 Checagem de Reiki)",
           "EnhancedCheck": "Checagem aprimorada",
           "Free": "Grátis"
         },
@@ -282,7 +282,7 @@
           },
           "Damage": {
             "Title": "Dano",
-            "OverrideToggle": "Usar fórmula de dano override",
+            "OverrideToggle": "Substituir a fórmula de dano",
             "Formula": "Fórmula base",
             "Type": "Tipo base",
             "AddBonus": "Adicionar parte de dano"

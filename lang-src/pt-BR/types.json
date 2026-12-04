@@ -1,7 +1,19 @@
 {
   "TYPES": {
+    "Actor": {
+      "player": "Personagem Jogador (PJ)",
+      "npc": "Personagem do Narrador (PN)",
+      "summon": "Aliado"
+    },
     "Item": {
-      "category-effect": "Efeito de Categoria"
+      "weapon": "Arma",
+      "ability": "Habilidade",
+      "category-effect": "Efeito de Categoria",
+      "feat": "Vantagem",
+      "acao": "Ação",
+      "item": "Item",
+      "consumable": "Consumível",
+      "misc": "Diversos"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { ChatMessage } from "../foundry/compat.js";
 import { getChatMeta, renderChatCard } from "../ui/chat/render.js";
 /** Publica um cartão simples no chat (usos de PP, descanso, avisos de regra). */
 export const postNotice = async (actor, data) => {

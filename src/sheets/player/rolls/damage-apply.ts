@@ -1,3 +1,4 @@
+import { ChatMessage, fromUuidSync } from "../../../foundry/compat.js";
 import { localize } from "../../global-functions/utils.js";
 import { escapeHtml } from "../item-summary.js";
 import { rollReikiSurge } from "./reiki.js";
@@ -32,7 +33,7 @@ type SocketMessage = { type: "applyDamage"; payload: ApplyDamageRequest; userId:
 const resolveUuid = (uuid: string): any => {
   if (!uuid) return null;
   try {
-    const doc: any = (globalThis as any).fromUuidSync?.(uuid);
+    const doc: any = fromUuidSync(uuid);
     if (!doc) return null;
     return doc.documentName === "Actor" ? doc : doc.actor ?? null;
   } catch (_error) {

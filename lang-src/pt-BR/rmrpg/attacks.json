@@ -36,8 +36,8 @@
       "SoakApplied": "Absorver: −{value}",
       "TempAbsorbed": "HP temporário absorveu {value} ({before} → {after})",
       "DamageTaken": "{name} sofreu {damage} de dano.",
-      "NoActiveGM": "Nenhum Mestre ativo para aplicar o dano neste alvo.",
-      "SentToGM": "Dano em {name} enviado ao Mestre para aplicação.",
+      "NoActiveGM": "Nenhum Narrador ativo para aplicar o dano neste alvo.",
+      "SentToGM": "Dano em {name} enviado ao Narrador para aplicação.",
       "NotOwner": "Só o dono do personagem pode rolar este dano.",
       "ParryBonus": "Aparar +{value}",
       "Traits": {

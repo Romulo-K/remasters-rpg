@@ -1,3 +1,4 @@
+import { DialogV1 } from "../../foundry/compat.js";
 type FormDialogButtonConfig = {
   key?: string;
   label?: string;
@@ -25,12 +26,12 @@ export const openFormDialog = async <T>(config: OpenFormDialogConfig<T>): Promis
 
     const submitKey = String(config.submitButton?.key ?? "save");
     const cancelKey = String(config.cancelButton?.key ?? "cancel");
-    const submitLabel = config.submitButton?.label ?? game.i18n.localize("Save");
-    const cancelLabel = config.cancelButton?.label ?? game.i18n.localize("Cancel");
+    const submitLabel = config.submitButton?.label ?? game.i18n.localize("RMRPG.Common.Save");
+    const cancelLabel = config.cancelButton?.label ?? game.i18n.localize("RMRPG.Common.Cancel");
     const submitIcon = config.submitButton?.icon ?? "<i class='fas fa-check'></i>";
     const cancelIcon = config.cancelButton?.icon ?? "<i class='fas fa-times'></i>";
 
-    new Dialog({
+    new DialogV1({
       title: config.title,
       content: config.content,
       buttons: {

@@ -1,3 +1,4 @@
+import { fromUuid, getDragEventData } from "../../../foundry/compat.js";
 import { buildAbilityOptions, getAbilityCategoryRule, getCategoryLabel, getCategoryTag, getCategoryTooltip, resolveCost, listCategoryTags, normalizeAbilityData, calculateAbilityCost, sanitizeAbilityData } from "../../../abilities/rules.js";
 import { ABILITY_PARENT_FLAG, SYSTEM_ID } from "../../../constants.js";
 import { resolveAbilityCategories, getLinkedCategoryItems } from "../../../abilities/category-links.js";
@@ -171,14 +172,14 @@ export const setupAbilityCategoryListeners = (sheet, html) => {
         return;
     categoryTable.addEventListener("dragover", (event) => {
         const dragEvent = event;
-        const data = TextEditor.getDragEventData(dragEvent);
+        const data = getDragEventData(dragEvent);
         if (data?.type !== "Item")
             return;
         event.preventDefault();
     });
     categoryTable.addEventListener("drop", async (event) => {
         const dragEvent = event;
-        const data = TextEditor.getDragEventData(dragEvent);
+        const data = getDragEventData(dragEvent);
         if (!data || data.type !== "Item")
             return;
         event.preventDefault();

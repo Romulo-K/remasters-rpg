@@ -3,7 +3,7 @@
 
   <div class="status-rail">
     <section class="status-card hp-card">
-      <button type="button" class="card-cog" data-action="set-hp" aria-label="Set HP">⚙</button>
+      <button type="button" class="card-cog" data-action="set-hp" aria-label="{{localize 'RMRPG.Common.Aria.SetHp'}}" title="{{localize 'RMRPG.Common.Aria.SetHp'}}">⚙</button>
       <h3>{{localize "RMRPG.Actor.HitPoints"}}</h3>
 
       <div class="bar-row">
@@ -36,7 +36,7 @@
 
     {{#if isPlayer}}
     <section class="status-card reiki-card">
-      <button type="button" class="card-cog" data-action="set-reiki" aria-label="Set Reiki">⚙</button>
+      <button type="button" class="card-cog" data-action="set-reiki" aria-label="{{localize 'RMRPG.Common.Aria.SetReiki'}}" title="{{localize 'RMRPG.Common.Aria.SetReiki'}}">⚙</button>
       <h3 class="reiki-label reiki-roll" data-action="roll-reiki" role="button" tabindex="0">
         <i class="fas fa-dice-d6" aria-hidden="true"></i>
         {{localize "RMRPG.Actor.Player.ReikiCharges"}}
@@ -81,7 +81,7 @@
 
     <div class="status-row">
       <section class="status-card vd-card">
-        <button type="button" class="card-cog" data-action="set-defense" aria-label="Set VD">⚙</button>
+        <button type="button" class="card-cog" data-action="set-defense" aria-label="{{localize 'RMRPG.Common.Aria.SetDefense'}}" title="{{localize 'RMRPG.Common.Aria.SetDefense'}}">⚙</button>
         <h3>{{localize "RMRPG.Actor.Defense.Title"}}</h3>
         <h1>{{defenseCalculated}}</h1>
         {{#if hasManualDefense}}
@@ -117,7 +117,7 @@
           class="derived-name"
           data-action="roll-derived"
           data-derived="iniciativa"
-          aria-label="Roll Iniciativa"
+          aria-label="{{localize 'RMRPG.Common.Roll'}} Iniciativa"
         >
           <i class="fas fa-dice-d20" aria-hidden="true"></i>
           {{localize "RMRPG.Actor.Derived.Iniciativa"}}
@@ -132,7 +132,7 @@
 
       <div class="derived-grid">
         <div class="derived-item">
-          <button type="button" class="derived-roll" data-action="roll-derived" data-derived="reflexo" aria-label="Roll Reflexo">
+          <button type="button" class="derived-roll" data-action="roll-derived" data-derived="reflexo" aria-label="{{localize 'RMRPG.Common.Roll'}} Reflexo">
             <i class="fas fa-dice-d20"></i>
           </button>
           <button
@@ -140,7 +140,7 @@
             class="derived-name"
             data-action="roll-derived"
             data-derived="reflexo"
-            aria-label="Roll Reflexo"
+            aria-label="{{localize 'RMRPG.Common.Roll'}} Reflexo"
           >
             {{localize "RMRPG.Actor.Derived.Reflexo"}}
           </button>
@@ -148,7 +148,7 @@
         </div>
 
         <div class="derived-item">
-          <button type="button" class="derived-roll" data-action="roll-derived" data-derived="vigor" aria-label="Roll Vigor">
+          <button type="button" class="derived-roll" data-action="roll-derived" data-derived="vigor" aria-label="{{localize 'RMRPG.Common.Roll'}} Vigor">
             <i class="fas fa-dice-d20"></i>
           </button>
           <button
@@ -156,7 +156,7 @@
             class="derived-name"
             data-action="roll-derived"
             data-derived="vigor"
-            aria-label="Roll Vigor"
+            aria-label="{{localize 'RMRPG.Common.Roll'}} Vigor"
           >
             {{localize "RMRPG.Actor.Derived.Vigor"}}
           </button>
@@ -164,7 +164,7 @@
         </div>
 
         <div class="derived-item">
-          <button type="button" class="derived-roll" data-action="roll-derived" data-derived="determinacao" aria-label="Roll Determinacao">
+          <button type="button" class="derived-roll" data-action="roll-derived" data-derived="determinacao" aria-label="{{localize 'RMRPG.Common.Roll'}} Determinação">
             <i class="fas fa-dice-d20"></i>
           </button>
           <button
@@ -172,7 +172,7 @@
             class="derived-name"
             data-action="roll-derived"
             data-derived="determinacao"
-            aria-label="Roll Determinacao"
+            aria-label="{{localize 'RMRPG.Common.Roll'}} Determinação"
           >
             {{localize "RMRPG.Actor.Derived.Determinacao"}}
           </button>

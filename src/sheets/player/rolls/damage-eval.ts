@@ -1,3 +1,4 @@
+import { Roll } from "../../../foundry/compat.js";
 import type { RollModifier } from "../../actor/config.js";
 import { normalizeDamageType, type DamageType } from "../../../abilities/normalizers.js";
 import { getAttributeLabel } from "../../actor/helpers.js";

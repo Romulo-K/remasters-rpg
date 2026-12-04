@@ -1,3 +1,14 @@
+import { registerTagLabelHelper } from "./ui/tag-labels.js";
+import { registerDataModels } from "./data/models.js";
+import {
+  ActorDocument,
+  ActorSheetV1,
+  ItemDocument,
+  ItemSheetV1,
+  loadTemplates,
+  registerSheet,
+  unregisterSheet
+} from "./foundry/compat.js";
 import { ABILITY_PARENT_FLAG, SYSTEM_ID } from "./constants.js";
 import { ENCUMBRANCE_SETTING, RMRPGActor } from "./documents/actor.js";
 import { RMRPGItem } from "./documents/item.js";
@@ -85,17 +96,21 @@ Hooks.once("init", () => {
     decimals: INITIATIVE_DECIMALS
   };
 
+  registerTagLabelHelper();
+
+  // Modelos de dados (substituem o template.json, obrigatório para o v14).
+  registerDataModels();
   CONFIG.Actor.documentClass = RMRPGActor;
   CONFIG.Item.documentClass = RMRPGItem;
 
-  Actors.unregisterSheet("core", ActorSheet);
-  Actors.registerSheet(SYSTEM_ID, RMRPGActorSheet, {
+  unregisterSheet(ActorDocument, "core", ActorSheetV1);
+  registerSheet(ActorDocument, SYSTEM_ID, RMRPGActorSheet, {
     makeDefault: true,
     label: "RMRPG.Sheets.Actor"
   });
 
-  Items.unregisterSheet("core", ItemSheet);
-  Items.registerSheet(SYSTEM_ID, RMRPGItemSheet, {
+  unregisterSheet(ItemDocument, "core", ItemSheetV1);
+  registerSheet(ItemDocument, SYSTEM_ID, RMRPGItemSheet, {
     makeDefault: true,
     label: "RMRPG.Sheets.Item"
   });

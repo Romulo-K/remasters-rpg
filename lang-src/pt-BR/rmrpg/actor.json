@@ -158,10 +158,10 @@
       "Skills": {
         "Title": "Treinamentos",
         "Add": "Adicionar Treinamento",
-        "CustomDefault": "Nova Perícia",
-        "CustomLabel": "Perícia",
+        "CustomDefault": "Novo Treinamento",
+        "CustomLabel": "Treinamento",
         "SettingsTitle": "Treinamentos",
-        "NamesTitle": "Nomes de Perícias",
+        "NamesTitle": "Nomes dos Treinamentos",
         "OficiosSpecialization": "Especialização de Ofícios",
         "Acrobatismo": "Acrobatismo",
         "Atletismo": "Atletismo",

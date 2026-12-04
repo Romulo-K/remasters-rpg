@@ -3,7 +3,47 @@
     "Common": {
       "Roll": "Rolar",
       "Description": "Descrição",
-      "Tags": "Tags"
+      "Tags": "Etiquetas",
+      "Aria": {
+        "SetHp": "Ajustar HP",
+        "SetReiki": "Ajustar cargas de reiki",
+        "SetDefense": "Ajustar VD",
+        "ProtagonismClick": "Clique: definir · Botão direito: −1",
+        "Decrease": "Diminuir",
+        "Increase": "Aumentar",
+        "Remove": "Remover"
+      },
+      "Save": "Salvar",
+      "Cancel": "Cancelar",
+      "Delete": "Excluir"
+    },
+    "Tags": {
+      "weapon": "arma",
+      "ability": "habilidade",
+      "category-effect": "efeito de categoria",
+      "feat": "vantagem",
+      "acao": "ação",
+      "ataque": "ataque",
+      "reacao": "reação",
+      "item": "item",
+      "consumable": "consumível",
+      "misc": "diversos",
+      "destruicao": "destruição",
+      "area": "área",
+      "condicao": "condição",
+      "cuidadosa": "cuidadosa"
+    },
+    "TagHints": {
+      "weapon": "Itens do tipo arma.",
+      "ability": "Itens do tipo habilidade.",
+      "category-effect": "Efeitos de categoria das habilidades.",
+      "feat": "Vantagens.",
+      "acao": "Ações.",
+      "ataque": "Ações de ataque.",
+      "reacao": "Reações.",
+      "item": "Etiqueta genérica de item.",
+      "consumable": "Consumíveis e recursos.",
+      "misc": "Itens diversos."
     }
   }
 }
