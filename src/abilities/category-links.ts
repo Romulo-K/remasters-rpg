@@ -30,7 +30,11 @@ export const buildCategoryEntryFromItem = (item: any) => {
     img: String(item?.img ?? ""),
     category: String(system.category ?? ""),
     cost,
-    description: String(system.description ?? "")
+    description: String(system.description ?? ""),
+    grade: Number(system.grade ?? 1),
+    condition: String(system.condition ?? ""),
+    conditionDetail: String(system.conditionDetail ?? ""),
+    castingActions: Number(system.castingActions ?? 0)
   };
 };
 

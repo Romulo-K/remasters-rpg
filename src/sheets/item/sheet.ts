@@ -25,11 +25,18 @@ const syncAbilityAutoTags = (rawTags: unknown, ability: any) => {
   const characteristics = Array.isArray(ability?.characteristics) ? ability.characteristics : [];
   const hasDestruction = characteristics.some((entry: any) => String(entry?.id ?? "") === "destruicao");
   const hasArea = characteristics.some((entry: any) => String(entry?.id ?? "") === "area");
-  const hasCondition = characteristics.some((entry: any) => String(entry?.id ?? "") === "condicao");
+  const categories = Array.isArray(ability?.categories) ? ability.categories : [];
+  const hasCondition =
+    characteristics.some((entry: any) => String(entry?.id ?? "") === "condicao") ||
+    categories.some((entry: any) => String(entry?.category ?? "") === "condicao");
 
   const autoTags = [];
+  // Afetar outra criatura de forma negativa exige Ataque de Habilidade (exceto em Área: teste contra CDE).
   if (hasDestruction) {
-    autoTags.push({ name: "destruicao", tooltip: "" }, { name: "ataque", tooltip: "" });
+    autoTags.push({ name: "destruicao", tooltip: "" });
+  }
+  if ((hasDestruction || hasCondition) && !hasArea) {
+    autoTags.push({ name: "ataque", tooltip: "" });
   }
   if (hasArea) {
     autoTags.push({ name: "area", tooltip: "" });

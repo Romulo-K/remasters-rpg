@@ -134,6 +134,7 @@
           "Name": "Habilidade",
           "Cost": "Custo"
         },
+        "Overspent": "PC gastos acima do total em {value}.",
         "Bonus": "Ajuste",
         "TotalHint": "30 PC iniciais + 12 PC por evolução + ajuste"
       },
@@ -325,7 +326,10 @@
         "escudo": "Escudo (Levantar Escudo)",
         "lanca-chamas": "Lança-Chamas (feixe, Reflexos CD 17)",
         "soqueira": "Soqueiras/Garras (mão livre)"
-      }
+      },
+      "ApplyBySaves": "Aplicar pelos testes (área)",
+      "NoSavesYet": "Role os testes dos alvos no cartão da habilidade antes.",
+      "SaveAvoided": "{name} evitou o dano (sucesso crítico)."
     },
     "Item": {
       "Weapon": {
@@ -412,13 +416,16 @@
           "TwoActions": "2 Ações",
           "ThreeActions": "3 Ações",
           "FreeAction": "Ação Livre",
-          "Reaction": "Reação"
+          "Reaction": "Reação",
+          "Auto": "Automático",
+          "Scene": "Uma cena"
         },
         "CastingCost": {
           "Title": "Custo da Habilidade",
-          "Default": "Default (1 checagem de reiki)",
+          "Default": "Padrão (Checagem de Reiki)",
           "EnhancedCheck": "Checagem aprimorada",
-          "Free": "Grátis"
+          "Free": "Sem custo (Mestre/PN)",
+          "Charge": "Custo em carga (consome 1 carga)"
         },
         "Categories": {
           "Title": "Efeitos de Categoria",
@@ -437,16 +444,20 @@
           "Omissao": "Omissão",
           "ManipulacaoMental": "Manipulação mental",
           "Reforco": "Reforço",
-          "Recuperacao": "Recuperação"
+          "Recuperacao": "Recuperação",
+          "Condicao": "Condição",
+          "Controle": "Controle"
         },
         "CategoryTooltip": {
-          "Criacao": "Tooltip provisório para Criação.",
-          "Evocao": "Tooltip provisório para Evocação.",
-          "Identificacao": "Tooltip provisório para Identificação.",
-          "Omissao": "Tooltip provisório para Omissão.",
-          "ManipulacaoMental": "Tooltip provisório para Manipulação mental.",
-          "Reforco": "Tooltip provisório para Reforço.",
-          "Recuperacao": "Tooltip provisório para Recuperação."
+          "Criacao": "Cria objetos ou estruturas (HP = 3 × BR; máximo de criações = BR). Exige uma Manifestação.",
+          "Evocao": "Evoca criaturas que seguem as regras de aliado, em local desocupado dentro do alcance.",
+          "Identificacao": "Revela informações sobre o ambiente, objetos ou criaturas.",
+          "Omissao": "Oculta objetos, criaturas, sentidos ou a própria conjuração.",
+          "ManipulacaoMental": "Afeta diretamente a mente e as memórias das criaturas.",
+          "Reforco": "Concede melhorias físicas ou sobrenaturais temporárias.",
+          "Recuperacao": "Restaura HP, repara objetos ou trata condições e enfermidades.",
+          "Condicao": "Inflige condições (não especiais). O alvo faz um teste contra a CDE para evitar.",
+          "Controle": "Exerce influência sobre o ambiente ao redor (armas, clima, queda, sorte…)."
         },
         "Characteristics": {
           "Title": "Características",
@@ -553,7 +564,11 @@
           "RequirementNotMetReactiveCasting": "Requisito não cumprido: Rank C e tempo de conjuração de até 1 ação.",
           "RequirementNotMetCarefulCasting": "Requisito não cumprido: a habilidade precisa possuir a característica Área.",
           "RequirementNotMetDestructiveCasting": "Requisito não cumprido: a habilidade precisa possuir a característica Área.",
-          "RequirementNotMetPiercing": "Requisito não cumprido: a habilidade precisa possuir a característica Destruição."
+          "RequirementNotMetPiercing": "Requisito não cumprido: a habilidade precisa possuir a característica Destruição.",
+          "Duplicate": "Aprimoramento repetido: uma habilidade não pode ter dois iguais.",
+          "RequirementNeedsArea": "Requisito não cumprido: a habilidade precisa possuir a característica Área.",
+          "Slots": "{used}/{max}",
+          "LimitExceeded": "Espaços de aprimoramento excedidos (1 por habilidade; 2 com Conjurador Especialista). Aprimoramentos vêm das evoluções e não custam PC."
         },
         "Enhancement": {
           "CaracteristicaAdicional": "Característica adicional",
@@ -563,7 +578,8 @@
           "ConjuracaoCuidadosa": "Conjuração cuidadosa",
           "DadoReikiAprimorado": "Dado de reiki aprimorado",
           "ConjuracaoDestrutiva": "Conjuração destrutiva",
-          "Perfuracao": "Perfuração"
+          "Perfuracao": "Perfuração",
+          "HabilidadeSutil": "Habilidade Sutil"
         },
         "EnhancementDesc": {
           "CaracteristicaAdicional": "A habilidade possui um espaço de característica adicional.",
@@ -573,7 +589,8 @@
           "ConjuracaoCuidadosa": "Requisito: A habilidade possui a característica Área. Descrição: As criaturas aliadas atingidas pela habilidade, ao realizar um Teste de Atributo, transformam uma falha em um sucesso ou um sucesso em um sucesso crítico.",
           "DadoReikiAprimorado": "Descrição: A CD da Checagem de Reiki para conjurar essa habilidade diminui em 1.",
           "ConjuracaoDestrutiva": "Requisito: A habilidade possui a característica Área. Durante a conjuração da habilidade, realize uma checagem de reiki adicional. Criaturas que obterem sucesso no Teste de Atributo para resistir à habilidade recebem dano total em vez de metade do dano.",
-          "Perfuracao": "Requisito: A habilidade possui a característica Destruição. Descrição: O dano causado pela habilidade ignora um valor de resistência igual ao valor de seu Bônus de Rank."
+          "Perfuracao": "Requisito: A habilidade possui a característica Destruição. Descrição: O dano causado pela habilidade ignora um valor de resistência igual ao valor de seu Bônus de Rank.",
+          "HabilidadeSutil": "A conjuração fica imperceptível: alvos de Rank igual ou inferior não sabem que são alvo. Em ataques, não provoca reações e recebe bônus de habilidade de +1. Não encerra Indetectado/Escondido, exceto se exigir ataque ou teste."
         },
         "Tags": {
           "Cuidadosa": "Cuidadosa",
@@ -587,7 +604,89 @@
           "Advances": "Avanços",
           "TargetLabel": "Característica",
           "TargetPlaceholder": "Selecione uma característica",
-          "TargetEmpty": "Característica sem nome"
+          "TargetEmpty": "Característica sem nome",
+          "None": "— Sem restrição —",
+          "Advance": "Avanço",
+          "Custom": "Personalizada (avanços manuais)",
+          "TypeLabel": "Tipo",
+          "List": {
+            "canalizador": {
+              "Name": "Canalizador",
+              "Desc": "Exige empunhar um item como varinha, arma, luva ou orbe."
+            },
+            "combustivel": {
+              "Name": "Combustível",
+              "Desc": "Um item ou substância é consumido ao conjurar (cartas, tinta, ferro…)."
+            },
+            "credito": {
+              "Name": "Crédito",
+              "Desc": "É necessário pagar créditos para conjurar."
+            },
+            "estilhacamento": {
+              "Name": "Estilhaçamento",
+              "Desc": "Cada uso destrói permanentemente 2 de taxa de peso da sua bag."
+            },
+            "exclusiva": {
+              "Name": "Exclusiva",
+              "Desc": "A habilidade afeta somente o conjurador."
+            },
+            "lenta": {
+              "Name": "Lenta",
+              "Desc": "Conjurar exige uma ação adicional."
+            },
+            "nu": {
+              "Name": "Nu",
+              "Desc": "Você não pode estar empunhando nada."
+            },
+            "simbolismo": {
+              "Name": "Simbolismo",
+              "Desc": "É necessário falar ou fazer gestos específicos."
+            },
+            "sincronizacao": {
+              "Name": "Sincronização",
+              "Desc": "Só pode ser conjurada em um turno específico (ex.: início do combate)."
+            },
+            "ambiente": {
+              "Name": "Ambiente",
+              "Desc": "Exige um local específico (floresta, navio, círculo mágico…)."
+            },
+            "clima": {
+              "Name": "Clima",
+              "Desc": "Exige um clima ou período do dia específico."
+            },
+            "exaustiva": {
+              "Name": "Exaustiva",
+              "Desc": "Só pode ser conjurada uma vez por dia."
+            },
+            "nociva": {
+              "Name": "Nociva",
+              "Desc": "O conjurador sofre 10 de dano sem tipo ao conjurar."
+            },
+            "ritualistica": {
+              "Name": "Ritualística",
+              "Desc": "Conjurar demanda uma cena."
+            },
+            "seletiva": {
+              "Name": "Seletiva",
+              "Desc": "Afeta apenas uma facção ou grupo de pessoas."
+            },
+            "descontrole": {
+              "Name": "Descontrole",
+              "Desc": "Enquanto ativa, Checagem CD 15 no início do turno; na falha, ataca a criatura mais próxima. Não pode encerrar até passar."
+            },
+            "maldicao": {
+              "Name": "Maldição",
+              "Desc": "Após conjurar, o conjurador recebe uma condição negativa aleatória."
+            },
+            "mortal": {
+              "Name": "Mortal",
+              "Desc": "Quando a habilidade se encerra, o conjurador fica Incapacitado."
+            },
+            "sacrificio": {
+              "Name": "Sacrifício",
+              "Desc": "Sacrifica temporariamente 1 ponto de atributo (volta após um dia)."
+            }
+          }
         },
         "AdditionalSettings": {
           "Tab": "Configurações Adicionais",
@@ -615,12 +714,55 @@
             "Type": "Tipo base",
             "AddBonus": "Adicionar parte de dano"
           }
+        },
+        "Manifestation": {
+          "Title": "Manifestação",
+          "Hint": "Material das criações (subcategoria de Criação): não ocupa espaço, custo cumulativo.",
+          "None": "— Nenhuma —",
+          "Missing": "Toda habilidade de Criação precisa de pelo menos um material.",
+          "Levels": {
+            "elemental": "Elemental",
+            "organico": "Orgânico",
+            "solido-natural": "Sólido Natural",
+            "metalicos": "Metálicos",
+            "solido-perfeito": "Sólido Perfeito"
+          }
+        },
+        "ReikiPlan": {
+          "Title": "Reiki",
+          "Hint": "Custo de reiki ao conjurar, conforme o livro.",
+          "Free": "Sem custo de reiki",
+          "Charge": "Consome 1 carga",
+          "ChargeDuration": "Consome 1 carga (Destruição com Duração Cena+)",
+          "Checks": "{count} checagem(ns) de reiki (CD {dc})",
+          "ChargeSpent": "Carga de reiki consumida: {current} → {next}.",
+          "ChargeSpentDuration": "Destruição com Duração (Cena) ou maior consome uma carga: {current} → {next}."
+        },
+        "Active": {
+          "Title": "Habilidades ativas",
+          "End": "Encerrar",
+          "Badge": "Ativa",
+          "Ended": "Habilidade encerrada",
+          "EndedBody": "{name} foi encerrada.",
+          "Reminder": "Lembrete",
+          "HoursReminder": "Duração (Horas): faça uma Checagem de Reiki ao final de cada hora."
+        },
+        "ConditionInflicted": {
+          "Title": "Condição",
+          "Body": "{name} falhou no teste e sofre: {conditions}."
         }
       },
       "AbilityCategory": {
         "CategoryLabel": "Efeito de Categoria",
         "CostLabel": "Custo PC",
-        "NewName": "Novo Efeito de Categoria"
+        "NewName": "Novo Efeito de Categoria",
+        "GradeLabel": "Grau",
+        "ConditionLabel": "Condição infligida",
+        "ConditionDetailLabel": "Escolha da fonte",
+        "ConditionDetailPlaceholder": "Ex.: tipo de dano",
+        "CastingActionsLabel": "Ações de conjuração",
+        "CastingActionsHint": "Se a opção de categoria listar um tempo de conjuração, ele vale (o maior entre todas).",
+        "CastingActionsNone": "Não altera"
       }
     },
     "Chat": {
@@ -722,6 +864,33 @@
       "NoReikiToCast": "Sem cargas de reiki: não é possível conjurar habilidades."
     },
     "Conditions": {
+      "Names": {
+        "apodrecimento": "Apodrecimento",
+        "atordoado": "Atordoado",
+        "desprotegido": "Desprotegido",
+        "dormindo": "Dormindo",
+        "efeito-continuo": "Efeito Contínuo",
+        "enfraquecido": "Enfraquecido",
+        "enfurecido": "Enfurecido",
+        "lentidao": "Lentidão",
+        "marcado": "Marcado",
+        "medo": "Medo",
+        "pesado": "Pesado",
+        "cego": "Cego",
+        "surdo": "Surdo",
+        "confusao": "Confusão",
+        "derrubado": "Derrubado",
+        "desajeitado": "Desajeitado",
+        "desprevenido": "Desprevenido",
+        "drenado": "Drenado",
+        "invisivel": "Invisível",
+        "indetectado": "Indetectado",
+        "preso": "Preso",
+        "incapacitado": "Incapacitado",
+        "sobrecarregado": "Sobrecarregado",
+        "fadigado": "Fadigado",
+        "condenado": "Condenado"
+      },
       "Overloaded": "Sobrecarregado"
     },
     "Migration": {

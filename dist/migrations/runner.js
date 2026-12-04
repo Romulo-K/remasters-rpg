@@ -1,11 +1,14 @@
 import { SYSTEM_ID } from "../constants.js";
 import { migrateActorProgression } from "./actor-progression.js";
 import { migrateWeaponItem } from "./weapon-attacks.js";
+import { buildConditionCategoryData, migrateAbilityItem } from "./ability-book.js";
+import { ABILITY_PARENT_FLAG } from "../constants.js";
 /**
  * Versão atual do esquema de dados do sistema. Cada migração nova incrementa este número.
- * 1 = 0.3.x, 2 = Etapa 2 (progressão automática), 3 = Etapa 3 (armas, traços e dano).
+ * 1 = 0.3.x, 2 = Etapa 2 (progressão automática), 3 = Etapa 3 (armas, traços e dano),
+ * 4 = Etapa 4 (habilidades conforme o livro).
  */
-export const CURRENT_MIGRATION_VERSION = 3;
+export const CURRENT_MIGRATION_VERSION = 4;
 export const MIGRATION_SETTING = "migrationVersion";
 /** Migrações por versão de destino. */
 const ACTOR_MIGRATIONS = {
@@ -13,7 +16,18 @@ const ACTOR_MIGRATIONS = {
 };
 /** Migrações de itens por versão de destino (itens do mundo e itens embutidos em atores). */
 const ITEM_MIGRATIONS = {
-    3: migrateWeaponItem
+    3: migrateWeaponItem,
+    4: (source) => migrateAbilityItem(source).updates
+};
+/** Antigas características Condição a converter em categorias (só a partir da versão 4). */
+const legacyConditionGrades = (source, fromVersion) => fromVersion < 4 ? migrateAbilityItem(source).conditionGrades : [];
+const conditionCategoryName = () => {
+    try {
+        return game.i18n.localize("RMRPG.Item.Ability.Category.Condicao");
+    }
+    catch (_error) {
+        return "Condição";
+    }
 };
 const collectItemUpdates = (source, fromVersion) => {
     const updates = {};
@@ -59,6 +73,24 @@ const migrateActorDocument = async (actor, fromVersion) => {
         await actor.updateEmbeddedDocuments("Item", itemUpdates, { render: false, rmrpgMigration: true });
         changed = true;
     }
+    // Condição virou categoria: cria o efeito de categoria ligado à habilidade.
+    const categoryCreates = [];
+    for (const itemSource of source.items ?? []) {
+        for (const grade of legacyConditionGrades(itemSource, fromVersion)) {
+            const data = buildConditionCategoryData(grade, conditionCategoryName());
+            categoryCreates.push({
+                name: data.name,
+                type: "category-effect",
+                img: "icons/svg/book.svg",
+                system: data,
+                flags: { [SYSTEM_ID]: { [ABILITY_PARENT_FLAG]: itemSource._id } }
+            });
+        }
+    }
+    if (categoryCreates.length) {
+        await actor.createEmbeddedDocuments("Item", categoryCreates, { render: false, rmrpgMigration: true });
+        changed = true;
+    }
     return changed;
 };
 /**
@@ -92,7 +124,15 @@ export const runPendingMigrations = async () => {
     }
     for (const item of game.items?.contents ?? []) {
         try {
-            const updates = collectItemUpdates(item.toObject(), stored);
+            const itemSource = item.toObject();
+            const updates = collectItemUpdates(itemSource, stored);
+            const grades = legacyConditionGrades(itemSource, stored);
+            if (grades.length) {
+                const categories = Array.isArray(itemSource.system?.ability?.categories) ? [...itemSource.system.ability.categories] : [];
+                for (const grade of grades)
+                    categories.push({ id: "", uuid: "", img: "icons/svg/book.svg", ...buildConditionCategoryData(grade, conditionCategoryName()) });
+                updates["system.ability.categories"] = categories;
+            }
             if (Object.keys(updates).length) {
                 await item.update(updates, { render: false, rmrpgMigration: true });
                 migrated += 1;

@@ -25,6 +25,9 @@
               {{selectOptions abilityCastingCostOptions selected=ability.castingCost valueAttr="value" labelAttr="label"}}
             </select>
           </div>
+          <div class="ability-reiki-plan" title="{{localize 'RMRPG.Item.Ability.ReikiPlan.Hint'}}">
+            <i class="fas fa-yin-yang" aria-hidden="true"></i> {{abilityReikiPlanLabel}}
+          </div>
         </section>
 
         <section class="ability-section">
@@ -41,6 +44,9 @@
                 <button type="button" class="item-name" data-action="ability-category-open" data-id="{{this.id}}" data-uuid="{{this.uuid}}">
                   {{this.name}}
                 </button>
+                {{#if this.isCondition}}
+                <span class="ability-category-condition{{#if this.overRanking}} is-warning{{/if}}">{{this.conditionLabel}}</span>
+                {{/if}}
               </div>
               <span class="ability-category-type" title="{{this.tooltip}}">{{this.categoryLabel}}</span>
               <span class="ability-category-cost">{{this.cost}}</span>
@@ -68,6 +74,17 @@
               {{localize "RMRPG.Item.Ability.Categories.Add"}}
             </button>
           </div>
+          {{#if abilityHasCreation}}
+          <div class="ability-inline-select-row ability-manifestation-row">
+            <div class="ability-section-title" title="{{localize 'RMRPG.Item.Ability.Manifestation.Hint'}}">{{localize "RMRPG.Item.Ability.Manifestation.Title"}}</div>
+            <select name="system.ability.manifestation">
+              {{selectOptions abilityManifestationOptions selected=ability.manifestation valueAttr="value" labelAttr="label"}}
+            </select>
+          </div>
+          {{#if abilityManifestationMissing}}
+          <div class="ability-section-warning">{{localize "RMRPG.Item.Ability.Manifestation.Missing"}}</div>
+          {{/if}}
+          {{/if}}
         </section>
 
         <section class="ability-section">
@@ -147,7 +164,13 @@
         </section>
 
         <section class="ability-section">
-          <div class="ability-section-title">{{localize "RMRPG.Item.Ability.Enhancements.Title"}}</div>
+          <div class="ability-section-title">
+            {{localize "RMRPG.Item.Ability.Enhancements.Title"}}
+            <span class="ability-section-counter">{{abilityEnhancementSlotsLabel}}</span>
+          </div>
+          {{#if abilityEnhancementLimitExceeded}}
+          <div class="ability-section-warning">{{localize "RMRPG.Item.Ability.Enhancements.LimitExceeded"}}</div>
+          {{/if}}
           <div class="ability-list">
             {{#each ability.enhancements}}
             <div class="ability-list-entry">
@@ -196,6 +219,15 @@
 
         <section class="ability-section">
           <div class="ability-section-title">{{localize "RMRPG.Item.Ability.Restrictions.Title"}}</div>
+          <div class="ability-inline-select-row">
+            <div class="ability-section-title">{{localize "RMRPG.Item.Ability.Restrictions.TypeLabel"}}</div>
+            <select name="system.ability.restrictions.id">
+              {{selectOptions abilityRestrictionOptions selected=ability.restrictions.id valueAttr="value" labelAttr="label"}}
+            </select>
+          </div>
+          {{#if abilityRestrictionHint}}
+          <div class="ability-restriction-hint">{{abilityRestrictionHint}}</div>
+          {{/if}}
           <div class="ability-restrictions-layout">
             <div class="ability-restrictions-description">
               {{editor
@@ -216,7 +248,9 @@
                   name="system.ability.restrictions.advances"
                   value="{{ability.restrictions.advances}}"
                   min="0"
+                  max="3"
                   step="1"
+                  {{#unless abilityRestrictionIsCustom}}readonly{{/unless}}
                 />
               </div>
               <div class="ability-field-group">

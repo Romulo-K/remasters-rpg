@@ -287,16 +287,18 @@
       ],
       "cost": 0,
       "ability": {
-        "castingTime": "1-action",
+        "castingTime": "auto",
         "castingCost": "default",
         "categories": [],
         "characteristics": [],
         "enhancements": [],
         "restrictions": {
+          "id": "",
           "description": "",
           "advances": 0,
           "advancesTarget": ""
-        }
+        },
+        "manifestation": ""
       },
       "abilityConfig": {
         "attack": {
@@ -323,7 +325,11 @@
         "common"
       ],
       "category": "criacao",
-      "cost": 1
+      "cost": 1,
+      "grade": 1,
+      "condition": "",
+      "conditionDetail": "",
+      "castingActions": 0
     },
     "feat": {
       "templates": [

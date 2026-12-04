@@ -1,5 +1,6 @@
 import { computeParryBonus, normalizeTraits } from "../rules/attacks.js";
-import { RANK_BONUS_BY_RANK, SYSTEM_ID } from "../constants.js";
+import { dayDurationReikiPenalty } from "../rules/ability-rules.js";
+import { ACTIVE_ABILITY_FLAG, RANK_BONUS_BY_RANK, SYSTEM_ID } from "../constants.js";
 import { calculateAbilityCost, normalizeAbilityData, sanitizeAbilityData } from "../abilities/rules.js";
 import { resolveAbilityCategories } from "../abilities/category-links.js";
 import { rollSkillOrDerivedCheck } from "../sheets/player/rolls/check.js";
@@ -288,7 +289,13 @@ export class RMRPGActor extends RMRPGGenericActor {
         // Cargas de Reiki = BR + 1 + ajuste.
         system.player.reiki ??= {};
         system.player.reiki.bonus = this.asNumber(system.player.reiki.bonus);
-        const reikiMax = computeReikiMax(rankState.bonus, system.player.reiki.bonus);
+        // Habilidade ativa com Duração (Dia): −1 carga máxima enquanto ativa (não acumula).
+        const activeDurations = (this.items?.contents ?? [])
+            .filter((item) => item.type === "ability")
+            .map((item) => Number(item.getFlag?.(SYSTEM_ID, ACTIVE_ABILITY_FLAG)?.duration ?? 0));
+        const dayPenalty = dayDurationReikiPenalty(activeDurations);
+        system.player.reiki.dayPenalty = dayPenalty;
+        const reikiMax = Math.max(0, computeReikiMax(rankState.bonus, system.player.reiki.bonus) - dayPenalty);
         let reikiCurrent;
         const rawCurrent = Number(system.player.reiki.current);
         if (Number.isFinite(rawCurrent)) {

@@ -2,10 +2,10 @@
   "id": "remasters-rpg",
   "title": "Remasters RPG",
   "description": "A starter system scaffold for Foundry VTT v13.",
-  "version": "0.6.0-alpha",
+  "version": "0.7.0-alpha",
   "url": "https://github.com/Dehrangerz9/remasters-rpg",
   "manifest": "https://github.com/Dehrangerz9/remasters-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.6.0-alpha/remasters-rpg-0.6.0-alpha.zip",
+  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.7.0-alpha/remasters-rpg-0.7.0-alpha.zip",
   "changelog": "https://github.com/Dehrangerz9/remasters-rpg/releases/tag/v0.5.1-alpha",
   "compatibility": {
     "minimum": "13",

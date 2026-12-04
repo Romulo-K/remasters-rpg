@@ -78,7 +78,7 @@
 {{#if abilityRow}}
 <div class="equipment-row ability-row" data-item-id="{{id}}" data-id="{{id}}" draggable="true">
   <img class="item-icon" src="{{img}}" title="{{name}}" />
-  <button type="button" class="item-name" data-action="item-toggle-details" data-id="{{id}}">{{name}}</button>
+  <button type="button" class="item-name" data-action="item-toggle-details" data-id="{{id}}">{{name}}{{#if active}} <span class="ability-active-badge">{{localize "RMRPG.Item.Ability.Active.Badge"}}</span>{{/if}}</button>
   <span class="item-cost">{{cost}}</span>
   <button
     type="button"

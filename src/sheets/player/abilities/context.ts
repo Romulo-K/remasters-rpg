@@ -2,6 +2,7 @@ import { clampInteger, formatSigned } from "../../global-functions/utils.js";
 import { calculateAbilityCost, normalizeAbilityData } from "../../../abilities/rules.js";
 import { resolveAbilityCategories } from "../../../abilities/category-links.js";
 import { collectItemTags, getItemDescriptionText } from "../item-summary.js";
+import { ACTIVE_ABILITY_FLAG, SYSTEM_ID } from "../../../constants.js";
 
 export const applyPlayerAbilitiesContext = (context: any) => {
   const abilities = context.actor.items?.filter((item: any) => item.type === "ability") ?? [];
@@ -22,6 +23,7 @@ export const applyPlayerAbilitiesContext = (context: any) => {
       computedCost = calculateAbilityCost({ ...ability, categories: resolvedCategories }, { actorRank }).totalCost;
     }
     const tags = collectItemTags(item);
+    const active = item.getFlag?.(SYSTEM_ID, ACTIVE_ABILITY_FLAG) ?? null;
     const description = getItemDescriptionText(item);
     return {
       id: String(item.id ?? ""),
@@ -29,9 +31,23 @@ export const applyPlayerAbilitiesContext = (context: any) => {
       img: String(item.img ?? ""),
       cost: clampInteger(Number(computedCost ?? 0), 0, 9999),
       tags,
-      description
+      description,
+      active: Boolean(active),
+      activeDuration: Number(active?.duration ?? 0)
     };
   });
+  const durationKeys: Record<number, string> = {
+    2: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationScene",
+    3: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationHours",
+    4: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationDay",
+    5: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationPermanent"
+  };
+  context.activeAbilities = context.abilityItems
+    .filter((entry: any) => entry.active)
+    .map((entry: any) => ({
+      ...entry,
+      durationLabel: durationKeys[entry.activeDuration] ? game.i18n.localize(durationKeys[entry.activeDuration]) : ""
+    }));
 
   const pcTotal = clampInteger(Number(context.system.player?.pc?.total ?? 0), 0, 9999);
   const pcSpent = context.abilityItems.reduce((sum: number, item: any) => sum + Number(item.cost ?? 0), 0);
@@ -39,6 +55,8 @@ export const applyPlayerAbilitiesContext = (context: any) => {
   context.pcBonus = Math.floor(Number(context.system.player?.pc?.bonus ?? 0));
   context.pcSpent = pcSpent;
   context.pcRemaining = Math.max(0, pcTotal - pcSpent);
+  context.pcOverspent = pcSpent > pcTotal;
+  context.pcOverspentLabel = game.i18n.format("RMRPG.Actor.Abilities.Overspent", { value: pcSpent - pcTotal });
 
   const castingAttribute = String(context.system.player?.casting?.attribute ?? "mente");
   const attributeOptions = Array.isArray(context.attributeOptions) ? context.attributeOptions : [];

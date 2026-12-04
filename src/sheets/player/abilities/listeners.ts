@@ -1,4 +1,4 @@
-import { sendCastAbilityToChat } from "./chat.js";
+import { endActiveAbility, sendCastAbilityToChat } from "./chat.js";
 import { bindDataActions, getTabContentRoot, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
 import { confirmDeleteItem, getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
 
@@ -32,6 +32,12 @@ export const bindPlayerAbilityListeners = (sheet: any, html: JQuery) => {
       const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await sendCastAbilityToChat(sheet, item);
+    },
+    "ability-end": async (event, trigger) => {
+      event.preventDefault();
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
+      if (!item) return;
+      await endActiveAbility(item);
     },
     "item-delete": async (event, trigger) => {
       event.preventDefault();

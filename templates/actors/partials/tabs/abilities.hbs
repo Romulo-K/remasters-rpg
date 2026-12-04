@@ -19,6 +19,25 @@
       </div>
     </div>
 
+    {{#if pcOverspent}}
+    <div class="pc-overspent-warning">{{pcOverspentLabel}}</div>
+    {{/if}}
+
+    {{#if activeAbilities.length}}
+    <div class="active-abilities">
+      <span class="pc-label">{{localize "RMRPG.Item.Ability.Active.Title"}}</span>
+      {{#each activeAbilities}}
+      <div class="active-ability-row" data-id="{{this.id}}">
+        <span class="active-ability-name">{{this.name}}</span>
+        {{#if this.durationLabel}}<span class="active-ability-duration">{{this.durationLabel}}</span>{{/if}}
+        <button type="button" class="active-ability-end" data-action="ability-end" data-id="{{this.id}}">
+          {{localize "RMRPG.Item.Ability.Active.End"}}
+        </button>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
     {{> "systems/remasters-rpg/templates/actors/partials/components/section-header.hbs"
       className="abilities-header"
       title=(localize "RMRPG.Actor.Abilities.ListTitle")
@@ -68,6 +87,7 @@
           cost=this.cost
           tags=this.tags
           description=this.description
+          active=this.active
         }}
         {{/each}}
         {{else}}

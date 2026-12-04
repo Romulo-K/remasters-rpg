@@ -3,7 +3,8 @@ import { escapeHtml } from "../item-summary.js";
 import { rollReikiSurge } from "./reiki.js";
 import { getDamageTypeLabel, toSafeInteger } from "./damage-eval.js";
 import { bindChatCardActions, registerChatMessageHook } from "../../../ui/chat/hooks.js";
-import { SYSTEM_ID } from "../../../constants.js";
+import { CAST_FLAG, SYSTEM_ID } from "../../../constants.js";
+import { areaDamageMultiplier, type SaveOutcome } from "../../../rules/ability-rules.js";
 import { DAMAGE_FLAG, type DamageCardFlag } from "./damage.js";
 import {
   computeDamageApplication,
@@ -183,6 +184,36 @@ export const setupDamageCardInteractions = () => {
         const active = trigger.getAttribute("data-active") !== "true";
         trigger.classList.toggle("is-active", active);
         trigger.setAttribute("data-active", active ? "true" : "false");
+      },
+      "damage-apply-saves": async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const flag = readCardFlag(chatItem, root);
+        const castMessage = flag.areaSave?.messageId ? (game as any).messages?.get(flag.areaSave.messageId) : null;
+        const saves: Array<{ uuid: string; name: string; outcome: string }> = castMessage?.getFlag?.(SYSTEM_ID, CAST_FLAG)?.saves ?? [];
+        const valid = saves.filter((save) => save.uuid && save.outcome);
+        if (!valid.length) {
+          ui.notifications?.warn(localize("RMRPG.Attack.NoSavesYet"));
+          return;
+        }
+        for (const save of valid) {
+          const target = resolveUuid(save.uuid);
+          if (!target) continue;
+          const multiplier = areaDamageMultiplier(save.outcome as SaveOutcome, { destructive: Boolean(flag.areaSave?.destructive) });
+          if (multiplier <= 0) {
+            ui.notifications?.info(localize("RMRPG.Attack.SaveAvoided", { name: save.name }));
+            continue;
+          }
+          await requestApplyDamage(target, {
+            targetUuid: save.uuid,
+            sourceActorUuid: flag.actorUuid,
+            sourceLabel: flag.sourceLabel,
+            parts: flag.parts.map((part) => ({ type: normalizeDamageTypeKey(part.type), amount: toSafeInteger(part.amount, 0) })),
+            multiplier,
+            piercing: toSafeInteger(flag.piercing, 0),
+            soak: false
+          });
+        }
       },
       "damage-apply": async (event, trigger) => {
         event.preventDefault();

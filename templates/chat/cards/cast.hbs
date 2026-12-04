@@ -28,6 +28,14 @@
     emptyLabel=emptyTagLabel
   }}
 
+  {{#if hasInfo}}
+  <dl class="rmrpg-cast-info">
+    {{#each infoLines}}
+    <div class="rmrpg-cast-info-row"><dt>{{this.label}}</dt><dd>{{this.value}}</dd></div>
+    {{/each}}
+  </dl>
+  {{/if}}
+
   <div class="rmrpg-cast-description">{{{description}}}</div>
 
   <div class="rmrpg-cast-actions">

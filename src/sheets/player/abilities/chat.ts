@@ -10,6 +10,22 @@ import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from ".
 import { rollReikiSurge } from "../rolls/reiki.js";
 import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
 import { bindChatCardActions, registerChatMessageHook } from "../../../ui/chat/hooks.js";
+import { ACTIVE_ABILITY_FLAG, CAST_FLAG, SYSTEM_ID } from "../../../constants.js";
+import { normalizeAbilityData } from "../../../abilities/rules.js";
+import { resolveAbilityCategories } from "../../../abilities/category-links.js";
+import {
+  DURATION_LEVEL,
+  NOXIOUS_SELF_DAMAGE,
+  resolveAbilityFeatures,
+  resolveCastingTime,
+  resolveReikiPlan,
+  SUBTLE_ATTACK_BONUS
+} from "../../../rules/ability-rules.js";
+import { COVER_PENALTIES } from "../../../rules/attacks.js";
+import { postNotice } from "../../../actions/notice.js";
+import { applyDamageToActor } from "../rolls/damage-apply.js";
+
+export { ACTIVE_ABILITY_FLAG, CAST_FLAG };
 
 const DESTRUCTION_DIE_BY_LEVEL: Record<number, string> = {
   1: "",
@@ -63,24 +79,20 @@ const resolveCastSourceFromCard = async (root: HTMLElement) => {
   return { actor, item };
 };
 
+const getAbilityData = (item: any) => {
+  const ability = normalizeAbilityData(item?.system?.ability);
+  const categories = resolveAbilityCategories(item, ability);
+  return { ability, categories };
+};
+
 const getAbilityFeatureState = (item: any) => {
-  const characteristics = Array.isArray(item?.system?.ability?.characteristics) ? item.system.ability.characteristics : [];
-  const hasCharacteristic = (id: string) => characteristics.some((entry: any) => String(entry?.id ?? "") === id);
-  const tagSet = new Set(collectItemTags(item).map((tag) => String(tag ?? "").trim().toLowerCase()).filter(Boolean));
-
-  const hasDestruction = hasCharacteristic("destruicao") || tagSet.has("destruicao");
-  const hasArea = hasCharacteristic("area") || tagSet.has("area");
-  const hasCondition = hasCharacteristic("condicao") || tagSet.has("condicao");
-  const hasAttack = hasDestruction || tagSet.has("ataque");
-
-  return {
-    hasDestruction,
-    hasArea,
-    hasCondition,
-    hasAttack,
-    canAttack: hasAttack && !hasArea,
-    hasSecondary: hasArea || hasCondition
-  };
+  const { ability, categories } = getAbilityData(item);
+  const features = resolveAbilityFeatures({
+    characteristics: ability.characteristics,
+    categories: categories.map((entry: any) => String(entry.category ?? "")),
+    tags: collectItemTags(item).map((tag) => String(tag ?? "").trim().toLowerCase())
+  });
+  return { ...features, hasAttack: features.canAttack };
 };
 
 const resolveCastingAttribute = (actor: any, config: AbilityConfigData) => {
@@ -156,31 +168,15 @@ const resolveDamageFallbackFormula = (actor: any, item: any, config: AbilityConf
 };
 
 const resolveCastReikiPlan = (item: any) => {
-  const castingCost = String(item?.system?.ability?.castingCost ?? "default");
-  const enhancements = Array.isArray(item?.system?.ability?.enhancements) ? item.system.ability.enhancements : [];
-  const hasEnhancement = (id: string) => enhancements.some((entry: any) => String(entry?.id ?? "") === id);
-
-  let checks = 1;
-  if (castingCost === "free") {
-    checks = 0;
-  } else if (castingCost === "enhanced-check") {
-    checks = 2;
-  }
-
-  if (hasEnhancement("conjuracao-destrutiva")) {
-    checks += 1;
-  }
-
-  const reikiDcReduction = hasEnhancement("dado-reiki-aprimorado") ? 1 : 0;
-  const lossThreshold = Math.max(1, 3 - reikiDcReduction);
-
-  return {
-    checks: Math.max(0, Math.floor(checks)),
-    lossThreshold
-  };
+  const { ability } = getAbilityData(item);
+  return resolveReikiPlan({
+    castingCost: ability.castingCost,
+    characteristics: ability.characteristics,
+    enhancements: ability.enhancements.map((entry) => String(entry.id ?? ""))
+  });
 };
 
-const buildAttackModifiers = (actor: any, config: AbilityConfigData): RollModifier[] => {
+const buildAttackModifiers = (actor: any, config: AbilityConfigData, item?: any): RollModifier[] => {
   const modifiers: RollModifier[] = [];
   const attributeKey = resolveCastingAttribute(actor, config);
   const attributeValue = Math.floor(Number(actor?.system?.attributes?.[attributeKey]?.value ?? 0));
@@ -228,9 +224,95 @@ const buildAttackModifiers = (actor: any, config: AbilityConfigData): RollModifi
     );
   });
 
+  if (item) {
+    const { ability } = getAbilityData(item);
+    // Habilidade Sutil: bônus de habilidade de +1 no ataque.
+    if (ability.enhancements.some((entry) => entry.id === "habilidade-sutil")) {
+      modifiers.push(
+        createModifier({
+          key: "subtle",
+          name: localize("RMRPG.Item.Ability.Enhancement.HabilidadeSutil"),
+          kind: "ability",
+          value: SUBTLE_ATTACK_BONUS
+        })
+      );
+    }
+    // Ataques de habilidade com Distância contam como ataques à distância (coberturas).
+    if (getAbilityFeatureState(item).isRanged) {
+      (Object.keys(COVER_PENALTIES) as Array<keyof typeof COVER_PENALTIES>).forEach((cover) => {
+        modifiers.push(
+          createModifier({
+            key: `cover-${cover}`,
+            name: localize(`RMRPG.Attack.Cover.${cover}`),
+            kind: "situational",
+            value: COVER_PENALTIES[cover],
+            checked: false
+          })
+        );
+      });
+    }
+  }
+
   modifiers.push(createSurgeModifier(actor));
 
   return modifiers;
+};
+
+const CASTING_TIME_LABEL_KEYS: Record<string, string> = {
+  "1-action": "RMRPG.Item.Ability.CastingTime.OneAction",
+  "2-actions": "RMRPG.Item.Ability.CastingTime.TwoActions",
+  "3-actions": "RMRPG.Item.Ability.CastingTime.ThreeActions",
+  free: "RMRPG.Item.Ability.CastingTime.FreeAction",
+  reaction: "RMRPG.Item.Ability.CastingTime.Reaction",
+  scene: "RMRPG.Item.Ability.CastingTime.Scene"
+};
+const DURATION_LABEL_KEYS: Record<number, string> = {
+  1: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationInstant",
+  2: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationScene",
+  3: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationHours",
+  4: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationDay",
+  5: "RMRPG.Item.Ability.CharacteristicLevelShort.DurationPermanent"
+};
+
+/** Linhas de resumo do cartão de conjuração (tempo, duração, reiki, CDE, condição e restrição). */
+const buildCastInfoLines = (actor: any, item: any, cde: number) => {
+  const { ability, categories } = getAbilityData(item);
+  const enhancementIds = ability.enhancements.map((entry) => String(entry.id ?? ""));
+  const features = getAbilityFeatureState(item);
+  const casting = resolveCastingTime({
+    manual: ability.castingTime,
+    characteristics: ability.characteristics,
+    categoryActions: categories.map((entry: any) => Number(entry.castingActions ?? 0)),
+    restrictionId: ability.restrictions.id,
+    enhancements: enhancementIds
+  });
+  const plan = resolveCastReikiPlan(item);
+  const lines: Array<{ label: string; value: string }> = [];
+  lines.push({ label: localize("RMRPG.Item.Ability.CastingTime.Title"), value: localize(CASTING_TIME_LABEL_KEYS[casting.id] ?? casting.id) });
+  lines.push({ label: localize("RMRPG.Item.Ability.Characteristic.Duracao"), value: localize(DURATION_LABEL_KEYS[features.duration] ?? "-") });
+  const reikiParts: string[] = [];
+  if (plan.charges > 0) reikiParts.push(localize("RMRPG.Item.Ability.ReikiPlan.Charge"));
+  if (plan.checks > 0) reikiParts.push(localize("RMRPG.Item.Ability.ReikiPlan.Checks", { count: plan.checks, dc: plan.lossThreshold }));
+  if (reikiParts.length) lines.push({ label: localize("RMRPG.Item.Ability.ReikiPlan.Title"), value: reikiParts.join(" + ") });
+  if (features.hasSecondary) lines.push({ label: "CDE", value: String(cde) });
+  for (const entry of categories) {
+    if (String(entry.category) !== "condicao") continue;
+    const name = entry.condition ? localize(`RMRPG.Conditions.Names.${entry.condition}`) : "?";
+    const detail = entry.conditionDetail ? ` (${entry.conditionDetail})` : "";
+    lines.push({ label: localize("RMRPG.Item.Ability.Category.Condicao"), value: `${name} ${Number(entry.grade ?? 1)}º${detail}` });
+  }
+  if (ability.restrictions.id && ability.restrictions.id !== "custom") {
+    lines.push({
+      label: localize("RMRPG.Item.Ability.Restrictions.Title"),
+      value: `${localize(`RMRPG.Item.Ability.Restrictions.List.${ability.restrictions.id}.Name`)} — ${localize(
+        `RMRPG.Item.Ability.Restrictions.List.${ability.restrictions.id}.Desc`
+      )}`
+    });
+  }
+  if (features.duration === DURATION_LEVEL.hours) {
+    lines.push({ label: localize("RMRPG.Item.Ability.Active.Reminder"), value: localize("RMRPG.Item.Ability.Active.HoursReminder") });
+  }
+  return lines;
 };
 
 const buildCastChatContent = async (actor: any, item: any) => {
@@ -267,8 +349,12 @@ const buildCastChatContent = async (actor: any, item: any) => {
     });
   }
 
+  const infoLines = buildCastInfoLines(actor, item, secondaryDc);
+
   return renderChatCard("cast", {
     ...getChatMeta(actor),
+    infoLines,
+    hasInfo: infoLines.length > 0,
     actorId: String(actor?.id ?? ""),
     itemId: String(item?.id ?? ""),
     actorUuid: String(actor?.uuid ?? ""),
@@ -289,7 +375,7 @@ const rollAbilityAttack = async (actor: any, item: any) => {
   const features = getAbilityFeatureState(item);
   if (!features.canAttack) return;
 
-  const modifiers = buildAttackModifiers(actor, config);
+  const modifiers = buildAttackModifiers(actor, config, item);
   const title = localize("RMRPG.Dialogs.Roll.Title", {
     label: String(item?.name ?? localize("RMRPG.Actor.Abilities.CastRoll.RollAttack"))
   });
@@ -317,7 +403,13 @@ const rollAbilityAttack = async (actor: any, item: any) => {
   });
 };
 
-const rollAbilitySecondaryForSelectedTargets = async (caster: any, item: any) => {
+const tokenDisposition = (actor: any) => {
+  const token = actor?.token ?? actor?.getActiveTokens?.()[0]?.document ?? null;
+  const value = Number(token?.disposition ?? actor?.prototypeToken?.disposition ?? 0);
+  return Number.isFinite(value) ? value : 0;
+};
+
+const rollAbilitySecondaryForSelectedTargets = async (caster: any, item: any, castMessage?: any) => {
   const config = normalizeAbilityConfig(item.system?.abilityConfig);
   const features = getAbilityFeatureState(item);
   if (!features.hasSecondary) return;
@@ -328,6 +420,11 @@ const rollAbilitySecondaryForSelectedTargets = async (caster: any, item: any) =>
     return;
   }
 
+  const { ability, categories } = getAbilityData(item);
+  const careful = ability.enhancements.some((entry) => entry.id === "conjuracao-cuidadosa");
+  const casterDisposition = tokenDisposition(caster);
+  const conditionEntries = categories.filter((entry: any) => String(entry.category) === "condicao");
+
   const secondaryKey = resolveSecondaryAttribute(config);
   const secondaryLabel = resolveSecondaryLabel(secondaryKey);
   const dc = resolveSecondaryDc(caster, config);
@@ -336,37 +433,72 @@ const rollAbilitySecondaryForSelectedTargets = async (caster: any, item: any) =>
     dc
   });
 
+  const saves: Array<{ uuid: string; name: string; outcome: string }> = [];
   for (const token of targets) {
     const actor = (token as any)?.actor;
     if (!actor) continue;
     const value = Math.floor(Number(actor.system?.derived?.[secondaryKey] ?? 0));
-    await rollSkillOrDerivedCheck({
+    // Conjuração Cuidadosa: aliados melhoram o resultado em um passo.
+    const isAlly = careful && casterDisposition !== 0 && Number((token as any)?.document?.disposition ?? 0) === casterDisposition;
+    const tags = [`${secondaryLabel} ${formatSigned(value)}`];
+    if (isAlly) tags.push(localize("RMRPG.Item.Ability.Tags.Cuidadosa"));
+    const result = await rollSkillOrDerivedCheck({
       actor,
       label,
       totalModifier: value,
       dc,
-      breakdownTags: [`${secondaryLabel} ${formatSigned(value)}`]
+      passosDeSucessos: isAlly ? 1 : 0,
+      breakdownTags: tags
     });
+    const outcome = String(result?.outcome ?? "");
+    saves.push({ uuid: String(actor.uuid ?? ""), name: String(actor.name ?? ""), outcome });
+
+    const failed = outcome === "failure" || outcome === "critical-failure";
+    if (failed && conditionEntries.length) {
+      const summary = conditionEntries
+        .map((entry: any) => `${entry.condition ? localize(`RMRPG.Conditions.Names.${entry.condition}`) : "?"} ${Number(entry.grade ?? 1)}º`)
+        .join(", ");
+      await postNotice(caster, {
+        title: localize("RMRPG.Item.Ability.ConditionInflicted.Title"),
+        description: localize("RMRPG.Item.Ability.ConditionInflicted.Body", { name: actor.name, conditions: summary })
+      });
+    }
+  }
+
+  if (castMessage?.isOwner) {
+    try {
+      await castMessage.setFlag(SYSTEM_ID, CAST_FLAG, { ...(castMessage.getFlag(SYSTEM_ID, CAST_FLAG) ?? {}), saves });
+    } catch (error) {
+      console.warn(`${SYSTEM_ID} | Não foi possível salvar os testes no cartão`, error);
+    }
   }
 };
 
-const rollAbilityDamage = async (actor: any, item: any) => {
+const rollAbilityDamage = async (actor: any, item: any, castMessage?: any) => {
   const features = getAbilityFeatureState(item);
   if (!features.hasDestruction) return;
   const config = normalizeAbilityConfig(item.system?.abilityConfig);
   const formula = resolveDamageFallbackFormula(actor, item, config);
+  const { ability } = getAbilityData(item);
   await rollDamageWithDialog({
     actor,
     item,
     fallbackFormula: formula,
     itemName: String(item?.name ?? ""),
     sourceLabel: String(item?.name ?? localize("RMRPG.Actor.Abilities.CastRoll.RollDamage")),
-    criticalMultiplier: 1
+    criticalMultiplier: 1,
+    areaSave:
+      features.hasArea && castMessage
+        ? {
+            messageId: String(castMessage.id ?? ""),
+            destructive: ability.enhancements.some((entry) => entry.id === "conjuracao-destrutiva")
+          }
+        : null
   });
 };
 
 export const setupAbilityCastChatInteractions = () => {
-  registerChatMessageHook("rmrpg-cast-chat-actions", async (_chatItem, html) => {
+  registerChatMessageHook("rmrpg-cast-chat-actions", async (chatItem, html) => {
     const cards = html.find(".rmrpg-cast-card");
     if (!cards.length) return;
 
@@ -394,14 +526,14 @@ export const setupAbilityCastChatInteractions = () => {
           event.preventDefault();
           event.stopPropagation();
           await withSource(async (actor, item) => {
-            await rollAbilitySecondaryForSelectedTargets(actor, item);
+            await rollAbilitySecondaryForSelectedTargets(actor, item, chatItem);
           });
         },
         "cast-roll-damage": async (event) => {
           event.preventDefault();
           event.stopPropagation();
           await withSource(async (actor, item) => {
-            await rollAbilityDamage(actor, item);
+            await rollAbilityDamage(actor, item, chatItem);
           });
         }
       });
@@ -410,30 +542,73 @@ export const setupAbilityCastChatInteractions = () => {
 };
 
 export const sendCastAbilityToChat = async (sheet: any, item: any) => {
-  if (!sheet?.actor || !item || item.type !== "ability") return;
+  const actor = sheet?.actor;
+  if (!actor || !item || item.type !== "ability") return;
 
-  // Conjurar exige pelo menos uma carga de reiki (livro, Cap. 3 e ação Conjurar).
-  if (sheet.actor.type === "player") {
-    const charges = Math.floor(Number(sheet.actor.system?.player?.reiki?.current ?? 0));
-    if (charges < 1) {
+  const plan = resolveCastReikiPlan(item);
+  // Conjurar exige pelo menos uma carga de reiki (livro, Conjurando uma Habilidade).
+  if (actor.type === "player") {
+    const charges = Math.floor(Number(actor.system?.player?.reiki?.current ?? 0));
+    if (charges < 1 && plan.reason !== "free") {
       ui.notifications?.warn(localize("RMRPG.Errors.NoReikiToCast"));
       return;
     }
   }
 
-  const content = await buildCastChatContent(sheet.actor, item);
+  const content = await buildCastChatContent(actor, item);
   await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor: sheet.actor }),
-    content
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content,
+    flags: { [SYSTEM_ID]: { [CAST_FLAG]: { actorUuid: String(actor.uuid ?? ""), itemId: String(item.id ?? ""), saves: [] } } }
   });
 
-  const reikiPlan = resolveCastReikiPlan(item);
-  for (let checkIndex = 0; checkIndex < reikiPlan.checks; checkIndex += 1) {
-    await rollReikiSurge(
-      { actor: sheet.actor },
-      {
-        lossThreshold: reikiPlan.lossThreshold
-      }
-    );
+  // Custo em cargas: consome sem checagem.
+  if (plan.charges > 0 && actor.type === "player") {
+    const current = Math.max(0, Math.floor(Number(actor.system?.player?.reiki?.current ?? 0)));
+    const next = Math.max(0, current - plan.charges);
+    await actor.update({ "system.player.reiki.current": next });
+    await postNotice(actor, {
+      title: localize("RMRPG.Item.Ability.ReikiPlan.Title"),
+      description: localize(plan.reason === "duration" ? "RMRPG.Item.Ability.ReikiPlan.ChargeSpentDuration" : "RMRPG.Item.Ability.ReikiPlan.ChargeSpent", {
+        current,
+        next
+      })
+    });
+  }
+  for (let checkIndex = 0; checkIndex < plan.checks; checkIndex += 1) {
+    await rollReikiSurge({ actor }, { lossThreshold: plan.lossThreshold });
+  }
+
+  const { ability } = getAbilityData(item);
+  // Nociva: o conjurador sofre 10 de dano sem tipo.
+  if (ability.restrictions.id === "nociva") {
+    await applyDamageToActor(actor, {
+      targetUuid: String(actor.uuid ?? ""),
+      sourceActorUuid: String(actor.uuid ?? ""),
+      sourceLabel: `${item.name} — ${localize("RMRPG.Item.Ability.Restrictions.List.nociva.Name")}`,
+      parts: [{ type: "none", amount: NOXIOUS_SELF_DAMAGE }],
+      multiplier: 1,
+      piercing: 0,
+      soak: false
+    });
+  }
+
+  // Duração Cena ou maior: a habilidade fica ativa até ser encerrada.
+  const features = getAbilityFeatureState(item);
+  if (features.sustained) {
+    await item.setFlag(SYSTEM_ID, ACTIVE_ABILITY_FLAG, { duration: features.duration, since: Number((game as any).time?.worldTime ?? 0) });
+  }
+};
+
+/** Encerra uma habilidade ativa (ação livre). */
+export const endActiveAbility = async (item: any) => {
+  if (!item?.getFlag?.(SYSTEM_ID, ACTIVE_ABILITY_FLAG)) return;
+  await item.unsetFlag(SYSTEM_ID, ACTIVE_ABILITY_FLAG);
+  const actor = item.parent;
+  if (actor) {
+    await postNotice(actor, {
+      title: localize("RMRPG.Item.Ability.Active.Ended"),
+      description: localize("RMRPG.Item.Ability.Active.EndedBody", { name: item.name })
+    });
   }
 };

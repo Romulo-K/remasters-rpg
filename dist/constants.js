@@ -1,5 +1,9 @@
 export const SYSTEM_ID = "remasters-rpg";
 export const ABILITY_PARENT_FLAG = "parentAbilityId";
+/** Flag do cartão de conjuração (testes dos alvos para dano em área). */
+export const CAST_FLAG = "cast";
+/** Flag de habilidade ativa (Duração Cena ou maior). */
+export const ACTIVE_ABILITY_FLAG = "active";
 export const RANKS = ["D", "C", "B", "A", "S"];
 export const ADVANCEMENTS_PER_RANK = 4;
 export const RANK_BONUS_BY_RANK = {

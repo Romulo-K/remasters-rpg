@@ -51,7 +51,17 @@ const removeStoredCategoryEntry = (ability: any, entry: any, fallbackIndex: numb
 
 const createLinkedCategoryEffect = async (
   sheet: any,
-  data: { name: string; img: string; category: string; cost: number; description: string }
+  data: {
+    name: string;
+    img: string;
+    category: string;
+    cost: number;
+    description: string;
+    grade?: number;
+    condition?: string;
+    conditionDetail?: string;
+    castingActions?: number;
+  }
 ) => {
   if (!isActorOwnedAbility(sheet)) return null;
   const actor = sheet.item.parent;
@@ -64,7 +74,11 @@ const createLinkedCategoryEffect = async (
       system: {
         category: data.category,
         cost: data.cost,
-        description: data.description
+        description: data.description,
+        grade: data.grade ?? 1,
+        condition: data.condition ?? "",
+        conditionDetail: data.conditionDetail ?? "",
+        castingActions: data.castingActions ?? 0
       },
       flags: {
         [SYSTEM_ID]: {
@@ -140,7 +154,11 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
       img: "icons/svg/book.svg",
       category: defaultCategory,
       cost: defaultCost,
-      description: ""
+      description: "",
+      grade: 1,
+      condition: "",
+      conditionDetail: "",
+      castingActions: 0
     });
     await persistAbility(ability);
   });
@@ -216,7 +234,11 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
       img: String(itemData.img ?? "icons/svg/book.svg"),
       category: String(rawSystem.category ?? ""),
       cost: Number(rawSystem.cost ?? 0),
-      description: String(rawSystem.description ?? "")
+      description: String(rawSystem.description ?? ""),
+      grade: Number(rawSystem.grade ?? 1),
+      condition: String(rawSystem.condition ?? ""),
+      conditionDetail: String(rawSystem.conditionDetail ?? ""),
+      castingActions: Number(rawSystem.castingActions ?? 0)
     };
 
     if (isActorOwnedAbility(sheet)) {
@@ -235,7 +257,11 @@ export const setupAbilityCategoryListeners = (sheet: any, html: JQuery) => {
       img: entryData.img,
       category: entryData.category,
       cost: Number.isFinite(entryData.cost) ? entryData.cost : 0,
-      description: entryData.description
+      description: entryData.description,
+      grade: entryData.grade,
+      condition: entryData.condition,
+      conditionDetail: entryData.conditionDetail,
+      castingActions: entryData.castingActions
     });
     await persistAbility(ability);
   });

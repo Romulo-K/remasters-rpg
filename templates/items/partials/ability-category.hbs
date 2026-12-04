@@ -3,8 +3,30 @@
   <select name="system.category">
     {{selectOptions abilityCategoryOptions selected=system.category valueAttr="value" labelAttr="label"}}
   </select>
+  {{#if categoryIsCondition}}
+  <label>{{localize "RMRPG.Item.AbilityCategory.GradeLabel"}}</label>
+  <select name="system.grade">
+    {{selectOptions categoryGradeOptions selected=categoryGrade valueAttr="value" labelAttr="label"}}
+  </select>
+  <label>{{localize "RMRPG.Item.AbilityCategory.ConditionLabel"}}</label>
+  <select name="system.condition">
+    {{selectOptions categoryConditionOptions selected=system.condition valueAttr="value" labelAttr="label"}}
+  </select>
+  {{#if categoryNeedsDetail}}
+  <label>{{localize "RMRPG.Item.AbilityCategory.ConditionDetailLabel"}}</label>
+  <input type="text" name="system.conditionDetail" value="{{system.conditionDetail}}" placeholder="{{localize 'RMRPG.Item.AbilityCategory.ConditionDetailPlaceholder'}}" />
+  {{/if}}
+  <label>{{localize "RMRPG.Item.AbilityCategory.CostLabel"}}</label>
+  <span class="category-computed-cost">{{categoryComputedCost}} PC</span>
+  <input type="hidden" name="system.cost" value="{{categoryComputedCost}}" />
+  {{else}}
   <label>{{localize "RMRPG.Item.AbilityCategory.CostLabel"}}</label>
   <input type="number" name="system.cost" value="{{system.cost}}" min="0" step="1" />
+  {{/if}}
+  <label title="{{localize 'RMRPG.Item.AbilityCategory.CastingActionsHint'}}">{{localize "RMRPG.Item.AbilityCategory.CastingActionsLabel"}}</label>
+  <select name="system.castingActions">
+    {{selectOptions categoryCastingActionOptions selected=system.castingActions valueAttr="value" labelAttr="label"}}
+  </select>
 </div>
 <div class="description-block">
   {{editor system.description target="system.description" button=true editable=editable engine="prosemirror"}}

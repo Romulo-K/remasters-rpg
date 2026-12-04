@@ -2,6 +2,38 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.7.0-alpha] - 2026-12-03 — Etapa 4: Habilidades
+
+### Changed
+- Condição deixou de ser característica e virou categoria (ocupa espaço de categoria), com grau 1º–4º
+  (custo 3/6/12/18 PC, Ranks D/C/B/A), condição infligida e escolha da fonte (ex.: tipo de dano).
+- Aprimoramentos não custam mais PC (vêm das evoluções). Limite de 1 por habilidade (2 com a vantagem
+  Conjurador Especialista) e aviso para aprimoramentos repetidos ou sem requisito.
+- Tempo de conjuração "Automático" (padrão): 1 ação; Área ou Alvos 2+ → 2 ações; opção de categoria pode exigir
+  mais; Lenta +1 ação; Ritualística → uma cena; Conjuração Reativa → reação. Ainda dá para escolher manualmente.
+- Custo de reiki conforme o livro: 1 Checagem de Reiki (CD 3; Dado de Reiki Aprimorado → CD 2); Conjuração
+  Destrutiva +1 checagem; Destruição com Duração (Cena) ou maior consome 1 carga sem checagem; novo custo "em
+  carga". A opção "Checagem aprimorada" (fora do livro) foi removida.
+- Habilidades em Área não rolam ataque (os alvos fazem teste contra a CDE); Condição exige ataque e depois teste.
+- Restrições com avanços limitados a 3.
+
+### Added
+- Categorias Condição e Controle; textos de ajuda de todas as categorias.
+- Manifestação (material) para habilidades de Criação, com custo cumulativo e aviso quando falta.
+- Aprimoramento Habilidade Sutil (+1 no ataque de habilidade).
+- Lista de restrições do livro (Avanço 1, 2 e 3) que define os avanços sozinha; "Personalizada" mantém o manual.
+  Nociva aplica 10 de dano sem tipo no conjurador.
+- Cartão de conjuração com tempo, duração, custo de reiki, CDE, condição infligida e restrição.
+- Conjuração Cuidadosa: aliados melhoram um passo no teste. Falha no teste de habilidade com Condição avisa
+  no chat qual condição o alvo sofre.
+- Dano em área pelo teste de cada alvo: botão "Aplicar pelos testes" no cartão de dano (sucesso crítico 0,
+  sucesso ½ — inteiro com Conjuração Destrutiva —, falha ×1, falha catastrófica ×2).
+- Ataques de habilidade com Distância oferecem as penalidades de cobertura.
+- Habilidades ativas (Duração Cena ou maior) na aba Habilidades, com botão Encerrar; Duração (Dia) ativa reduz
+  1 carga máxima de reiki (não acumula).
+- Aviso de PC gastos acima do total.
+- Migração automática (versão 4): características Condição viram categorias, "1 ação" vira "Automático".
+
 ## [0.6.0-alpha] - 2026-12-03 — Etapa 3: Ataques e dano
 
 ### Changed

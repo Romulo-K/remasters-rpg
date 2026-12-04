@@ -12,7 +12,7 @@ const anyTargetFlatFooted = () => Array.from(game.user?.targets ?? []).some((tok
     const statuses = token?.actor?.statuses;
     return Boolean(statuses && STATUS_FLAT_FOOTED.some((id) => statuses.has(id)));
 });
-export const rollDamageWithDialog = async ({ actor, item = null, fallbackFormula = "", itemName = "", sourceLabel = "", criticalMultiplier = 1, critical = false, unarmed = false }) => {
+export const rollDamageWithDialog = async ({ actor, item = null, fallbackFormula = "", itemName = "", sourceLabel = "", criticalMultiplier = 1, critical = false, unarmed = false, areaSave = null }) => {
     if (!actor)
         return null;
     const fromItem = buildDamageEntriesFromItem(actor, item, { critical, unarmed, targetFlatFooted: anyTargetFlatFooted() });
@@ -50,14 +50,15 @@ export const rollDamageWithDialog = async ({ actor, item = null, fallbackFormula
         const next = Math.max(0, weapon.ammo.value - result.automaticUses * AUTOMATIC_AMMO_COST);
         await item.update({ "system.weapon.ammo.value": next });
     }
-    const content = await buildDamageChatContent(result);
+    const content = await buildDamageChatContent(result, { hasAreaSave: Boolean(areaSave?.messageId) });
     const flag = {
         actorUuid: String(actor?.uuid ?? ""),
         sourceLabel: result.sourceLabel,
         parts: result.parts.map((part) => ({ type: part.type, amount: part.amount })),
         total: result.total,
         piercing: result.piercing,
-        critical: safeMultiplier >= CRITICAL_DAMAGE_MULTIPLIER
+        critical: safeMultiplier >= CRITICAL_DAMAGE_MULTIPLIER,
+        areaSave: areaSave && areaSave.messageId ? areaSave : null
     };
     await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor }),

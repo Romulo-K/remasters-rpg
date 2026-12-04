@@ -97,7 +97,7 @@ const buildDetailsMarkup = (result: DamageRollResult) => {
   return detailTags.join("");
 };
 
-export const buildDamageChatContent = async (result: DamageRollResult) => {
+export const buildDamageChatContent = async (result: DamageRollResult, options: { hasAreaSave?: boolean } = {}) => {
   const title = localize("RMRPG.Dialogs.Damage.ChatTitle", { label: result.sourceLabel });
   const detailsMarkup = buildDetailsMarkup(result);
   const formulaMarkup = buildFormulaMarkup(result.terms, result.modifiers, result.criticalMultiplier);
@@ -127,6 +127,8 @@ export const buildDamageChatContent = async (result: DamageRollResult) => {
     piercingLabel: localize("RMRPG.Attack.PiercingBadge", { value: result.piercing }),
     isCritical: result.criticalMultiplier >= 2,
     criticalLabel: localize("RMRPG.Attack.CriticalBadge"),
+    hasAreaSave: Boolean(options.hasAreaSave),
+    areaSaveLabel: localize("RMRPG.Attack.ApplyBySaves"),
     automaticLabel: result.automaticUses > 0 ? localize("RMRPG.Attack.AutomaticBadge", { uses: result.automaticUses }) : ""
   });
 };

@@ -1,5 +1,15 @@
 import { RANKS } from "../constants.js";
 import { clampInteger } from "../sheets/global-functions/utils.js";
+import {
+  clampConditionGrade,
+  conditionCategoryCost,
+  manifestationCost,
+  normalizeCastingCost,
+  normalizeConditionChoice,
+  normalizeManifestation,
+  normalizeRestrictionId,
+  restrictionAdvances
+} from "../rules/ability-rules.js";
 
 export type CostRule =
   | { type: "flat"; value: number }
@@ -23,6 +33,8 @@ export type AbilityCharacteristicRule = {
   max: number;
   cost: CostRule;
   cumulativeCost?: boolean;
+  /** Regra antiga mantida só para dados não migrados (não aparece nas opções). */
+  legacy?: boolean;
   levels?: AbilityCharacteristicLevelRule[];
   effects?: Record<string, unknown>;
 };
@@ -71,6 +83,12 @@ export type AbilityCategoryEntry = {
   category: string;
   cost: number;
   description: string;
+  /** Categoria Condição: grau (1–4), condição infligida e detalhe escolhido pela fonte. */
+  grade: number;
+  condition: string;
+  conditionDetail: string;
+  /** Ações de conjuração listadas pela opção de categoria (0 = não altera). */
+  castingActions: number;
 };
 
 export type AbilityCharacteristicEntry = {
@@ -85,6 +103,8 @@ export type AbilityEnhancementEntry = {
 };
 
 export type AbilityRestrictions = {
+  /** Restrição do livro (define os avanços) ou "custom". */
+  id: string;
   description: string;
   advances: number;
   advancesTarget: number | null;
@@ -97,6 +117,8 @@ export type AbilityData = {
   characteristics: AbilityCharacteristicEntry[];
   enhancements: AbilityEnhancementEntry[];
   restrictions: AbilityRestrictions;
+  /** Manifestação (material) das habilidades de Criação. */
+  manifestation: string;
 };
 
 type AbilityRuleContext = {
@@ -119,15 +141,17 @@ export const ABILITY_RULES = {
   categoryLimit: 2,
   characteristicLimit: 3,
   castingTimes: [
+    { id: "auto", labelKey: "RMRPG.Item.Ability.CastingTime.Auto", cost: { type: "flat", value: 0 } },
     { id: "1-action", labelKey: "RMRPG.Item.Ability.CastingTime.OneAction", cost: { type: "flat", value: 0 } },
     { id: "2-actions", labelKey: "RMRPG.Item.Ability.CastingTime.TwoActions", cost: { type: "flat", value: 0 } },
     { id: "3-actions", labelKey: "RMRPG.Item.Ability.CastingTime.ThreeActions", cost: { type: "flat", value: 0 } },
     { id: "free", labelKey: "RMRPG.Item.Ability.CastingTime.FreeAction", cost: { type: "flat", value: 0 } },
-    { id: "reaction", labelKey: "RMRPG.Item.Ability.CastingTime.Reaction", cost: { type: "flat", value: 0 } }
+    { id: "reaction", labelKey: "RMRPG.Item.Ability.CastingTime.Reaction", cost: { type: "flat", value: 0 } },
+    { id: "scene", labelKey: "RMRPG.Item.Ability.CastingTime.Scene", cost: { type: "flat", value: 0 } }
   ] as AbilityCastingTimeRule[],
   castingCosts: [
     { id: "default", labelKey: "RMRPG.Item.Ability.CastingCost.Default" },
-    { id: "enhanced-check", labelKey: "RMRPG.Item.Ability.CastingCost.EnhancedCheck" },
+    { id: "charge", labelKey: "RMRPG.Item.Ability.CastingCost.Charge" },
     { id: "free", labelKey: "RMRPG.Item.Ability.CastingCost.Free" }
   ] as AbilityCastingCostRule[],
   categories: [
@@ -136,6 +160,18 @@ export const ABILITY_RULES = {
       labelKey: "RMRPG.Item.Ability.Category.Criacao",
       tooltipKey: "RMRPG.Item.Ability.CategoryTooltip.Criacao",
       cost: { type: "flat", value: 1 }
+    },
+    {
+      id: "condicao",
+      labelKey: "RMRPG.Item.Ability.Category.Condicao",
+      tooltipKey: "RMRPG.Item.Ability.CategoryTooltip.Condicao",
+      cost: { type: "flat", value: 3 }
+    },
+    {
+      id: "controle",
+      labelKey: "RMRPG.Item.Ability.Category.Controle",
+      tooltipKey: "RMRPG.Item.Ability.CategoryTooltip.Controle",
+      cost: { type: "flat", value: 6 }
     },
     {
       id: "evocao",
@@ -205,6 +241,7 @@ export const ABILITY_RULES = {
     {
       id: "condicao",
       labelKey: "RMRPG.Item.Ability.Characteristic.Condicao",
+      legacy: true,
       min: 1,
       max: 4,
       cost: { type: "table", values: [3, 6, 12, 18] },
@@ -270,51 +307,57 @@ export const ABILITY_RULES = {
       id: "caracteristica-adicional",
       labelKey: "RMRPG.Item.Ability.Enhancement.CaracteristicaAdicional",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.CaracteristicaAdicional",
-      cost: { type: "flat", value: 1 },
+      cost: { type: "flat", value: 0 },
       modifiers: { characteristicSlots: 1 }
     },
     {
       id: "categoria-adicional",
       labelKey: "RMRPG.Item.Ability.Enhancement.CategoriaAdicional",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.CategoriaAdicional",
-      cost: { type: "flat", value: 1 },
+      cost: { type: "flat", value: 0 },
       modifiers: { categorySlots: 1 }
     },
     {
       id: "conjuracao-adiada",
       labelKey: "RMRPG.Item.Ability.Enhancement.ConjuracaoAdiada",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.ConjuracaoAdiada",
-      cost: { type: "flat", value: 1 }
+      cost: { type: "flat", value: 0 }
     },
     {
       id: "conjuracao-reativa",
       labelKey: "RMRPG.Item.Ability.Enhancement.ConjuracaoReativa",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.ConjuracaoReativa",
-      cost: { type: "flat", value: 2 }
+      cost: { type: "flat", value: 0 }
     },
     {
       id: "conjuracao-cuidadosa",
       labelKey: "RMRPG.Item.Ability.Enhancement.ConjuracaoCuidadosa",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.ConjuracaoCuidadosa",
-      cost: { type: "flat", value: 1 }
+      cost: { type: "flat", value: 0 }
     },
     {
       id: "dado-reiki-aprimorado",
       labelKey: "RMRPG.Item.Ability.Enhancement.DadoReikiAprimorado",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.DadoReikiAprimorado",
-      cost: { type: "flat", value: 2 }
+      cost: { type: "flat", value: 0 }
     },
     {
       id: "conjuracao-destrutiva",
       labelKey: "RMRPG.Item.Ability.Enhancement.ConjuracaoDestrutiva",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.ConjuracaoDestrutiva",
-      cost: { type: "flat", value: 2 }
+      cost: { type: "flat", value: 0 }
+    },
+    {
+      id: "habilidade-sutil",
+      labelKey: "RMRPG.Item.Ability.Enhancement.HabilidadeSutil",
+      descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.HabilidadeSutil",
+      cost: { type: "flat", value: 0 }
     },
     {
       id: "perfuracao",
       labelKey: "RMRPG.Item.Ability.Enhancement.Perfuracao",
       descriptionKey: "RMRPG.Item.Ability.EnhancementDesc.Perfuracao",
-      cost: { type: "flat", value: 1 }
+      cost: { type: "flat", value: 0 }
     }
   ] as AbilityEnhancementRule[]
 };
@@ -389,6 +432,30 @@ export const getAbilityEnhancementRule = (id: string) => enhancementMap.get(id);
 export const getAbilityCastingTimeRule = (id: string) => castingTimeMap.get(id);
 export const getAbilityCastingCostRule = (id: string) => castingCostMap.get(id);
 
+/** Normaliza uma entrada de categoria. A categoria Condição tem custo automático pelo grau. */
+export const buildCategoryEntry = (entry: any, category: string, known: boolean): AbilityCategoryEntry => {
+  const rule = categoryMap.get(category);
+  const rawCost = Number(entry?.cost);
+  const fallbackCost = resolveCost(rule?.cost, 1);
+  const grade = clampConditionGrade(entry?.grade ?? 1);
+  const isCondition = category === "condicao";
+  const cost = isCondition ? conditionCategoryCost(grade) : Number.isFinite(rawCost) ? rawCost : fallbackCost;
+  const castingActions = Math.max(0, Math.min(3, Math.trunc(Number(entry?.castingActions ?? 0)) || 0));
+  return {
+    id: String(entry?.id ?? ""),
+    uuid: String(entry?.uuid ?? ""),
+    name: String(entry?.name ?? ""),
+    img: String(entry?.img ?? ""),
+    category: known ? category : "",
+    cost: Number.isFinite(cost) ? Math.max(0, cost) : 0,
+    description: String(entry?.description ?? entry?.notes ?? ""),
+    grade: isCondition ? grade : 1,
+    condition: isCondition ? normalizeConditionChoice(entry?.condition) : "",
+    conditionDetail: isCondition ? String(entry?.conditionDetail ?? "") : "",
+    castingActions
+  };
+};
+
 const normalizeEntries = <T extends Record<string, any>>(raw: unknown, defaults: T) => {
   if (!Array.isArray(raw)) return [] as T[];
   return raw.map((entry) => ({ ...defaults, ...(entry ?? {}) }));
@@ -398,7 +465,7 @@ export const normalizeAbilityData = (raw: any): AbilityData => {
   const ability = raw && typeof raw === "object" ? raw : {};
   return {
     castingTime: String(ability.castingTime ?? ABILITY_RULES.castingTimes[0]?.id ?? "1-action"),
-    castingCost: String(ability.castingCost ?? ABILITY_RULES.castingCosts[0]?.id ?? "default"),
+    castingCost: normalizeCastingCost(ability.castingCost),
     categories: normalizeEntries(ability.categories, {
       id: "",
       uuid: "",
@@ -406,28 +473,22 @@ export const normalizeAbilityData = (raw: any): AbilityData => {
       img: "",
       category: "",
       cost: NaN,
-      description: ""
+      description: "",
+      grade: 1,
+      condition: "",
+      conditionDetail: "",
+      castingActions: 0
     }).map((entry: any) => {
       const category = String(entry.category ?? entry.id ?? "");
-      const rule = categoryMap.get(category);
-      const rawCost = Number(entry.cost);
-      const fallbackCost = resolveCost(rule?.cost, 1);
-      const cost = Number.isFinite(rawCost) ? rawCost : fallbackCost;
-      return {
-        id: String(entry.id ?? ""),
-        uuid: String(entry.uuid ?? ""),
-        name: String(entry.name ?? ""),
-        img: String(entry.img ?? ""),
-        category,
-        cost,
-        description: String(entry.description ?? entry.notes ?? "")
-      };
+      return buildCategoryEntry(entry, category, categoryMap.has(category));
     }),
     characteristics: normalizeEntries(ability.characteristics, { id: "", level: 1, damageType: "", areaType: "" }),
     enhancements: normalizeEntries(ability.enhancements, { id: "" }),
+    manifestation: normalizeManifestation(ability.manifestation),
     restrictions: {
+      id: normalizeRestrictionId(ability.restrictions?.id),
       description: String(ability.restrictions?.description ?? ""),
-      advances: clampInteger(Number(ability.restrictions?.advances ?? 0), 0, 99),
+      advances: restrictionAdvances(ability.restrictions?.id, ability.restrictions?.advances),
       advancesTarget:
         ability.restrictions?.advancesTarget === "" || ability.restrictions?.advancesTarget === null
           ? null
@@ -480,19 +541,7 @@ export const sanitizeAbilityData = (raw: any, options?: AbilityRuleContext): Abi
     .filter((entry) => entry && typeof entry === "object")
     .map((entry) => {
       const category = String((entry as any).category ?? (entry as any).id ?? "");
-      const rule = categoryMap.get(category);
-      const rawCost = Number((entry as any).cost);
-      const fallbackCost = resolveCost(rule?.cost, 1);
-      const cost = Number.isFinite(rawCost) ? rawCost : fallbackCost;
-      return {
-        id: String((entry as any).id ?? ""),
-        uuid: String((entry as any).uuid ?? ""),
-        name: String((entry as any).name ?? ""),
-        img: String((entry as any).img ?? ""),
-        category: rule ? category : "",
-        cost: Number.isFinite(cost) ? Math.max(0, cost) : 0,
-        description: String((entry as any).description ?? (entry as any).notes ?? "")
-      };
+      return buildCategoryEntry(entry, category, categoryMap.has(category));
     });
 
   ability.characteristics = ability.characteristics
@@ -531,6 +580,9 @@ export const sanitizeAbilityData = (raw: any, options?: AbilityRuleContext): Abi
   } else if (ability.restrictions.advancesTarget > maxIndex) {
     ability.restrictions.advancesTarget = null;
   }
+
+  // Restrições do livro definem os avanços (1 a 3); "custom" usa o valor manual.
+  ability.restrictions.advances = restrictionAdvances(ability.restrictions.id, ability.restrictions.advances);
 
   if (ability.restrictions.advancesTarget !== null) {
     const target = ability.characteristics[ability.restrictions.advancesTarget];
@@ -581,8 +633,12 @@ export const calculateAbilityCost = (raw: any, options?: AbilityRuleContext) => 
   }, 0);
 
   const restrictionCost = 0;
+  // Manifestação: subcategoria de Criação (não ocupa espaço; o custo soma ao total).
+  const hasCreation = ability.categories.some((entry) => entry.category === "criacao");
+  const manifestation = hasCreation ? manifestationCost(ability.manifestation) : 0;
 
-  const totalCost = categoryCost + castingCost + characteristicsCost + enhancementCost + restrictionCost + (modifiers.costModifier ?? 0);
+  const totalCost =
+    categoryCost + castingCost + characteristicsCost + enhancementCost + restrictionCost + manifestation + (modifiers.costModifier ?? 0);
 
   return {
     totalCost,
@@ -592,6 +648,7 @@ export const calculateAbilityCost = (raw: any, options?: AbilityRuleContext) => 
       characteristics: characteristicsCost,
       enhancements: enhancementCost,
       restrictions: restrictionCost,
+      manifestation,
       modifiers: modifiers.costModifier ?? 0
     },
     limits: {
@@ -605,7 +662,9 @@ export const buildAbilityOptions = (localize: (key: string) => string) => ({
   castingTimes: ABILITY_RULES.castingTimes.map((entry) => ({ value: entry.id, label: localize(entry.labelKey) })),
   castingCosts: ABILITY_RULES.castingCosts.map((entry) => ({ value: entry.id, label: localize(entry.labelKey) })),
   categories: ABILITY_RULES.categories.map((entry) => ({ value: entry.id, label: localize(entry.labelKey) })),
-  characteristics: ABILITY_RULES.characteristics.map((entry) => ({ value: entry.id, label: localize(entry.labelKey) })),
+  characteristics: ABILITY_RULES.characteristics
+    .filter((entry) => !entry.legacy)
+    .map((entry) => ({ value: entry.id, label: localize(entry.labelKey) })),
   enhancements: ABILITY_RULES.enhancements.map((entry) => ({ value: entry.id, label: localize(entry.labelKey) }))
 });
 

@@ -17,6 +17,33 @@ import {
 import { resolveAbilityCategories } from "../../../abilities/category-links.js";
 import { RANK_BONUS_BY_RANK } from "../../../constants.js";
 import { DERIVED_CONFIG } from "../../actor/config.js";
+import {
+  conditionGradeRank,
+  CUSTOM_RESTRICTION,
+  enhancementIssues,
+  enhancementSlots,
+  isBelowRank,
+  MANIFESTATION_LEVELS,
+  manifestationCost,
+  resolveAbilityFeatures,
+  resolveCastingTime,
+  resolveReikiPlan,
+  RESTRICTIONS,
+  SPECIALIST_CASTER_FEAT,
+  type ReikiPlan
+} from "../../../rules/ability-rules.js";
+
+const describeReikiPlan = (plan: ReikiPlan, localize: (key: string) => string) => {
+  if (plan.reason === "free") return localize("RMRPG.Item.Ability.ReikiPlan.Free");
+  const parts: string[] = [];
+  if (plan.charges > 0) {
+    parts.push(localize(plan.reason === "duration" ? "RMRPG.Item.Ability.ReikiPlan.ChargeDuration" : "RMRPG.Item.Ability.ReikiPlan.Charge"));
+  }
+  if (plan.checks > 0) {
+    parts.push(game.i18n.format("RMRPG.Item.Ability.ReikiPlan.Checks", { count: plan.checks, dc: plan.lossThreshold }));
+  }
+  return parts.join(" + ");
+};
 
 const DESTRUCTION_DIE_BY_LEVEL: Record<number, string> = {
   1: "",
@@ -77,7 +104,15 @@ export const applyAbilityItemContext = (context: any, item: any) => {
       img: entry.img || "icons/svg/book.svg",
       cost: Number(entry.cost ?? 0),
       categoryLabel,
-      tooltip: getCategoryTooltip(entry.category, localize)
+      tooltip: getCategoryTooltip(entry.category, localize),
+      isCondition: entry.category === "condicao",
+      conditionLabel:
+        entry.category === "condicao"
+          ? `${entry.condition ? localize(`RMRPG.Conditions.Names.${entry.condition}`) : "?"} ${Number(entry.grade ?? 1)}º${
+              entry.conditionDetail ? ` (${entry.conditionDetail})` : ""
+            }`
+          : "",
+      overRanking: entry.category === "condicao" && isBelowRank(actorRank, conditionGradeRank(entry.grade))
     };
   });
 
@@ -156,36 +191,32 @@ export const applyAbilityItemContext = (context: any, item: any) => {
   const hasConditionTag = tagNames.has("condicao");
   const hasAttackTag = tagNames.has("ataque");
 
-  const enhancements = ability.enhancements.map((entry) => {
+  const enhancementIds = ability.enhancements.map((entry) => String(entry.id ?? ""));
+  const baseCasting = resolveCastingTime({
+    manual: "auto",
+    characteristics: ability.characteristics,
+    categoryActions: resolvedCategories.map((entry: any) => Number(entry.castingActions ?? 0)),
+    restrictionId: ability.restrictions.id
+  });
+  const issueKeys: Record<string, string> = {
+    duplicate: "RMRPG.Item.Ability.Enhancements.Duplicate",
+    rank: "RMRPG.Item.Ability.Enhancements.RequirementNotMetReactiveCasting",
+    "casting-time": "RMRPG.Item.Ability.Enhancements.RequirementNotMetReactiveCasting",
+    "needs-area": "RMRPG.Item.Ability.Enhancements.RequirementNeedsArea",
+    "needs-destruction": "RMRPG.Item.Ability.Enhancements.RequirementNotMetPiercing"
+  };
+  const enhancements = ability.enhancements.map((entry, index) => {
     const description = String(describeEnhancement(entry.id, localize) ?? "").trim();
     const isLongDescription = description.length > 280 || description.includes("\n");
-    let requirementWarning = "";
-
-    if (entry.id === "conjuracao-reativa") {
-      const minimumRankIndex = RANK_INDEX.get("C") ?? 1;
-      const meetsRankRequirement =
-        actorRankIndex !== undefined && Number.isFinite(actorRankIndex) && actorRankIndex >= minimumRankIndex;
-      const meetsCastingTimeRequirement = REACTIVE_ALLOWED_CASTING_TIMES.has(String(ability.castingTime ?? ""));
-      if (!meetsRankRequirement || !meetsCastingTimeRequirement) {
-        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetReactiveCasting");
-      }
-    }
-    if (entry.id === "conjuracao-cuidadosa") {
-      if (!hasAreaCharacteristic) {
-        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetCarefulCasting");
-      }
-    }
-    if (entry.id === "conjuracao-destrutiva") {
-      if (!hasAreaCharacteristic) {
-        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetDestructiveCasting");
-      }
-    }
-    if (entry.id === "perfuracao") {
-      if (!hasDestructionCharacteristic) {
-        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetPiercing");
-      }
-    }
-
+    const issues = enhancementIssues({
+      id: String(entry.id ?? ""),
+      index,
+      enhancements: enhancementIds,
+      characteristics: ability.characteristics,
+      actorRank,
+      baseCastingActions: baseCasting.actions
+    });
+    const requirementWarning = Array.from(new Set(issues.map((issue) => localize(issueKeys[issue])))).join(" ");
     return {
       ...entry,
       description,
@@ -193,6 +224,74 @@ export const applyAbilityItemContext = (context: any, item: any) => {
       requirementWarning
     };
   });
+  const actorItems: any[] = item.parent?.items?.contents ?? [];
+  const hasSpecialist = actorItems.some(
+    (candidate: any) => candidate.type === "feat" && String(candidate.name ?? "").trim().toLowerCase() === SPECIALIST_CASTER_FEAT
+  );
+  const enhancementLimit = enhancementSlots(hasSpecialist);
+  context.abilityEnhancementLimit = enhancementLimit;
+  context.abilityEnhancementLimitExceeded = ability.enhancements.length > enhancementLimit;
+  context.abilityEnhancementSlotsLabel = game.i18n.format("RMRPG.Item.Ability.Enhancements.Slots", {
+    used: ability.enhancements.length,
+    max: enhancementLimit
+  });
+
+  // Tempo de conjuração e custo de reiki resolvidos pelas regras do livro.
+  const castingResolved = resolveCastingTime({
+    manual: ability.castingTime,
+    characteristics: ability.characteristics,
+    categoryActions: resolvedCategories.map((entry: any) => Number(entry.castingActions ?? 0)),
+    restrictionId: ability.restrictions.id,
+    enhancements: enhancementIds
+  });
+  const autoCasting = resolveCastingTime({
+    manual: "auto",
+    characteristics: ability.characteristics,
+    categoryActions: resolvedCategories.map((entry: any) => Number(entry.castingActions ?? 0)),
+    restrictionId: ability.restrictions.id,
+    enhancements: enhancementIds
+  });
+  context.abilityCastingResolved = castingResolved;
+  const castingLabel = (id: string) => {
+    const option = abilityOptions.castingTimes.find((entry) => entry.value === id);
+    return option?.label ?? id;
+  };
+  context.abilityCastingTimeOptions = abilityOptions.castingTimes.map((entry) =>
+    entry.value === "auto"
+      ? { value: "auto", label: `${entry.label} (${castingLabel(autoCasting.id)})` }
+      : entry
+  );
+  const reikiPlan = resolveReikiPlan({
+    castingCost: ability.castingCost,
+    characteristics: ability.characteristics,
+    enhancements: enhancementIds
+  });
+  context.abilityReikiPlanLabel = describeReikiPlan(reikiPlan, localize);
+
+  // Manifestação (só para habilidades de Criação).
+  const hasCreation = resolvedCategories.some((entry: any) => entry.category === "criacao");
+  context.abilityHasCreation = hasCreation;
+  context.abilityManifestationMissing = hasCreation && !ability.manifestation;
+  context.abilityManifestationOptions = MANIFESTATION_LEVELS.map((id) => ({
+    value: id,
+    label: id
+      ? `${localize(`RMRPG.Item.Ability.Manifestation.Levels.${id}`)} — ${manifestationCost(id)} PC`
+      : localize("RMRPG.Item.Ability.Manifestation.None")
+  }));
+
+  // Restrições do livro.
+  context.abilityRestrictionOptions = [
+    { value: "", label: localize("RMRPG.Item.Ability.Restrictions.None") },
+    ...RESTRICTIONS.map((entry) => ({
+      value: entry.id,
+      label: `${localize(`RMRPG.Item.Ability.Restrictions.List.${entry.id}.Name`)} (${localize("RMRPG.Item.Ability.Restrictions.Advance")} ${entry.advance})`
+    })),
+    { value: CUSTOM_RESTRICTION, label: localize("RMRPG.Item.Ability.Restrictions.Custom") }
+  ];
+  context.abilityRestrictionIsCustom = ability.restrictions.id === CUSTOM_RESTRICTION || !ability.restrictions.id;
+  context.abilityRestrictionHint = ability.restrictions.id && ability.restrictions.id !== CUSTOM_RESTRICTION
+    ? localize(`RMRPG.Item.Ability.Restrictions.List.${ability.restrictions.id}.Desc`)
+    : "";
 
   const restrictionTargets = characteristics.map((entry, index) => ({
     value: String(index),
@@ -215,7 +314,6 @@ export const applyAbilityItemContext = (context: any, item: any) => {
     enhancements
   };
   context.abilityCost = costInfo.totalCost;
-  context.abilityCastingTimeOptions = abilityOptions.castingTimes;
   context.abilityCastingCostOptions = abilityOptions.castingCosts;
   context.abilityCharacteristicOptions = abilityOptions.characteristics;
   context.abilityEnhancementOptions = abilityOptions.enhancements;
@@ -227,13 +325,19 @@ export const applyAbilityItemContext = (context: any, item: any) => {
   context.abilityRestrictionTargets = restrictionTargets;
   context.abilityHasOverRankingCharacteristics = characteristics.some((entry) => Boolean(entry.overRanking));
   context.abilityRestrictionsPlaceholder = localize("RMRPG.Item.Ability.Restrictions.Placeholder");
+  const features = resolveAbilityFeatures({
+    characteristics: ability.characteristics,
+    categories: resolvedCategories.map((entry: any) => String(entry.category ?? "")),
+    tags: Array.from(tagNames)
+  });
   context.abilityFeatureState = {
-    hasAttack: hasDestructionCharacteristic || hasAttackTag,
-    hasArea: hasAreaCharacteristic || hasAreaTag,
-    hasCondition: hasConditionCharacteristic || hasConditionTag,
-    hasSecondary: hasAreaCharacteristic || hasAreaTag || hasConditionCharacteristic || hasConditionTag,
-    hasDestruction: hasDestructionCharacteristic || hasDestructionTag
+    hasAttack: features.canAttack || hasAttackTag,
+    hasArea: features.hasArea,
+    hasCondition: features.hasCondition,
+    hasSecondary: features.hasSecondary,
+    hasDestruction: features.hasDestruction
   };
+  context.abilityCostBreakdown = costInfo.breakdown;
 
   const abilityAdditionalSettings: AbilityConfigData = normalizeAbilityConfig(context.system?.abilityConfig);
   context.abilityAdditionalSettings = abilityAdditionalSettings;

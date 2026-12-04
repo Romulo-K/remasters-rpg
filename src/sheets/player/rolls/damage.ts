@@ -21,6 +21,7 @@ export type DamageCardFlag = {
   total: number;
   piercing: number;
   critical: boolean;
+  areaSave?: { messageId: string; destructive: boolean } | null;
 };
 
 export type DamageRollRequest = {
@@ -35,6 +36,8 @@ export type DamageRollRequest = {
   critical?: boolean;
   /** Ataque desarmado. */
   unarmed?: boolean;
+  /** Habilidade em área: liga o cartão de dano aos testes salvos no cartão de conjuração. */
+  areaSave?: { messageId: string; destructive: boolean } | null;
 };
 
 const STATUS_FLAT_FOOTED = ["desprevenido", "flatFooted", "flat-footed", "off-guard"];
@@ -53,7 +56,8 @@ export const rollDamageWithDialog = async ({
   sourceLabel = "",
   criticalMultiplier = 1,
   critical = false,
-  unarmed = false
+  unarmed = false,
+  areaSave = null
 }: DamageRollRequest): Promise<DamageRollResult | null> => {
   if (!actor) return null;
 
@@ -96,14 +100,15 @@ export const rollDamageWithDialog = async ({
     await item.update({ "system.weapon.ammo.value": next });
   }
 
-  const content = await buildDamageChatContent(result);
+  const content = await buildDamageChatContent(result, { hasAreaSave: Boolean(areaSave?.messageId) });
   const flag: DamageCardFlag = {
     actorUuid: String(actor?.uuid ?? ""),
     sourceLabel: result.sourceLabel,
     parts: result.parts.map((part) => ({ type: part.type, amount: part.amount })),
     total: result.total,
     piercing: result.piercing,
-    critical: safeMultiplier >= CRITICAL_DAMAGE_MULTIPLIER
+    critical: safeMultiplier >= CRITICAL_DAMAGE_MULTIPLIER,
+    areaSave: areaSave && areaSave.messageId ? areaSave : null
   };
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
