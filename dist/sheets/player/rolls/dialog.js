@@ -115,25 +115,40 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
             const nameInput = html.find("[data-role='modifier-name']");
             const valueInput = html.find("[data-role='modifier-value']");
             const typeSelect = html.find("[data-role='modifier-type']");
-            html.find("[data-role='modifier-add']").on("click", () => {
-                const name = String(nameInput.val() ?? "").trim();
-                const value = Number(valueInput.val());
+            const addModifier = () => {
                 const kind = normalizeModifierKind(String(typeSelect.val() ?? defaultCustomKind));
-                if (!name || !Number.isFinite(value)) {
-                    ui.notifications.error(localize("RMRPG.Dialogs.Roll.InvalidModifier"));
+                const rawValue = String(valueInput.val() ?? "").trim().replace(",", ".");
+                const value = Number(rawValue);
+                // Sem nome: usa o tipo escolhido (ex.: "Circunstancial") como nome.
+                const name = String(nameInput.val() ?? "").trim() || getModifierKindLabel(kind);
+                if (!rawValue || !Number.isFinite(value) || Math.trunc(value) === 0) {
+                    ui.notifications.warn(localize("RMRPG.Dialogs.Roll.InvalidModifierValue"));
+                    valueInput.get(0)?.focus();
                     return;
                 }
                 state.push({
                     name,
                     kind,
                     type: getModifierKindLabel(kind),
-                    value: Math.floor(value),
+                    value: Math.trunc(value),
                     checked: true
                 });
                 nameInput.val("");
                 valueInput.val("");
                 typeSelect.val(defaultCustomKind);
                 syncTable(html);
+            };
+            html.find("[data-role='modifier-add']").on("click", (event) => {
+                event.preventDefault();
+                addModifier();
+            });
+            // Enter nos campos do modificador adiciona o modificador em vez de rolar.
+            html.find("[data-role='modifier-name'], [data-role='modifier-value']").on("keydown", (event) => {
+                if (event.key !== "Enter")
+                    return;
+                event.preventDefault();
+                event.stopPropagation();
+                addModifier();
             });
         }
     });

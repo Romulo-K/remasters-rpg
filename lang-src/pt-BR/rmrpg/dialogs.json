@@ -36,11 +36,12 @@
         "Outcome": "Resultado",
         "Include": "Incluir",
         "Add": "Adicionar",
-        "ModifierPlaceholder": "Modificador",
+        "ModifierPlaceholder": "Nome (opcional)",
         "SkillBonus": "Bônus de Treinamento",
         "AttackBonus": "Modificador de Ataque",
         "BonusFallback": "Bônus {index}",
         "InvalidModifier": "Insira um nome e valor numérico válidos para o modificador.",
+        "InvalidModifierValue": "Informe o valor do modificador (um número diferente de zero, ex.: 2 ou -1).",
         "Outcomes": {
           "CriticalSuccess": "Sucesso Crítico",
           "Success": "Sucesso",
