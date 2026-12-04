@@ -633,20 +633,23 @@
     white-space: nowrap;
   }
 
+  // Número centralizado num campo com sobra: fontes inclinadas passam ~1.5px da própria largura e o
+  // contorno soma mais 1px; alinhado à direita, isso era cortado pela borda do campo.
   .bar-input {
-    line-height: normal;
-    overflow: visible;
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--rm-radius-sm);
     box-shadow: none;
     color: inherit;
     font: inherit;
-    height: 1.45rem;
-    padding: 0 0.25rem 0 0.1rem;
-    text-align: right;
+    height: 1.55rem;
+    line-height: normal;
+    margin-right: -0.2em;
+    padding: 0;
+    text-align: center;
     text-shadow: inherit;
-    width: 2.9rem;
+    // 3 dígitos (~1.4em) + sobra de ~0.2em de cada lado para a tinta que passa da largura.
+    width: 2.2em;
 
     &:hover {
       border-color: color-mix(in srgb, var(--rm-bar-text) 40%, transparent);

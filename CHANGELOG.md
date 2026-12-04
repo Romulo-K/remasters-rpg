@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.0-rc.5] - 2026-12-04 — Etapa 11: acentos, números e tema Vilões
+
+### Fixed
+- Acentos (Á, Ê, Õ) e cedilha escapando das legendas dos temas Heróis: espaço interno calculado pela medida real
+  dos glifos (sobra de pelo menos 2,5 px dentro da borda).
+- Números cortados nas barras de HP e Reiki: as fontes inclinadas passam ~1,5 px da própria largura (+1 px de
+  contorno) e o número alinhado à direita era cortado pela borda do campo; agora fica centralizado com sobra.
+
+### Changed
+- Tema escuro dos Heróis refeito como **Vilões (Heróis escuro)**: quase preto arroxeado, degradê roxo fechado no
+  cabeçalho, verde-ácido como destaque (legendas, rótulos, nome), botões violeta e cores menos saturadas — a
+  contraparte sombria do Heróis claro. Textos de 7:1 a 16:1 de contraste. Quem já usava o tema continua nele.
+
 ## [1.1.0-rc.4] - 2026-12-04 — Etapa 11: legendas alinhadas
 
 ### Fixed

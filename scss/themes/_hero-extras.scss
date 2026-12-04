@@ -29,7 +29,8 @@
       isolation: isolate;
       line-height: 1;
       margin: 0 0 0 0.15em;
-      padding: 0.26em 0.8em 0.15em 0.6em;
+      // Em cima os acentos (Á, Ê, Õ) e embaixo a cedilha passam da linha da Bangers; medido para sobrar ≥ 2px.
+      padding: 0.6em 0.8em 0.26em 0.6em;
       position: relative;
       transform: none;
       white-space: nowrap;
