@@ -6,6 +6,7 @@
   // Fundos e superfícies
   --rm-bg: #eef2f5;
   --rm-bg-image: none;
+  --rm-bg-size: auto;
   --rm-surface: #ffffff;
   --rm-surface-2: #f5f8fa;
   --rm-surface-3: #e5ecf1;
@@ -77,6 +78,17 @@
   --rm-shadow-raised: 0 2px 4px rgba(16, 40, 60, 0.08), 0 8px 20px rgba(16, 40, 60, 0.1);
   --rm-button-shadow: none;
 
+  // Tinta e cores de destaque (usadas pelos temas de quadrinho)
+  --rm-ink: #151515;
+  --rm-pop-yellow: #ffd400;
+  --rm-pop-red: #e3241f;
+  --rm-pop-blue: #1d5ad6;
+  --rm-on-pop: #ffffff;
+  --rm-caption-text: #121212;
+  --rm-name-outline: #ffffff;
+  --rm-pill-bg: #ffffff;
+  --rm-pill-text: #121212;
+
   // Tipografia
   --rm-font-body: var(--font-primary, "Signika", sans-serif);
   --rm-font-display: var(--font-primary, "Signika", sans-serif);
@@ -92,7 +104,8 @@
 .rmrpg-theme-light,
 .rmrpg-theme-dark,
 .rmrpg-theme-punk-city,
-.rmrpg-theme-hero {
+.rmrpg-theme-hero,
+.rmrpg-theme-hero-dark {
   --rm-input-text: var(--rm-text);
   --rm-card-border: var(--rm-border);
   --rm-tab-text: var(--rm-text-soft);

@@ -2,9 +2,10 @@
 <header class="sheet-header">
   <div class="header-art" aria-hidden="true"></div>
 
-  <button type="button" class="portrait-frame" data-action="editImage" data-edit="img" title="{{localize 'RMRPG.Actor.ChangePortrait'}}">
-    <img class="profile-portrait" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
-  </button>
+  {{!-- A ação nativa editImage do Foundry só aceita o próprio <img>: a moldura é só decoração. --}}
+  <div class="portrait-frame{{#if editable}} is-editable{{/if}}">
+    <img class="profile-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" title="{{localize 'RMRPG.Actor.ChangePortrait'}}" />
+  </div>
 
   <div class="header-identity">
     <h1 class="charname">

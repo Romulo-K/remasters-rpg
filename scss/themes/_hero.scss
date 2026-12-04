@@ -4,6 +4,7 @@
 
   --rm-bg: #fff4d6;
   --rm-bg-image: radial-gradient(rgba(30, 20, 0, 0.09) 1.1px, transparent 1.3px);
+  --rm-bg-size: 9px 9px;
   --rm-surface: #ffffff;
   --rm-surface-2: #fffaeb;
   --rm-surface-3: #ffedb0;
@@ -69,6 +70,17 @@
   --rm-shadow: 4px 4px 0 #151515;
   --rm-shadow-raised: 6px 6px 0 #151515;
   --rm-button-shadow: 2px 2px 0 #151515;
+
+  // Tinta e cores de quadrinho
+  --rm-ink: #151515;
+  --rm-pop-yellow: #ffd400;
+  --rm-pop-red: #e3241f;
+  --rm-pop-blue: #1d5ad6;
+  --rm-on-pop: #ffffff;
+  --rm-caption-text: #121212;
+  --rm-name-outline: #ffffff;
+  --rm-pill-bg: #ffffff;
+  --rm-pill-text: #121212;
 
   --rm-font-display: "RMRPG Bangers", "Impact", sans-serif;
   --rm-display-weight: 400;

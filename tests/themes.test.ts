@@ -48,6 +48,7 @@ describe("escolha do tema", () => {
     for (const theme of THEMES) expect(["light", "dark"]).toContain(THEME_SCHEME[theme]);
     expect(themeClasses("punk-city")).toBe("rmrpg-theme rmrpg-theme-punk-city themed theme-dark");
     expect(themeClasses("hero")).toContain("theme-light");
+    expect(themeClasses("hero-dark")).toContain("theme-dark");
   });
 });
 
@@ -119,12 +120,20 @@ describe("SCSS dos temas", () => {
     expect([...used].filter((t) => !defined.has(t))).toEqual([]);
   });
 
-  it("Escuro, Punk City e Heróis redefinem as cores principais", () => {
+  it("Escuro, Punk City e as duas versões de Heróis redefinem as cores principais", () => {
     const core = ["--rm-bg", "--rm-surface", "--rm-text", "--rm-text-soft", "--rm-border", "--rm-accent", "--rm-on-accent", "--rm-header-bg", "--rm-on-header"];
-    for (const theme of ["dark", "punk-city", "hero"]) {
+    for (const theme of ["dark", "punk-city", "hero", "hero-dark"]) {
       const block = blockOf(readFileSync(join(ROOT, `scss/themes/_${theme}.scss`), "utf8"), `.rmrpg-theme-${theme} {`);
       const tokens = tokensIn(block);
       expect(core.filter((t) => !tokens.has(t)), theme).toEqual([]);
+    }
+  });
+
+  it("as duas versões de Heróis definem as cores de quadrinho usadas no acabamento", () => {
+    const comic = ["--rm-ink", "--rm-pop-yellow", "--rm-pop-red", "--rm-pop-blue", "--rm-name-outline", "--rm-pill-bg", "--rm-bg-size"];
+    for (const theme of ["hero", "hero-dark"]) {
+      const tokens = tokensIn(readFileSync(join(ROOT, `scss/themes/_${theme}.scss`), "utf8"));
+      expect(comic.filter((t) => !tokens.has(t)), theme).toEqual([]);
     }
   });
 

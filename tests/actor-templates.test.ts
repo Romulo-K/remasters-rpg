@@ -98,3 +98,22 @@ describe("ficha de ator renderiza para cada tipo", () => {
     });
   }
 });
+
+describe("retrato", () => {
+  // A ação nativa editImage do Foundry v13/v14 recusa qualquer elemento que não seja <img> (regressão da Etapa 11).
+  it.each(["player", "npc", "summon"])("editImage fica na própria imagem (%s)", (type) => {
+    const root = document.createElement("div");
+    root.innerHTML = body({ ...baseContext(type), editable: true });
+    const triggers = Array.from(root.querySelectorAll("[data-action='editImage']"));
+    expect(triggers.length).toBeGreaterThan(0);
+    for (const el of triggers) {
+      expect(el.tagName).toBe("IMG");
+      expect(el.getAttribute("data-edit")).toBe("img");
+    }
+  });
+
+  it("vale também para a ficha de item", () => {
+    const header = readFileSync("templates/items/partials/header.hbs", "utf8");
+    expect(header).toMatch(/<img[^>]*data-edit="img"[^>]*data-action="editImage"|<img[^>]*data-action="editImage"[^>]*data-edit="img"/);
+  });
+});

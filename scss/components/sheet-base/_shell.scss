@@ -24,13 +24,8 @@
 .rmrpg.sheet .window-content {
   background-color: var(--rm-bg);
   background-image: var(--rm-bg-image);
-  background-size: auto;
+  background-size: var(--rm-bg-size);
   color: var(--rm-text);
-}
-
-.rmrpg-theme-hero.application.rmrpg .window-content,
-.rmrpg-theme-hero .rmrpg.sheet .window-content {
-  background-size: 9px 9px;
 }
 
 .rmrpg-sheet {
@@ -203,17 +198,41 @@
     border: 2px solid var(--rm-on-header-soft);
     border-radius: var(--rm-radius);
     box-shadow: var(--rm-shadow);
-    cursor: pointer;
     height: 96px;
     overflow: hidden;
-    padding: 0;
+    position: relative;
+    transition: border-color 0.15s ease, transform 0.15s ease;
     width: 96px;
 
-    &:not(:disabled):hover,
-    &:not(:disabled):focus-visible {
-      background: var(--rm-surface);
+    // Ícone de câmera ao passar o mouse: o clique vai para a imagem (editImage).
+    &.is-editable::after {
+      align-items: center;
+      background: color-mix(in srgb, var(--rm-text) 45%, transparent);
+      color: var(--rm-surface);
+      content: "\f030";
+      display: flex;
+      font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Free";
+      font-size: 1.4rem;
+      font-weight: 900;
+      inset: 0;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      transition: opacity 0.15s ease;
+    }
+
+    &.is-editable:hover {
       border-color: var(--rm-on-header);
       transform: scale(1.03);
+
+      &::after {
+        opacity: 1;
+      }
+    }
+
+    &.is-editable .profile-portrait {
+      cursor: pointer;
     }
   }
 

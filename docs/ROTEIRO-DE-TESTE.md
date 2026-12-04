@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Remasters RPG 1.1.0-rc.1
+# Roteiro de teste manual — Remasters RPG 1.1.0-rc.2
 
 Siga na ordem num **mundo novo** e depois repita os blocos 1 e 2 num **mundo antigo** (para conferir a migração).
 Deixe o console aberto (F12) o tempo todo: qualquer erro vermelho com `remasters-rpg` é falha, mesmo que a tela
@@ -10,7 +10,7 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 0. Instalação e abertura
 
-- [ ] O sistema aparece como **Remasters RPG 1.1.0-rc.1** em Sistemas de Jogo, sem aviso de compatibilidade.
+- [ ] O sistema aparece como **Remasters RPG 1.1.0-rc.2** em Sistemas de Jogo, sem aviso de compatibilidade.
 - [ ] Ao abrir o mundo como Narrador, nenhum erro no console.
 - [ ] A barra lateral de compêndios mostra a pasta **Remasters RPG** com Equipamentos, Personagem e Regras.
 - [ ] Os 9 compêndios abrem e têm itens (Armas 41, Explosivos 7, Equipamentos 25, Veículos 13, Venenos 8,
@@ -97,7 +97,7 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 9. Temas e diálogos
 
-Para cada tema (**Claro**, **Escuro**, **Punk City**, **Heróis**) em "Seu tema":
+Para cada tema (**Claro**, **Escuro**, **Punk City**, **Heróis**, **Heróis (escuro)**) em "Seu tema":
 - [ ] Ficha de PJ: todas as abas legíveis, nenhum texto escuro sobre fundo escuro (ou claro sobre claro).
 - [ ] Campos (HP, Reiki, atributos, seletores de treinamento) mostram o valor com contraste.
 - [ ] Ficha de item (arma, habilidade, vantagem) e ficha de Aliado.
@@ -110,7 +110,7 @@ Comportamento:
 - [ ] "Seu tema" = "Padrão da mesa" segue o tema escolhido pelo Narrador; um jogador pode escolher outro só para ele.
 - [ ] Mundo que tinha o antigo "Tema Punk City" ligado abre com Punk City como tema padrão da mesa.
 - [ ] Janela estreita (redimensionar a ficha): abas só com ícones, nada cortado.
-- [ ] Clicar no retrato (ficha e item) troca a imagem.
+- [ ] Clicar no retrato (ficha e item) abre a troca de imagem; ao passar o mouse aparece a câmera.
 - [ ] Ficha clássica: em "Configurar ficha" escolher a versão **(clássica)** — abre e salva sem erro.
 
 ## 10. Jogador (segundo navegador ou janela anônima)

@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.0-rc.2] - 2026-12-04 — Etapa 11: ajustes
+
+### Added
+- Tema **Heróis (escuro)**: o mesmo quadrinho numa edição noturna — fundo azul-noite com retícula clara, tinta
+  preta, legendas amarelas, abas vermelhas e explosão de ação em vermelho e roxo no cabeçalho.
+
+### Fixed
+- Clicar no retrato da ficha voltou a abrir a troca de imagem. A ação nativa `editImage` do Foundry só aceita o
+  próprio `<img>`, e o redesenho tinha colocado a ação na moldura. Ao passar o mouse aparece um ícone de câmera.
+  Teste novo garante que a troca de imagem fica sempre na imagem (fichas de ator e de item).
+
+### Changed
+- Acabamento de quadrinho compartilhado entre as duas versões de Heróis, com as cores em tokens (`--rm-ink`,
+  `--rm-pop-*`); tamanho da retícula também virou token (`--rm-bg-size`).
+
 ## [1.1.0-rc.1] - 2026-12-04 — Etapa 11: Ficha moderna e temas
 
 ### Changed

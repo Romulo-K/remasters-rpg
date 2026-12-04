@@ -972,7 +972,8 @@
           "light": "Claro",
           "dark": "Escuro",
           "punk-city": "Punk City",
-          "hero": "Heróis"
+          "hero": "Heróis",
+          "hero-dark": "Heróis (escuro)"
         }
       }
     },

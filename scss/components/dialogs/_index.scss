@@ -319,15 +319,9 @@
   .window-content {
     background-color: var(--rm-bg);
     background-image: var(--rm-bg-image);
+    background-size: var(--rm-bg-size);
     color: var(--rm-text);
     font-family: var(--rm-font-body);
-  }
-
-  .rmrpg-theme-hero &,
-  &.rmrpg-theme-hero {
-    .window-content {
-      background-size: 9px 9px;
-    }
   }
 
   :where(input[type="text"], input[type="number"], input:not([type]), select, textarea) {

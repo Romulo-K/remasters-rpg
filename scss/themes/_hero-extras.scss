@@ -1,5 +1,7 @@
-// Tema Heróis — acabamento de quadrinho que não cabe em tokens.
-.rmrpg-theme-hero {
+// Temas Heróis (claro e escuro) — acabamento de quadrinho que não cabe nos tokens básicos.
+// As cores vêm dos tokens de quadrinho (--rm-ink, --rm-pop-*), definidos em cada versão do tema.
+.rmrpg-theme-hero,
+.rmrpg-theme-hero-dark {
   .rmrpg-sheet {
     // Botões sólidos "afundam" ao clicar, como um painel pressionado.
     button:not(:disabled):active {
@@ -13,69 +15,66 @@
     .section-header h3,
     .section-title {
       align-self: flex-start;
-      background: #ffd400;
-      border: 2px solid #151515;
-      box-shadow: 2px 2px 0 #151515;
-      color: #121212;
+      background: var(--rm-pop-yellow);
+      border: 2px solid var(--rm-ink);
+      box-shadow: 2px 2px 0 var(--rm-ink);
+      color: var(--rm-caption-text);
       padding: 0.12rem 0.5rem 0.05rem;
       transform: skewX(-8deg);
 
       i {
-        color: #e3241f;
+        color: var(--rm-pop-red);
       }
     }
 
-    .value-bar {
-      border: 2px solid #151515;
-    }
-
+    .value-bar,
     .derived-item,
     .resistance-item,
     .attribute-card,
     .temp-box {
-      border: 2px solid #151515;
+      border: 2px solid var(--rm-ink);
     }
   }
 
   .rmrpg-sheet.rmrpg-actor-sheet {
     .charname input {
-      text-shadow: 3px 3px 0 #ffffff;
+      text-shadow: 3px 3px 0 var(--rm-name-outline);
     }
 
     .rank-pill {
-      background: #e3241f;
-      border: 2px solid #151515;
-      color: #ffffff;
+      background: var(--rm-pop-red);
+      border: 2px solid var(--rm-ink);
+      color: var(--rm-on-pop);
     }
 
     .bonus-pill,
     .type-pill {
-      background: #ffffff;
-      border: 2px solid #151515;
-      color: #121212;
+      background: var(--rm-pill-bg);
+      border: 2px solid var(--rm-ink);
+      color: var(--rm-pill-text);
     }
 
     .protagonism-use {
-      background: #1d5ad6;
-      border: 2px solid #151515;
-      box-shadow: 2px 2px 0 #151515;
-      color: #ffffff;
+      background: var(--rm-pop-blue);
+      border: 2px solid var(--rm-ink);
+      box-shadow: 2px 2px 0 var(--rm-ink);
+      color: var(--rm-on-pop);
     }
 
     .protagonism-track .dot {
-      background: #ffffff;
-      border-color: #151515;
+      background: var(--rm-pill-bg);
+      border-color: var(--rm-ink);
 
       &.is-active {
-        background: #e3241f;
-        border-color: #151515;
-        color: #ffffff;
+        background: var(--rm-pop-red);
+        border-color: var(--rm-ink);
+        color: var(--rm-on-pop);
       }
     }
 
     .portrait-frame {
-      border: 3px solid #151515;
-      box-shadow: 4px 4px 0 #151515;
+      border: 3px solid var(--rm-ink);
+      box-shadow: 4px 4px 0 var(--rm-ink);
       transform: rotate(-2deg);
     }
 
@@ -93,7 +92,7 @@
       font-weight: 700;
 
       &.active {
-        border: 2px solid #151515;
+        border: 2px solid var(--rm-ink);
         transform: skewX(-8deg);
       }
     }
@@ -104,32 +103,32 @@
     }
 
     .attribute-card:nth-child(3n + 1)::before {
-      background: #e3241f;
+      background: var(--rm-pop-red);
     }
 
     .attribute-card:nth-child(3n + 2)::before {
-      background: #1d5ad6;
+      background: var(--rm-pop-blue);
     }
 
     .attribute-card:nth-child(3n)::before {
-      background: #ffd400;
+      background: var(--rm-pop-yellow);
     }
 
     .attribute-value-input {
-      font-weight: 400;
       font-size: 2.3rem;
+      font-weight: 400;
     }
   }
-}
 
-.rmrpg-theme-hero .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
-  .profile-img {
-    border: 3px solid #151515;
-    box-shadow: 3px 3px 0 #151515;
-    transform: rotate(-2deg);
-  }
+  .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
+    .profile-img {
+      border: 3px solid var(--rm-ink);
+      box-shadow: 3px 3px 0 var(--rm-ink);
+      transform: rotate(-2deg);
+    }
 
-  .charname input {
-    text-shadow: 2px 2px 0 #ffffff;
+    .charname input {
+      text-shadow: 2px 2px 0 var(--rm-name-outline);
+    }
   }
 }
