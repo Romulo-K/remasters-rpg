@@ -1,0 +1,538 @@
+@use "../core/mixins" as m;
+
+.rmrpg-sheet {
+  &.rmrpg-item-sheet.ability-sheet,
+  .rmrpg-item-sheet.ability-sheet {
+    .sheet-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ability-cost-pill {
+      align-items: center;
+      background: #eef5ff;
+      border: 1px solid #9fc5e4;
+      border-radius: 999px;
+      color: #1c3a52;
+      display: inline-flex;
+      font-size: 0.75rem;
+      font-weight: 700;
+      gap: 0.4rem;
+      padding: 0.2rem 0.65rem;
+      white-space: nowrap;
+    }
+
+    .ability-cost-label {
+      color: #3a6a8c;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ability-layout {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      gap: 0.85rem;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .ability-tab-content {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .ability-tab-content > .tab[data-tab="details"] {
+      max-height: 100%;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .ability-tab-content > .tab[data-tab="additional-settings"] {
+      max-height: 100%;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .ability-details {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .ability-details--additional {
+      align-content: start;
+      grid-auto-rows: min-content;
+    }
+
+    .ability-section {
+      background: #f8fbff;
+      border: 1px solid #c9dff4;
+      border-radius: 12px;
+      display: grid;
+      gap: 0.65rem;
+      padding: 0.75rem;
+    }
+
+    .ability-section--compact {
+      gap: 0.45rem;
+    }
+
+    .ability-inline-select-row {
+      align-items: center;
+      column-gap: 0.75rem;
+      display: flex;
+      flex-wrap: nowrap;
+    }
+
+    .ability-inline-select-row .ability-section-title {
+      flex: 0 0 165px;
+      margin: 0;
+    }
+
+    .ability-inline-select-row select {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .ability-section-title {
+      color: var(--rmrpg-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ability-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .ability-field--inline {
+      column-gap: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      row-gap: 0.6rem;
+    }
+
+    .ability-field-group {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .ability-field-group--inline-title {
+      align-items: center;
+      column-gap: 0.55rem;
+      grid-template-columns: minmax(0, 1fr) 84px;
+    }
+
+    .ability-restrictions-layout {
+      align-items: start;
+      column-gap: 0.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.85fr);
+    }
+
+    .ability-restrictions-description {
+      min-width: 0;
+    }
+
+    .ability-restrictions-controls {
+      align-content: start;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .ability-restrictions-controls .ability-section-title {
+      margin-bottom: 0.2rem;
+    }
+
+    .ability-restrictions-editor {
+      max-height: 230px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ability-restrictions-editor .editor-content {
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .ability-restrictions-editor .editor-content .ProseMirror {
+      height: auto;
+      min-height: 0;
+    }
+
+    .ability-level-display {
+      align-items: center;
+      background: transparent;
+      border: 1px dashed transparent;
+      border-radius: 6px;
+      color: var(--rmrpg-text);
+      cursor: pointer;
+      display: inline-flex;
+      font-size: 0.75rem;
+      font-weight: 700;
+      height: 1.8rem;
+      justify-content: flex-start;
+      min-width: 0;
+      padding: 0 0.4rem;
+      position: relative;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      width: 100%;
+    }
+
+    .ability-level-display::after {
+      color: currentColor;
+      content: "\f303";
+      font-family: "Font Awesome 5 Free";
+      font-size: 0.64rem;
+      font-weight: 900;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .ability-level-display:hover,
+    .ability-level-display:focus-visible {
+      background: rgba(39, 96, 134, 0.08);
+      border-color: rgba(39, 96, 134, 0.35);
+      color: #1f4f71;
+      outline: none;
+    }
+
+    .ability-level-display:hover::after,
+    .ability-level-display:focus-visible::after {
+      opacity: 0.75;
+    }
+
+    .ability-level-display-value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ability-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .ability-list-entry {
+      background: #ffffff;
+      border: 1px solid #d9e6f3;
+      border-radius: 10px;
+      display: grid;
+      gap: 0.5rem;
+      padding: 0.6rem;
+    }
+
+    .ability-list-entry.is-restriction-target {
+      background: #fff3bf;
+      border-color: #e2bf53;
+    }
+
+    .ability-list-entry.is-restriction-target select,
+    .ability-list-entry.is-restriction-target .ability-level-display {
+      background: #fff8da;
+      border-color: #d8b03b;
+      color: #5f4a0d;
+    }
+
+    .ability-list-entry.is-restriction-target select:focus,
+    .ability-list-entry.is-restriction-target .ability-level-display:hover,
+    .ability-list-entry.is-restriction-target .ability-level-display:focus-visible {
+      background: #fffce8;
+      border-color: #bf8f13;
+      color: #4f3d09;
+    }
+
+    .ability-list-entry.is-restriction-target .ability-characteristic-meta {
+      color: #70550d;
+    }
+
+    .ability-list-entry.is-restriction-target .ability-characteristic-type-placeholder {
+      color: #8a6f24;
+    }
+
+    .ability-list-entry.is-restriction-target .ability-remove {
+      background: #fff4ce;
+      border-color: #d9b348;
+      color: #8f6112;
+    }
+
+    .ability-entry-row {
+      align-items: center;
+      column-gap: 0.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+
+    .ability-entry-row--cost {
+      grid-template-columns: 1fr 90px auto;
+    }
+
+    .ability-entry-row--triple {
+      grid-template-columns: minmax(0, 1fr) minmax(90px, 170px) auto;
+    }
+
+    .ability-toggle-row {
+      align-items: center;
+      display: inline-flex;
+      gap: 0.45rem;
+      margin: 0;
+
+      span {
+        color: var(--rmrpg-text);
+        font-size: 0.74rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+    }
+
+    .ability-characteristic-header,
+    .ability-entry-row--characteristic {
+      align-items: center;
+      column-gap: 0.45rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.75fr) minmax(0, 1fr) 92px 112px auto;
+    }
+
+    .ability-characteristic-header {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .ability-characteristic-meta {
+      color: var(--rmrpg-accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .ability-characteristic-meta--pc.is-discount {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      line-height: 1;
+      white-space: normal;
+    }
+
+    .ability-characteristic-cost-old {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.62rem;
+      font-weight: 600;
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    .ability-characteristic-cost-new {
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .ability-characteristic-type-placeholder {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .ability-characteristic-meta.is-warning {
+      color: #9a4e2b;
+    }
+
+    .ability-overrank-legend {
+      color: #9a4e2b;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: lowercase;
+    }
+
+    .ability-section-warning {
+      color: #9a4e2b;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .ability-cost-input {
+      text-align: center;
+    }
+
+    .ability-category-tooltip {
+      color: #55718a;
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .ability-category-table {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .ability-category-header,
+    .ability-category-row {
+      column-gap: 0.6rem;
+      display: grid;
+      grid-template-columns: 32px 1.6fr 1fr 0.6fr auto;
+      align-items: center;
+    }
+
+    .ability-category-header {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ability-category-row {
+      background: #ffffff;
+      border: 1px solid #d9e6f3;
+      border-radius: 10px;
+      padding: 0.45rem 0.55rem;
+    }
+
+    .ability-category-row .item-icon {
+      border: 1px solid var(--rmrpg-border);
+      height: 28px;
+      object-fit: cover;
+      width: 28px;
+    }
+
+    .ability-category-main {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .ability-category-description {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.7rem;
+      line-height: 1.2;
+    }
+
+    .ability-category-type,
+    .ability-category-cost {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .ability-category-actions {
+      align-items: center;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .ability-category-hint,
+    .ability-category-empty {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.7rem;
+    }
+
+    .item-name {
+      background: transparent;
+      border: none;
+      color: var(--rmrpg-accent);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0;
+      text-align: left;
+    }
+
+    .item-delete {
+      @include m.icon-danger-button(1.7rem, 1.7rem, 6px);
+    }
+
+    .ability-add {
+      align-items: center;
+      background: #ffffff;
+      border: 1px dashed #9fc5e4;
+      border-radius: 8px;
+      color: var(--rmrpg-accent);
+      cursor: pointer;
+      display: inline-flex;
+      font-size: 0.75rem;
+      font-weight: 700;
+      gap: 0.35rem;
+      justify-content: center;
+      padding: 0.4rem 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .ability-add[disabled] {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .ability-remove {
+      @include m.icon-danger-button(1.7rem, 1.7rem, 8px);
+      background: #fff5f5;
+      border-color: #e6b8b8;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .ability-enhancement-description {
+      background: #eef5ff;
+      border: 1px solid #cfe0f7;
+      border-radius: 8px;
+      color: #355c7a;
+      display: grid;
+      font-size: 0.78rem;
+      gap: 0.2rem;
+      line-height: 1.2;
+      padding: 0.45rem 0.55rem;
+    }
+
+    .ability-enhancement-description-text {
+      white-space: pre-line;
+    }
+
+    .ability-enhancement-description.is-collapsible .ability-enhancement-description-text {
+      max-height: 3.6em;
+      overflow: hidden;
+    }
+
+    .ability-enhancement-description.is-expanded .ability-enhancement-description-text {
+      max-height: none;
+    }
+
+    .ability-enhancement-toggle {
+      align-items: center;
+      align-self: center;
+      background: transparent;
+      border: none;
+      color: #355c7a;
+      cursor: pointer;
+      display: inline-flex;
+      height: 1.1rem;
+      justify-content: center;
+      padding: 0;
+      width: 1.1rem;
+    }
+
+    .ability-enhancement-toggle i {
+      transition: transform 0.16s ease-in-out;
+    }
+
+    .ability-enhancement-description.is-expanded .ability-enhancement-toggle i {
+      transform: rotate(180deg);
+    }
+
+    .ability-enhancement-requirement-warning {
+      color: #9a4e2b;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+  }
+}

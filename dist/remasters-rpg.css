@@ -1,0 +1,4402 @@
+@charset "UTF-8";
+:root {
+  --rmrpg-accent: #205f78;
+  --rmrpg-accent-soft: #d9ecf2;
+  --rmrpg-accent-ring: rgba(32, 95, 120, 0.2);
+  --rmrpg-border: #aabac1;
+  --rmrpg-bg: #f7f8f8;
+  --rmrpg-text-soft: #4f6168;
+  --rmrpg-surface: #ffffff;
+}
+
+.punk-city {
+  --rmrpg-accent: #e44655;
+  --rmrpg-accent-soft: #3a151c;
+  --rmrpg-accent-ring: rgba(228, 70, 85, 0.26);
+  --rmrpg-border: #4a2530;
+  --rmrpg-bg: #0e0a0f;
+  --rmrpg-text-soft: #c28d98;
+  --rmrpg-surface: #161118;
+}
+
+.rmrpg.sheet .window-content {
+  background: linear-gradient(180deg, var(--rmrpg-bg), #ffffff 28%);
+}
+
+.punk-city .rmrpg.sheet .window-content {
+  background: radial-gradient(circle at 20% 10%, rgba(228, 70, 85, 0.18), transparent 45%), radial-gradient(circle at 80% 0%, rgba(255, 72, 125, 0.12), transparent 40%), linear-gradient(180deg, var(--rmrpg-bg), #0a090c 35%);
+}
+
+.punk-city .rmrpg-sheet {
+  color: #f1d6dc;
+}
+
+.punk-city .rmrpg-sheet input,
+.punk-city .rmrpg-sheet select,
+.punk-city .rmrpg-sheet textarea {
+  background: #120d12;
+  border: 1px solid var(--rmrpg-border);
+  color: #f1d6dc;
+}
+
+.punk-city .rmrpg-sheet .personal-editor .editor {
+  background: #120d12;
+  border: 1px solid var(--rmrpg-border);
+  color: #f1d6dc;
+}
+
+.punk-city .rmrpg-sheet .personal-editor .editor .editor-content,
+.punk-city .rmrpg-sheet .personal-editor .editor .editor-content .ProseMirror {
+  background: #120d12;
+  color: #f1d6dc;
+}
+
+.punk-city .rmrpg-sheet input:focus,
+.punk-city .rmrpg-sheet select:focus,
+.punk-city .rmrpg-sheet textarea:focus {
+  box-shadow: 0 0 0 1px rgba(228, 70, 85, 0.6);
+  border-color: var(--rmrpg-accent);
+}
+
+.punk-city .rmrpg-sheet .status-card,
+.punk-city .rmrpg-sheet .attribute-card,
+.punk-city .rmrpg-sheet .skills-section,
+.punk-city .rmrpg-sheet .advantages-section,
+.punk-city .rmrpg-sheet .equipment-section,
+.punk-city .rmrpg-sheet .carry-capacity,
+.punk-city .rmrpg-sheet .personal-section {
+  box-shadow: 0 0 0 1px rgba(255, 72, 125, 0.08);
+}
+
+.punk-city .rmrpg-sheet .meta-value {
+  box-shadow: 0 0 10px rgba(228, 70, 85, 0.35);
+}
+
+.rmrpg-sheet .card-cog, .rmrpg-sheet .derived-roll, .rmrpg-sheet .action-item-handle, .rmrpg-sheet .action-item-delete, .rmrpg-sheet .section-action {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.rmrpg-sheet .status-card, .rmrpg-sheet .sheet-header, .rmrpg-sheet .attributes-section, .rmrpg-sheet .actions-section {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+}
+
+.rmrpg-sheet .meta-value, .rmrpg-sheet .type-pill,
+.rmrpg-sheet .rank-pill,
+.rmrpg-sheet .bonus-pill {
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.62rem;
+  text-transform: uppercase;
+}
+
+.rmrpg-sheet {
+  height: 100%;
+  padding: 0.5rem;
+}
+.rmrpg-sheet button {
+  background: var(--rmrpg-accent);
+  border: 1px solid var(--rmrpg-accent);
+  color: #fff;
+  box-shadow: none;
+  text-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.rmrpg-sheet button:hover, .rmrpg-sheet button:focus, .rmrpg-sheet button:focus-visible, .rmrpg-sheet button:active {
+  box-shadow: none;
+  outline: none;
+  text-shadow: none;
+}
+.rmrpg-sheet button:not(:disabled):hover, .rmrpg-sheet button:not(:disabled):focus-visible {
+  box-shadow: 0 0 0 2px var(--rmrpg-accent-ring);
+  border-color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .sheet-columns {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 300px 1fr;
+  height: 100%;
+}
+.rmrpg-sheet .left-column {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+}
+.rmrpg-sheet .profile-portrait {
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  height: 340px;
+  object-fit: cover;
+  width: 100%;
+}
+.rmrpg-sheet .status-rail {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+.rmrpg-sheet .status-row {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rmrpg-sheet .right-column {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-rows: auto auto 1fr;
+  min-height: 0;
+}
+.rmrpg-sheet .status-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem;
+  position: relative;
+}
+.rmrpg-sheet .status-card h3 {
+  border-bottom: 0;
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  padding-bottom: 0;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .status-card h1 {
+  border-bottom: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+.rmrpg-sheet .status-card small {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+}
+.rmrpg-sheet .status-card .stat-input {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  color: #234;
+  font-size: 1.1rem;
+  font-weight: 700;
+  height: 2.2rem;
+  padding: 0 0.4rem;
+  text-align: center;
+  width: 100%;
+}
+.rmrpg-sheet .status-card .stat-input:focus {
+  border-color: var(--rmrpg-accent);
+  box-shadow: 0 0 0 1px var(--rmrpg-accent-ring);
+  outline: none;
+}
+.rmrpg-sheet .status-card select {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  height: 2rem;
+  padding: 0 0.4rem;
+}
+.rmrpg-sheet .status-card select:focus {
+  border-color: var(--rmrpg-accent);
+  box-shadow: 0 0 0 1px var(--rmrpg-accent-ring);
+  outline: none;
+}
+.rmrpg-sheet .card-cog {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 999px;
+  color: var(--rmrpg-text-soft);
+  font-size: 0.8rem;
+  height: 1.45rem;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  right: 0.4rem;
+  top: 0.4rem;
+  width: 1.45rem;
+  z-index: 2;
+}
+.rmrpg-sheet .status-card:hover .card-cog,
+.rmrpg-sheet .attribute-card:hover .card-cog {
+  opacity: 1;
+}
+.rmrpg-sheet .derived-roll {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 999px;
+  color: var(--rmrpg-accent);
+  height: 1.35rem;
+  padding: 0;
+  width: 1.35rem;
+}
+.rmrpg-sheet .derived-name {
+  background: transparent;
+  border: 0;
+  color: var(--rmrpg-text-soft);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0;
+  text-align: left;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .reiki-roll {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.35rem;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+.rmrpg-sheet .reiki-roll i {
+  font-size: 0.9em;
+}
+.rmrpg-sheet .reiki-roll:hover, .rmrpg-sheet .reiki-roll:focus-visible {
+  color: var(--rmrpg-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.rmrpg-sheet .derived-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .bar-row {
+  align-items: center;
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: 1fr 74px;
+}
+.rmrpg-sheet .value-bar {
+  border-radius: 999px;
+  height: 1.35rem;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.rmrpg-sheet .value-fill {
+  height: 100%;
+  transition: width 160ms ease-out;
+}
+.rmrpg-sheet .value-text {
+  align-items: center;
+  color: #fff;
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 700;
+  gap: 0.28rem;
+  left: 50%;
+  position: absolute;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.rmrpg-sheet .bar-input {
+  background: rgba(10, 12, 17, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  height: 1.15rem;
+  min-width: 2rem;
+  padding: 0 0.2rem;
+  text-align: right;
+  width: 2.4rem;
+}
+.rmrpg-sheet .bar-input:focus {
+  border-color: #fff;
+  box-shadow: none;
+  outline: none;
+}
+.rmrpg-sheet .hp-bar {
+  background: #000;
+}
+.rmrpg-sheet .hp-fill {
+  background: linear-gradient(90deg, #15803d, #22c55e);
+}
+.rmrpg-sheet .temp-box {
+  align-items: center;
+  background: #f2f6ff;
+  border: 1px solid #b7c7e6;
+  border-radius: 8px;
+  display: grid;
+  gap: 0.1rem;
+  min-height: 1.35rem;
+  padding: 0.15rem 0.25rem;
+}
+.rmrpg-sheet .temp-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .temp-input {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #b7c7e6;
+  border-radius: 6px;
+  color: #234;
+  font-size: 0.82rem;
+  font-weight: 700;
+  height: 1.15rem;
+  line-height: 1;
+  min-width: 2.25rem;
+  padding: 0 0.2rem;
+  text-align: center;
+}
+.rmrpg-sheet .temp-input:focus {
+  border-color: var(--rmrpg-accent);
+  box-shadow: none;
+  outline: none;
+}
+.rmrpg-sheet .reiki-bar {
+  background: #000;
+}
+.rmrpg-sheet .reiki-fill {
+  background: linear-gradient(90deg, #205f78, #2ea0bf);
+}
+.rmrpg-sheet .derived-card .derived-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.rmrpg-sheet .derived-card .derived-item {
+  align-items: center;
+  display: grid;
+  gap: 0.4rem;
+  grid-template-columns: auto 1fr auto;
+  flex: 1 1 30%;
+  min-width: 150px;
+}
+.rmrpg-sheet .resistance-card .resistance-grid {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+.rmrpg-sheet .resistance-card .resistance-item {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  justify-content: space-between;
+}
+.rmrpg-sheet .resistance-card .resistance-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .resistance-card .resistance-value {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .initiative-card .initiative-row {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+.rmrpg-sheet .initiative-card .derived-name {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  text-decoration: none;
+  transition: text-decoration-color 140ms ease;
+}
+.rmrpg-sheet .initiative-card .derived-name i {
+  font-size: 0.9em;
+}
+.rmrpg-sheet .initiative-card .derived-name:hover, .rmrpg-sheet .initiative-card .derived-name:focus-visible {
+  box-shadow: none;
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.rmrpg-sheet .sheet-header {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.65rem 0.75rem;
+}
+.rmrpg-sheet .header-top {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+.rmrpg-sheet .charname {
+  flex: 1;
+  margin: 0;
+}
+.rmrpg-sheet .charname input {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.rmrpg-sheet:not(.rmrpg-item-sheet) .sheet-header .charname input {
+  background-color: rgba(242, 242, 242, 0);
+  border: none;
+  border-bottom: 2px solid var(--rmrpg-accent);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 2rem;
+  height: 2.3rem;
+  padding: 0;
+}
+.rmrpg-sheet .header-badges {
+  align-items: center;
+  gap: 0.75rem;
+}
+.rmrpg-sheet .rank-meta {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  flex-direction: column;
+}
+.rmrpg-sheet .meta-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .meta-value {
+  background: var(--rmrpg-accent);
+  border: 1px solid var(--rmrpg-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0.16rem 0.62rem;
+}
+.rmrpg-sheet .rank-pill {
+  background: var(--rmrpg-accent);
+  border: 1px solid var(--rmrpg-accent);
+  color: #fff;
+}
+.rmrpg-sheet .bonus-pill {
+  background: #f4fbff;
+  border: 1px solid #8cb6c7;
+  color: #144a60;
+}
+.rmrpg-sheet .type-pill {
+  background: #eef5f7;
+  border: 1px solid var(--rmrpg-border);
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .protagonism-track {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+}
+.rmrpg-sheet .protagonism-track .track-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .protagonism-track .track-dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+.rmrpg-sheet .protagonism-track .dot {
+  align-items: center;
+  background: #edf2f4;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  height: 1rem;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  width: 1rem;
+}
+.rmrpg-sheet .protagonism-track .dot.is-active {
+  background: #123a63;
+  border-color: #123a63;
+  color: #fff;
+}
+.rmrpg-sheet .protagonism-track .dot.is-active::before {
+  content: "★";
+  font-size: 0.62rem;
+  line-height: 1;
+}
+.rmrpg-sheet .tabs {
+  display: flex;
+  gap: 0.45rem;
+  justify-content: flex-start;
+}
+.rmrpg-sheet .tabs .item {
+  align-items: center;
+  background: var(--rmrpg-accent-soft);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  color: var(--rmrpg-accent);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.92rem;
+  height: 2rem;
+  justify-content: center;
+  text-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  width: 2rem;
+}
+.rmrpg-sheet .tabs .item:hover, .rmrpg-sheet .tabs .item:focus, .rmrpg-sheet .tabs .item:focus-visible, .rmrpg-sheet .tabs .item:active {
+  box-shadow: none;
+  outline: none;
+  text-shadow: none;
+}
+.rmrpg-sheet .tabs .item:hover, .rmrpg-sheet .tabs .item:focus-visible {
+  border-color: var(--rmrpg-accent);
+  box-shadow: 0 0 0 2px var(--rmrpg-accent-ring);
+}
+.rmrpg-sheet .sheet-body {
+  min-height: 0;
+  overflow: hidden;
+}
+.rmrpg-sheet .tab {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+.rmrpg-sheet .attributes-section {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.65rem;
+}
+.rmrpg-sheet .attributes-header {
+  align-items: center;
+  display: flex;
+}
+.rmrpg-sheet .attributes-title {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .attributes-grid {
+  display: grid;
+  gap: 0.3rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.rmrpg-sheet .attributes-section .attribute-card {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  display: grid;
+  justify-items: center;
+  padding: 0.55rem;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+.rmrpg-sheet .attributes-section .attribute-card::before {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 64%), var(--rmrpg-accent-soft);
+  border: 1px solid var(--rmrpg-accent-ring);
+  border-radius: 50%;
+  content: "";
+  height: 50px;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: 1.6rem;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  z-index: 0;
+}
+.rmrpg-sheet .attributes-section .attribute-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin: 0;
+  position: relative;
+  text-transform: uppercase;
+  z-index: 1;
+}
+.rmrpg-sheet .attributes-section .attribute-value-input {
+  appearance: textfield;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  color: #162734;
+  font-size: 1.95rem;
+  font-weight: 700;
+  height: 2rem;
+  line-height: 1;
+  margin: 0 0 13px 0;
+  padding: 0;
+  position: relative;
+  text-align: center;
+  width: 3rem;
+  z-index: 1;
+}
+.rmrpg-sheet .attributes-section .attribute-value-input:hover, .rmrpg-sheet .attributes-section .attribute-value-input:focus, .rmrpg-sheet .attributes-section .attribute-value-input:focus-visible, .rmrpg-sheet .attributes-section .attribute-value-input:active {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.rmrpg-sheet .attributes-section .attribute-value-input::-webkit-outer-spin-button, .rmrpg-sheet .attributes-section .attribute-value-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.rmrpg-sheet .attributes-section .attribute-value-input::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+.rmrpg-sheet .main-sections {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rmrpg-sheet .actions-panel {
+  display: grid;
+  gap: 0.8rem;
+  max-width: none;
+  width: 100%;
+}
+.rmrpg-sheet .actions-section {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.6rem;
+  width: 100%;
+}
+.rmrpg-sheet .action-list {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+.rmrpg-sheet .action-item-row {
+  align-items: center;
+  background: #f2f8ff;
+  border: 1px solid #cfe0f0;
+  border-radius: 8px;
+  cursor: grab;
+  display: grid;
+  gap: 0.4rem;
+  grid-template-columns: 1fr auto;
+  padding: 0.35rem 0.45rem;
+  width: 100%;
+}
+.rmrpg-sheet .attack-list .attack-item-row {
+  align-items: start;
+  background: transparent;
+  border: 1px solid #eef2f4;
+  grid-template-columns: 36px minmax(0, 1fr);
+  padding: 0.4rem 0.45rem;
+}
+.rmrpg-sheet .attack-item-row.is-stowed .item-icon {
+  filter: grayscale(1);
+}
+.rmrpg-sheet .attack-item-row.is-stowed .attack-item-body,
+.rmrpg-sheet .attack-item-row.is-stowed .action-item-name {
+  color: var(--rmrpg-text-soft);
+}
+.rmrpg-sheet .attack-item-body {
+  display: grid;
+  gap: 0.35rem;
+}
+.rmrpg-sheet .attack-item-header {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: space-between;
+}
+.rmrpg-sheet .attack-actions {
+  display: flex;
+  gap: 0.2rem;
+  flex-direction: row;
+  max-width: 150px;
+}
+.rmrpg-sheet .attack-btn {
+  align-items: center;
+  background: var(--rmrpg-accent);
+  border: 1px solid var(--rmrpg-accent);
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.45rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rmrpg-sheet .attack-btn-secondary {
+  background: #234b7d;
+  border-color: #234b7d;
+}
+.rmrpg-sheet .attack-btn-damage {
+  background: #8b1b1b;
+  border-color: #8b1b1b;
+}
+.rmrpg-sheet .attack-btn-critical {
+  background: #6f1515;
+  border-color: #6f1515;
+}
+.rmrpg-sheet .attack-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.rmrpg-sheet .attack-weapon-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.rmrpg-sheet .weapon-control-btn {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.4rem;
+  text-transform: uppercase;
+  width: fit-content;
+}
+.rmrpg-sheet .action-item-icon {
+  align-self: start;
+}
+.rmrpg-sheet .action-item-name {
+  background: transparent;
+  border: 0;
+  color: #1c3a52;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0;
+  text-align: left;
+}
+.rmrpg-sheet .action-item-controls {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+.rmrpg-sheet .action-item-handle {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.35rem;
+  justify-content: center;
+  width: 1.35rem;
+  color: var(--rmrpg-text-soft);
+  font-size: 0.8rem;
+}
+.rmrpg-sheet .action-item-delete {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.35rem;
+  justify-content: center;
+  width: 1.35rem;
+  border-color: #d7a8a8;
+  color: #a64646;
+  cursor: pointer;
+}
+.rmrpg-sheet .action-empty {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+  margin: 0;
+}
+.rmrpg-sheet .section-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.rmrpg-sheet .section-header h3 {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .section-action {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 999px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.6rem;
+  justify-content: center;
+  width: 1.6rem;
+  color: var(--rmrpg-accent);
+  padding: 0;
+}
+
+.rmrpg-sheet .tab[data-tab=main] .skills-section {
+  grid-column: 1/-1;
+}
+.rmrpg-sheet .skills-section {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.6rem;
+}
+.rmrpg-sheet .tab[data-tab=main] .skills-list {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rmrpg-sheet .skill-row {
+  align-items: center;
+  border: 1px solid #e6edf1;
+  border-radius: 8px;
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1fr) 122px 1.1rem;
+  padding: 0.28rem 0.35rem;
+}
+.rmrpg-sheet .skill-label-roll {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #17344a;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 600;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0.08rem 0.12rem;
+  text-align: left;
+  width: fit-content;
+  max-width: 100%;
+}
+.rmrpg-sheet .skill-label-roll:hover, .rmrpg-sheet .skill-label-roll:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  color: var(--rmrpg-accent);
+  outline: none;
+}
+.rmrpg-sheet .skill-roll-content {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.32rem;
+  margin: 0;
+  max-width: 100%;
+  width: fit-content;
+}
+.rmrpg-sheet .skill-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rmrpg-sheet .skill-roll-inline {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.24rem;
+  justify-content: center;
+  color: #123a63;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rmrpg-sheet .skill-attribute-select {
+  appearance: none;
+  background: #123a63;
+  border: 1px solid #123a63;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff' d='M1.41.59 6 5.17 10.59.59 12 2l-6 6-6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.56rem 0.36rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  height: 1.55rem;
+  line-height: 1.55rem;
+  min-width: 0;
+  padding: 0 1.35rem 0 1.35rem;
+  text-align: center;
+  text-align-last: center;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .skill-attribute-select:focus {
+  border-color: #123a63;
+  box-shadow: 0 0 0 2px rgba(18, 58, 99, 0.2);
+  outline: none;
+}
+.rmrpg-sheet .skill-trained-toggle {
+  appearance: none;
+  background: #fff;
+  border: 1px solid #8ea0ad;
+  border-radius: 999px;
+  cursor: pointer;
+  height: 1.05rem;
+  justify-self: end;
+  margin: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  width: 1.05rem;
+}
+.rmrpg-sheet .skill-trained-toggle:hover, .rmrpg-sheet .skill-trained-toggle:focus-visible {
+  border-color: #123a63;
+  box-shadow: 0 0 0 2px rgba(18, 58, 99, 0.15);
+  outline: none;
+}
+.rmrpg-sheet .skill-trained-toggle:checked {
+  background: #123a63;
+  border-color: #123a63;
+}
+.rmrpg-sheet .skill-remove {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.7rem;
+  justify-content: center;
+  width: 1.9rem;
+  border-color: #d7a8a8;
+  color: #a64646;
+}
+.rmrpg-sheet .add-skill {
+  align-self: flex-start;
+}
+
+.rmrpg-sheet .tab[data-tab=main] .advantages-section {
+  grid-column: 1/2;
+}
+.rmrpg-sheet .advantages-section {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.6rem;
+}
+.rmrpg-sheet .feat-drop-zone {
+  align-items: center;
+  border: 1px dashed var(--rmrpg-border);
+  border-radius: 8px;
+  color: var(--rmrpg-text-soft);
+  display: flex;
+  font-size: 0.8rem;
+  justify-content: center;
+  min-height: 2.2rem;
+  text-align: center;
+}
+.rmrpg-sheet .feat-drop-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .feats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.rmrpg-sheet .feat-row {
+  align-items: center;
+  border: 1px solid #e1e7ea;
+  border-radius: 8px;
+  cursor: grab;
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  padding: 0.35rem 0.4rem;
+}
+.rmrpg-sheet .feat-icon-button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+.rmrpg-sheet .feat-icon {
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  height: 32px;
+  object-fit: cover;
+  width: 32px;
+}
+.rmrpg-sheet .feat-chat-overlay {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+  color: var(--rmrpg-accent);
+  display: inline-flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.15s ease;
+}
+.rmrpg-sheet .feat-icon-button:hover .feat-icon {
+  border-color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .feat-icon-button:hover .feat-chat-overlay,
+.rmrpg-sheet .feat-icon-button:focus-visible .feat-chat-overlay {
+  opacity: 1;
+}
+.rmrpg-sheet .feat-name {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  justify-self: start;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rmrpg-sheet .feat-name:hover {
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .feat-row.is-expanded .feat-name {
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .feat-actions {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.rmrpg-sheet .feat-row:hover .feat-actions,
+.rmrpg-sheet .feat-row:focus-within .feat-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rmrpg-sheet .feat-edit,
+.rmrpg-sheet .feat-remove {
+  align-items: center;
+  display: inline-flex;
+  height: 1.8rem;
+  justify-content: center;
+  width: 1.8rem;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .feat-remove {
+  border-color: #d7a8a8;
+  color: #a64646;
+}
+.rmrpg-sheet .feat-details {
+  background: #f8fbfc;
+  border: 1px dashed var(--rmrpg-border);
+  border-radius: 6px;
+  cursor: auto;
+  display: none;
+  gap: 0.3rem;
+  grid-column: 1/-1;
+  padding: 0.45rem 0.5rem;
+}
+.rmrpg-sheet .feat-row.is-expanded .feat-details {
+  display: grid;
+}
+.rmrpg-sheet .feat-detail-line {
+  align-items: baseline;
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+}
+.rmrpg-sheet .feat-detail-line-description {
+  display: block;
+}
+.rmrpg-sheet .feat-detail-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rmrpg-sheet .feat-detail-value {
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+.rmrpg-sheet .feat-details-divider {
+  background: #d9e3e8;
+  height: 1px;
+  width: 100%;
+}
+.rmrpg-sheet .add-feat {
+  align-self: flex-start;
+  background: #123a63;
+  border: 1px solid #123a63;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-height: 1.9rem;
+  padding: 0.3rem 0.7rem;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .add-feat:hover, .rmrpg-sheet .add-feat:focus-visible {
+  background: #0f3154;
+  border-color: #0f3154;
+  color: #fff;
+  outline: none;
+}
+
+.rmrpg-sheet .inventory-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-bottom: 0.6rem;
+}
+.rmrpg-sheet .inventory-top {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.rmrpg-sheet .credits-card {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 180px;
+  padding: 0.55rem;
+}
+.rmrpg-sheet .credits-card h3 {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+.rmrpg-sheet .credits-card input {
+  font-size: 1.2rem;
+  font-weight: 700;
+  height: 2.2rem;
+}
+.rmrpg-sheet .equipment-section {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem;
+}
+.rmrpg-sheet .equipment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.rmrpg-sheet .equipment-category {
+  background: #fff;
+  border: 1px solid #e1e7ea;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.rmrpg-sheet .equipment-summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  list-style: none;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rmrpg-sheet .equipment-summary::-webkit-details-marker {
+  display: none;
+}
+.rmrpg-sheet .equipment-summary::after {
+  content: "▾";
+  font-size: 0.75rem;
+  color: var(--rmrpg-text-soft);
+  transition: transform 0.15s ease;
+}
+.rmrpg-sheet .equipment-summary-meta {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+.rmrpg-sheet .equipment-category[open] .equipment-summary::after {
+  transform: rotate(180deg);
+}
+.rmrpg-sheet .category-count {
+  background: var(--rmrpg-accent-soft);
+  border-radius: 999px;
+  color: var(--rmrpg-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+}
+.rmrpg-sheet .category-action {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.55rem;
+  justify-content: center;
+  width: 1.55rem;
+}
+.rmrpg-sheet .category-action:hover {
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .equipment-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0 0.55rem 0.55rem;
+}
+.rmrpg-sheet .equipment-header,
+.rmrpg-sheet .equipment-row {
+  align-items: center;
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: 36px minmax(0, 1fr) 90px 80px 42px 42px 42px;
+}
+.rmrpg-sheet .equipment-header {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .equipment-row {
+  border: 1px solid #eef2f4;
+  border-radius: 8px;
+  cursor: grab;
+  padding: 0.35rem 0.4rem;
+  transition: border-color 0.15s ease;
+}
+.rmrpg-sheet .equipment-row.is-expanded {
+  border-color: var(--rmrpg-accent-soft);
+}
+.rmrpg-sheet .item-icon {
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  height: 32px;
+  object-fit: cover;
+  width: 32px;
+}
+.rmrpg-sheet .item-icon-button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+.rmrpg-sheet .item-icon-button:hover .item-icon {
+  border-color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .item-chat-overlay {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+  color: var(--rmrpg-accent);
+  display: inline-flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.15s ease;
+}
+.rmrpg-sheet .item-icon-button:hover .item-chat-overlay,
+.rmrpg-sheet .item-icon-button:focus-visible .item-chat-overlay {
+  opacity: 1;
+}
+.rmrpg-sheet .item-name {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  text-align: left;
+  width: fit-content;
+  justify-self: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rmrpg-sheet .item-name:hover {
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .item-qty {
+  align-items: center;
+  display: flex;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .qty-controls {
+  display: flex;
+  gap: 0.2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.rmrpg-sheet .equipment-row:hover .qty-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rmrpg-sheet .qty-btn {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.6rem;
+  justify-content: center;
+  width: 1.6rem;
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .item-weight {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .item-status {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+.rmrpg-sheet .item-status.status-hand {
+  border-color: var(--rmrpg-accent);
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .item-status.status-dropped {
+  border-color: #d7a8a8;
+  color: #a64646;
+}
+.rmrpg-sheet .item-edit {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+.rmrpg-sheet .item-edit:hover {
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet .item-delete {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+  border-color: #d7a8a8;
+  color: #a64646;
+}
+.rmrpg-sheet .item-details {
+  background: #f8fbfc;
+  border: 1px dashed var(--rmrpg-border);
+  border-radius: 6px;
+  cursor: auto;
+  display: none;
+  gap: 0.35rem;
+  grid-column: 1/-1;
+  padding: 0.45rem 0.5rem;
+}
+.rmrpg-sheet .equipment-row.is-expanded .item-details {
+  display: grid;
+}
+.rmrpg-sheet .item-details-description,
+.rmrpg-sheet .item-details-tags {
+  font-size: 0.75rem;
+  margin: 0;
+}
+.rmrpg-sheet .item-details-tags {
+  display: block;
+}
+.rmrpg-sheet .item-tags-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.rmrpg-sheet .item-tag {
+  background: #fff;
+  border: 1px solid #dde5e9;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+}
+.rmrpg-sheet .equipment-empty {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+  padding: 0.35rem 0;
+}
+.rmrpg-sheet .carry-capacity {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.55rem;
+}
+.rmrpg-sheet .carry-meta {
+  color: var(--rmrpg-text-soft);
+  display: flex;
+  font-size: 0.65rem;
+  font-weight: 700;
+  justify-content: space-between;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .carry-bar {
+  background: #e8edf0;
+  border-radius: 999px;
+  height: 0.6rem;
+  overflow: hidden;
+}
+.rmrpg-sheet .carry-fill {
+  background: var(--rmrpg-accent);
+  height: 100%;
+  width: 0;
+}
+
+.rmrpg-sheet .abilities-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-bottom: 0.6rem;
+}
+.rmrpg-sheet .pc-summary {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.rmrpg-sheet .pc-card {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.55rem 0.6rem;
+  position: relative;
+}
+.rmrpg-sheet .abilities-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.rmrpg-sheet .abilities-header h3 {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .pc-secondary {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.rmrpg-sheet .pc-card-inline {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  padding: 0.45rem 0.6rem;
+}
+.rmrpg-sheet .pc-inline {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+.rmrpg-sheet .pc-label-inline {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .pc-value-inline {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .pc-meta-inline {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.rmrpg-sheet .casting-select {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-left: auto;
+  min-width: 180px;
+}
+.rmrpg-sheet .casting-attr-select {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: inherit;
+  height: 1.7rem;
+  padding: 0 0.4rem;
+  margin-left: auto;
+}
+.rmrpg-sheet .pc-label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .pc-value,
+.rmrpg-sheet .pc-input {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .pc-meta {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.rmrpg-sheet .pc-card:hover .card-cog {
+  opacity: 1;
+}
+.rmrpg-sheet .pc-input {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  height: auto;
+  padding: 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.rmrpg-sheet .pc-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+.rmrpg-sheet .pc-input::-webkit-outer-spin-button, .rmrpg-sheet .pc-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.rmrpg-sheet .abilities-list-section {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem;
+}
+.rmrpg-sheet .abilities-table .equipment-header,
+.rmrpg-sheet .abilities-table .equipment-row {
+  grid-template-columns: 36px minmax(0, 1fr) 90px 170px 42px 42px;
+}
+.rmrpg-sheet .item-cost {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .ability-cast {
+  background: var(--rmrpg-accent-soft);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  height: 2rem;
+  padding: 0 0.45rem;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.rmrpg-sheet .ability-cast:hover, .rmrpg-sheet .ability-cast:focus-visible {
+  background: #123a63;
+  border-color: #123a63;
+  color: #fff;
+}
+.rmrpg-sheet .add-ability {
+  align-self: flex-start;
+}
+
+.rmrpg-sheet .personal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-bottom: 0.4rem;
+}
+.rmrpg-sheet .personal-section {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.rmrpg-sheet .personal-section h3 {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+  border-bottom: 0;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .personal-section h4 {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  border-bottom: 0;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .personal-grid {
+  display: flex;
+  gap: 0.6rem;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+.rmrpg-sheet .personal-grid-4 {
+  flex-wrap: nowrap;
+}
+.rmrpg-sheet .personal-grid-2 {
+  flex-wrap: nowrap;
+}
+.rmrpg-sheet .personal-grid-1 {
+  flex-direction: column;
+  align-items: stretch;
+}
+.rmrpg-sheet .personal-grid-1 .personal-field {
+  width: 100%;
+}
+.rmrpg-sheet .personal-field {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.1rem 0.25rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.rmrpg-sheet .personal-field label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .personal-field input {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  color: #234;
+  height: 1.9rem;
+  padding: 0 0.45rem;
+  width: 100%;
+}
+.rmrpg-sheet .personal-editor {
+  width: 100%;
+}
+.rmrpg-sheet .personal-editor .editor {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  color: #234;
+  display: flex;
+  flex-direction: column;
+  min-height: 110px;
+}
+.rmrpg-sheet .personal-editor .editor .editor-content,
+.rmrpg-sheet .personal-editor .editor .editor-content .ProseMirror {
+  background: #fff;
+  color: #234;
+}
+.rmrpg-sheet .personal-editor .editor .editor-content {
+  flex: 1 1 auto;
+  min-height: 96px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 0.45rem 0.55rem;
+}
+.rmrpg-sheet .personal-editor .editor .editor-content .ProseMirror {
+  height: auto;
+  min-height: 96px;
+}
+.rmrpg-sheet .personal-notes {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+.rmrpg-sheet .personal-note {
+  display: grid;
+  gap: 0.35rem;
+}
+.rmrpg-sheet .personal-editor .editor:focus-within,
+.rmrpg-sheet .personal-field input:focus {
+  border-color: var(--rmrpg-accent);
+  box-shadow: 0 0 0 1px var(--rmrpg-accent);
+  outline: none;
+}
+
+.rmrpg-sheet .advancement-toolbar {
+  align-items: center;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.55rem;
+}
+.rmrpg-sheet .advancement-summary {
+  display: flex;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.rmrpg-sheet .advancement-empty {
+  color: var(--rmrpg-text-soft);
+  font-style: italic;
+}
+.rmrpg-sheet .advancement-list {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+.rmrpg-sheet .advancement-row {
+  align-items: center;
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: 56px 1fr auto;
+}
+.rmrpg-sheet .advancement-code {
+  color: var(--rmrpg-accent);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: right;
+}
+.rmrpg-sheet .advancement-remove {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.7rem;
+  justify-content: center;
+  width: 1.9rem;
+  border-color: #d7a8a8;
+  color: #a64646;
+}
+.rmrpg-sheet .add-advancement {
+  background: #123a63;
+  border: 1px solid #123a63;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-height: 1.9rem;
+  padding: 0.3rem 0.7rem;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .add-advancement:hover, .rmrpg-sheet .add-advancement:focus-visible {
+  background: #0f3154;
+  border-color: #0f3154;
+  color: #fff;
+  outline: none;
+}
+
+.rmrpg-sheet .grid-2 {
+  align-items: center;
+  column-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  row-gap: 0.5rem;
+}
+.rmrpg-sheet .description-block {
+  display: grid;
+  gap: 0.4rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet,
+.rmrpg-sheet .rmrpg-item-sheet {
+  gap: 10px;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-header,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-header {
+  align-items: flex-start;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.6rem;
+  justify-content: flex-start;
+  min-height: 0;
+  text-align: left;
+}
+.rmrpg-sheet.rmrpg-item-sheet .item-header-top,
+.rmrpg-sheet .rmrpg-item-sheet .item-header-top {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet .item-title,
+.rmrpg-sheet .rmrpg-item-sheet .item-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet .charname input,
+.rmrpg-sheet .rmrpg-item-sheet .charname input {
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet .profile-img,
+.rmrpg-sheet .rmrpg-item-sheet .profile-img {
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 0;
+  height: 64px;
+  object-fit: cover;
+  width: 64px;
+}
+.rmrpg-sheet.rmrpg-item-sheet .item-header-tags,
+.rmrpg-sheet .rmrpg-item-sheet .item-header-tags {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-start;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body {
+  overflow-x: hidden;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tabs,
+.rmrpg-sheet .rmrpg-item-sheet .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 999px;
+  box-shadow: none;
+  color: var(--rmrpg-text-soft);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 700;
+  height: 1.8rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  min-width: 0;
+  padding: 0.35rem 0.9rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  width: auto;
+  text-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item.active,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item.active {
+  background: #123a63;
+  border-color: #123a63;
+  box-shadow: none;
+  color: #fff;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item:focus,
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item:focus-visible,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item:focus,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item:focus-visible {
+  box-shadow: none;
+  outline: none;
+  text-shadow: none;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item:hover,
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item:focus-visible,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item:hover,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item:focus-visible {
+  border-color: var(--rmrpg-accent);
+  box-shadow: 0 0 0 2px var(--rmrpg-accent-ring);
+}
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item.active:hover,
+.rmrpg-sheet.rmrpg-item-sheet .tabs .item.active:focus-visible,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item.active:hover,
+.rmrpg-sheet .rmrpg-item-sheet .tabs .item.active:focus-visible {
+  border-color: #123a63;
+  box-shadow: 0 0 0 2px var(--rmrpg-accent-ring);
+}
+.rmrpg-sheet.rmrpg-item-sheet .tab,
+.rmrpg-sheet .rmrpg-item-sheet .tab {
+  display: none;
+  height: auto;
+  overflow: visible;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tab.active,
+.rmrpg-sheet .rmrpg-item-sheet .tab.active {
+  display: block;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body input[type=text],
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body input[type=number],
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body select,
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body textarea,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body input[type=text],
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body input[type=number],
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body select,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body textarea {
+  background: #f2f8ff;
+  border: 1px solid #9fc5e4;
+  border-radius: 6px;
+  color: #1c3a52;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body input[type=text],
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body input[type=number],
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body select,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body input[type=text],
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body input[type=number],
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body select {
+  height: 1.7rem;
+  padding: 0 0.4rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body textarea,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body textarea {
+  padding: 0.4rem 0.5rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body input[type=text]:focus,
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body input[type=number]:focus,
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body select:focus,
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body textarea:focus,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body input[type=text]:focus,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body input[type=number]:focus,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body select:focus,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body textarea:focus {
+  border-color: #5fa8d8;
+  box-shadow: 0 0 0 1px #5fa8d8;
+  outline: none;
+}
+
+.rmrpg-sheet.rmrpg-item-sheet .tag-pill,
+.rmrpg-sheet .rmrpg-item-sheet .tag-pill {
+  align-items: center;
+  background: #eef5f7;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 5px;
+  color: var(--rmrpg-accent);
+  display: inline-flex;
+  font-size: 0.62rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  letter-spacing: 0.05em;
+  padding: 0.18rem 0.6rem;
+  position: relative;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-pill.is-locked,
+.rmrpg-sheet .rmrpg-item-sheet .tag-pill.is-locked {
+  background: var(--rmrpg-accent-soft);
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-pill.is-category,
+.rmrpg-sheet .rmrpg-item-sheet .tag-pill.is-category {
+  background: #e7f6e8;
+  border-color: #8fd3a1;
+  color: #2a7a39;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-pill.is-category.is-careful,
+.rmrpg-sheet .rmrpg-item-sheet .tag-pill.is-category.is-careful {
+  background: #e3f8ea;
+  border-color: #78c98f;
+  color: #1f7a38;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-pill.offensive-trait,
+.rmrpg-sheet .rmrpg-item-sheet .tag-pill.offensive-trait {
+  background: #fbeaea;
+  border-color: #c96d6d;
+  color: #7a1f1f;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-text,
+.rmrpg-sheet .rmrpg-item-sheet .tag-text {
+  line-height: 1;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-remove,
+.rmrpg-sheet .rmrpg-item-sheet .tag-remove {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d7a8a8;
+  border-radius: 999px;
+  color: #a64646;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.55rem;
+  height: 0.9rem;
+  justify-content: center;
+  opacity: 0;
+  padding: 0;
+  pointer-events: none;
+  position: absolute;
+  right: -0.2rem;
+  top: -0.2rem;
+  transition: opacity 120ms ease-out;
+  width: 0.9rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-pill:hover .tag-remove,
+.rmrpg-sheet .rmrpg-item-sheet .tag-pill:hover .tag-remove {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-add,
+.rmrpg-sheet .rmrpg-item-sheet .tag-add {
+  align-items: center;
+  background: #fff;
+  border: 1px dashed var(--rmrpg-border);
+  border-radius: 999px;
+  color: var(--rmrpg-accent);
+  cursor: pointer;
+  display: inline-flex;
+  height: 1.4rem;
+  justify-content: center;
+  padding: 0;
+  width: 1.4rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-add.is-hidden,
+.rmrpg-sheet .rmrpg-item-sheet .tag-add.is-hidden {
+  display: none;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-editor,
+.rmrpg-sheet .rmrpg-item-sheet .tag-editor {
+  display: none;
+  position: relative;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-editor.is-active,
+.rmrpg-sheet .rmrpg-item-sheet .tag-editor.is-active {
+  align-items: center;
+  display: inline-flex;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-input,
+.rmrpg-sheet .rmrpg-item-sheet .tag-input {
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  height: 1.6rem;
+  min-width: 140px;
+  padding: 0 0.45rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-suggestions,
+.rmrpg-sheet .rmrpg-item-sheet .tag-suggestions {
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  display: none;
+  gap: 0.2rem;
+  left: 0;
+  min-width: 220px;
+  padding: 0.35rem;
+  position: absolute;
+  top: calc(100% + 0.2rem);
+  z-index: 10;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-suggestions.is-visible,
+.rmrpg-sheet .rmrpg-item-sheet .tag-suggestions.is-visible {
+  display: grid;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-suggestion,
+.rmrpg-sheet .rmrpg-item-sheet .tag-suggestion {
+  align-items: flex-start;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.25rem 0.35rem;
+  text-align: left;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-suggestion:hover,
+.rmrpg-sheet.rmrpg-item-sheet .tag-suggestion:focus,
+.rmrpg-sheet .rmrpg-item-sheet .tag-suggestion:hover,
+.rmrpg-sheet .rmrpg-item-sheet .tag-suggestion:focus {
+  background: var(--rmrpg-accent-soft);
+  border-color: var(--rmrpg-border);
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-suggestion-name,
+.rmrpg-sheet .rmrpg-item-sheet .tag-suggestion-name {
+  color: var(--rmrpg-accent);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet .tag-suggestion-tip,
+.rmrpg-sheet .rmrpg-item-sheet .tag-suggestion-tip {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body .editor,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body .editor {
+  background: #f1f1f1;
+  border: 1px solid #c8cdd6;
+  border-radius: 8px;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body .editor .editor-content,
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body .editor .editor-content .ProseMirror,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body .editor .editor-content,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body .editor .editor-content .ProseMirror {
+  background: #f1f1f1;
+  color: #111;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body .editor .editor-content,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body .editor .editor-content {
+  flex: 1 1 auto;
+  min-height: 200px;
+  padding: 0.45rem 0.55rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .sheet-body .editor .editor-content .ProseMirror,
+.rmrpg-sheet .rmrpg-item-sheet .sheet-body .editor .editor-content .ProseMirror {
+  height: 100%;
+  min-height: 200px;
+}
+
+.rmrpg-sheet.rmrpg-item-sheet .weapon-layout,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-layout {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  min-width: 0;
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-summary,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-summary {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 200px;
+  padding: 0.6rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-summary h3,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-summary h3 {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-summary-grid,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-summary-grid {
+  display: grid;
+  gap: 0.4rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-summary-grid label,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-field label,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-header,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-summary-grid label,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-field label,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-header {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-field-row,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-field-row {
+  align-items: center;
+  column-gap: 0.5rem;
+  display: grid;
+  grid-template-columns: minmax(64px, 96px) 1fr;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-summary-grid input,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-field input,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-field select,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row input,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row select,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-summary-grid input,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-field input,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-field select,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row input,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row select {
+  height: 1.7rem;
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-tabs-column,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-tabs-column {
+  display: flex;
+  flex: 2 1 320px;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-tab-content textarea,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-tab-content textarea {
+  min-height: 140px;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-details,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: clamp(240px, 45vh, 380px);
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-field,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-section-title,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-section-title {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 0.4rem;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-damage-base,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-damage-base {
+  align-items: start;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: auto auto 1fr;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-damage-base .weapon-field,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-damage-base .weapon-field {
+  min-width: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-damage-qty label,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-damage-qty label {
+  font-size: 0.55rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-damage-qty input,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-damage-qty input {
+  width: calc(3ch + 0.8rem);
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-damage-die select,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-damage-die select {
+  width: calc(3ch + 1.2rem);
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-damage-type select,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-damage-type select {
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-list,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-header,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-header,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-header > :nth-child(1),
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row > :nth-child(1),
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-header > :nth-child(1),
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row > :nth-child(1) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-header > :nth-child(2),
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row > :nth-child(2),
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-header > :nth-child(2),
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row > :nth-child(2) {
+  flex: 0 0 110px;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-header > :nth-child(3),
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row > :nth-child(3),
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-header > :nth-child(3),
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row > :nth-child(3) {
+  flex: 0 0 32px;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row input,
+.rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row select,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row input,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-bonus-row select {
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-add,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-add {
+  align-items: center;
+  background: #fff;
+  border: 1px dashed var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  gap: 0.35rem;
+  height: 2rem;
+  justify-content: center;
+  padding: 0 0.6rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-add:hover,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-add:hover {
+  color: var(--rmrpg-accent);
+}
+.rmrpg-sheet.rmrpg-item-sheet .weapon-remove,
+.rmrpg-sheet .rmrpg-item-sheet .weapon-remove {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+  border-color: #d7a8a8;
+  color: #a64646;
+}
+
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .sheet-body,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .sheet-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-cost-pill,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-cost-pill {
+  align-items: center;
+  background: #eef5ff;
+  border: 1px solid #9fc5e4;
+  border-radius: 999px;
+  color: #1c3a52;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  white-space: nowrap;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-cost-label,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-cost-label {
+  color: #3a6a8c;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-layout,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.85rem;
+  height: 100%;
+  min-height: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-tab-content,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-tab-content {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-tab-content > .tab[data-tab=details],
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-tab-content > .tab[data-tab=details] {
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-tab-content > .tab[data-tab=additional-settings],
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-tab-content > .tab[data-tab=additional-settings] {
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-details,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-details {
+  display: grid;
+  gap: 0.85rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-details--additional,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-details--additional {
+  align-content: start;
+  grid-auto-rows: min-content;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-section,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-section {
+  background: #f8fbff;
+  border: 1px solid #c9dff4;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.75rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-section--compact,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-section--compact {
+  gap: 0.45rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-inline-select-row,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-inline-select-row {
+  align-items: center;
+  column-gap: 0.75rem;
+  display: flex;
+  flex-wrap: nowrap;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-inline-select-row .ability-section-title,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-inline-select-row .ability-section-title {
+  flex: 0 0 165px;
+  margin: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-inline-select-row select,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-inline-select-row select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-section-title,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-section-title {
+  color: var(--rmrpg-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-field,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-field {
+  display: grid;
+  gap: 0.35rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-field--inline,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-field--inline {
+  column-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  row-gap: 0.6rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-field-group,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-field-group {
+  display: grid;
+  gap: 0.35rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-field-group--inline-title,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-field-group--inline-title {
+  align-items: center;
+  column-gap: 0.55rem;
+  grid-template-columns: minmax(0, 1fr) 84px;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-layout,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-restrictions-layout {
+  align-items: start;
+  column-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.85fr);
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-description,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-restrictions-description {
+  min-width: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-controls,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-restrictions-controls {
+  align-content: start;
+  display: grid;
+  gap: 0.6rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-controls .ability-section-title,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-restrictions-controls .ability-section-title {
+  margin-bottom: 0.2rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-editor,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-restrictions-editor {
+  max-height: 230px;
+  min-height: 0;
+  overflow: hidden;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-editor .editor-content,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-restrictions-editor .editor-content {
+  min-height: 0;
+  overflow-y: auto;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-editor .editor-content .ProseMirror,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-restrictions-editor .editor-content .ProseMirror {
+  height: auto;
+  min-height: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-level-display,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-level-display {
+  align-items: center;
+  background: transparent;
+  border: 1px dashed transparent;
+  border-radius: 6px;
+  color: var(--rmrpg-text);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  height: 1.8rem;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0 0.4rem;
+  position: relative;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  width: 100%;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-level-display::after,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-level-display::after {
+  color: currentColor;
+  content: "\f303";
+  font-family: "Font Awesome 5 Free";
+  font-size: 0.64rem;
+  font-weight: 900;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-level-display:hover,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-level-display:focus-visible,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-level-display:hover,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-level-display:focus-visible {
+  background: rgba(39, 96, 134, 0.08);
+  border-color: rgba(39, 96, 134, 0.35);
+  color: #1f4f71;
+  outline: none;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-level-display:hover::after,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-level-display:focus-visible::after,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-level-display:hover::after,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-level-display:focus-visible::after {
+  opacity: 0.75;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-level-display-value,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-level-display-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list {
+  display: grid;
+  gap: 0.65rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry {
+  background: #ffffff;
+  border: 1px solid #d9e6f3;
+  border-radius: 10px;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target {
+  background: #fff3bf;
+  border-color: #e2bf53;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target select,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-level-display,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target select,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-level-display {
+  background: #fff8da;
+  border-color: #d8b03b;
+  color: #5f4a0d;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target select:focus,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-level-display:hover,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-level-display:focus-visible,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target select:focus,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-level-display:hover,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-level-display:focus-visible {
+  background: #fffce8;
+  border-color: #bf8f13;
+  color: #4f3d09;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-characteristic-meta,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-characteristic-meta {
+  color: #70550d;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-characteristic-type-placeholder,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-characteristic-type-placeholder {
+  color: #8a6f24;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-remove,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-list-entry.is-restriction-target .ability-remove {
+  background: #fff4ce;
+  border-color: #d9b348;
+  color: #8f6112;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-entry-row,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-entry-row {
+  align-items: center;
+  column-gap: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-entry-row--cost,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-entry-row--cost {
+  grid-template-columns: 1fr 90px auto;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-entry-row--triple,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-entry-row--triple {
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 170px) auto;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-toggle-row,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-toggle-row {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+  margin: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-toggle-row span,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-toggle-row span {
+  color: var(--rmrpg-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-header,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-entry-row--characteristic,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-header,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-entry-row--characteristic {
+  align-items: center;
+  column-gap: 0.45rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.75fr) minmax(0, 1fr) 92px 112px auto;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-header,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-header {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0 0.3rem;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-meta,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-meta {
+  color: var(--rmrpg-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-meta--pc.is-discount,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-meta--pc.is-discount {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  line-height: 1;
+  white-space: normal;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-cost-old,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-cost-old {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.62rem;
+  font-weight: 600;
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-cost-new,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-cost-new {
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-type-placeholder,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-type-placeholder {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-meta.is-warning,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-characteristic-meta.is-warning {
+  color: #9a4e2b;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-overrank-legend,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-overrank-legend {
+  color: #9a4e2b;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-section-warning,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-section-warning {
+  color: #9a4e2b;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-cost-input,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-cost-input {
+  text-align: center;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-tooltip,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-tooltip {
+  color: #55718a;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-table,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-table {
+  display: grid;
+  gap: 0.35rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-header,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-row,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-header,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-row {
+  column-gap: 0.6rem;
+  display: grid;
+  grid-template-columns: 32px 1.6fr 1fr 0.6fr auto;
+  align-items: center;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-header,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-header {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-row,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-row {
+  background: #ffffff;
+  border: 1px solid #d9e6f3;
+  border-radius: 10px;
+  padding: 0.45rem 0.55rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-row .item-icon,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-row .item-icon {
+  border: 1px solid var(--rmrpg-border);
+  height: 28px;
+  object-fit: cover;
+  width: 28px;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-main,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-main {
+  display: grid;
+  gap: 0.2rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-description,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-description {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-type,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-cost,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-type,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-cost {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-actions,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-hint,
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-category-empty,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-hint,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-category-empty {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.7rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .item-name,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .item-name {
+  background: transparent;
+  border: none;
+  color: var(--rmrpg-accent);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0;
+  text-align: left;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .item-delete,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .item-delete {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 6px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.7rem;
+  justify-content: center;
+  width: 1.7rem;
+  border-color: #d7a8a8;
+  color: #a64646;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-add,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-add {
+  align-items: center;
+  background: #ffffff;
+  border: 1px dashed #9fc5e4;
+  border-radius: 8px;
+  color: var(--rmrpg-accent);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  justify-content: center;
+  padding: 0.4rem 0.6rem;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-add[disabled],
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-add[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-remove,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-remove {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  color: var(--rmrpg-text-soft);
+  display: inline-flex;
+  height: 1.7rem;
+  justify-content: center;
+  width: 1.7rem;
+  border-color: #d7a8a8;
+  color: #a64646;
+  background: #fff5f5;
+  border-color: #e6b8b8;
+  cursor: pointer;
+  padding: 0;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-description,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-description {
+  background: #eef5ff;
+  border: 1px solid #cfe0f7;
+  border-radius: 8px;
+  color: #355c7a;
+  display: grid;
+  font-size: 0.78rem;
+  gap: 0.2rem;
+  line-height: 1.2;
+  padding: 0.45rem 0.55rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-description-text,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-description-text {
+  white-space: pre-line;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-description.is-collapsible .ability-enhancement-description-text,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-description.is-collapsible .ability-enhancement-description-text {
+  max-height: 3.6em;
+  overflow: hidden;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-description.is-expanded .ability-enhancement-description-text,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-description.is-expanded .ability-enhancement-description-text {
+  max-height: none;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-toggle,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-toggle {
+  align-items: center;
+  align-self: center;
+  background: transparent;
+  border: none;
+  color: #355c7a;
+  cursor: pointer;
+  display: inline-flex;
+  height: 1.1rem;
+  justify-content: center;
+  padding: 0;
+  width: 1.1rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-toggle i,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-toggle i {
+  transition: transform 0.16s ease-in-out;
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-description.is-expanded .ability-enhancement-toggle i,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-description.is-expanded .ability-enhancement-toggle i {
+  transform: rotate(180deg);
+}
+.rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-enhancement-requirement-warning,
+.rmrpg-sheet .rmrpg-item-sheet.ability-sheet .ability-enhancement-requirement-warning {
+  color: #9a4e2b;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rmrpg-sheet.rmrpg-item-sheet.feat-sheet .feat-description-grid,
+.rmrpg-sheet .rmrpg-item-sheet.feat-sheet .feat-description-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.feat-sheet .feat-section-title,
+.rmrpg-sheet .rmrpg-item-sheet.feat-sheet .feat-section-title {
+  color: var(--rmrpg-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.feat-sheet .feat-field,
+.rmrpg-sheet .rmrpg-item-sheet.feat-sheet .feat-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.feat-sheet .feat-field label,
+.rmrpg-sheet .rmrpg-item-sheet.feat-sheet .feat-field label {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rmrpg-sheet.rmrpg-item-sheet.feat-sheet .feat-field input,
+.rmrpg-sheet.rmrpg-item-sheet.feat-sheet .feat-field select,
+.rmrpg-sheet .rmrpg-item-sheet.feat-sheet .feat-field input,
+.rmrpg-sheet .rmrpg-item-sheet.feat-sheet .feat-field select {
+  height: 2rem;
+}
+.rmrpg-sheet.rmrpg-item-sheet.feat-sheet .feat-rank-select,
+.rmrpg-sheet .rmrpg-item-sheet.feat-sheet .feat-rank-select {
+  background: #1f2a30;
+  border: 1px solid #1f2a30;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  height: 1.8rem;
+  letter-spacing: 0.04em;
+  padding: 0 0.75rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 740px) {
+  .rmrpg-sheet.rmrpg-item-sheet .weapon-layout {
+    flex-direction: column;
+    min-width: 0;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet .weapon-damage-base {
+    grid-template-columns: 1fr;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-header,
+  .rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row {
+    flex-wrap: wrap;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-header > :nth-child(2),
+  .rmrpg-sheet.rmrpg-item-sheet .weapon-bonus-row > :nth-child(2) {
+    flex: 1 1 90px;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-restrictions-layout {
+    grid-template-columns: 1fr;
+    row-gap: 0.6rem;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-characteristic-header {
+    display: none;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-entry-row--characteristic {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.4rem;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-entry-row--characteristic .ability-characteristic-meta {
+    text-align: left;
+  }
+  .rmrpg-sheet.rmrpg-item-sheet.ability-sheet .ability-entry-row--characteristic .ability-remove {
+    justify-self: end;
+  }
+}
+.dialog .rmrpg-dialog-form .form-group {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.55rem;
+}
+.dialog .rmrpg-dialog-form .dialog-section-title {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0.6rem 0 0.35rem;
+  text-transform: uppercase;
+}
+.dialog .rmrpg-dialog-form .skill-settings-list {
+  display: grid;
+  gap: 0.45rem;
+}
+.dialog .rmrpg-dialog-form .skill-settings-row {
+  align-items: center;
+  display: grid;
+  gap: 0.4rem;
+  grid-template-columns: 1fr 1fr auto;
+}
+.dialog .rmrpg-dialog-form .skill-remove-toggle {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d7a8a8;
+  border-radius: 6px;
+  color: #a64646;
+  cursor: pointer;
+  display: inline-flex;
+  height: 1.8rem;
+  justify-content: center;
+  width: 1.8rem;
+}
+.dialog .rmrpg-dialog-form .skill-remove-toggle input {
+  display: none;
+}
+.dialog .rmrpg-dialog-form .notes {
+  color: #666;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.dialog .rmrpg-damage-dialog {
+  display: grid;
+  gap: 0.6rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section {
+  border: 1px solid #c7c0b1;
+  border-radius: 6px;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.4rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-section h3 {
+  color: #2b241b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-head {
+  align-items: center;
+  color: #6b5e4d;
+  display: grid;
+  font-size: 0.7rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  text-transform: uppercase;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-row {
+  align-items: center;
+  border-top: 1px solid #ded5c6;
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  min-height: 2rem;
+  padding-top: 0.25rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-cell {
+  min-width: 0;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-label {
+  color: #2e2a22;
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-formula {
+  color: #1d2f3f;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-type {
+  display: flex;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-badge {
+  align-items: center;
+  border-radius: 4px;
+  display: inline-flex;
+  font-size: 0.66rem;
+  font-weight: 700;
+  gap: 0.22rem;
+  line-height: 1;
+  padding: 0.16rem 0.3rem;
+  white-space: nowrap;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-physical {
+  background: #ece8df;
+  color: #4f4636;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-elemental {
+  background: #f6e2d5;
+  color: #9c4e1f;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-mental {
+  background: #dbebfb;
+  color: #275c8b;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-deteriorating {
+  background: #dcefd9;
+  color: #356837;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-type-none {
+  background: #ebebeb;
+  color: #5c5c5c;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-toggle {
+  display: flex;
+  justify-content: flex-end;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch {
+  align-items: center;
+  display: inline-flex;
+  position: relative;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch span {
+  background: #c5c5c5;
+  border-radius: 999px;
+  display: inline-flex;
+  height: 1.15rem;
+  position: relative;
+  transition: background-color 0.15s ease;
+  width: 2.05rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch span::after {
+  background: #fff;
+  border-radius: 999px;
+  content: "";
+  height: 0.9rem;
+  left: 0.13rem;
+  position: absolute;
+  top: 0.12rem;
+  transition: transform 0.15s ease;
+  width: 0.9rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span {
+  background: #1a3e8c;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-switch input:checked + span::after {
+  transform: translateX(0.88rem);
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add input,
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add select {
+  min-width: 0;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add button {
+  white-space: nowrap;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-add-mod {
+  grid-template-columns: 1fr 80px 1fr 1fr auto;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-dialog-preview {
+  align-items: center;
+  background: #182f82;
+  border: 1px solid #0f255f;
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 0.25rem;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.2rem 0.3rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-term {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.22rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-physical {
+  color: #e8ddd0;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-elemental {
+  color: #ffd4ab;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mental {
+  color: #b9dbff;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-deteriorating {
+  color: #bde9b7;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-none {
+  color: #e9e9e9;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-sep {
+  opacity: 0.8;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-mult {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  font-size: 0.76rem;
+  line-height: 1;
+  padding: 0.16rem 0.28rem;
+}
+.dialog .rmrpg-damage-dialog .rmrpg-damage-preview-empty {
+  opacity: 0.75;
+}
+
+.chat-message:has(.rmrpg-check-card) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.chat-message:has(.rmrpg-check-card) .message-header {
+  display: none;
+}
+
+.chat-message:has(.rmrpg-check-card) .message-content {
+  margin: 0;
+  padding: 0;
+}
+
+.chat-message .message-content .rmrpg-check-card {
+  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
+  border: 1px solid #b8c8d0;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(20, 58, 84, 0.08);
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.55rem 0.58rem;
+  position: relative;
+}
+.chat-message .message-content .rmrpg-check-header {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-check-avatar {
+  border: 1px solid #c5d2d8;
+  border-radius: 999px;
+  height: 32px;
+  object-fit: cover;
+  width: 32px;
+}
+.chat-message .message-content .rmrpg-check-meta {
+  display: grid;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-check-name {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-check-user {
+  color: #5a6f7b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-check-title {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-check-divider {
+  background: #c8d5dc;
+  height: 1px;
+  width: 100%;
+}
+.chat-message .message-content .rmrpg-check-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.chat-message .message-content .rmrpg-check-tag {
+  background: #e6f0f5;
+  border: 1px solid #c7d9e3;
+  border-radius: 999px;
+  color: #1f4d69;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-check-tag-muted {
+  background: #f0f3f5;
+  border-color: #d7e0e5;
+  color: #5d717c;
+}
+.chat-message .message-content .rmrpg-check-breakdown {
+  display: grid;
+  gap: 0.24rem;
+}
+.chat-message .message-content .rmrpg-check-formula {
+  align-items: center;
+  background: #f7fbfd;
+  border: 1px solid #d4e0e7;
+  border-radius: 6px;
+  color: #17344a;
+  display: flex;
+  font-size: 0.92rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: 0.08rem 0.3rem;
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.chat-message .message-content .rmrpg-check-formula::-webkit-details-marker {
+  display: none;
+}
+.chat-message .message-content .rmrpg-check-formula::marker {
+  content: "";
+}
+.chat-message .message-content .rmrpg-check-formula:hover {
+  background: #ffffff;
+  border-color: #9fb8c8;
+  box-shadow: 0 0 0 2px rgba(18, 58, 99, 0.1);
+  transform: scale(1.01);
+}
+.chat-message .message-content .rmrpg-check-breakdown[open] .rmrpg-check-formula {
+  animation: rmrpg-formula-push 180ms ease-out;
+}
+.chat-message .message-content .rmrpg-check-formula-text {
+  color: #17344a;
+  font-size: 1.05rem;
+  font-weight: 800;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-check-dice-list {
+  display: grid;
+  gap: 0.24rem;
+}
+.chat-message .message-content .rmrpg-check-dice-row {
+  align-items: center;
+  background: #eff4f8;
+  border: 1px solid #d3dfe7;
+  border-radius: 6px;
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: auto 1fr auto;
+  min-height: 1.65rem;
+  padding: 0.12rem 0.32rem;
+}
+.chat-message .message-content .rmrpg-check-dice-formula {
+  color: #17344a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-check-dice-values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.18rem;
+}
+.chat-message .message-content .rmrpg-check-die {
+  background: #fff;
+  border: 1px solid #cbd9e2;
+  border-radius: 4px;
+  color: #1d3f56;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.18rem 0.3rem;
+}
+.chat-message .message-content .rmrpg-check-dice-total {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #9cb6c6;
+  border-radius: 4px;
+  color: #123a63;
+  display: inline-flex;
+  font-size: 0.94rem;
+  font-weight: 800;
+  justify-content: center;
+  min-width: 1.6rem;
+  padding: 0.1rem 0.38rem;
+}
+.chat-message .message-content .rmrpg-check-total {
+  align-items: center;
+  background: linear-gradient(180deg, #123a63 0%, #0f3154 100%);
+  border: 1px solid #123a63;
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  font-size: 1.35rem;
+  font-weight: 900;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  min-height: 2rem;
+  padding: 0.08rem 0.35rem;
+}
+.chat-message .message-content .rmrpg-check-outcome {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #274d67;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  gap: 0.28rem;
+  padding: 0.18rem 0.3rem;
+}
+.chat-message .message-content .rmrpg-check-outcome.is-success {
+  background: #ecf7ef;
+  border-color: #c7dfca;
+  color: #2f6a3c;
+}
+.chat-message .message-content .rmrpg-check-outcome.is-failure {
+  background: #fbeeee;
+  border-color: #e1c8c8;
+  color: #8a3f3f;
+}
+.chat-message .message-content .rmrpg-check-outcome-label {
+  color: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.chat-message .message-content .rmrpg-check-outcome-value {
+  color: inherit;
+  font-weight: 800;
+}
+.chat-message .message-content .rmrpg-check-outcome-dc {
+  font-weight: 700;
+}
+.chat-message .message-content .rmrpg-check-outcome-secret {
+  display: inline-flex;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-check-outcome-secret .reveal,
+.chat-message .message-content .rmrpg-check-outcome-secret .secret-reveal {
+  display: none !important;
+}
+.chat-message .message-content .rmrpg-check-outcome-secret.secret.revealed {
+  align-items: center;
+  background: #dce2e7;
+  border: 1px solid #aab6c0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  margin: 0;
+  padding: 0.08rem 0.3rem;
+}
+.chat-message .message-content .rmrpg-check-outcome-secret.secret.revealed .rmrpg-check-outcome-dc {
+  color: #465565;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-check-actions {
+  display: flex;
+  width: 100%;
+}
+.chat-message .message-content .rmrpg-check-damage-btn {
+  align-items: center;
+  background: #3b6f9b;
+  border: 1px solid #3b6f9b;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.68rem;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1;
+  padding: 0.34rem 0.45rem;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  width: 100%;
+}
+.chat-message .message-content .rmrpg-check-damage-btn:hover, .chat-message .message-content .rmrpg-check-damage-btn:focus-visible {
+  background: #2f628d;
+  border-color: #2f628d;
+  outline: none;
+  transform: scale(1.03);
+}
+.chat-message .message-content .rmrpg-check-delete {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d7a8a8;
+  border-radius: 6px;
+  color: #a64646;
+  cursor: pointer;
+  display: inline-flex;
+  height: 1.45rem;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 0.45rem;
+  top: 0.45rem;
+  width: 1.45rem;
+  z-index: 2;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.chat-message .message-content .rmrpg-check-delete:hover, .chat-message .message-content .rmrpg-check-delete:focus-visible {
+  background: #a64646;
+  border-color: #a64646;
+  color: #fff;
+  outline: none;
+  transform: scale(1.05);
+}
+
+.chat-message:has(.rmrpg-reiki-card) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.chat-message:has(.rmrpg-reiki-card) .message-header {
+  display: none;
+}
+
+.chat-message:has(.rmrpg-reiki-card) .message-content {
+  margin: 0;
+  padding: 0;
+}
+
+.chat-message .message-content .rmrpg-reiki-card {
+  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
+  border: 1px solid #b8c8d0;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(20, 58, 84, 0.08);
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.55rem 0.58rem;
+}
+.chat-message .message-content .rmrpg-reiki-header {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-reiki-avatar {
+  border: 1px solid #c5d2d8;
+  border-radius: 999px;
+  height: 32px;
+  object-fit: cover;
+  width: 32px;
+}
+.chat-message .message-content .rmrpg-reiki-meta {
+  display: grid;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-reiki-name {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-reiki-user {
+  color: #5a6f7b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-reiki-title {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-reiki-formula {
+  align-items: center;
+  background: #f7fbfd;
+  border: 1px solid #d4e0e7;
+  border-radius: 6px;
+  color: #17344a;
+  display: flex;
+  font-size: 1.02rem;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: 0.08rem 0.3rem;
+}
+.chat-message .message-content .rmrpg-reiki-total {
+  align-items: center;
+  background: linear-gradient(180deg, #123a63 0%, #0f3154 100%);
+  border: 1px solid #123a63;
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  font-size: 1.35rem;
+  font-weight: 900;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  min-height: 2rem;
+  padding: 0.08rem 0.35rem;
+}
+.chat-message .message-content .rmrpg-reiki-result {
+  align-items: center;
+  border-radius: 6px;
+  display: flex;
+  font-size: 0.72rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 1.45rem;
+  padding: 0.16rem 0.3rem;
+  text-align: center;
+}
+.chat-message .message-content .rmrpg-reiki-result.is-safe {
+  background: #ecf7ef;
+  border: 1px solid #c7dfca;
+  color: #2f6a3c;
+}
+.chat-message .message-content .rmrpg-reiki-result.is-loss {
+  background: #fbeeee;
+  border: 1px solid #e1c8c8;
+  color: #8a3f3f;
+}
+.chat-message .message-content .rmrpg-reiki-resource {
+  align-items: center;
+  background: #f4f8fb;
+  border: 1px dashed #b8c9d5;
+  border-radius: 6px;
+  color: #274d67;
+  display: flex;
+  font-size: 0.7rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 1.4rem;
+  padding: 0.18rem 0.3rem;
+}
+
+.chat-message:has(.rmrpg-cast-card) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.chat-message:has(.rmrpg-cast-card) .message-header {
+  display: none;
+}
+
+.chat-message:has(.rmrpg-cast-card) .message-content {
+  margin: 0;
+  padding: 0;
+}
+
+.chat-message .message-content .rmrpg-cast-card {
+  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
+  border: 1px solid #b8c8d0;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(20, 58, 84, 0.08);
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.55rem 0.58rem;
+}
+.chat-message .message-content .rmrpg-cast-header {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-cast-avatar {
+  border: 1px solid #c5d2d8;
+  border-radius: 999px;
+  height: 32px;
+  object-fit: cover;
+  width: 32px;
+}
+.chat-message .message-content .rmrpg-cast-meta {
+  display: grid;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-cast-name {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-cast-user {
+  color: #5a6f7b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-cast-title {
+  color: #17344a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-cast-divider {
+  background: #c8d5dc;
+  height: 1px;
+  width: 100%;
+}
+.chat-message .message-content .rmrpg-cast-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.chat-message .message-content .rmrpg-cast-tag {
+  background: #e6f0f5;
+  border: 1px solid #c7d9e3;
+  border-radius: 999px;
+  color: #1f4d69;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-cast-tag-muted {
+  background: #f0f3f5;
+  border-color: #d7e0e5;
+  color: #5d717c;
+}
+.chat-message .message-content .rmrpg-cast-description {
+  background: #f7fbfd;
+  border: 1px solid #d4e0e7;
+  border-radius: 6px;
+  color: #274d67;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  padding: 0.3rem 0.38rem;
+}
+.chat-message .message-content .rmrpg-cast-description > *:first-child {
+  margin-top: 0;
+}
+.chat-message .message-content .rmrpg-cast-description > *:last-child {
+  margin-bottom: 0;
+}
+.chat-message .message-content .rmrpg-cast-actions {
+  display: grid;
+  gap: 0.24rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.chat-message .message-content .rmrpg-cast-actions button {
+  align-items: center;
+  background: #3b6f9b;
+  border: 1px solid #3b6f9b;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.66rem;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1.1;
+  min-height: 2.1rem;
+  padding: 0.2rem 0.3rem;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.chat-message .message-content .rmrpg-cast-actions button:hover, .chat-message .message-content .rmrpg-cast-actions button:focus-visible {
+  background: #2f628d;
+  border-color: #2f628d;
+  outline: none;
+  transform: scale(1.02);
+}
+.chat-message .message-content .rmrpg-cast-actions button:disabled {
+  background: #b6c6d1;
+  border-color: #b6c6d1;
+  cursor: default;
+  transform: none;
+}
+
+@keyframes rmrpg-formula-push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+.chat-message:has(.rmrpg-damage-card) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.chat-message:has(.rmrpg-damage-card) .message-header {
+  display: none;
+}
+
+.chat-message:has(.rmrpg-damage-card) .message-content {
+  margin: 0;
+  padding: 0;
+}
+
+.chat-message .message-content .rmrpg-damage-card {
+  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
+  border: 1px solid #b8c8d0;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(20, 58, 84, 0.08);
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.55rem 0.58rem;
+  position: relative;
+}
+.chat-message .message-content .rmrpg-damage-header {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-damage-avatar {
+  border: 1px solid #c5d2d8;
+  border-radius: 999px;
+  height: 32px;
+  object-fit: cover;
+  width: 32px;
+}
+.chat-message .message-content .rmrpg-damage-meta {
+  display: grid;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-damage-name {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-damage-user {
+  color: #5a6f7b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-damage-title {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-damage-divider {
+  background: #c8d5dc;
+  height: 1px;
+  width: 100%;
+}
+.chat-message .message-content .rmrpg-damage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.chat-message .message-content .rmrpg-damage-tag {
+  background: #e6f0f5;
+  border: 1px solid #c7d9e3;
+  border-radius: 999px;
+  color: #1f4d69;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-damage-tag-muted {
+  background: #f0f3f5;
+  border-color: #d7e0e5;
+  color: #5d717c;
+}
+.chat-message .message-content .rmrpg-damage-breakdown-panel {
+  display: grid;
+  gap: 0.24rem;
+}
+.chat-message .message-content .rmrpg-damage-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.chat-message .message-content .rmrpg-damage-detail {
+  background: #eff4f8;
+  border: 1px solid #d3dfe7;
+  border-radius: 999px;
+  color: #17344a;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-damage-detail-empty {
+  opacity: 0.75;
+}
+.chat-message .message-content .rmrpg-damage-formula {
+  align-items: center;
+  background: #f7fbfd;
+  border: 1px solid #d4e0e7;
+  border-radius: 6px;
+  color: #17344a;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  font-weight: 700;
+  gap: 0.24rem;
+  justify-content: center;
+  list-style: none;
+  min-height: 1.75rem;
+  padding: 0.08rem 0.3rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.chat-message .message-content .rmrpg-damage-formula::-webkit-details-marker {
+  display: none;
+}
+.chat-message .message-content .rmrpg-damage-formula::marker {
+  content: "";
+}
+.chat-message .message-content .rmrpg-damage-formula:hover {
+  background: #ffffff;
+  border-color: #9fb8c8;
+  box-shadow: 0 0 0 2px rgba(18, 58, 99, 0.1);
+  transform: scale(1.01);
+}
+.chat-message .message-content .rmrpg-damage-breakdown-panel[open] .rmrpg-damage-formula {
+  animation: rmrpg-formula-push 180ms ease-out;
+}
+.chat-message .message-content .rmrpg-damage-roll-results {
+  display: grid;
+  gap: 0.24rem;
+}
+.chat-message .message-content .rmrpg-damage-formula-term {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.22rem;
+}
+.chat-message .message-content .rmrpg-damage-preview-physical {
+  color: #4c4437;
+}
+.chat-message .message-content .rmrpg-damage-preview-elemental {
+  color: #9e4f1e;
+}
+.chat-message .message-content .rmrpg-damage-preview-mental {
+  color: #2b5e8b;
+}
+.chat-message .message-content .rmrpg-damage-preview-deteriorating {
+  color: #3a6836;
+}
+.chat-message .message-content .rmrpg-damage-preview-none {
+  color: #4e4e4e;
+}
+.chat-message .message-content .rmrpg-damage-formula-plus {
+  opacity: 0.7;
+}
+.chat-message .message-content .rmrpg-damage-critical-badge {
+  background: rgba(18, 58, 99, 0.12);
+  border-radius: 999px;
+  color: #123a63;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0.16rem 0.36rem;
+}
+.chat-message .message-content .rmrpg-damage-total {
+  align-items: center;
+  background: linear-gradient(180deg, #123a63 0%, #0f3154 100%);
+  border: 1px solid #123a63;
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  font-size: 1.35rem;
+  font-weight: 900;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  min-height: 2rem;
+  padding: 0.08rem 0.35rem;
+}
+.chat-message .message-content .rmrpg-damage-breakdown {
+  align-items: center;
+  background: #f4f8fb;
+  border: 1px dashed #b8c9d5;
+  border-radius: 6px;
+  color: #274d67;
+  display: flex;
+  font-size: 0.7rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 1.4rem;
+  padding: 0.18rem 0.3rem;
+}
+.chat-message .message-content .rmrpg-damage-actions {
+  display: grid;
+  gap: 0.24rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.chat-message .message-content .rmrpg-damage-actions button {
+  align-items: center;
+  background: #3b6f9b;
+  border: 1px solid #3b6f9b;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 0.62rem;
+  font-weight: 700;
+  gap: 0.14rem;
+  justify-content: center;
+  line-height: 1;
+  min-height: 2.2rem;
+  padding: 0.18rem 0.24rem;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.chat-message .message-content .rmrpg-damage-actions button:hover, .chat-message .message-content .rmrpg-damage-actions button:focus-visible {
+  background: #2f628d;
+  border-color: #2f628d;
+  outline: none;
+  transform: scale(1.02);
+}
+.chat-message .message-content .rmrpg-damage-actions button.is-active {
+  background: #123a63;
+  border-color: #123a63;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.chat-message .message-content .rmrpg-damage-actions button i {
+  font-size: 0.9rem;
+}
+
+.chat-message:has(.rmrpg-damage-result-card) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.chat-message:has(.rmrpg-damage-result-card) .message-header {
+  display: none;
+}
+
+.chat-message:has(.rmrpg-damage-result-card) .message-content {
+  margin: 0;
+  padding: 0;
+}
+
+.chat-message .message-content .rmrpg-damage-result-card {
+  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
+  border: 1px solid #b8c8d0;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(20, 58, 84, 0.08);
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.55rem 0.58rem;
+}
+.chat-message .message-content .rmrpg-damage-result-summary {
+  color: #17344a;
+  font-size: 0.75rem;
+  line-height: 1.28;
+}
+.chat-message .message-content .rmrpg-damage-result-resource {
+  background: #f4f8fb;
+  border: 1px dashed #b8c9d5;
+  border-radius: 6px;
+  color: #274d67;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.18rem 0.3rem;
+  text-align: center;
+}
+
+.chat-message:has(.rmrpg-feat-card) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.chat-message:has(.rmrpg-feat-card) .message-header {
+  display: none;
+}
+
+.chat-message:has(.rmrpg-feat-card) .message-content {
+  margin: 0;
+  padding: 0;
+}
+
+.chat-message .message-content .rmrpg-feat-card {
+  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
+  border: 1px solid #b8c8d0;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(20, 58, 84, 0.08);
+  display: grid;
+  gap: 0.38rem;
+  padding: 0.55rem 0.58rem;
+  position: relative;
+}
+.chat-message .message-content .rmrpg-feat-header {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-feat-avatar {
+  border: 1px solid #c5d2d8;
+  border-radius: 999px;
+  height: 32px;
+  object-fit: cover;
+  width: 32px;
+}
+.chat-message .message-content .rmrpg-feat-meta {
+  display: grid;
+  min-width: 0;
+}
+.chat-message .message-content .rmrpg-feat-name {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-feat-user {
+  color: #5a6f7b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-feat-title {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-feat-divider {
+  background: #c8d5dc;
+  height: 1px;
+  width: 100%;
+}
+.chat-message .message-content .rmrpg-feat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.chat-message .message-content .rmrpg-feat-tag {
+  align-items: center;
+  background: #e6f0f5;
+  border: 1px solid #c7d9e3;
+  border-radius: 999px;
+  color: #1f4d69;
+  display: inline-flex;
+  font-size: 0.66rem;
+  font-weight: 700;
+  gap: 0.22rem;
+  line-height: 1.1;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+}
+.chat-message .message-content .rmrpg-feat-tag-label {
+  color: #2c627f;
+  text-transform: uppercase;
+}
+.chat-message .message-content .rmrpg-feat-tag-value {
+  color: #123a63;
+}
+.chat-message .message-content .rmrpg-feat-block {
+  background: #f8fbfd;
+  border: 1px solid #d4e0e7;
+  border-radius: 6px;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.3rem 0.38rem;
+}
+.chat-message .message-content .rmrpg-feat-block-title {
+  color: #1f4d69;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.chat-message .message-content .rmrpg-feat-block-text {
+  color: #17344a;
+  font-size: 0.76rem;
+  line-height: 1.28;
+  margin: 0;
+}
+.chat-message .message-content .rmrpg-feat-content-divider {
+  background: #d9e3e8;
+  height: 1px;
+  margin: 0.05rem 0;
+  width: 100%;
+}
+.chat-message .message-content .rmrpg-feat-description {
+  color: #17344a;
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+.chat-message .message-content .rmrpg-feat-description > :first-child {
+  margin-top: 0;
+}
+.chat-message .message-content .rmrpg-feat-description > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1320px) {
+  .rmrpg-sheet .attributes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rmrpg-sheet .skill-row {
+    grid-template-columns: minmax(0, 1fr) 108px 1.1rem;
+  }
+}
+@media (max-width: 1080px) {
+  .rmrpg-sheet .sheet-columns {
+    grid-template-columns: 1fr;
+  }
+  .rmrpg-sheet .left-column {
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto;
+  }
+  .rmrpg-sheet .profile-portrait {
+    height: 250px;
+    width: 220px;
+  }
+  .rmrpg-sheet .status-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 250px;
+  }
+  .rmrpg-sheet .status-row {
+    grid-template-columns: 1fr;
+  }
+  .rmrpg-sheet .attributes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rmrpg-sheet .skill-row {
+    grid-template-columns: minmax(0, 1fr) 116px 1.1rem;
+  }
+  .rmrpg-sheet .main-sections {
+    grid-template-columns: 1fr;
+  }
+  .rmrpg-sheet .tab[data-tab=main] .skills-list {
+    grid-template-columns: 1fr;
+  }
+  .rmrpg-sheet .personal-grid-4,
+  .rmrpg-sheet .personal-grid-2 {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .rmrpg-sheet .left-column {
+    grid-template-columns: 1fr;
+  }
+  .rmrpg-sheet .profile-portrait {
+    height: 220px;
+    width: 100%;
+  }
+  .rmrpg-sheet .status-rail {
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+  .rmrpg-sheet .attributes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rmrpg-sheet .header-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .rmrpg-sheet .skill-row {
+    grid-template-columns: minmax(0, 1fr) 1.1rem;
+  }
+  .rmrpg-sheet .skill-attribute-select {
+    grid-column: 1/2;
+  }
+  .rmrpg-sheet .skill-trained-toggle {
+    grid-column: 2/3;
+    grid-row: 1/span 2;
+    align-self: center;
+  }
+}

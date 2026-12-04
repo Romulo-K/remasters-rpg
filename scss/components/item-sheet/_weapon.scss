@@ -1,0 +1,188 @@
+@use "../core/mixins" as m;
+
+.rmrpg-sheet {
+  &.rmrpg-item-sheet,
+  .rmrpg-item-sheet {
+    .weapon-layout {
+      align-items: flex-start;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .weapon-summary {
+      background: var(--rmrpg-surface);
+      border: 1px solid var(--rmrpg-border);
+      border-radius: 10px;
+      display: flex;
+      flex: 1 1 220px;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 200px;
+      padding: 0.6rem;
+
+      h3 {
+        color: var(--rmrpg-text-soft);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin: 0;
+        text-transform: uppercase;
+      }
+    }
+
+    .weapon-summary-grid {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .weapon-summary-grid label,
+    .weapon-field label,
+    .weapon-bonus-header {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .weapon-field-row {
+      align-items: center;
+      column-gap: 0.5rem;
+      display: grid;
+      grid-template-columns: minmax(64px, 96px) 1fr;
+    }
+
+    .weapon-summary-grid input,
+    .weapon-field input,
+    .weapon-field select,
+    .weapon-bonus-row input,
+    .weapon-bonus-row select {
+      height: 1.7rem;
+      width: 100%;
+    }
+
+    .weapon-tabs-column {
+      display: flex;
+      flex: 2 1 320px;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .weapon-tab-content textarea {
+      min-height: 140px;
+    }
+
+    .weapon-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: clamp(240px, 45vh, 380px);
+      overflow-y: auto;
+      padding-right: 0.3rem;
+    }
+
+    .weapon-field {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .weapon-section-title {
+      color: var(--rmrpg-text-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .weapon-damage-base {
+      align-items: start;
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: auto auto 1fr;
+    }
+
+    .weapon-damage-base .weapon-field {
+      min-width: 0;
+    }
+
+    .weapon-damage-qty label {
+      font-size: 0.55rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .weapon-damage-qty input {
+      width: calc(3ch + 0.8rem);
+    }
+
+    .weapon-damage-die select {
+      width: calc(3ch + 1.2rem);
+    }
+
+    .weapon-damage-type select {
+      width: 100%;
+    }
+
+    .weapon-bonus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .weapon-bonus-header,
+    .weapon-bonus-row {
+      align-items: center;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .weapon-bonus-header > :nth-child(1),
+    .weapon-bonus-row > :nth-child(1) {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .weapon-bonus-header > :nth-child(2),
+    .weapon-bonus-row > :nth-child(2) {
+      flex: 0 0 110px;
+    }
+
+    .weapon-bonus-header > :nth-child(3),
+    .weapon-bonus-row > :nth-child(3) {
+      flex: 0 0 32px;
+    }
+
+    .weapon-bonus-row input,
+    .weapon-bonus-row select {
+      width: 100%;
+    }
+
+    .weapon-add {
+      align-items: center;
+      background: #fff;
+      border: 1px dashed var(--rmrpg-border);
+      border-radius: 6px;
+      color: var(--rmrpg-text-soft);
+      display: inline-flex;
+      gap: 0.35rem;
+      height: 2rem;
+      justify-content: center;
+      padding: 0 0.6rem;
+
+      &:hover {
+        color: var(--rmrpg-accent);
+      }
+    }
+
+    .weapon-remove {
+      @include m.icon-danger-button(2rem, 2rem, 6px);
+    }
+  }
+}

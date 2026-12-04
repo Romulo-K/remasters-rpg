@@ -1,0 +1,611 @@
+{
+  "RMRPG": {
+    "Actor": {
+      "Name": "Nome do Ator",
+      "HitPoints": "Pontos de Vida",
+      "TempHPShort": "Temp",
+      "Rank": "Rank",
+      "RankBonus": "Bônus de Rank",
+      "Tabs": {
+        "Main": "Principal",
+        "Actions": "Ações",
+        "Inventory": "Inventário",
+        "Abilities": "Habilidades",
+        "Personal": "Info Pessoal",
+        "Advancements": "Evoluções",
+        "Effects": "Efeitos Ativos"
+      },
+      "Actions": {
+        "Attacks": "Ataques",
+        "Actions": "Ações",
+        "Reactions": "Reações",
+        "Placeholder": "Selecionar...",
+        "AddAttack": "Adicionar ataque",
+        "AddAction": "Adicionar ação",
+        "AddReaction": "Adicionar reação",
+        "EmptyAttacks": "Nenhum ataque ainda.",
+        "EmptyActions": "Nenhuma ação ainda.",
+        "EmptyReactions": "Nenhuma reação ainda.",
+        "NewAttack": "Novo Ataque",
+        "NewAction": "Nova Ação",
+        "NewReaction": "Nova Reação",
+        "Drag": "Arraste para reordenar",
+        "Attack1": "Atacar 1",
+        "Pra": "PRA",
+        "PraPenalty": "Penalidade por Repetir Ações",
+        "Damage": "Dano",
+        "Critical": "Dano Crítico",
+        "DrawWeapon": "Sacar arma",
+        "SheatheWeapon": "Guardar",
+        "DropWeapon": "Soltar"
+      },
+      "Attributes": {
+        "Title": "Atributos",
+        "Corpo": "Corpo",
+        "Coordenacao": "Coordenação",
+        "Agilidade": "Agilidade",
+        "Atencao": "Atenção",
+        "Mente": "Mente",
+        "Carisma": "Carisma"
+      },
+      "Derived": {
+        "Title": "Derivados",
+        "Reflexo": "Reflexo",
+        "Vigor": "Vigor",
+        "Determinacao": "Determinação",
+        "Iniciativa": "Iniciativa",
+        "MovementRate": "Taxa de Movimento"
+      },
+      "Resistance": {
+        "Title": "Resistências",
+        "Physical": "Físico",
+        "Elemental": "Elemental",
+        "Mental": "Mental",
+        "Deteriorating": "Deteriorante"
+      },
+      "Defense": {
+        "Title": "VD",
+        "ManualValue": "Manual:"
+      },
+      "Player": {
+        "ProtagonismPoints": "Pontos de Protagonismo",
+        "ReikiCharges": "Cargas de Reiki",
+        "ReikiRoll": "Checagem de Reiki",
+        "Evolutions": "Evoluções"
+      },
+      "Reiki": {
+        "Surge": "Surto de Reiki"
+      },
+      "Damage": {
+        "Normal": "Normal",
+        "Double": "Dobro",
+        "Half": "Metade",
+        "Soak": "Resistir",
+        "Block": "Bloquear"
+      },
+      "Advancements": {
+        "Placeholder": "Descreva o que foi comprado",
+        "Add": "Adicionar Evolução",
+        "Remove": "Remover",
+        "Empty": "Nenhuma evolução ainda. Adicione uma para iniciar a progressão."
+      },
+      "Advantages": {
+        "Title": "Vantagens"
+      },
+      "Abilities": {
+        "Total": "PCs totais",
+        "Spent": "PCs gastos",
+        "Remaining": "PCs restantes",
+        "CDE": "CDE",
+        "CastingAttack": "Modificador de Ataque de Conjuração",
+        "CastingAttribute": "Atributo de Conjuração",
+        "CastingAttributeTitle": "Definir atributo de conjuração",
+        "ListTitle": "Habilidades",
+        "AddLabel": "Adicionar habilidade",
+        "NewName": "Nova Habilidade",
+        "Edit": "Editar habilidade",
+        "Cast": "Conjurar habilidade",
+        "CastRoll": {
+          "RollAttack": "Rolar Ataque",
+          "SecondaryButton": "Teste de Secundario de {attribute} CDE {dc}",
+          "RollDamage": "Rolar Dano",
+          "NoActions": "Sem ação de rolagem"
+        },
+        "Delete": "Excluir habilidade",
+        "Empty": "Nenhuma habilidade ainda.",
+        "Columns": {
+          "Name": "Habilidade",
+          "Cost": "Custo"
+        }
+      },
+      "Feats": {
+        "DropHint": "Solte uma vantagem aqui",
+        "AddLabel": "Adicionar vantagem",
+        "NewName": "Nova Vantagem",
+        "Chat": "Enviar ao chat",
+        "Delete": "Excluir vantagem",
+        "DeleteConfirmTitle": "Confirmar exclusão",
+        "DeleteConfirmBody": "Deseja excluir \"{name}\"?"
+      },
+      "Inventory": {
+        "Credits": "Créditos",
+        "EquipmentList": "Lista de Equipamentos",
+        "CarryCapacity": "Capacidade de Carga",
+        "AddItem": "Adicionar item",
+        "Search": "Buscar",
+        "NewItem": "Novo item",
+        "Edit": "Editar item",
+        "SendToChat": "Enviar ao chat",
+        "MoveUp": "Mover para cima",
+        "MoveDown": "Mover para baixo",
+        "Delete": "Excluir item",
+        "DeleteConfirmTitle": "Confirmar exclusão",
+        "DeleteConfirmBody": "Deseja excluir \"{name}\"?",
+        "Empty": "Nenhum item ainda.",
+        "Columns": {
+          "Item": "Item",
+          "Quantity": "Qtd",
+          "Weight": "Peso",
+          "Status": "Status"
+        },
+        "Category": {
+          "Weapons": "Armas",
+          "Consumables": "Consumíveis",
+          "Misc": "Diversos"
+        }
+      },
+      "Skills": {
+        "Title": "Treinamentos",
+        "Add": "Adicionar Treinamento",
+        "CustomDefault": "Nova Perícia",
+        "CustomLabel": "Perícia",
+        "SettingsTitle": "Treinamentos",
+        "NamesTitle": "Nomes de Perícias",
+        "OficiosSpecialization": "Especialização de Ofícios",
+        "Acrobatismo": "Acrobatismo",
+        "Atletismo": "Atletismo",
+        "Malandragem": "Malandragem",
+        "Dirigir": "Dirigir",
+        "Enganar": "Enganar",
+        "Furtividade": "Furtividade",
+        "Historia": "História",
+        "Intimidar": "Intimidar",
+        "Medicina": "Medicina",
+        "Observar": "Observar",
+        "Oficios": "Ofícios",
+        "Persuadir": "Persuadir",
+        "Sobrevivencia": "Sobrevivência",
+        "Reiki": "Reiki",
+        "Tecnologia": "Tecnologia"
+      },
+      "Personal": {
+        "Appearance": {
+          "Title": "Aparência",
+          "Pronouns": "Pronomes",
+          "Species": "Espécie",
+          "Height": "Altura",
+          "Weight": "Peso"
+        },
+        "History": {
+          "Title": "História",
+          "Age": "Idade",
+          "Origin": "Origem"
+        },
+        "Personality": {
+          "Title": "Personalidade",
+          "Likes": "Gostos",
+          "Dislikes": "Desgostos",
+          "Catchphrase": "Bordão"
+        },
+        "Notes": {
+          "Title": "Anotações",
+          "Campaign": "Sobre a campanha",
+          "Allies": "Aliados",
+          "Enemies": "Inimigos",
+          "Places": "Locais"
+        }
+      }
+    },
+    "Chat": {
+      "ReikiLoss": "{name} rolou {total} e perdeu uma carga de Reiki.",
+      "ReikiNoLoss": "{name} rolou {total} e não perdeu carga de Reiki.",
+      "DamageApplied": "{name} recebeu {damage} de dano.",
+      "DamageAbsorbed": "{name} absorveu {soak} de dano e recebeu {damage} de dano."
+    },
+    "Common": {
+      "Roll": "Rolar",
+      "Description": "Descrição",
+      "Tags": "Tags"
+    },
+    "Dialogs": {
+      "InvalidNumber": "Insira valores numéricos válidos.",
+      "Attributes": {
+        "Title": "Definir Atributos"
+      },
+      "HP": {
+        "Title": "Definir Pontos de Vida",
+        "Current": "PV Atual",
+        "Max": "PV Máximo",
+        "Temp": "PV Temporário"
+      },
+      "Defense": {
+        "Title": "Definir VD",
+        "Manual": "VD Manual",
+        "BlankForAuto": "Deixe em branco para auto"
+      },
+      "Reiki": {
+        "Title": "Definir Cargas de Reiki",
+        "Current": "Cargas Atuais",
+        "Max": "Cargas Máximas"
+      },
+      "Derived": {
+        "Title": "Configurar Derivados",
+        "Modifier": "Modificador"
+      },
+      "Resistance": {
+        "Title": "Definir Resistências"
+      },
+      "Roll": {
+        "Title": "Rolando {label}",
+        "Modifier": "Modificador",
+        "Type": "Tipo",
+        "Value": "Valor",
+        "Outcome": "Resultado",
+        "Include": "Incluir",
+        "Add": "Adicionar",
+        "ModifierPlaceholder": "Modificador",
+        "SkillBonus": "Bônus de Perícia",
+        "AttackBonus": "Modificador de Ataque",
+        "BonusFallback": "Bônus {index}",
+        "InvalidModifier": "Insira um nome e valor numérico válidos para o modificador.",
+        "Outcomes": {
+          "CriticalSuccess": "Sucesso Crítico",
+          "Success": "Sucesso",
+          "Failure": "Falha",
+          "CriticalFailure": "Falha Crítica"
+        },
+        "Types": {
+          "Attribute": "Atributo",
+          "State": "Estado",
+          "Skill": "Habilidade",
+          "Situational": "Situacional",
+          "Untyped": "Sem Tipo"
+        }
+      },
+      "Damage": {
+        "Title": "Rolagem de Dano: {label}",
+        "ChatTitle": "Rolagem de Dano: {label}",
+        "Dice": "Dados",
+        "Label": "Rótulo",
+        "Formula": "Fórmula",
+        "Modifiers": "Modificadores",
+        "TypeValue": "Tipo / Valor",
+        "Roll": "Rolar Dano",
+        "BaseDamage": "Dano Base",
+        "BonusDamage": "Dano Bônus {index}",
+        "NoSelection": "Nenhuma parte selecionada",
+        "InvalidDamagePart": "Insira rótulo e fórmula válidos para a parte de dano.",
+        "TagAttack": "Ataque"
+      }
+    },
+    "Errors": {
+      "SelectSingleTarget": "Selecione exatamente um alvo ou token controlado.",
+      "SelectOneOrMoreTargets": "Selecione um ou mais alvos ou tokens controlados.",
+      "CastSourceNotFound": "Nao foi possivel resolver a origem da conjuracao neste card do chat."
+    },
+    "Item": {
+      "Name": "Nome do Item",
+      "Chat": "Chat",
+      "Feat": {
+        "RequirementField": "Requisito de vantagem",
+        "Requirements": "Requisitos",
+        "Rank": "Rank",
+        "Description": "Descrição"
+      },
+      "Equipment": {
+        "Weight": "Peso",
+        "Quantity": "Quantidade",
+        "Status": "Status"
+      },
+      "Status": {
+        "Stowed": "Guardado",
+        "InHand": "Em Mãos",
+        "Dropped": "Largado"
+      },
+      "Weapon": {
+        "Summary": "Sumário",
+        "DescriptionTab": "Descrição",
+        "DetailsTab": "Detalhes",
+        "Price": "Preço",
+        "CategoryLabel": "Tipo de arma",
+        "RangeLabel": "Alcance",
+        "HitTitle": "Acerto",
+        "AttributeMod": "Modificador de Atributo",
+        "BonusLabel": "Nome",
+        "BonusValue": "Bônus",
+        "AddBonus": "Adicionar bônus customizado",
+        "DamageTitle": "Dano",
+        "NoAttribute": "Sem atributo",
+        "DiceCount": "QTD",
+        "DieType": "Dado",
+        "DamageTypeLabel": "Tipo de dano",
+        "FormulaLabel": "Fórmula",
+        "AddDamage": "Adicionar dano",
+        "Remove": "Remover",
+        "Category": {
+          "Melee": "Corpo a corpo",
+          "Ranged": "À distância",
+          "Thrown": "De arremesso"
+        },
+        "Range": {
+          "Melee": "Corpo a corpo"
+        },
+        "DamageType": {
+          "Physical": "Físico",
+          "Elemental": "Elemental",
+          "Mental": "Mental",
+          "Deteriorating": "Deteriorante",
+          "None": "Sem tipo"
+        }
+      },
+      "Action": {
+        "Cost": {
+          "Label": "Custo de Ações",
+          "Free": "Ação livre",
+          "One": "1 ação",
+          "Two": "2 ações",
+          "Three": "3 ações",
+          "Reaction": "Reação"
+        }
+      },
+      "Tags": {
+        "Add": "Adicionar tag",
+        "Remove": "Remover tag",
+        "Placeholder": "Nova tag"
+      },
+      "Ability": {
+        "Cost": "Custo",
+        "TotalCost": "Custo Total de PC",
+        "TotalCostShort": "PC",
+        "DescriptionTab": "Descrição",
+        "DetailsTab": "Detalhes",
+        "Remove": "Remover",
+        "CastingTime": {
+          "Title": "Tempo de Conjuração",
+          "Label": "Tempo de Conjuração",
+          "OneAction": "1 Ação",
+          "TwoActions": "2 Ações",
+          "ThreeActions": "3 Ações",
+          "FreeAction": "Ação Livre",
+          "Reaction": "Reação"
+        },
+        "CastingCost": {
+          "Title": "Custo da Habilidade",
+          "Default": "Default (1 checagem de reiki)",
+          "EnhancedCheck": "Checagem aprimorada",
+          "Free": "Grátis"
+        },
+        "Categories": {
+          "Title": "Efeitos de Categoria",
+          "Add": "Adicionar Efeito de Categoria",
+          "LimitExceededWarning": "Limite de categorias ultrapassado",
+          "TableName": "Efeito",
+          "TableCategory": "Categoria",
+          "TableCost": "Custo PC",
+          "Empty": "Nenhum efeito de categoria ainda.",
+          "DropHint": "Arraste itens de efeito de categoria aqui."
+        },
+        "Category": {
+          "Criacao": "Criação",
+          "Evocao": "Evocação",
+          "Identificacao": "Identificação",
+          "Omissao": "Omissão",
+          "ManipulacaoMental": "Manipulação mental",
+          "Reforco": "Reforço",
+          "Recuperacao": "Recuperação"
+        },
+        "CategoryTooltip": {
+          "Criacao": "Tooltip provisório para Criação.",
+          "Evocao": "Tooltip provisório para Evocação.",
+          "Identificacao": "Tooltip provisório para Identificação.",
+          "Omissao": "Tooltip provisório para Omissão.",
+          "ManipulacaoMental": "Tooltip provisório para Manipulação mental.",
+          "Reforco": "Tooltip provisório para Reforço.",
+          "Recuperacao": "Tooltip provisório para Recuperação."
+        },
+        "Characteristics": {
+          "Title": "Características",
+          "Add": "Adicionar Característica",
+          "CharacteristicLabel": "Característica",
+          "LevelLabel": "Nível",
+          "EditLevelHint": "Clique para editar o nível base",
+          "TypeLabel": "Tipo",
+          "PCLabel": "PC",
+          "RankLabel": "Rank",
+          "LimitExceededWarning": "Limite de características ultrapassado",
+          "OverRankingLegend": "Over-ranking characteristics"
+        },
+        "Characteristic": {
+          "Alvos": "Alvos",
+          "Area": "Área",
+          "Condicao": "Condição",
+          "Destruicao": "Destruição",
+          "Distancia": "Distância",
+          "Duracao": "Duração"
+        },
+        "AreaType": {
+          "Emanacao": "Emanação",
+          "Feixe": "Feixe",
+          "Explosao": "Explosão",
+          "Line": "Line"
+        },
+        "CharacteristicLevel": {
+          "Targets1": "Alvos 1",
+          "Targets2": "Alvos 2",
+          "Targets3": "Alvos 3",
+          "Targets4": "Alvos 4",
+          "Targets5": "Alvos 5",
+          "AreaSmall": "Área Pequena",
+          "AreaMedium": "Área Média",
+          "AreaLarge": "Área Grande",
+          "ConditionGrade1": "Grau 1",
+          "ConditionGrade2": "Grau 2",
+          "ConditionGrade3": "Grau 3",
+          "ConditionGrade4": "Grau 4",
+          "DurationInstant": "Instantânea",
+          "DurationScene": "Cena",
+          "DurationHours": "Horas",
+          "DurationDay": "Dia",
+          "DurationPermanent": "Permanente",
+          "DestructionNoDie": "Sem dado",
+          "DestructionD4": "d4",
+          "DestructionD6": "d6",
+          "DestructionD8": "d8",
+          "DestructionD10": "d10",
+          "DestructionD12": "d12",
+          "DistanceMelee": "Corpo-a-corpo",
+          "Distance3": "3",
+          "Distance6": "6",
+          "Distance9": "9",
+          "Distance12": "12",
+          "Distance15": "15",
+          "Distance18": "18",
+          "Distance21": "21",
+          "Distance24": "24",
+          "Distance27": "27",
+          "Distance30": "30"
+        },
+        "CharacteristicLevelShort": {
+          "Targets1": "1",
+          "Targets2": "2",
+          "Targets3": "3",
+          "Targets4": "4",
+          "Targets5": "5",
+          "AreaSmall": "Pequena",
+          "AreaMedium": "Média",
+          "AreaLarge": "Grande",
+          "ConditionGrade1": "Grau 1",
+          "ConditionGrade2": "Grau 2",
+          "ConditionGrade3": "Grau 3",
+          "ConditionGrade4": "Grau 4",
+          "DurationInstant": "Instantânea",
+          "DurationScene": "Cena",
+          "DurationHours": "Horas",
+          "DurationDay": "Dia",
+          "DurationPermanent": "Permanente",
+          "DestructionNoDie": "Sem dado",
+          "DestructionD4": "d4",
+          "DestructionD6": "d6",
+          "DestructionD8": "d8",
+          "DestructionD10": "d10",
+          "DestructionD12": "d12",
+          "DistanceMelee": "Corpo-a-corpo",
+          "Distance3": "3",
+          "Distance6": "6",
+          "Distance9": "9",
+          "Distance12": "12",
+          "Distance15": "15",
+          "Distance18": "18",
+          "Distance21": "21",
+          "Distance24": "24",
+          "Distance27": "27",
+          "Distance30": "30"
+        },
+        "Enhancements": {
+          "Title": "Aprimoramentos",
+          "Add": "Adicionar Aprimoramento",
+          "ToggleDescription": "Expandir ou recolher descrição",
+          "RequirementNotMetReactiveCasting": "Requisito não cumprido: Rank C e tempo de conjuração de até 1 ação.",
+          "RequirementNotMetCarefulCasting": "Requisito não cumprido: a habilidade precisa possuir a característica Área.",
+          "RequirementNotMetDestructiveCasting": "Requisito não cumprido: a habilidade precisa possuir a característica Área.",
+          "RequirementNotMetPiercing": "Requisito não cumprido: a habilidade precisa possuir a característica Destruição."
+        },
+        "Enhancement": {
+          "CaracteristicaAdicional": "Característica adicional",
+          "CategoriaAdicional": "Categoria adicional",
+          "ConjuracaoAdiada": "Conjuração adiada",
+          "ConjuracaoReativa": "Conjuração reativa",
+          "ConjuracaoCuidadosa": "Conjuração cuidadosa",
+          "DadoReikiAprimorado": "Dado de reiki aprimorado",
+          "ConjuracaoDestrutiva": "Conjuração destrutiva",
+          "Perfuracao": "Perfuração"
+        },
+        "EnhancementDesc": {
+          "CaracteristicaAdicional": "A habilidade possui um espaço de característica adicional.",
+          "CategoriaAdicional": "A habilidade possui um espaço de categoria adicional.",
+          "ConjuracaoAdiada": "Você prepara a sua habilidade para ser conjurada futuramente. Conjure a habilidade e defina um gatilho para a sua ativação, da mesma forma que a ação Preparar. Quando este gatilho acontecer, a habilidade é conjurada. Ao preparar a habilidade, você deve escolher prepará-la em uma unidade ou em uma criatura. Ao preparar a habilidade em uma unidade, quando uma criatura estiver ocupando o espaço da unidade, ao realizar o gatilho da habilidade, a habilidade é conjurada. Se a habilidade possuir a característica área, qualquer criatura dentro da área a partir da unidade é capaz de ativar o gatilho. Ao preparar a habilidade em uma criatura, o gatilho é ativado quando a criatura ou fator externo provocar a ativação do gatilho. Ao ser ativado, a habilidade é conjurada na criatura e afeta somente ela. Se a habilidade possuir a característica alvos, você pode preparar a habilidade em até o número máximo de alvos, fazendo com que cada alvo possa ativar o gatilho em si. Você pode ter a habilidade adiada desta forma por um tempo indefinido, desde que o gatilho não tenha sido cumprido. Você pode ter somente uma habilidade preparada por vez; ao preparar uma nova habilidade, a preparação anterior é desfeita.",
+          "ConjuracaoReativa": "Requisito: Rank C, o tempo de conjuração da habilidade não pode ultrapassar 1 ação. Descrição: Defina um gatilho para a conjuração da habilidade, da mesma forma que a ação Preparar. Quando este gatilho acontecer, você pode gastar uma reação para conjurar a habilidade.",
+          "ConjuracaoCuidadosa": "Requisito: A habilidade possui a característica Área. Descrição: As criaturas aliadas atingidas pela habilidade, ao realizar um Teste de Atributo, transformam uma falha em um sucesso ou um sucesso em um sucesso crítico.",
+          "DadoReikiAprimorado": "Descrição: A CD da Checagem de Reiki para conjurar essa habilidade diminui em 1.",
+          "ConjuracaoDestrutiva": "Requisito: A habilidade possui a característica Área. Durante a conjuração da habilidade, realize uma checagem de reiki adicional. Criaturas que obterem sucesso no Teste de Atributo para resistir à habilidade recebem dano total em vez de metade do dano.",
+          "Perfuracao": "Requisito: A habilidade possui a característica Destruição. Descrição: O dano causado pela habilidade ignora um valor de resistência igual ao valor de seu Bônus de Rank."
+        },
+        "Tags": {
+          "Cuidadosa": "Cuidadosa",
+          "Destrutiva": "Destrutiva",
+          "Perfurante": "Perfurante"
+        },
+        "Restrictions": {
+          "Title": "Restrição",
+          "Description": "Restrição",
+          "Placeholder": "Descreva a restrição...",
+          "Advances": "Avanços",
+          "TargetLabel": "Característica",
+          "TargetPlaceholder": "Selecione uma característica",
+          "TargetEmpty": "Característica sem nome"
+        },
+        "AdditionalSettings": {
+          "Tab": "Configurações Adicionais",
+          "UseCastingAttribute": "Usar atributo de conjuração do ator",
+          "BonusLabel": "Rótulo do bônus",
+          "NoneTitle": "Sem Configurações Adicionais",
+          "NoneDescription": "Adicione Destruição, Área ou Condição para liberar os ajustes de conjuração.",
+          "Attack": {
+            "Title": "Ataque",
+            "OverrideToggle": "Usar overrides de ataque",
+            "Attribute": "Atributo",
+            "ManualBonus": "Bônus manual",
+            "AddBonus": "Adicionar bônus de ataque"
+          },
+          "Secondary": {
+            "Title": "Teste Secundário",
+            "Attribute": "Atributo secundário",
+            "ManualDc": "CDE manual",
+            "UseManualDc": "Usar CDE manual no lugar da CDE do ator"
+          },
+          "Damage": {
+            "Title": "Dano",
+            "OverrideToggle": "Usar fórmula de dano override",
+            "Formula": "Fórmula base",
+            "Type": "Tipo base",
+            "AddBonus": "Adicionar parte de dano"
+          }
+        }
+      },
+      "AbilityCategory": {
+        "CategoryLabel": "Efeito de Categoria",
+        "CostLabel": "Custo PC",
+        "NewName": "Novo Efeito de Categoria"
+      }
+    },
+    "Settings": {
+      "PunkCity": {
+        "Name": "Tema Punk City",
+        "Hint": "Ativa o tema cyberpunk vermelho/escuro nas fichas."
+      },
+      "GMSecretTargetInfo": {
+        "Name": "Ocultar alvo no resultado do roll",
+        "Hint": "Quando ligado, a string do alvo (ex.: \"Dummy VD 14\") no resultado do roll fica em segredo de GM."
+      }
+    },
+    "Sheets": {
+      "Actor": "Ficha de Ator Remasters",
+      "Item": "Ficha de Item Remasters"
+    }
+  },
+  "TYPES": {
+    "Item": {
+      "category-effect": "Efeito de Categoria"
+    }
+  }
+}

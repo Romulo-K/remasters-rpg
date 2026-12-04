@@ -1,0 +1,42 @@
+<article
+  class="rmrpg-cast-card"
+  data-actor-id="{{actorId}}"
+  data-item-id="{{itemId}}"
+  data-actor-uuid="{{actorUuid}}"
+  data-item-uuid="{{itemUuid}}"
+>
+  {{> "systems/remasters-rpg/templates/chat/cards/_meta-header.hbs"
+    headerClass="rmrpg-cast-header"
+    avatarClass="rmrpg-cast-avatar"
+    metaClass="rmrpg-cast-meta"
+    nameClass="rmrpg-cast-name"
+    userClass="rmrpg-cast-user"
+    actorImg=actorImg
+    actorName=actorName
+    createdBy=createdBy
+  }}
+
+  <h3 class="rmrpg-cast-title">{{itemName}}</h3>
+  <div class="rmrpg-cast-divider"></div>
+
+  {{> "systems/remasters-rpg/templates/chat/cards/_tag-list.hbs"
+    containerClass="rmrpg-cast-tags"
+    tagClass="rmrpg-cast-tag"
+    mutedClass="rmrpg-cast-tag-muted"
+    tags=tags
+    hasTags=hasTags
+    emptyLabel=emptyTagLabel
+  }}
+
+  <div class="rmrpg-cast-description">{{{description}}}</div>
+
+  <div class="rmrpg-cast-actions">
+    {{#if hasActions}}
+      {{#each actions}}
+        <button type="button" data-action="{{this.action}}"{{#if this.disabled}} disabled{{/if}}>{{this.label}}</button>
+      {{/each}}
+    {{else}}
+      <button type="button" disabled>{{emptyActionLabel}}</button>
+    {{/if}}
+  </div>
+</article>

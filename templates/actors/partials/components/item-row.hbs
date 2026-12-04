@@ -1,0 +1,128 @@
+{{#if inventoryRow}}
+<div class="equipment-row" data-item-id="{{id}}" data-id="{{id}}" data-category="{{categoryKey}}" draggable="true">
+  <button
+    type="button"
+    class="item-icon-button"
+    data-action="item-chat"
+    data-id="{{id}}"
+    aria-label="{{localize 'RMRPG.Actor.Inventory.SendToChat'}}"
+    title="{{localize 'RMRPG.Actor.Inventory.SendToChat'}}"
+  >
+    <img class="item-icon" src="{{img}}" title="{{name}}" />
+    <span class="item-chat-overlay" aria-hidden="true">
+      <i class="fas fa-comments"></i>
+    </span>
+  </button>
+  <button type="button" class="item-name" data-action="item-toggle-details" data-id="{{id}}">{{name}}</button>
+  <div class="item-qty">
+    <span class="qty-value">{{quantity}}</span>
+    <div class="qty-controls">
+      <button type="button" class="qty-btn" data-action="item-qty" data-delta="-1" data-id="{{id}}" aria-label="Decrease">
+        <i class="fas fa-minus"></i>
+      </button>
+      <button type="button" class="qty-btn" data-action="item-qty" data-delta="1" data-id="{{id}}" aria-label="Increase">
+        <i class="fas fa-plus"></i>
+      </button>
+    </div>
+  </div>
+  <span class="item-weight">{{totalWeight}}</span>
+  <button
+    type="button"
+    class="item-status {{statusClass}}"
+    data-action="item-status"
+    data-id="{{id}}"
+    aria-label="{{statusLabel}}"
+    title="{{statusLabel}}"
+  >
+    <i class="{{statusIcon}}"></i>
+  </button>
+  <button
+    type="button"
+    class="item-edit"
+    data-action="item-open"
+    data-id="{{id}}"
+    aria-label="{{localize 'RMRPG.Actor.Inventory.Edit'}}"
+    title="{{localize 'RMRPG.Actor.Inventory.Edit'}}"
+  >
+    <i class="fas fa-pen"></i>
+  </button>
+  <button
+    type="button"
+    class="item-delete"
+    data-action="item-delete"
+    data-id="{{id}}"
+    aria-label="{{localize 'RMRPG.Actor.Inventory.Delete'}}"
+    title="{{localize 'RMRPG.Actor.Inventory.Delete'}}"
+  >
+    <i class="fas fa-trash"></i>
+  </button>
+  <div class="item-details">
+    <div class="item-details-tags">
+      <div class="item-tags-list">
+        {{#if tags.length}}
+        {{#each tags}}
+        <span class="item-tag">{{this}}</span>
+        {{/each}}
+        {{else}}
+        <span class="item-tag item-tag-empty">-</span>
+        {{/if}}
+      </div>
+    </div>
+    <p class="item-details-description">
+      {{#if description}}{{description}}{{else}}-{{/if}}
+    </p>
+  </div>
+</div>
+{{/if}}
+
+{{#if abilityRow}}
+<div class="equipment-row ability-row" data-item-id="{{id}}" data-id="{{id}}" draggable="true">
+  <img class="item-icon" src="{{img}}" title="{{name}}" />
+  <button type="button" class="item-name" data-action="item-toggle-details" data-id="{{id}}">{{name}}</button>
+  <span class="item-cost">{{cost}}</span>
+  <button
+    type="button"
+    class="ability-cast"
+    data-action="ability-cast"
+    data-id="{{id}}"
+  >
+    {{localize "RMRPG.Actor.Abilities.Cast"}}
+  </button>
+  <button
+    type="button"
+    class="item-edit"
+    data-action="item-open"
+    data-id="{{id}}"
+    aria-label="{{localize 'RMRPG.Actor.Abilities.Edit'}}"
+    title="{{localize 'RMRPG.Actor.Abilities.Edit'}}"
+  >
+    <i class="fas fa-pen"></i>
+  </button>
+  <button
+    type="button"
+    class="item-delete"
+    data-action="item-delete"
+    data-id="{{id}}"
+    aria-label="{{localize 'RMRPG.Actor.Abilities.Delete'}}"
+    title="{{localize 'RMRPG.Actor.Abilities.Delete'}}"
+  >
+    <i class="fas fa-trash"></i>
+  </button>
+  <div class="item-details">
+    <div class="item-details-tags">
+      <div class="item-tags-list">
+        {{#if tags.length}}
+        {{#each tags}}
+        <span class="item-tag">{{this}}</span>
+        {{/each}}
+        {{else}}
+        <span class="item-tag item-tag-empty">-</span>
+        {{/if}}
+      </div>
+    </div>
+    <p class="item-details-description">
+      {{#if description}}{{description}}{{else}}-{{/if}}
+    </p>
+  </div>
+</div>
+{{/if}}

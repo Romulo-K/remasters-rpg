@@ -1,0 +1,84 @@
+<article class="rmrpg-check-card">
+  {{> "systems/remasters-rpg/templates/chat/cards/_meta-header.hbs"
+    headerClass="rmrpg-check-header"
+    avatarClass="rmrpg-check-avatar"
+    metaClass="rmrpg-check-meta"
+    nameClass="rmrpg-check-name"
+    userClass="rmrpg-check-user"
+    actorImg=actorImg
+    actorName=actorName
+    createdBy=createdBy
+  }}
+  <h3 class="rmrpg-check-title">{{label}}</h3>
+
+  {{#if showOutcome}}
+    <div class="rmrpg-check-outcome {{outcomeClass}}">
+      <span class="rmrpg-check-outcome-value">{{outcomeLabel}}</span>
+      {{#if showSecretTargetInfo}}
+        <section class="secret rmrpg-check-outcome-secret"><span class="rmrpg-check-outcome-dc">({{targetInfoLabel}})</span></section>
+      {{else}}
+        <span class="rmrpg-check-outcome-dc">({{targetInfoLabel}})</span>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  <div class="rmrpg-check-divider"></div>
+
+  {{> "systems/remasters-rpg/templates/chat/cards/_tag-list.hbs"
+    containerClass="rmrpg-check-tags"
+    tagClass="rmrpg-check-tag"
+    mutedClass="rmrpg-check-tag-muted"
+    tags=tags
+    hasTags=hasTags
+    emptyLabel=defaultTag
+  }}
+
+  <details class="rmrpg-check-breakdown">
+    <summary class="rmrpg-check-formula">
+      <span class="rmrpg-check-formula-text">{{formulaLabel}}</span>
+    </summary>
+    <div class="rmrpg-check-dice-list">
+      {{#if hasDiceRows}}
+        {{#each diceRows}}
+          <div class="rmrpg-check-dice-row">
+            <span class="rmrpg-check-dice-formula">{{this.formula}}</span>
+            <span class="rmrpg-check-dice-values">
+              {{#if this.hasValues}}
+                {{#each this.values}}
+                  <span class="rmrpg-check-die">{{this}}</span>
+                {{/each}}
+              {{else}}
+                <span class="rmrpg-check-die">-</span>
+              {{/if}}
+            </span>
+            <span class="rmrpg-check-dice-total">{{this.total}}</span>
+          </div>
+        {{/each}}
+      {{else}}
+        <div class="rmrpg-check-dice-row">
+          <span class="rmrpg-check-dice-formula">{{formulaLabel}}</span>
+          <span class="rmrpg-check-dice-values"><span class="rmrpg-check-die">-</span></span>
+          <span class="rmrpg-check-dice-total">{{rollTotal}}</span>
+        </div>
+      {{/if}}
+    </div>
+  </details>
+
+  <div class="rmrpg-check-total">{{rollTotal}}</div>
+
+  {{#if hasDamageButton}}
+    <div class="rmrpg-check-actions">
+      <button
+        type="button"
+        class="rmrpg-check-damage-btn"
+        data-action="check-roll-damage"
+        data-formula="{{damageFormula}}"
+        data-actor-id="{{damageActorId}}"
+        data-item-name="{{damageItemName}}"
+        data-item-id="{{damageItemId}}"
+      >
+        {{damageLabel}}
+      </button>
+    </div>
+  {{/if}}
+</article>

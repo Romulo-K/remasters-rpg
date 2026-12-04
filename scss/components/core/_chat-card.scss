@@ -1,0 +1,80 @@
+@use "mixins" as m;
+
+@mixin chat-message-reset($card-selector) {
+  .chat-message:has(#{$card-selector}) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .chat-message:has(#{$card-selector}) .message-header {
+    display: none;
+  }
+
+  .chat-message:has(#{$card-selector}) .message-content {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@mixin chat-card-header {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+@mixin chat-card-avatar {
+  border: 1px solid #c5d2d8;
+  @include m.media-thumb(32px, 999px);
+}
+
+@mixin chat-card-meta {
+  display: grid;
+  min-width: 0;
+}
+
+@mixin chat-card-name {
+  color: #17344a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin chat-card-user {
+  color: #5a6f7b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin chat-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+@mixin chat-tag-pill {
+  background: #e6f0f5;
+  border: 1px solid #c7d9e3;
+  border-radius: 999px;
+  color: #1f4d69;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+}
+
+@mixin chat-tag-muted {
+  background: #f0f3f5;
+  border-color: #d7e0e5;
+  color: #5d717c;
+}

@@ -1,0 +1,53 @@
+<article class="rmrpg-damage-card" data-total="{{total}}">
+  {{> "systems/remasters-rpg/templates/chat/cards/_meta-header.hbs"
+    headerClass="rmrpg-damage-header"
+    avatarClass="rmrpg-damage-avatar"
+    metaClass="rmrpg-damage-meta"
+    nameClass="rmrpg-damage-name"
+    userClass="rmrpg-damage-user"
+    actorImg=actorImg
+    actorName=actorName
+    createdBy=createdBy
+  }}
+
+  <h3 class="rmrpg-damage-title">{{title}}</h3>
+  <div class="rmrpg-damage-divider"></div>
+
+  {{> "systems/remasters-rpg/templates/chat/cards/_tag-list.hbs"
+    containerClass="rmrpg-damage-tags"
+    tagClass="rmrpg-damage-tag"
+    mutedClass="rmrpg-damage-tag-muted"
+    tags=tags
+    hasTags=hasTags
+    emptyLabel=defaultTag
+  }}
+
+  <details class="rmrpg-damage-breakdown-panel">
+    <summary class="rmrpg-damage-formula">{{{formulaMarkup}}}</summary>
+    <div class="rmrpg-damage-roll-results">
+      <div class="rmrpg-damage-details">{{{detailsMarkup}}}</div>
+      <div class="rmrpg-damage-breakdown">{{breakdown}}</div>
+    </div>
+  </details>
+
+  <div class="rmrpg-damage-total">{{total}}</div>
+
+  <div class="rmrpg-damage-actions">
+    <button type="button" data-action="damage-apply" data-mult="1">
+      <i class="fas fa-heart-broken" aria-hidden="true"></i>
+      <span>{{damageLabel}}</span>
+    </button>
+    <button type="button" data-action="damage-apply" data-mult="0.5">
+      <i class="fas fa-divide" aria-hidden="true"></i>
+      <span>{{halfLabel}}</span>
+    </button>
+    <button type="button" data-action="damage-apply" data-mult="2">
+      <i class="fas fa-times" aria-hidden="true"></i>
+      <span>{{doubleLabel}}</span>
+    </button>
+    <button type="button" data-action="damage-soak-toggle" data-active="false">
+      <i class="fas fa-shield-alt" aria-hidden="true"></i>
+      <span>{{soakLabel}}</span>
+    </button>
+  </div>
+</article>

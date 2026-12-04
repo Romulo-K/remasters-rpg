@@ -1,0 +1,33 @@
+<div class="{{wrapperClass}}">
+  {{#if showHandle}}
+  <span class="{{handleClass}}" title="{{handleTitle}}">
+    <i class="{{handleIcon}}"></i>
+  </span>
+  {{/if}}
+
+  {{#if showEdit}}
+  <button
+    type="button"
+    class="{{editClass}}"
+    data-action="{{editAction}}"
+    data-id="{{id}}"
+    aria-label="{{editAriaLabel}}"
+    title="{{editTitle}}"
+  >
+    <i class="{{editIcon}}"></i>
+  </button>
+  {{/if}}
+
+  {{#if showDelete}}
+  <button
+    type="button"
+    class="{{deleteClass}}"
+    data-action="{{deleteAction}}"
+    data-id="{{id}}"
+    aria-label="{{deleteAriaLabel}}"
+    title="{{deleteTitle}}"
+  >
+    <i class="{{deleteIcon}}"></i>
+  </button>
+  {{/if}}
+</div>

@@ -1,0 +1,339 @@
+{
+  "Actor": {
+    "types": [
+      "player",
+      "npc",
+      "summon"
+    ],
+    "templates": {
+      "common": {
+        "hp": {
+          "value": 20,
+          "max": 20,
+          "temp": 0
+        },
+        "attributes": {
+          "corpo": {
+            "value": 0
+          },
+          "coordenacao": {
+            "value": 0
+          },
+          "agilidade": {
+            "value": 0
+          },
+          "atencao": {
+            "value": 0
+          },
+          "mente": {
+            "value": 0
+          },
+          "carisma": {
+            "value": 0
+          }
+        },
+        "rank": {
+          "value": "D",
+          "bonus": 2
+        },
+        "derived": {
+          "reflexo": 0,
+          "vigor": 0,
+          "determinacao": 0,
+          "iniciativa": 0,
+          "modifiers": {
+            "reflexo": 0,
+            "vigor": 0,
+            "determinacao": 0,
+            "iniciativa": 0
+          }
+        },
+        "movement": {
+          "rate": 5
+        },
+        "defense": {
+          "value": 0,
+          "calculated": 0
+        },
+        "resistance": {
+          "physical": 0,
+          "elemental": 0,
+          "mental": 0,
+          "deteriorating": 0
+        }
+      }
+    },
+    "player": {
+      "templates": [
+        "common"
+      ],
+      "player": {
+        "protagonismPoints": 1,
+        "progression": {
+          "advancementCount": 0,
+          "nextRankAt": 4
+        },
+        "personal": {
+          "appearance": {
+            "description": "",
+            "pronouns": "",
+            "species": "",
+            "height": "",
+            "weight": ""
+          },
+          "history": {
+            "description": "",
+            "age": "",
+            "origin": ""
+          },
+          "personality": {
+            "likes": "",
+            "dislikes": "",
+            "catchphrase": ""
+          },
+          "notes": {
+            "campaign": "",
+            "allies": "",
+            "enemies": "",
+            "places": ""
+          }
+        },
+        "skills": {
+          "acrobatismo": {
+            "trained": false,
+            "attribute": "agilidade",
+            "bonus": 0,
+            "label": ""
+          },
+          "atletismo": {
+            "trained": false,
+            "attribute": "corpo",
+            "bonus": 0,
+            "label": ""
+          },
+          "malandragem": {
+            "trained": false,
+            "attribute": "mente",
+            "bonus": 0,
+            "label": ""
+          },
+          "dirigir": {
+            "trained": false,
+            "attribute": "atencao",
+            "bonus": 0,
+            "label": ""
+          },
+          "enganar": {
+            "trained": false,
+            "attribute": "carisma",
+            "bonus": 0,
+            "label": ""
+          },
+          "furtividade": {
+            "trained": false,
+            "attribute": "agilidade",
+            "bonus": 0,
+            "label": ""
+          },
+          "historia": {
+            "trained": false,
+            "attribute": "mente",
+            "bonus": 0,
+            "label": ""
+          },
+          "intimidar": {
+            "trained": false,
+            "attribute": "carisma",
+            "bonus": 0,
+            "label": ""
+          },
+          "medicina": {
+            "trained": false,
+            "attribute": "mente",
+            "bonus": 0,
+            "label": ""
+          },
+          "observar": {
+            "trained": false,
+            "attribute": "atencao",
+            "bonus": 0,
+            "label": ""
+          },
+          "oficios": {
+            "trained": false,
+            "attribute": "mente",
+            "bonus": 0,
+            "label": "",
+            "specialization": ""
+          },
+          "persuadir": {
+            "trained": false,
+            "attribute": "carisma",
+            "bonus": 0,
+            "label": ""
+          },
+          "sobrevivencia": {
+            "trained": false,
+            "attribute": "atencao",
+            "bonus": 0,
+            "label": ""
+          },
+          "reiki": {
+            "trained": false,
+            "attribute": "mente",
+            "bonus": 0,
+            "label": ""
+          },
+          "tecnologia": {
+            "trained": false,
+            "attribute": "mente",
+            "bonus": 0,
+            "label": ""
+          },
+          "custom": []
+        },
+        "advancements": {},
+        "reiki": {
+          "current": 3,
+          "max": 3
+        },
+        "credits": 0,
+        "pc": {
+          "total": 0
+        },
+        "casting": {
+          "attribute": "mente"
+        }
+      }
+    },
+    "npc": {
+      "templates": [
+        "common"
+      ]
+    },
+    "summon": {
+      "templates": [
+        "common"
+      ]
+    }
+  },
+  "Item": {
+    "types": [
+      "weapon",
+      "ability",
+      "category-effect",
+      "feat",
+      "acao",
+      "item",
+      "consumable",
+      "misc"
+    ],
+    "templates": {
+      "common": {
+        "description": "",
+        "quantity": 1,
+        "weight": 0,
+        "status": "stowed",
+        "price": 0,
+        "tags": []
+      }
+    },
+    "weapon": {
+      "templates": [
+        "common"
+      ],
+      "weapon": {
+        "category": "melee",
+        "range": "melee",
+        "hit": {
+          "attribute": "corpo",
+          "bonuses": []
+        },
+        "damage": {
+          "attribute": "none",
+          "base": {
+            "dice": 1,
+            "die": "d6",
+            "type": "physical"
+          },
+          "bonuses": []
+        }
+      }
+    },
+    "ability": {
+      "templates": [
+        "common"
+      ],
+      "cost": 0,
+      "ability": {
+        "castingTime": "1-action",
+        "castingCost": "default",
+        "categories": [],
+        "characteristics": [],
+        "enhancements": [],
+        "restrictions": {
+          "description": "",
+          "advances": 0,
+          "advancesTarget": ""
+        }
+      },
+      "abilityConfig": {
+        "attack": {
+          "useOverride": false,
+          "attribute": "default",
+          "manualBonus": 0,
+          "bonuses": []
+        },
+        "secondary": {
+          "attribute": "vigor",
+          "manualDcEnabled": false,
+          "manualDc": 10
+        },
+        "damage": {
+          "useOverride": false,
+          "formula": "",
+          "type": "physical",
+          "bonuses": []
+        }
+      }
+    },
+    "category-effect": {
+      "templates": [
+        "common"
+      ],
+      "category": "criacao",
+      "cost": 1
+    },
+    "feat": {
+      "templates": [
+        "common"
+      ],
+      "requirements": "",
+      "rank": "D",
+      "description": ""
+    },
+    "acao": {
+      "templates": [
+        "common"
+      ],
+      "action": {
+        "cost": "1"
+      }
+    },
+    "item": {
+      "templates": [
+        "common"
+      ]
+    },
+    "consumable": {
+      "templates": [
+        "common"
+      ]
+    },
+    "misc": {
+      "templates": [
+        "common"
+      ]
+    }
+  }
+}

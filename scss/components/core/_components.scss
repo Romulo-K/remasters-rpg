@@ -1,0 +1,88 @@
+@use "tokens" as t;
+@use "mixins" as m;
+@use "chat-card" as cc;
+
+@mixin panel-card($radius: t.$radius-lg) {
+  @include m.surface-panel($radius);
+}
+
+@mixin overlay-icon-trigger {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+
+@mixin overlay-icon-layer {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: t.$radius-sm;
+  color: var(--rmrpg-accent);
+  display: inline-flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.15s ease;
+}
+
+@mixin icon-action-button($size, $radius: t.$radius-sm) {
+  @include m.icon-button-box($size, $radius);
+  background: #fff;
+  border: 1px solid var(--rmrpg-border);
+}
+
+@mixin chat-card-shell {
+  background: linear-gradient(180deg, #fdfefe 0%, #f4f8fa 100%);
+  border: 1px solid #b8c8d0;
+  border-radius: t.$radius-lg;
+  box-shadow: t.$chat-card-shadow;
+}
+
+@mixin chat-message-reset($card-selector) {
+  @include cc.chat-message-reset($card-selector);
+}
+
+@mixin chat-card-frame($gap: 0.4rem, $positioned: false) {
+  @include chat-card-shell;
+  display: grid;
+  gap: $gap;
+  padding: 0.55rem 0.58rem;
+  @if $positioned {
+    position: relative;
+  }
+}
+
+@mixin chat-card-header {
+  @include cc.chat-card-header;
+}
+
+@mixin chat-card-avatar {
+  @include cc.chat-card-avatar;
+}
+
+@mixin chat-card-meta {
+  @include cc.chat-card-meta;
+}
+
+@mixin chat-card-name {
+  @include cc.chat-card-name;
+}
+
+@mixin chat-card-user {
+  @include cc.chat-card-user;
+}
+
+@mixin chat-tag-list {
+  @include cc.chat-tag-list;
+}
+
+@mixin chat-tag-pill {
+  @include cc.chat-tag-pill;
+}
+
+@mixin chat-tag-muted {
+  @include cc.chat-tag-muted;
+}

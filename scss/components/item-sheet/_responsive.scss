@@ -1,0 +1,46 @@
+@media (max-width: 740px) {
+  .rmrpg-sheet.rmrpg-item-sheet {
+    .weapon-layout {
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .weapon-damage-base {
+      grid-template-columns: 1fr;
+    }
+
+    .weapon-bonus-header,
+    .weapon-bonus-row {
+      flex-wrap: wrap;
+    }
+
+    .weapon-bonus-header > :nth-child(2),
+    .weapon-bonus-row > :nth-child(2) {
+      flex: 1 1 90px;
+    }
+
+    &.ability-sheet {
+      .ability-restrictions-layout {
+        grid-template-columns: 1fr;
+        row-gap: 0.6rem;
+      }
+
+      .ability-characteristic-header {
+        display: none;
+      }
+
+      .ability-entry-row--characteristic {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 0.4rem;
+      }
+
+      .ability-entry-row--characteristic .ability-characteristic-meta {
+        text-align: left;
+      }
+
+      .ability-entry-row--characteristic .ability-remove {
+        justify-self: end;
+      }
+    }
+  }
+}

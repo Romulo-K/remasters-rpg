@@ -1,0 +1,89 @@
+<div class="tab" data-group="primary" data-tab="inventory">
+  <div class="inventory-section">
+    <div class="inventory-top">
+      <article class="attribute-card credits-card">
+        <h3><i class="fas fa-wallet"></i> {{localize "RMRPG.Actor.Inventory.Credits"}}</h3>
+        <input type="number" name="system.player.credits" value="{{system.player.credits}}" min="0" step="1" />
+      </article>
+    </div>
+
+    <section class="equipment-section">
+      {{> "systems/remasters-rpg/templates/actors/partials/components/section-header.hbs"
+        title=(localize "RMRPG.Actor.Inventory.EquipmentList")
+      }}
+      <div class="equipment-list">
+        {{#each equipmentCategories}}
+        <details class="equipment-category" data-category="{{this.key}}" open>
+          <summary class="equipment-summary">
+            <span class="category-title">{{this.label}}</span>
+            <span class="equipment-summary-meta">
+              <span class="category-count">{{this.items.length}}</span>
+              <button
+                type="button"
+                class="category-action"
+                data-action="category-add"
+                data-category="{{this.key}}"
+                aria-label="{{localize 'RMRPG.Actor.Inventory.AddItem'}}"
+                title="{{localize 'RMRPG.Actor.Inventory.AddItem'}}"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+              <button
+                type="button"
+                class="category-action"
+                data-action="category-search"
+                data-category="{{this.key}}"
+                aria-label="{{localize 'RMRPG.Actor.Inventory.Search'}}"
+                title="{{localize 'RMRPG.Actor.Inventory.Search'}}"
+              >
+                <i class="fas fa-search"></i>
+              </button>
+            </span>
+          </summary>
+          <div class="equipment-table" data-category="{{this.key}}">
+            <div class="equipment-header">
+              <span></span>
+              <span>{{localize "RMRPG.Actor.Inventory.Columns.Item"}}</span>
+              <span>{{localize "RMRPG.Actor.Inventory.Columns.Quantity"}}</span>
+              <span>{{localize "RMRPG.Actor.Inventory.Columns.Weight"}}</span>
+              <span>{{localize "RMRPG.Actor.Inventory.Columns.Status"}}</span>
+              <span></span>
+              <span></span>
+            </div>
+            {{#if this.items.length}}
+            {{#each this.items}}
+            {{> "systems/remasters-rpg/templates/actors/partials/components/item-row.hbs"
+              inventoryRow=true
+              id=this.id
+              img=this.img
+              name=this.name
+              quantity=this.quantity
+              totalWeight=this.totalWeight
+              statusClass=this.statusClass
+              statusLabel=this.statusLabel
+              statusIcon=this.statusIcon
+              tags=this.tags
+              description=this.description
+              categoryKey=../key
+            }}
+            {{/each}}
+            {{else}}
+            <div class="equipment-empty">{{localize "RMRPG.Actor.Inventory.Empty"}}</div>
+            {{/if}}
+          </div>
+        </details>
+        {{/each}}
+      </div>
+    </section>
+
+    <div class="carry-capacity">
+      <div class="carry-meta">
+        <span>{{localize "RMRPG.Actor.Inventory.CarryCapacity"}}</span>
+        <span>{{carryWeight}} / {{carryCapacity}}</span>
+      </div>
+      <div class="carry-bar">
+        <div class="carry-fill" style="width: {{carryPercent}}%;"></div>
+      </div>
+    </div>
+  </div>
+</div>

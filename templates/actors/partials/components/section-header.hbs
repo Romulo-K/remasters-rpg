@@ -1,0 +1,15 @@
+<div class="{{#if className}}{{className}}{{else}}section-header{{/if}}">
+  <h3>{{title}}</h3>
+  {{#if buttonAction}}
+  <button
+    type="button"
+    class="{{#if buttonClass}}{{buttonClass}}{{else}}section-action{{/if}}"
+    data-action="{{buttonAction}}"
+    {{#if buttonDataGroup}}data-group="{{buttonDataGroup}}"{{/if}}
+    aria-label="{{buttonAriaLabel}}"
+    title="{{buttonTitle}}"
+  >
+    <i class="{{buttonIcon}}"></i>
+  </button>
+  {{/if}}
+</div>

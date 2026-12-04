@@ -1,0 +1,27 @@
+<article class="rmrpg-feat-card">
+  {{> "systems/remasters-rpg/templates/chat/cards/_meta-header.hbs"
+    headerClass="rmrpg-feat-header"
+    avatarClass="rmrpg-feat-avatar"
+    metaClass="rmrpg-feat-meta"
+    nameClass="rmrpg-feat-name"
+    userClass="rmrpg-feat-user"
+    actorImg=actorImg
+    actorName=actorName
+    createdBy=createdBy
+  }}
+  <h3 class="rmrpg-feat-title">{{itemName}}</h3>
+  <div class="rmrpg-feat-divider"></div>
+  <div class="rmrpg-feat-tags">
+    <span class="rmrpg-feat-tag">
+      <span class="rmrpg-feat-tag-label">{{rankLabel}}</span>
+      <span class="rmrpg-feat-tag-value">{{rank}}</span>
+    </span>
+  </div>
+  <div class="rmrpg-feat-block">
+    <div class="rmrpg-feat-block-title">{{requirementsLabel}}</div>
+    <div class="rmrpg-feat-block-text">{{requirements}}</div>
+    <div class="rmrpg-feat-content-divider"></div>
+    <div class="rmrpg-feat-block-title">{{descriptionLabel}}</div>
+    <div class="rmrpg-feat-description">{{{description}}}</div>
+  </div>
+</article>

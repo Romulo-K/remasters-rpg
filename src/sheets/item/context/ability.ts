@@ -1,0 +1,348 @@
+import { clampInteger } from "../../global-functions/utils.js";
+import { normalizeAbilityConfig, type AbilityConfigData } from "../../../abilities/normalizers.js";
+import {
+  buildAbilityOptions,
+  calculateAbilityCost,
+  collectAbilityModifiers,
+  describeEnhancement,
+  describeCharacteristicLimits,
+  getCategoryLabel,
+  getCategoryTag,
+  getCategoryTooltip,
+  getCharacteristicLevelChoices,
+  isOverRankingCharacteristicLevel,
+  listCategoryTags,
+  normalizeAbilityData
+} from "../../../abilities/rules.js";
+import { resolveAbilityCategories } from "../../../abilities/category-links.js";
+import { RANK_BONUS_BY_RANK } from "../../../constants.js";
+import { DERIVED_CONFIG } from "../../actor/config.js";
+
+const DESTRUCTION_DIE_BY_LEVEL: Record<number, string> = {
+  1: "",
+  2: "d4",
+  3: "d6",
+  4: "d8",
+  5: "d10",
+  6: "d12"
+};
+
+const RANK_ORDER = ["D", "C", "B", "A", "S"] as const;
+const RANK_INDEX = new Map<string, number>(RANK_ORDER.map((rank, index) => [rank, index]));
+const REACTIVE_ALLOWED_CASTING_TIMES = new Set(["1-action", "free", "reaction"]);
+
+export const applyAbilityItemContext = (context: any, item: any) => {
+  if (!context.isAbility) return;
+
+  const localize = (key: string) => game.i18n.localize(key);
+  const abilityOptions = buildAbilityOptions(localize);
+  const ability = normalizeAbilityData(context.system?.ability);
+  const resolvedCategories = resolveAbilityCategories(item, ability);
+  const resolvedAbility = {
+    ...ability,
+    categories: resolvedCategories
+  };
+  const modifiers = collectAbilityModifiers(ability.enhancements);
+  const actorRank = item.parent?.documentName === "Actor" ? String(item.parent.system?.rank?.value ?? "") : null;
+  const costInfo = calculateAbilityCost(resolvedAbility, { actorRank });
+
+  const characteristicLabels = new Map(abilityOptions.characteristics.map((entry) => [entry.value, entry.label]));
+  const pcLabel = localize("RMRPG.Item.Ability.TotalCostShort");
+  const rankLabel = localize("RMRPG.Actor.Rank");
+  const damageTypeOptions = [
+    { value: "physical", label: game.i18n.localize("RMRPG.Item.Weapon.DamageType.Physical") },
+    { value: "elemental", label: game.i18n.localize("RMRPG.Item.Weapon.DamageType.Elemental") },
+    { value: "mental", label: game.i18n.localize("RMRPG.Item.Weapon.DamageType.Mental") },
+    { value: "deteriorating", label: game.i18n.localize("RMRPG.Item.Weapon.DamageType.Deteriorating") }
+  ];
+  const areaTypeOptions = [
+    { value: "emanacao", label: game.i18n.localize("RMRPG.Item.Ability.AreaType.Emanacao") },
+    { value: "feixe", label: game.i18n.localize("RMRPG.Item.Ability.AreaType.Feixe") },
+    { value: "explosao", label: game.i18n.localize("RMRPG.Item.Ability.AreaType.Explosao") },
+    { value: "line", label: game.i18n.localize("RMRPG.Item.Ability.AreaType.Line") }
+  ];
+  const normalizedActorRank = String(actorRank ?? "").toUpperCase() as keyof typeof RANK_BONUS_BY_RANK;
+  const actorRankIndex = RANK_INDEX.get(String(normalizedActorRank ?? ""));
+  const rankBonusFromActor = Number(item.parent?.system?.rank?.bonus ?? NaN);
+  const rankBonus = Number.isFinite(rankBonusFromActor)
+    ? rankBonusFromActor
+    : (RANK_BONUS_BY_RANK[normalizedActorRank] ?? RANK_BONUS_BY_RANK.D);
+  const destructionDiceCount = Math.max(1, rankBonus - 1);
+
+  const categories = resolvedCategories.map((entry) => {
+    const categoryLabel = getCategoryLabel(entry.category, localize);
+    return {
+      ...entry,
+      name: entry.name || categoryLabel,
+      img: entry.img || "icons/svg/book.svg",
+      cost: Number(entry.cost ?? 0),
+      categoryLabel,
+      tooltip: getCategoryTooltip(entry.category, localize)
+    };
+  });
+
+  const characteristics = ability.characteristics.map((entry, index) => {
+    const limits = describeCharacteristicLimits(entry.id, modifiers, { actorRank });
+    const levelChoices = getCharacteristicLevelChoices(entry.id, localize);
+    const level = clampInteger(Number(entry.level ?? limits.min), limits.min, limits.max);
+    const isRestrictionTarget = ability.restrictions.advancesTarget === index;
+    const restrictionAdvances = isRestrictionTarget ? ability.restrictions.advances : 0;
+    const effectiveLevel = clampInteger(level + restrictionAdvances, limits.min, limits.max);
+    const selectedBaseChoice = levelChoices.find((choice) => Number(choice.level) === level) ?? null;
+    const selectedEffectiveChoice = levelChoices.find((choice) => Number(choice.level) === effectiveLevel) ?? selectedBaseChoice;
+    const fallbackOptions = [{ value: String(level), label: String(level) }];
+    const levelOptions =
+      levelChoices.length > 0
+        ? levelChoices.map((choice) => ({
+            value: choice.value,
+            label: choice.label
+          }))
+        : fallbackOptions;
+    const selectedLevelCostLabel = selectedBaseChoice ? `${selectedBaseChoice.cost} ${pcLabel}` : `0 ${pcLabel}`;
+    const selectedLevelOriginalCostLabel = selectedEffectiveChoice
+      ? `${selectedEffectiveChoice.cost} ${pcLabel}`
+      : selectedLevelCostLabel;
+    const showCostDiscount =
+      isRestrictionTarget &&
+      selectedBaseChoice !== null &&
+      selectedEffectiveChoice !== null &&
+      Number(selectedEffectiveChoice.cost ?? 0) > Number(selectedBaseChoice.cost ?? 0);
+    const selectedLevelRankLabelBase = selectedEffectiveChoice?.minRank ? `${rankLabel} ${selectedEffectiveChoice.minRank}` : "-";
+    const destructionDie = entry.id === "destruicao" ? DESTRUCTION_DIE_BY_LEVEL[effectiveLevel] ?? "" : "";
+    const destructionPreviewLabel = destructionDie ? `${destructionDiceCount}${destructionDie}` : null;
+    const selectedLevelRankLabel =
+      entry.id === "destruicao" && destructionPreviewLabel
+        ? `${selectedLevelRankLabelBase} | ${destructionPreviewLabel}`
+        : selectedLevelRankLabelBase;
+    const overRanking = selectedBaseChoice ? isOverRankingCharacteristicLevel(entry.id, level, actorRank) : false;
+    const showDamageType = entry.id === "destruicao";
+    const showAreaType = entry.id === "area";
+    return {
+      ...entry,
+      level,
+      min: limits.min,
+      max: limits.max,
+      useLevelSelect: true,
+      levelOptions,
+      showTypeSelect: showDamageType || showAreaType,
+      typeField: showDamageType ? "damageType" : showAreaType ? "areaType" : "",
+      typeValue: showDamageType
+        ? String((entry as any).damageType ?? "physical")
+        : showAreaType
+          ? String((entry as any).areaType ?? "emanacao")
+          : "",
+      typeOptions: showDamageType ? damageTypeOptions : showAreaType ? areaTypeOptions : [],
+      isRestrictionTarget,
+      effectiveLevel,
+      effectiveLevelLabel: selectedEffectiveChoice?.label ?? String(effectiveLevel),
+      selectedLevelCostLabel,
+      selectedLevelOriginalCostLabel,
+      showCostDiscount,
+      selectedLevelRankLabel,
+      overRanking
+    };
+  });
+
+  const hasAreaCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "area");
+  const hasDestructionCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "destruicao");
+  const hasConditionCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "condicao");
+  const tagNames = new Set(
+    ((context.tagEntries as any[]) ?? [])
+      .map((entry) => String(entry?.name ?? "").trim().toLowerCase())
+      .filter(Boolean)
+  );
+  const hasAreaTag = tagNames.has("area");
+  const hasDestructionTag = tagNames.has("destruicao");
+  const hasConditionTag = tagNames.has("condicao");
+  const hasAttackTag = tagNames.has("ataque");
+
+  const enhancements = ability.enhancements.map((entry) => {
+    const description = String(describeEnhancement(entry.id, localize) ?? "").trim();
+    const isLongDescription = description.length > 280 || description.includes("\n");
+    let requirementWarning = "";
+
+    if (entry.id === "conjuracao-reativa") {
+      const minimumRankIndex = RANK_INDEX.get("C") ?? 1;
+      const meetsRankRequirement =
+        actorRankIndex !== undefined && Number.isFinite(actorRankIndex) && actorRankIndex >= minimumRankIndex;
+      const meetsCastingTimeRequirement = REACTIVE_ALLOWED_CASTING_TIMES.has(String(ability.castingTime ?? ""));
+      if (!meetsRankRequirement || !meetsCastingTimeRequirement) {
+        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetReactiveCasting");
+      }
+    }
+    if (entry.id === "conjuracao-cuidadosa") {
+      if (!hasAreaCharacteristic) {
+        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetCarefulCasting");
+      }
+    }
+    if (entry.id === "conjuracao-destrutiva") {
+      if (!hasAreaCharacteristic) {
+        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetDestructiveCasting");
+      }
+    }
+    if (entry.id === "perfuracao") {
+      if (!hasDestructionCharacteristic) {
+        requirementWarning = localize("RMRPG.Item.Ability.Enhancements.RequirementNotMetPiercing");
+      }
+    }
+
+    return {
+      ...entry,
+      description,
+      isLongDescription,
+      requirementWarning
+    };
+  });
+
+  const restrictionTargets = characteristics.map((entry, index) => ({
+    value: String(index),
+    label: entry.id ? characteristicLabels.get(entry.id) ?? entry.id : localize("RMRPG.Item.Ability.Restrictions.TargetEmpty")
+  }));
+
+  const advancesTargetValue =
+    ability.restrictions.advancesTarget === null || Number.isNaN(ability.restrictions.advancesTarget)
+      ? ""
+      : String(ability.restrictions.advancesTarget);
+
+  context.ability = {
+    ...resolvedAbility,
+    restrictions: {
+      ...ability.restrictions,
+      advancesTarget: advancesTargetValue
+    },
+    categories,
+    characteristics,
+    enhancements
+  };
+  context.abilityCost = costInfo.totalCost;
+  context.abilityCastingTimeOptions = abilityOptions.castingTimes;
+  context.abilityCastingCostOptions = abilityOptions.castingCosts;
+  context.abilityCharacteristicOptions = abilityOptions.characteristics;
+  context.abilityEnhancementOptions = abilityOptions.enhancements;
+  context.abilityCategoryLimit = costInfo.limits.categories;
+  context.abilityCategoryLimitExceeded =
+    costInfo.limits.categories !== null && resolvedCategories.length > costInfo.limits.categories;
+  context.abilityCharacteristicLimitExceeded =
+    costInfo.limits.characteristics !== null && ability.characteristics.length > costInfo.limits.characteristics;
+  context.abilityRestrictionTargets = restrictionTargets;
+  context.abilityHasOverRankingCharacteristics = characteristics.some((entry) => Boolean(entry.overRanking));
+  context.abilityRestrictionsPlaceholder = localize("RMRPG.Item.Ability.Restrictions.Placeholder");
+  context.abilityFeatureState = {
+    hasAttack: hasDestructionCharacteristic || hasAttackTag,
+    hasArea: hasAreaCharacteristic || hasAreaTag,
+    hasCondition: hasConditionCharacteristic || hasConditionTag,
+    hasSecondary: hasAreaCharacteristic || hasAreaTag || hasConditionCharacteristic || hasConditionTag,
+    hasDestruction: hasDestructionCharacteristic || hasDestructionTag
+  };
+
+  const abilityAdditionalSettings: AbilityConfigData = normalizeAbilityConfig(context.system?.abilityConfig);
+  context.abilityAdditionalSettings = abilityAdditionalSettings;
+  context.abilityDamageTypeOptions = damageTypeOptions;
+  context.abilityAttackAttributeOptions = [
+    {
+      value: "default",
+      label: localize("RMRPG.Item.Ability.AdditionalSettings.UseCastingAttribute")
+    },
+    ...(Array.isArray(context.attributeOptions) ? context.attributeOptions : [])
+  ];
+  context.abilitySecondaryAttributeOptions = DERIVED_CONFIG.filter((entry) => entry.key !== "iniciativa").map((entry) => ({
+    value: entry.key,
+    label: localize(entry.labelKey)
+  }));
+
+  const categoryTags = categories
+    .map((entry) => ({
+      name: getCategoryTag(entry.category, localize),
+      tooltip: getCategoryTooltip(entry.category, localize)
+    }))
+    .filter((entry) => entry.name);
+
+  const hasCarefulEnhancement = ability.enhancements.some((entry) => entry.id === "conjuracao-cuidadosa");
+  const hasDestructiveEnhancement = ability.enhancements.some((entry) => entry.id === "conjuracao-destrutiva");
+  const hasPiercingEnhancement = ability.enhancements.some((entry) => entry.id === "perfuracao");
+  const carefulTag = hasCarefulEnhancement
+    ? {
+        name: localize("RMRPG.Item.Ability.Tags.Cuidadosa"),
+        tooltip: localize("RMRPG.Item.Ability.Enhancement.ConjuracaoCuidadosa"),
+        isCategory: true,
+        isCareful: true
+      }
+    : null;
+  const destructiveTag = hasDestructiveEnhancement
+    ? {
+        name: localize("RMRPG.Item.Ability.Tags.Destrutiva"),
+        tooltip: localize("RMRPG.Item.Ability.Enhancement.ConjuracaoDestrutiva"),
+        isOffensiveTrait: true
+      }
+    : null;
+  const piercingTag = hasPiercingEnhancement
+    ? {
+        name: `${localize("RMRPG.Item.Ability.Tags.Perfurante")} ${rankBonus}`,
+        tooltip: localize("RMRPG.Item.Ability.Enhancement.Perfuracao"),
+        isOffensiveTrait: true
+      }
+    : null;
+
+  if (categoryTags.length || carefulTag || destructiveTag || piercingTag) {
+    const categoryTagNames = new Set(listCategoryTags(localize).map((tag) => tag.toLowerCase()));
+    const managedTagMap = new Map<
+      string,
+      { name: string; tooltip: string; isCategory?: boolean; isCareful?: boolean; isOffensiveTrait?: boolean }
+    >();
+
+    for (const entry of categoryTags) {
+      const key = String(entry.name ?? "").toLowerCase();
+      if (!key) continue;
+      managedTagMap.set(key, {
+        name: entry.name,
+        tooltip: entry.tooltip,
+        isCategory: true
+      });
+    }
+    if (carefulTag?.name) {
+      const carefulKey = String(carefulTag.name).toLowerCase();
+      if (carefulKey) {
+        managedTagMap.set(carefulKey, carefulTag);
+      }
+    }
+    if (destructiveTag?.name) {
+      const destructiveKey = String(destructiveTag.name).toLowerCase();
+      if (destructiveKey) {
+        managedTagMap.set(destructiveKey, destructiveTag);
+      }
+    }
+    if (piercingTag?.name) {
+      const piercingKey = String(piercingTag.name).toLowerCase();
+      if (piercingKey) {
+        managedTagMap.set(piercingKey, piercingTag);
+      }
+    }
+
+    const merged: any[] = [];
+    const seen = new Set<string>();
+
+    for (const entry of (context.tagEntries as any[]) ?? []) {
+      const key = String(entry.name ?? "").toLowerCase();
+      if (!key || seen.has(key)) continue;
+      if (categoryTagNames.has(key)) continue;
+      if (managedTagMap.has(key)) continue;
+      merged.push(entry);
+      seen.add(key);
+    }
+
+    for (const [key, managedTag] of managedTagMap.entries()) {
+      if (seen.has(key)) continue;
+      merged.push({
+        name: managedTag.name,
+        tooltip: managedTag.tooltip,
+        locked: true,
+        isCategory: Boolean(managedTag.isCategory),
+        isCareful: Boolean(managedTag.isCareful),
+        isOffensiveTrait: Boolean(managedTag.isOffensiveTrait)
+      });
+      seen.add(key);
+    }
+
+    context.tagEntries = merged;
+  }
+};

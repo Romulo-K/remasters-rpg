@@ -1,0 +1,197 @@
+<div class="tab" data-group="primary" data-tab="actions">
+  <section class="actions-panel">
+    <div class="actions-section">
+      {{> "systems/remasters-rpg/templates/actors/partials/components/section-header.hbs"
+        title=(localize "RMRPG.Actor.Actions.Attacks")
+        buttonAction="action-item-add"
+        buttonDataGroup="attack"
+        buttonAriaLabel=(localize "RMRPG.Actor.Actions.AddAttack")
+        buttonTitle=(localize "RMRPG.Actor.Actions.AddAttack")
+        buttonIcon="fas fa-plus"
+      }}
+      {{#if attackItems.length}}
+      <div class="action-list attack-list" data-group="attack">
+        {{#each attackItems}}
+        <div class="action-item-row attack-item-row {{#if this.isStowed}}is-stowed{{/if}}" data-id="{{this.id}}" draggable="true">
+          <img class="item-icon action-item-icon" src="{{this.img}}" title="{{this.name}}" />
+          <div class="attack-item-body">
+            <div class="attack-item-header">
+              <button type="button" class="action-item-name" data-action="item-open" data-id="{{this.id}}">
+                {{this.name}}
+              </button>
+              {{#if this.canDelete}}
+              <button
+                type="button"
+                class="action-item-delete"
+                data-action="action-item-delete"
+                data-id="{{this.id}}"
+                aria-label="{{localize 'RMRPG.Actor.Inventory.Delete'}}"
+                title="{{localize 'RMRPG.Actor.Inventory.Delete'}}"
+              >
+                <i class="fas fa-trash"></i>
+              </button>
+              {{/if}}
+            </div>
+            {{#if this.isReady}}
+            <div class="attack-actions">
+              <button
+                type="button"
+                class="attack-btn attack-btn-primary"
+                data-action="roll-attack"
+                data-id="{{this.id}}"
+                data-mod="{{this.attackMod}}"
+                data-damage-formula="{{this.damageFormula}}"
+              >
+                {{localize "RMRPG.Actor.Actions.Attack1"}} {{this.attackModLabel}}
+              </button>
+              <button
+                type="button"
+                class="attack-btn attack-btn-secondary"
+                data-action="roll-attack"
+                data-id="{{this.id}}"
+                data-mod="{{this.praMod}}"
+                data-pra="true"
+                data-damage-formula="{{this.damageFormula}}"
+              >
+                {{localize "RMRPG.Actor.Actions.Pra"}} {{this.praModLabel}} (MAP -5)
+              </button>
+              <button
+                type="button"
+                class="attack-btn attack-btn-damage"
+                data-action="roll-damage"
+                data-id="{{this.id}}"
+                data-formula="{{this.damageFormula}}"
+                data-damage-multiplier="1"
+                title="{{this.damageFormula}}"
+              >
+                {{localize "RMRPG.Actor.Actions.Damage"}}
+              </button>
+              <button
+                type="button"
+                class="attack-btn attack-btn-critical"
+                data-action="roll-damage"
+                data-id="{{this.id}}"
+                data-formula="{{this.critFormula}}"
+                data-damage-multiplier="2"
+                title="{{this.critFormula}}"
+              >
+                {{localize "RMRPG.Actor.Actions.Critical"}}
+              </button>
+            </div>
+            {{/if}}
+            <div class="attack-weapon-controls">
+              {{#if this.canDraw}}
+              <button
+                type="button"
+                class="weapon-control-btn"
+                data-action="action-item-draw"
+                data-id="{{this.id}}"
+              >
+                {{localize "RMRPG.Actor.Actions.DrawWeapon"}}
+              </button>
+              {{/if}}
+              {{#if this.canSheathe}}
+              <button
+                type="button"
+                class="weapon-control-btn"
+                data-action="action-item-sheathe"
+                data-id="{{this.id}}"
+              >
+                {{localize "RMRPG.Actor.Actions.SheatheWeapon"}}
+              </button>
+              <button
+                type="button"
+                class="weapon-control-btn"
+                data-action="action-item-drop"
+                data-id="{{this.id}}"
+              >
+                {{localize "RMRPG.Actor.Actions.DropWeapon"}}
+              </button>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+        {{/each}}
+      </div>
+      {{else}}
+      <p class="action-empty">{{localize "RMRPG.Actor.Actions.EmptyAttacks"}}</p>
+      {{/if}}
+    </div>
+
+    <div class="actions-section">
+      {{> "systems/remasters-rpg/templates/actors/partials/components/section-header.hbs"
+        title=(localize "RMRPG.Actor.Actions.Actions")
+        buttonAction="action-item-add"
+        buttonDataGroup="action"
+        buttonAriaLabel=(localize "RMRPG.Actor.Actions.AddAction")
+        buttonTitle=(localize "RMRPG.Actor.Actions.AddAction")
+        buttonIcon="fas fa-plus"
+      }}
+      {{#if actionItems.length}}
+      <div class="action-list" data-group="action">
+        {{#each actionItems}}
+        <div class="action-item-row" data-id="{{this.id}}" draggable="true">
+          <button type="button" class="action-item-name" data-action="item-open" data-id="{{this.id}}">
+            {{this.name}}
+          </button>
+          {{> "systems/remasters-rpg/templates/actors/partials/components/item-row-actions.hbs"
+            wrapperClass="action-item-controls"
+            showHandle=true
+            handleClass="action-item-handle"
+            handleTitle=(localize "RMRPG.Actor.Actions.Drag")
+            handleIcon="fas fa-grip-vertical"
+            showDelete=true
+            deleteClass="action-item-delete"
+            deleteAction="action-item-delete"
+            deleteAriaLabel=(localize "RMRPG.Actor.Inventory.Delete")
+            deleteTitle=(localize "RMRPG.Actor.Inventory.Delete")
+            deleteIcon="fas fa-trash"
+            id=this.id
+          }}
+        </div>
+        {{/each}}
+      </div>
+      {{else}}
+      <p class="action-empty">{{localize "RMRPG.Actor.Actions.EmptyActions"}}</p>
+      {{/if}}
+    </div>
+
+    <div class="actions-section">
+      {{> "systems/remasters-rpg/templates/actors/partials/components/section-header.hbs"
+        title=(localize "RMRPG.Actor.Actions.Reactions")
+        buttonAction="action-item-add"
+        buttonDataGroup="reaction"
+        buttonAriaLabel=(localize "RMRPG.Actor.Actions.AddReaction")
+        buttonTitle=(localize "RMRPG.Actor.Actions.AddReaction")
+        buttonIcon="fas fa-plus"
+      }}
+      {{#if reactionItems.length}}
+      <div class="action-list" data-group="reaction">
+        {{#each reactionItems}}
+        <div class="action-item-row" data-id="{{this.id}}" draggable="true">
+          <button type="button" class="action-item-name" data-action="item-open" data-id="{{this.id}}">
+            {{this.name}}
+          </button>
+          {{> "systems/remasters-rpg/templates/actors/partials/components/item-row-actions.hbs"
+            wrapperClass="action-item-controls"
+            showHandle=true
+            handleClass="action-item-handle"
+            handleTitle=(localize "RMRPG.Actor.Actions.Drag")
+            handleIcon="fas fa-grip-vertical"
+            showDelete=true
+            deleteClass="action-item-delete"
+            deleteAction="action-item-delete"
+            deleteAriaLabel=(localize "RMRPG.Actor.Inventory.Delete")
+            deleteTitle=(localize "RMRPG.Actor.Inventory.Delete")
+            deleteIcon="fas fa-trash"
+            id=this.id
+          }}
+        </div>
+        {{/each}}
+      </div>
+      {{else}}
+      <p class="action-empty">{{localize "RMRPG.Actor.Actions.EmptyReactions"}}</p>
+      {{/if}}
+    </div>
+  </section>
+</div>

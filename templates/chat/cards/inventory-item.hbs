@@ -1,0 +1,14 @@
+<div class="rmrpg-item-chat">
+  <h2>{{itemName}}</h2>
+  <p>
+    <strong>{{tagsLabel}}:</strong>
+    {{#if hasTags}}
+      {{#each tags}}
+        <span class="item-chat-tag">{{this}}</span>
+      {{/each}}
+    {{else}}
+      <span class="item-chat-tag item-chat-tag-empty">-</span>
+    {{/if}}
+  </p>
+  <div class="rmrpg-item-chat-body">{{{description}}}</div>
+</div>

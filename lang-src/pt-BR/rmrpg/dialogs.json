@@ -1,0 +1,75 @@
+{
+  "RMRPG": {
+    "Dialogs": {
+      "InvalidNumber": "Insira valores numéricos válidos.",
+      "Attributes": {
+        "Title": "Definir Atributos"
+      },
+      "HP": {
+        "Title": "Definir Pontos de Vida",
+        "Current": "PV Atual",
+        "Max": "PV Máximo",
+        "Temp": "PV Temporário"
+      },
+      "Defense": {
+        "Title": "Definir VD",
+        "Manual": "VD Manual",
+        "BlankForAuto": "Deixe em branco para auto"
+      },
+      "Reiki": {
+        "Title": "Definir Cargas de Reiki",
+        "Current": "Cargas Atuais",
+        "Max": "Cargas Máximas"
+      },
+      "Derived": {
+        "Title": "Configurar Derivados",
+        "Modifier": "Modificador"
+      },
+      "Resistance": {
+        "Title": "Definir Resistências"
+      },
+      "Roll": {
+        "Title": "Rolando {label}",
+        "Modifier": "Modificador",
+        "Type": "Tipo",
+        "Value": "Valor",
+        "Outcome": "Resultado",
+        "Include": "Incluir",
+        "Add": "Adicionar",
+        "ModifierPlaceholder": "Modificador",
+        "SkillBonus": "Bônus de Perícia",
+        "AttackBonus": "Modificador de Ataque",
+        "BonusFallback": "Bônus {index}",
+        "InvalidModifier": "Insira um nome e valor numérico válidos para o modificador.",
+        "Outcomes": {
+          "CriticalSuccess": "Sucesso Crítico",
+          "Success": "Sucesso",
+          "Failure": "Falha",
+          "CriticalFailure": "Falha Crítica"
+        },
+        "Types": {
+          "Attribute": "Atributo",
+          "State": "Estado",
+          "Skill": "Habilidade",
+          "Situational": "Situacional",
+          "Untyped": "Sem Tipo"
+        }
+      },
+      "Damage": {
+        "Title": "Rolagem de Dano: {label}",
+        "ChatTitle": "Rolagem de Dano: {label}",
+        "Dice": "Dados",
+        "Label": "Rótulo",
+        "Formula": "Fórmula",
+        "Modifiers": "Modificadores",
+        "TypeValue": "Tipo / Valor",
+        "Roll": "Rolar Dano",
+        "BaseDamage": "Dano Base",
+        "BonusDamage": "Dano Bônus {index}",
+        "NoSelection": "Nenhuma parte selecionada",
+        "InvalidDamagePart": "Insira rótulo e fórmula válidos para a parte de dano.",
+        "TagAttack": "Ataque"
+      }
+    }
+  }
+}
