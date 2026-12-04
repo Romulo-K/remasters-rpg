@@ -25,6 +25,7 @@ import { registerMigrationSetting, runPendingMigrations } from "./migrations/run
 import { registerConditionHooks, registerConditionSocket, registerStatusEffects } from "./actions/conditions.js";
 import { registerHpThresholdHooks } from "./actions/death.js";
 import { registerSummonHooks } from "./actions/summon.js";
+import { registerCompendiaHooks, registerCompendiaSettings } from "./compendia/seed.js";
 import { CONDITION_AUTOMATION_SETTING, RMRPGCombat } from "./documents/combat.js";
 
 const applyPunkCityTheme = (enabled: boolean) => {
@@ -131,6 +132,9 @@ Hooks.once("init", () => {
   });
 
   registerMigrationSetting();
+  // Compêndios do livro: preenchidos/atualizados pelo Narrador ao abrir o mundo.
+  registerCompendiaSettings();
+  registerCompendiaHooks();
 
   game.settings.register(SYSTEM_ID, CONDITION_AUTOMATION_SETTING, {
     name: "RMRPG.Settings.ConditionAutomation.Name",

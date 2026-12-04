@@ -1,0 +1,177 @@
+[
+ {
+  "_id": "oELlHcC9aist5inO",
+  "name": "Bomba Aderente",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/explosivo.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong> Arremessar custa uma ação (sem ataque, salvo local de difícil acesso); distância 6. Detona ao tocar uma superfície.</p><p>Um explosivo preenchido com um material gosmento e pegajoso. Ao ser arremessada, a bomba aderente atinge uma área de explosão média. Alvos atingidos devem realizar um teste de Reflexos CD 17. Em uma falha, estão sob a condição Preso.</p><p><strong>Rank B ($9).</strong> área de explosão grande e CD 19.</p>",
+   "quantity": 1,
+   "weight": 0.5,
+   "status": "stowed",
+   "price": 3,
+   "tags": [
+    {
+     "name": "explosivo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "2KRuSfYcWPp5lP04",
+  "name": "Bomba Corrosiva",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/molotov.svg",
+  "system": {
+   "description": "<p><strong>Rank C.</strong> Arremessar custa uma ação (sem ataque, salvo local de difícil acesso); distância 6. Detona ao tocar uma superfície.</p><p>Um explosivo químico preenchido com um ácido altamente corrosivo. Ao ser arremessada, atinge uma área de explosão pequena. Alvos atingidos devem realizar um teste de Vigor CD 17. Em uma falha, além do dano de 2d6 deteriorante, estão sob a condição Efeito Contínuo 2º (Deteriorante).</p><p><strong>Rank A ($15).</strong> área de explosão média, dano 4d6, condição Efeito Contínuo 4º (Deteriorante) e CD 21.</p>",
+   "quantity": 1,
+   "weight": 0.5,
+   "status": "stowed",
+   "price": 5,
+   "tags": [
+    {
+     "name": "explosivo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "VKAS4IcC4Qi8OyA0",
+  "name": "Explosivo Sonoro",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/explosivo.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong> Arremessar custa uma ação (sem ataque, salvo local de difícil acesso); distância 6. Detona ao tocar uma superfície.</p><p>Um explosivo que ao ser detonado emite um som estridente em altas frequências, causando seus efeitos em uma área de explosão média. Alvos atingidos devem realizar um teste de Determinação CD 15. Em uma falha, sofrem 3d6 de dano mental.</p><p><strong>Rank B ($18).</strong> dano 5d6 mental, condição Atordoado 2º e CD 19.</p>",
+   "quantity": 1,
+   "weight": 0.5,
+   "status": "stowed",
+   "price": 5,
+   "tags": [
+    {
+     "name": "explosivo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "nX9QC0bcqeP4iNkX",
+  "name": "Granada",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/grenade.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong> Arremessar custa uma ação (sem ataque, salvo local de difícil acesso); distância 6. Detona ao tocar uma superfície.</p><p>Uma granada comum de fragmentação. Ao ser arremessada, causa seus efeitos em uma área de explosão média. Alvos atingidos devem realizar um teste de Reflexo CD 15. Em uma falha, sofrem 3d6 de dano físico.</p><p><strong>Rank B ($15).</strong> dano 6d6 físico e CD 19.</p><p><strong>Rank A ($20).</strong> dano 7d6 físico e CD 21.</p>",
+   "quantity": 1,
+   "weight": 0.5,
+   "status": "stowed",
+   "price": 5,
+   "tags": [
+    {
+     "name": "explosivo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "KMo2mmXDNOeuyMA8",
+  "name": "Granada de Fumaça",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/smoke-bomb.svg",
+  "system": {
+   "description": "<p><strong>Rank C.</strong> Arremessar custa uma ação (sem ataque, salvo local de difícil acesso); distância 6. Detona ao tocar uma superfície.</p><p>Uma granada tática projetada para obscurecer a visão. Ao ser detonada, libera uma densa cortina de fumaça que permanece ativa durante uma cena em uma área de explosão grande. Todas as criaturas dentro ou atrás da fumaça estão sob Cobertura Total, tornando-se alvos impossíveis de serem atingidos por ataques do exterior. Criaturas no interior da fumaça não podem realizar ataques contra alvos a mais de 1 unidade de distância.</p>",
+   "quantity": 1,
+   "weight": 0.5,
+   "status": "stowed",
+   "price": 4,
+   "tags": [
+    {
+     "name": "explosivo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "8RQbMgUCXgd1UkXc",
+  "name": "Granada de Gás",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/gas-mask.svg",
+  "system": {
+   "description": "<p><strong>Rank C.</strong> Arremessar custa uma ação (sem ataque, salvo local de difícil acesso); distância 6. Detona ao tocar uma superfície.</p><p>Uma granada projetada para dispersar um gás tóxico. Escolha qualquer veneno de Inalação e adicione o preço dele ao desse item. Ao ser arremessada, aplica os efeitos do veneno escolhido em uma área de explosão média.</p>",
+   "quantity": 1,
+   "weight": 0.5,
+   "status": "stowed",
+   "price": 3,
+   "tags": [
+    {
+     "name": "explosivo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Tj4curkPbFRZ7XZs",
+  "name": "Granada de Luz",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/flash-grenade.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong> Arremessar custa uma ação (sem ataque, salvo local de difícil acesso); distância 6. Detona ao tocar uma superfície.</p><p>Uma granada tática projetada para desorientar os inimigos com um clarão intenso e ensurdecedor, causando seus efeitos em uma área de explosão média. Alvos atingidos devem realizar um teste de Determinação CD 15. Em uma falha, estão sob a condição Cego 2º e Surdo 1º.</p><p><strong>Rank B ($12).</strong> condição Cego 3º e Surdo 2º e CD 19.</p>",
+   "quantity": 1,
+   "weight": 0.5,
+   "status": "stowed",
+   "price": 4,
+   "tags": [
+    {
+     "name": "explosivo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

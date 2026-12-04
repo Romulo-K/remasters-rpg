@@ -1,7 +1,26 @@
 import { getTextEditor, ItemDocument } from "../foundry/compat.js";
 const ABILITY_DEFAULT_IMG = "systems/remasters-rpg/assets/icons/spiky-explosion.png";
 
+const ICONS = "systems/remasters-rpg/assets/icons";
+/** Ícone padrão por tipo de item (ícones próprios do sistema). */
+export const DEFAULT_ITEM_ICONS: Record<string, string> = {
+  weapon: `${ICONS}/arma-corpo-a-corpo.svg`,
+  consumable: `${ICONS}/equipamento.svg`,
+  item: `${ICONS}/equipamento.svg`,
+  misc: `${ICONS}/equipamento.svg`,
+  feat: `${ICONS}/vantagem.svg`,
+  acao: `${ICONS}/golpe-especial.svg`,
+  "category-effect": `${ICONS}/categoria-criacao.svg`,
+  ability: ABILITY_DEFAULT_IMG
+};
+
 export class RMRPGItem extends ItemDocument {
+  /** Item novo sem imagem escolhida recebe o ícone do tipo. */
+  static getDefaultArtwork(itemData: any = {}) {
+    const img = DEFAULT_ITEM_ICONS[String(itemData?.type ?? "")];
+    return img ? { img } : (super.getDefaultArtwork as any)?.call(this, itemData) ?? { img: "icons/svg/item-bag.svg" };
+  }
+
   protected async _preCreate(data: any, options: any, user: any) {
     await super._preCreate(data, options, user);
 

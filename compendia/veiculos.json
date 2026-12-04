@@ -1,0 +1,327 @@
+[
+ {
+  "_id": "knmi3O6pHYjIetxq",
+  "name": "Bote",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Uma embarcação de pequeno porte, com um motor e alguns remos de emergência, perfeito para uma pescaria de fim de semana.</p><table><tbody><tr><th>HP</th><td>20</td><th>Resistência física</th><td>2</td></tr><tr><th>Movimento (Pilotar)</th><td>8 unidades</td><th>Velocidade máxima</th><td>40 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>3</td></tr><tr><th>Carga</th><td>9</td><th>Preço</th><td>$15</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 15,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ojCCvtK2EVfqS7GI",
+  "name": "Caminhão",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Se a estrada é sua paixão e você sempre sonhou em levar coisas gigantes de um lugar a outro, esse veículo é feito para você. Um veículo de quatro rodas onde uma carreta pode ser acoplada para carregar carga.</p><table><tbody><tr><th>HP</th><td>200</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>12 unidades</td><th>Velocidade máxima</th><td>130 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>3</td></tr><tr><th>Carga</th><td>100+</td><th>Preço</th><td>$65</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 65,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "5sRPySFNCOXIz5h8",
+  "name": "Carro",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Incluem desde carros mais antigos a carros populares modernos — obviamente um carro muito velho vai apresentar mais problemas que um novo.</p><table><tbody><tr><th>HP</th><td>100</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>10 unidades</td><th>Velocidade máxima</th><td>120 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>4</td></tr><tr><th>Carga</th><td>8</td><th>Preço</th><td>$40</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 40,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Bg094YsJiQo5Yu4x",
+  "name": "Carro Esportivo",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Essa categoria inclui carros para os verdadeiros amantes de velocidade. Apenas os habilidosos, e ricos, têm coragem para comprar carros desse porte.</p><table><tbody><tr><th>HP</th><td>80</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>12 unidades</td><th>Velocidade máxima</th><td>200 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>1</td></tr><tr><th>Carga</th><td>6</td><th>Preço</th><td>$80</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 80,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "J8scPOgPfSRYfWiM",
+  "name": "Carro Luxuoso",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Se você gosta de clássicos originais bem conservados ou dos modernos que ostentam por onde passam, essa categoria é para você. Nem muito lento para ficar para trás, nem muito rápido para acertar uma parede — apenas luxuoso.</p><table><tbody><tr><th>HP</th><td>100</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>10 unidades</td><th>Velocidade máxima</th><td>140 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>4</td></tr><tr><th>Carga</th><td>8</td><th>Preço</th><td>$60</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 60,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "vnqDTIFvdNlr0H65",
+  "name": "Helicóptero",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Cansado de pegar trânsito ou de ser interrompido por malfeitores? Gaste seu poder aquisitivo e domine os céus.</p><table><tbody><tr><th>HP</th><td>100</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>10 unidades</td><th>Velocidade máxima</th><td>130 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>5</td></tr><tr><th>Carga</th><td>6</td><th>Preço</th><td>$80</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 80,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "vTacckvFXXSnl8Oz",
+  "name": "Hoverboard",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>São pranchas flutuadoras parecidas com skates, rápidas demais e seguras de menos. Não suporta grandes altitudes, sendo capaz de flutuar no máximo 2 unidades para cima.</p><table><tbody><tr><th>HP</th><td>20</td><th>Resistência física</th><td>0</td></tr><tr><th>Movimento (Pilotar)</th><td>7 unidades</td><th>Velocidade máxima</th><td>60 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>0</td></tr><tr><th>Carga</th><td>0</td><th>Preço</th><td>$10</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "N8oNrCzdydz6YXSf",
+  "name": "Moto",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>De modo resumido, são carros com duas rodas e sem porta-malas — existem em tantas variedades quanto seus primos de quatro rodas, só que mais rápidos e menos seguros.</p><table><tbody><tr><th>HP</th><td>50</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>12 unidades</td><th>Velocidade máxima</th><td>140 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>1</td></tr><tr><th>Carga</th><td>4</td><th>Preço</th><td>$20</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 20,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "uiaEYktgy8FbPTN0",
+  "name": "Moto Esportiva",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Então um carro em alta velocidade não é o suficiente para você? Que tal uma moto ainda mais rápida — faça seus oponentes comerem poeira, apenas tome cuidado para não bater.</p><table><tbody><tr><th>HP</th><td>40</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>14 unidades</td><th>Velocidade máxima</th><td>250 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>1</td></tr><tr><th>Carga</th><td>4</td><th>Preço</th><td>$30</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 30,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "hQlYE18FpICWpfi1",
+  "name": "Navio",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>É quase como um veleiro, porém, MUITO maior e mais caro.</p><table><tbody><tr><th>HP</th><td>300</td><th>Resistência física</th><td>10</td></tr><tr><th>Movimento (Pilotar)</th><td>10 unidades</td><th>Velocidade máxima</th><td>200 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>200+</td></tr><tr><th>Carga</th><td>200+</td><th>Preço</th><td>$100+</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 100,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "SzVoOogNSNJ5mMu3",
+  "name": "Tanque",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Primeiramente, como você conseguiu isso? Um veículo de uso do exército, equipado com um canhão e uma metralhadora na parte superior.</p><table><tbody><tr><th>HP</th><td>200</td><th>Resistência física</th><td>10</td></tr><tr><th>Movimento (Pilotar)</th><td>6 unidades</td><th>Velocidade máxima</th><td>50 km/h</td></tr><tr><th>Motoristas</th><td>2</td><th>Passageiros</th><td>4</td></tr><tr><th>Carga</th><td>6</td><th>Preço</th><td>$100+</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 100,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "KhsugvQ7YTwi4zmK",
+  "name": "Van",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>É o veículo perfeito para levar as crianças para a escola, ou para assaltar um banco.</p><table><tbody><tr><th>HP</th><td>150</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>8 unidades</td><th>Velocidade máxima</th><td>120 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>19</td></tr><tr><th>Carga</th><td>8</td><th>Preço</th><td>$40</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 40,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "KVe2DNZ8BzNT6fBW",
+  "name": "Veleiro",
+  "type": "misc",
+  "img": "systems/remasters-rpg/assets/icons/veiculo.svg",
+  "system": {
+   "description": "<p>Se você quer ostentar em alto-mar, esse veículo é perfeito para você. Rápido, confortável e pronto para quase qualquer problema em meio aos mares selvagens.</p><table><tbody><tr><th>HP</th><td>130</td><th>Resistência física</th><td>5</td></tr><tr><th>Movimento (Pilotar)</th><td>12 unidades</td><th>Velocidade máxima</th><td>160 km/h</td></tr><tr><th>Motoristas</th><td>1</td><th>Passageiros</th><td>7+</td></tr><tr><th>Carga</th><td>50+</td><th>Preço</th><td>$80</td></tr></tbody></table><p>Veículos são imunes a dano mental.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 80,
+   "tags": [
+    {
+     "name": "veiculo",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

@@ -4047,6 +4047,14 @@
     justify-self: end;
   }
 }
+.rmrpg-action-cost {
+  color: var(--rmrpg-accent, #205f78);
+  font-size: 0.85em;
+  font-weight: 700;
+  margin-left: 0.35rem;
+  white-space: nowrap;
+}
+
 .dialog .rmrpg-dialog-form .form-group,
 .rmrpg-dialog .rmrpg-dialog-form .form-group {
   display: grid;

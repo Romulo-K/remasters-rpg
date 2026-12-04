@@ -1,0 +1,502 @@
+[
+ {
+  "_id": "4maJLUoAzG0drj0b",
+  "name": "Algemas",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/handcuffs.svg",
+  "system": {
+   "description": "<p>Duas argolas de ferro que podem ser utilizadas para prender uma criatura como parte da ação Agarrar. Uma criatura presa por algemas não consegue realizar ações que dependam do movimento das mãos; é possível gastar uma ação de Interagir para um teste simples de Atletismo CD 20 ou Acrobatismo CD 18 para se soltar. Algemas feitas de sólidos perfeitos têm sua CD aumentada em 5.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 2,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "rfhFjPagtRSPiUr7",
+  "name": "Analisador de Poder",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/samus-helmet.svg",
+  "system": {
+   "description": "<p>Um óculos especial, ou qualquer outro dispositivo, capaz de analisar o nível de ameaça de uma criatura. Realize um teste simples de Reiki CD 13; com um sucesso, o Rank da criatura é revelado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 8,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "8bgIDFVlGvLWYPVG",
+  "name": "Antídoto",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/remedy.svg",
+  "system": {
+   "description": "<p>Utilizado para neutralizar os efeitos de um veneno. Ao beber, o personagem pode imediatamente fazer um teste de Vigor contra algum veneno que o esteja afetando, com um bônus situacional de +2.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 6,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "xfJr6ezf0ufMrHJn",
+  "name": "Chá de Ervas",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/teapot-leaves.svg",
+  "system": {
+   "description": "<p>Um pacote de chá feito com uma mistura de ervas relaxantes. Ao ser consumido, remove a condição Fadigado e Enfraquecido.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 2,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "vOMCcRucnoMiyfZc",
+  "name": "Corda",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/rope-coil.svg",
+  "system": {
+   "description": "<p>Uma corda formada de fibras naturais trançadas com 16 metros de comprimento, ou 8 unidades.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 2,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "KTOgm57eh4wlAP03",
+  "name": "Equipamento de Alta Qualidade",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/equipamento.svg",
+  "system": {
+   "description": "<p>Equipamentos de fabricação com qualidade acima da média. Receba um bônus de estado de +1 ao realizar testes simples de Ofícios.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "LMB6ptqO8SpgUdKI",
+  "name": "Kit de Arrombamento",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/lockpicks.svg",
+  "system": {
+   "description": "<p>Inclui todo o equipamento utilizado para abrir fechaduras e cofres. Uma criatura que não esteja utilizando este equipamento recebe penalidade de -4 para testes simples de Abrir Fechaduras.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 3,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "e5m7lpwgpdRVEIfM",
+  "name": "Kit de Construção",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/soldering-iron.svg",
+  "system": {
+   "description": "<p>Conjunto completo para criar itens complexos, como bombas.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Fyp3teAG0L997N63",
+  "name": "Kit de Escalada",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/mountain-climbing.svg",
+  "system": {
+   "description": "<p>Conjunto completo de equipamentos essenciais para escalar com relativa segurança. Enquanto utilizado, receba um bônus de estado de +2 para a ação Escalar.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 5,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "cbSY1CAwXrrg7OBj",
+  "name": "Kit de Mergulho",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/scuba-mask.svg",
+  "system": {
+   "description": "<p>Inclui roupa especial, nadadeiras, máscara e tanque de oxigênio. Enquanto utilizado, receba um bônus de estado de +2 para a ação Nadar. Além disso, um personagem consegue ficar sem oxigênio por 1 hora antes de ter que recarregar o tanque.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 8,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "YFjKWHbuFGhMo1WI",
+  "name": "Kit de Primeiro Socorros",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/first-aid-kit.svg",
+  "system": {
+   "description": "<p>Inclui todo o conjunto de materiais e ferramentas médicas necessárias para cuidados básicos. Pode ser utilizado para dobrar a quantidade de HP recuperados durante um Descanso.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 5,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Fys1FyLWhFGkvhjY",
+  "name": "Kit de Viagem",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/camping-tent.svg",
+  "system": {
+   "description": "<p>Inclui equipamentos adequados para viagens longas em ambientes selvagens: barraca, saco de dormir, panela, fogão pequeno, talheres e uma pederneira.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 4,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "AwRKnacbTLmtGe5m",
+  "name": "Lanche",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/noodles.svg",
+  "system": {
+   "description": "<p>Uma refeição rápida (hambúrguer, bento, rações militares, etc.). Durante uma Pausa ou Descanso, é possível consumir um lanche para ganhar 15 de HP temporário — no máximo três lanches por dia.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 1,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Ms31EE2WLoH55flH",
+  "name": "Manual de Instrução",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/book-pile.svg",
+  "system": {
+   "description": "<p>Um livro com instruções para auxiliar em uma tarefa utilizando um treinamento. Enquanto utilizado, receba um bônus de estado de +1 em testes simples do treinamento listado no livro.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 6,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "o5wIM1jzYxwrNn6z",
+  "name": "Máscara de Gás",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/gas-mask.svg",
+  "system": {
+   "description": "<p>Filtra as impurezas do ar. Enquanto utilizada, receba um bônus de estado de +2 contra testes de atributo que envolvam inalação.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 2,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "nliTV7YXIxszGut6",
+  "name": "Mochila",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/backpack.svg",
+  "system": {
+   "description": "<p>Uma mochila grande com vários compartimentos, apropriada para viagens. Enquanto utilizada, aumente sua Capacidade de Carga em 2.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 2,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "4ug3ef7fEQsgrWg4",
+  "name": "Munição",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/ammo-box.svg",
+  "system": {
+   "description": "<p>Um pacote de munição de diversos tipos, utilizado para a ação Recarregar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 2,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "kIXtcvm11bwsAQrt",
+  "name": "Óculos de Visão Noturna",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/protection-glasses.svg",
+  "system": {
+   "description": "<p>Óculos especiais com tecnologia infravermelha. Enquanto utilizados, o personagem adquire o sentido especial Visão no Escuro.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "LlTUEjP8t3inE0Qw",
+  "name": "Proteção de Ouvido",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/headphones.svg",
+  "system": {
+   "description": "<p>Dispositivo ergonômico que bloqueia ruídos excessivos. Enquanto utilizado, o personagem recebe 1 de Resistência Mental.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 2,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "jFKHtxxIqeSDJTDG",
+  "name": "Roupa Camuflada",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/cloak.svg",
+  "system": {
+   "description": "<p>Roupa especial feita para se misturar ao ambiente. Enquanto utilizada, o personagem recebe um bônus de estado de +1 para a ação Esconder-se.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 7,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "b6NFjTElV1fRW4mb",
+  "name": "Roupa de Inverno",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/eskimo.svg",
+  "system": {
+   "description": "<p>Roupa apropriada para temperaturas baixas. Enquanto utilizada, o personagem ignora climas extremos de frio.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 6,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "buIifeeHukeidpEd",
+  "name": "Roupa Social",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/top-hat.svg",
+  "system": {
+   "description": "<p>Roupa apropriada para eventos formais. Enquanto utilizada, o personagem recebe um bônus de estado de +1 para testes simples de Enganar e Persuadir.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 6,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "YZ0eLIXpIMDBpVim",
+  "name": "Sensor de Movimento",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/movement-sensor.svg",
+  "system": {
+   "description": "<p>Dispositivo anexado em explosivos que detecta movimento a até 2 unidades de distância. Quando acionado, o explosivo ou mecanismo é ativado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 5,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "qfMmYUneUBcAcB6y",
+  "name": "Smartphone",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/smartphone.svg",
+  "system": {
+   "description": "<p>Dispositivo móvel multifuncional que permite comunicação, acesso à internet e diversas outras funcionalidades.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 6,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "aV6Xyr6waac1k99c",
+  "name": "Temporizador",
+  "type": "item",
+  "img": "systems/remasters-rpg/assets/icons/round-knob.svg",
+  "system": {
+   "description": "<p>Dispositivo anexado em explosivos que permite definir em quanto tempo ocorrerá a detonação. É possível desativá-lo com um teste simples de Tecnologia CD 17.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 5,
+   "tags": []
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

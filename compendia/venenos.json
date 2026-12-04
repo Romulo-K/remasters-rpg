@@ -1,0 +1,202 @@
+[
+ {
+  "_id": "nkaTo95RzSddvboW",
+  "name": "Cranus",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong></p><p><strong>Categoria:</strong> Ferimento</p><p>Cranus é um líquido viscoso extraído das folhas de uma orquídea encontrada em florestas tropicais. Ao entrar em contato com a corrente sanguínea de uma criatura, sua percepção de movimentos se torna mais lenta. A criatura afetada deve realizar um teste de Vigor CD 15; em uma falha, está sob a condição Lentidão 2º.</p><p><strong>Rank B ($32).</strong> causa Lentidão 3º e a CD é aumentada para 19.</p><p><strong>Rank A ($48).</strong> causa Lentidão 4º e a CD é aumentada para 21.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 8,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "eUqIPQ9KbsVj7ImG",
+  "name": "Éter",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong></p><p><strong>Categoria:</strong> Inalação, Ingestão</p><p>Éter é um pó roxo que, ao ser ingerido ou inalado, causa grande sonolência. Uma criatura afetada deve realizar um teste de Vigor CD 15; em uma falha, está com a condição Dormindo 1º.</p><p><strong>Rank C ($20).</strong> causa Dormindo 2º e a CD é aumentada para 17.</p><p><strong>Rank B ($50).</strong> causa Dormindo 2º e Fadigado, e a CD é aumentada para 19.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ggxLd5R2dF2mz86E",
+  "name": "Galnus",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank C.</strong></p><p><strong>Categoria:</strong> Ferimento</p><p>Galnus é comumente encontrado em serpentes do deserto. Ao entrar em contato com a corrente sanguínea de uma criatura, causa grande agonia. O alvo deve realizar um teste de Vigor CD 17. Em uma falha, recebe 4d6 de dano deteriorante (metade em um sucesso).</p><p><strong>Rank B ($40).</strong> causa 5d6 de dano deteriorante e sua CD aumenta para 19.</p><p><strong>Rank A ($80).</strong> causa 6d6 de dano deteriorante e sua CD aumenta para 21.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 20,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "9M3Yh3u8gcEqMNzc",
+  "name": "Essência do Vazio",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank C.</strong></p><p><strong>Categoria:</strong> Ferimento, Inalação</p><p>Essência do Vazio provém de um metal negro que, ao entrar em contato com o organismo, causa fraqueza e necrose. Uma criatura afetada deve realizar um teste de Vigor CD 17. Em uma falha, está sob a condição Drenado (10 HP).</p><p><strong>Rank B ($45).</strong> causa a condição Drenado (20 HP) e sua CD aumenta para 19.</p><p><strong>Rank A ($90).</strong> causa a condição Drenado (30 HP) e sua CD aumenta para 21.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 25,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "HPDMwfC6CzQOzYWW",
+  "name": "Trarux",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong></p><p><strong>Categoria:</strong> Ferimento</p><p>Trarux é um líquido alaranjado com alta capacidade corrosiva feito em laboratório. Uma criatura afetada deve realizar um teste de Vigor CD 15, ou está sob a condição Efeito Contínuo (Deteriorante) 2º.</p><p><strong>Rank C ($20).</strong> causa Efeito Contínuo (Deteriorante) 3º e sua CD aumenta para 17.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "s2waPsv8tLiMWNcL",
+  "name": "Resina Sombria",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong></p><p><strong>Categoria:</strong> Inalação, Ingestão</p><p>Resina Sombria é uma substância extraída de uma planta exótica que causa fortes alucinações, comumente encontrada na forma de cigarros ou pastilhas. O alvo deve realizar um teste de Vigor CD 15. Em uma falha, está sob a condição Atordoado 2º.</p><p><strong>Rank B ($50).</strong> causa Atordoado 2º e Confusão, e a CD aumenta para 17.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "nB0aBuVDhJmIKr0p",
+  "name": "Vix",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank D.</strong></p><p><strong>Categoria:</strong> Ferimento</p><p>Vix é uma pasta viscosa que emana um cheiro forte ao entrar em contato com a pele. Uma criatura afetada deve realizar um teste de Vigor CD 15. Em uma falha, está sob a condição Lentidão 1º.</p><p><strong>Rank C ($25).</strong> causa Lentidão 2º e Marcado 1º, e sua CD aumenta para 17.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "IfuP0BeNQ6dxAbwy",
+  "name": "Soro da Verdade",
+  "type": "consumable",
+  "img": "systems/remasters-rpg/assets/icons/veneno.svg",
+  "system": {
+   "description": "<p><strong>Rank C.</strong></p><p><strong>Categoria:</strong> Ferimento, Ingestão</p><p>O soro da verdade é um composto químico que torna o alvo mais suscetível a revelações involuntárias. Uma criatura afetada deve realizar um teste de Vigor CD 17. Em uma falha, recebe uma penalidade situacional de -3 em testes simples de Enganar.</p><p>Um veneno comprado tem três usos; cada aplicação consome um.</p>",
+   "quantity": 3,
+   "weight": 0,
+   "status": "stowed",
+   "price": 15,
+   "tags": [
+    {
+     "name": "veneno",
+     "tooltip": ""
+    }
+   ]
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

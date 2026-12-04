@@ -1,0 +1,879 @@
+[
+ {
+  "_id": "Wbf1YPvz3MyywjZF",
+  "name": "Condições",
+  "img": "systems/remasters-rpg/assets/icons/condicao.svg",
+  "pages": [
+   {
+    "_id": "GWWK30x2I4lqphop",
+    "name": "Apodrecimento",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição não consegue se beneficiar normalmente de cura.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>Sempre que se curar, a criatura recebe 5 HP a menos de cura.</td></tr><tr><td>2º</td><td>Sempre que se curar, a criatura recebe 10 HP a menos de cura.</td></tr><tr><td>3º</td><td>Sempre que se curar, a criatura recebe 15 HP a menos de cura.</td></tr><tr><td>4º</td><td>Sempre que o alvo recuperar HP, em vez disso, sofre dano deteriorante no mesmo valor.</td></tr></tbody></table>"
+    },
+    "sort": 100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "0ai2kwQpuV2ce7Sw",
+    "name": "Atordoado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura com esta condição está desnorteada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 em testes de Determinação.</td></tr><tr><td>2º</td><td>A criatura não pode realizar nenhuma reação.</td></tr><tr><td>3º</td><td>A criatura possui uma ação a menos em seu turno.</td></tr><tr><td>4º</td><td>A criatura possui duas ações a menos em seu turno.</td></tr></tbody></table>"
+    },
+    "sort": 200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "OCgF8TPixJqEk4Ro",
+    "name": "Desprotegido",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição tem suas defesas expostas.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 1.</td></tr><tr><td>2º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 2.</td></tr><tr><td>3º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 3.</td></tr><tr><td>4º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 4.</td></tr></tbody></table>"
+    },
+    "sort": 300000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "WsMsw8oF3lQsDSOk",
+    "name": "Dormindo",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>A criatura afetada por esta condição tem sua consciência alterada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 em testes de Observar.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 em sua VD.</td></tr><tr><td>3º</td><td>A criatura não pode realizar ações ou reações. Ao receber dano, ouvir um som alto, ou uma criatura gastar uma ação para sacudi-la, ela pode realizar uma checagem para encerrar a condição.</td></tr><tr><td>4º</td><td>A criatura não pode realizar ações ou reações, e não pode ser acordada por meios externos.</td></tr></tbody></table>"
+    },
+    "sort": 400000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "suRMsfvkSZcpavFf",
+    "name": "Efeito Contínuo",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está continuamente sendo ferida. (O Narrador pode determinar meios alternativos de encerramento — por exemplo, pular na água para apagar chamas, ou tomar um antídoto para curar um envenenamento.)</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe 5 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr><tr><td>2º</td><td>A criatura recebe 10 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr><tr><td>3º</td><td>A criatura recebe 15 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr><tr><td>4º</td><td>A criatura recebe 20 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr></tbody></table>"
+    },
+    "sort": 500000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "ldvikuAWo70g44Bl",
+    "name": "Enfraquecido",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura afetada por esta condição tem suas capacidades reduzidas.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 1 (não abaixo de 1).</td></tr><tr><td>2º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 2 (não abaixo de 1).</td></tr><tr><td>3º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 3 (não abaixo de 1).</td></tr><tr><td>4º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 4 (não abaixo de 1).</td></tr></tbody></table>"
+    },
+    "sort": 600000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "iK8lvWpVyWkFWzCE",
+    "name": "Enfurecido",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura afetada por esta condição está cega de raiva.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -2 para ataques que não sejam contra a fonte.</td></tr><tr><td>2º</td><td>A criatura não pode se afastar voluntariamente da fonte.</td></tr><tr><td>3º</td><td>A criatura, em seu turno, precisa gastar uma ação para fazer algo nocivo contra a fonte.</td></tr><tr><td>4º</td><td>A criatura, em seu turno, precisa gastar duas ações para fazer algo nocivo contra a fonte.</td></tr></tbody></table>"
+    },
+    "sort": 700000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "73KmBsCnupb8Iz1V",
+    "name": "Lentidão",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição tem sua movimentação debilitada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura tem sua taxa de movimento reduzida em 1.</td></tr><tr><td>2º</td><td>A criatura considera qualquer unidade como terreno difícil.</td></tr><tr><td>3º</td><td>A criatura torna-se incapaz de realizar reações.</td></tr><tr><td>4º</td><td>A criatura possui uma ação a menos em seu turno.</td></tr></tbody></table>"
+    },
+    "sort": 800000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "0NzUgj8fGZsrhffy",
+    "name": "Marcado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está destacada do ambiente à sua volta.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>Uma criatura que tente rastrear o alvo recebe um bônus situacional de +1 em testes de Sobrevivência.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 para testes de Furtividade.</td></tr><tr><td>3º</td><td>A criatura recebe uma penalidade situacional de -3 de VD contra ataques à distância ou habilidades com a característica Distância.</td></tr><tr><td>4º</td><td>A criatura não pode se esconder de nenhuma forma da fonte da condição.</td></tr></tbody></table>"
+    },
+    "sort": 900000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "sMRBbHWBdy568vTn",
+    "name": "Medo",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está abalada e hesitante.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 para ataques.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 para testes de Determinação.</td></tr><tr><td>3º</td><td>A criatura recebe uma penalidade situacional de -3 em qualquer teste simples que utilize um atributo mental.</td></tr><tr><td>4º</td><td>A criatura deve gastar uma ação em seu turno para se afastar da fonte.</td></tr></tbody></table>"
+    },
+    "sort": 1000000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "Sk0j9sAYibEaKCNK",
+    "name": "Pesado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está sobrenaturalmente pesada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>O alvo afetado sempre deve realizar um teste para resistir a efeitos de Controle (Posição) e Controle (Teleporte), recebendo uma penalidade situacional de -2 nesse teste.</td></tr><tr><td>2º</td><td>O alvo afetado não pode sofrer efeitos das opções de categoria Controle (Posição) ou Controle (Teleporte).</td></tr><tr><td>3º</td><td>A criatura afetada só pode utilizar sua taxa de movimento para se deslocar por terra.</td></tr></tbody></table>"
+    },
+    "sort": 1100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "E9OHZATHoiAz4fYg",
+    "name": "Cego",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura afetada por esta condição tem sua principal maneira de localização, normalmente a visão, debilitada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>Ataques à distância têm uma penalidade situacional de -2.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 em qualquer teste simples.</td></tr><tr><td>3º</td><td>Ataques têm uma penalidade situacional de -3.</td></tr><tr><td>4º</td><td>A criatura falha automaticamente em qualquer teste relacionado à visão. Além disso, não pode declarar qualquer alvo, exceto se possuir outra forma de detecção.</td></tr></tbody></table>"
+    },
+    "sort": 1200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "iID3waHUbWxIRgUn",
+    "name": "Surdo",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura afetada por esta condição tem sua audição debilitada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 para testes de iniciativa.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 em testes de Observar relacionados à audição.</td></tr><tr><td>3º</td><td>A criatura recebe uma penalidade situacional de -3 para testes simples que envolvam Carisma.</td></tr><tr><td>4º</td><td>A criatura falha automaticamente em qualquer teste relacionado à audição.</td></tr></tbody></table>"
+    },
+    "sort": 1300000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   }
+  ],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "hQHAJAHJxGXDghcc",
+  "name": "Condições Especiais",
+  "img": "systems/remasters-rpg/assets/icons/condicao.svg",
+  "pages": [
+   {
+    "_id": "hntR4rrfQTwfVjqS",
+    "name": "Confusão",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição tem sua capacidade de decisão comprometida. No começo de seu turno, ela deve jogar 1d6 para determinar o efeito.</p><table><thead><tr><th>1d6</th><th>Efeito</th></tr></thead><tbody><tr><td>1</td><td>A criatura não realiza ações neste turno.</td></tr><tr><td>2</td><td>A criatura gasta uma ação para se mover em uma direção aleatória.</td></tr><tr><td>3</td><td>A criatura possui uma ação a menos nesta rodada.</td></tr><tr><td>4</td><td>A criatura recebe uma penalidade situacional de -2 em ataques, testes simples e testes de atributo.</td></tr><tr><td>5</td><td>Para declarar um alvo, a criatura precisa realizar uma checagem. Em uma falha, a ação é perdida.</td></tr><tr><td>6</td><td>A criatura age normalmente.</td></tr></tbody></table>"
+    },
+    "sort": 100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "aLY6uS0y4z3Cwii2",
+    "name": "Derrubado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está deitada no chão.</p><p>O alvo recebe uma penalidade situacional de -2 para ataques corpo a corpo e sua taxa de movimento se torna 1. Além disso, ataques corpo a corpo contra a criatura afetada possuem um bônus situacional de +2.</p>"
+    },
+    "sort": 200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "I4gJt3tGNtMYzmeG",
+    "name": "Desajeitado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura com esta condição tem seu equilíbrio reduzido.</p><p>A criatura afetada recebe uma penalidade situacional de -2 para ataques e testes de Reflexo.</p>"
+    },
+    "sort": 300000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "BVf3OZEKDovxX55j",
+    "name": "Desprevenido",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está desatenta de seus arredores.</p><p>A criatura recebe uma penalidade situacional de -2 para sua VD.</p>"
+    },
+    "sort": 400000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "1mIymjrrN6xwwbLJ",
+    "name": "Drenado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura com esta condição teve sua energia vital sugada.</p><p>O alvo tem seu HP máximo reduzido em um valor igual ao listado na fonte; esse efeito perdura até o alvo realizar um Descanso.</p>"
+    },
+    "sort": 500000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "ZnxRBOVm30GMHLsY",
+    "name": "Invisível",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição torna-se imperceptível.</p><p>Receba um bônus situacional de +2 em sua VD contra criaturas incapazes de observá-la. Além disso, a criatura afetada pode realizar a ação Esconder-se mesmo sem cobertura.</p>"
+    },
+    "sort": 600000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "vOqm6fpKC9bkWNo3",
+    "name": "Indetectado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura afetada por esta condição tem sua presença desconhecida.</p><p>A criatura afetada não pode ser escolhida como alvo. Ações que revelem sua presença, como atacar, conjurar ou falar, encerram essa condição.</p>"
+    },
+    "sort": 700000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "e4xxogNWs9zS04qq",
+    "name": "Preso",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição tem seus movimentos restringidos.</p><p>A criatura tem sua taxa de movimento reduzida a 0. Ataques realizados contra a criatura afetada recebem um bônus situacional de +2.</p>"
+    },
+    "sort": 800000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "kQ4v5jWJQz326s1D",
+    "name": "Incapacitado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está inconsciente.</p><p>A criatura é incapaz de realizar ações ou reações. Ataques bem-sucedidos contra ela são considerados sucessos críticos. Além disso, a criatura falha automaticamente em testes de Reflexo.</p>"
+    },
+    "sort": 900000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "NQG2RgGYaCBkY2KY",
+    "name": "Sobrecarregado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está carregando muito peso.</p><p>A criatura sofre uma penalidade situacional de -2 em testes simples que utilizem atributos físicos. Além disso, sua taxa de movimento é reduzida pela metade.</p>"
+    },
+    "sort": 1000000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "9N9h7QGFPudPyLJS",
+    "name": "Fadigado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está fisicamente esgotada.</p><p>A criatura recebe uma penalidade de -2 em testes de atributo até realizar um Descanso.</p>"
+    },
+    "sort": 1100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "qYAYpbpGOpVXvfwQ",
+    "name": "Condenado",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p>Uma criatura sob esta condição está marcada para morrer.</p><p>O alvo recebe uma penalidade de -2 em Checagens de Morte.</p><p>CAPÍTULO 4</p>"
+    },
+    "sort": 1200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   }
+  ],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "3q3bNv1V6JUwh3oQ",
+  "name": "Aflições",
+  "img": "systems/remasters-rpg/assets/icons/aflicao.svg",
+  "pages": [
+   {
+    "_id": "eqLSvgNLHxo9xjXJ",
+    "name": "Tétano",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p><strong>Rank D.</strong></p><p><strong>Duração:</strong> 1 mês.</p><p><strong>Frequência:</strong> Uma vez por dia.</p><p>Tétano pode ser contraído quando uma criatura é ferida por objetos metálicos enferrujados. A criatura deve realizar um Teste de Vigor com CD 17.</p><p><strong>Sucesso.</strong> A criatura não contrai a doença.</p><p><strong>Falha.</strong> A criatura contrai a doença e está sob a condição Enfraquecido (Vigor) 1º.</p><p><strong>Falha Crítica.</strong> O mesmo que falha, porém, com Enfraquecido (Vigor) 2º.</p>"
+    },
+    "sort": 100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "bdUYK0dGWlLlQ6jn",
+    "name": "Dengue",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p><strong>Rank D.</strong></p><p><strong>Duração:</strong> 1 semana.</p><p><strong>Frequência:</strong> 1 vez por dia.</p><p>A Dengue é uma doença transmitida por mosquitos encontrados em países tropicais. A criatura deve realizar um Teste de Vigor com CD 17.</p><p><strong>Sucesso.</strong> A criatura não contrai a doença.</p><p><strong>Falha.</strong> A criatura contrai a doença e está sob a condição Drenado (10 HP).</p><p><strong>Falha Crítica.</strong> O mesmo que falha, porém, com Enfraquecido (Vigor) 2º.</p>"
+    },
+    "sort": 200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "oCmwE1lmPUfsdO6o",
+    "name": "Maldição do Ladrão",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<p><strong>Rank C.</strong></p><p><strong>Duração:</strong> Enquanto carregar o item.</p><p><strong>Frequência:</strong> 1 vez por dia.</p><p>Essa maldição geralmente recai sobre ladrões gananciosos. Normalmente, é colocada em objetos que, quando roubados, amaldiçoam o alvo. Ao ser afetada, a criatura deve realizar um Teste de Determinação com CD 19.</p><p><strong>Sucesso Crítico.</strong> A criatura não é afetada pela maldição.</p><p><strong>Sucesso.</strong> A criatura consegue resistir parcialmente à maldição, estando sob Lentidão 1º.</p><p><strong>Falha.</strong> A criatura está amaldiçoada e está sob a condição Sobrecarregado.</p><p>(\"Overdose de Blin\", \"doença da corrupção de reiki\", \"maldição da guerra\", entre outras notas soltas). Por se tratar de um rascunho</p>"
+    },
+    "sort": 300000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   }
+  ],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "8qHPxbpZlkAv2XXc",
+  "name": "Serviços e Custo de Vida",
+  "img": "systems/remasters-rpg/assets/icons/equipamento.svg",
+  "pages": [
+   {
+    "_id": "IxoJxLErDYj3JLTd",
+    "name": "Serviços",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<table><thead><tr><th>Serviço</th><th>Preço</th></tr></thead><tbody><tr><td>Noite em estalagem simples</td><td>$5</td></tr><tr><td>Noite em estalagem de luxo</td><td>$10</td></tr><tr><td>Banho público simples</td><td>$3</td></tr><tr><td>Banho público com massagem</td><td>$6</td></tr><tr><td>Refeição modesta</td><td>$1</td></tr><tr><td>Refeição farta</td><td>$3</td></tr><tr><td>Consulta médica</td><td>$5</td></tr><tr><td>Cirurgia ou tratamento</td><td>$12</td></tr><tr><td>Aluguel de montaria</td><td>$5/dia</td></tr><tr><td>Aluguel de montaria exótica</td><td>$8/dia</td></tr><tr><td>Viagem de trem/navio</td><td>$3/dia</td></tr><tr><td>Corrida de táxi</td><td>$2</td></tr><tr><td>Suborno para informação</td><td>$5~10</td></tr><tr><td>Uso de academia/guilda de treinamento</td><td>$8</td></tr><tr><td>Reparo de equipamento danificado</td><td>$5</td></tr></tbody></table><p>Noite em estalagem simples. Um quarto modesto com cama dura, iluminação fraca e pouco conforto, mas seguro o bastante para descansar.</p><p>Noite em estalagem de luxo. Um aposento confortável com cama macia, refeições inclusas, lençóis limpos e serviço atencioso.</p><p>Banho público simples. Um banho rápido em um espaço compartilhado com água morna, suficiente para remover a sujeira da estrada.</p><p>Banho público com massagem. Além de um banho quente e relaxante, inclui uma massagem revigorante para aliviar tensões e fadiga muscular.</p><p>Refeição modesta. Um prato simples e nutritivo com pão, carne e vegetais, suficiente para restaurar as energias sem luxos.</p><p>Refeição farta. Uma refeição reforçada e saborosa, composta por carnes nobres, acompanhamentos variados e uma boa bebida.</p><p>Consulta médica. Um diagnóstico rápido realizado por um médico ou curandeiro, tratando ferimentos leves e oferecendo recomendações.</p><p>Cirurgia ou tratamento. Procedimentos avançados para tratar ferimentos graves, doenças ou remover venenos e infecções perigosas.</p><p>Aluguel de montaria. O empréstimo temporário de um cavalo ou montaria comum, adequado para viagens curtas ou longas jornadas.</p><p>Aluguel de montaria exótica. Uma montaria rara e veloz, como uma fera treinada ou veículo especial, garantindo status e eficiência.</p><p>Viagem de trem/navio. Transporte seguro e confortável para atravessar grandes distâncias, com opção de cabines privadas.</p><p>Corrida de táxi. Um transporte rápido dentro da cidade, seja por carruagem, motocicleta ou outro veículo, com custo acessível.</p><p>Suborno para informação. Um pagamento feito a contatos duvidosos para obter segredos, fofocas ou detalhes estratégicos valiosos.</p><p>Uso de academia/guilda de treinamento. Acesso a treinadores e equipamentos especializados para aprimorar habilidades e aumentar o desempenho.</p><p>Reparo de equipamento danificado. Um ferreiro ou mecânico realiza consertos em armas, armaduras ou equipamentos desgastados pelo uso.</p>"
+    },
+    "sort": 100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "dfu5rAIA4seiTodk",
+    "name": "Custo de Vida",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<table><thead><tr><th>Estilo de vida</th><th>Preço</th></tr></thead><tbody><tr><td>Miserável</td><td>$0/semana</td></tr><tr><td>Pobre</td><td>$3/semana</td></tr><tr><td>Modesto</td><td>$5/semana</td></tr><tr><td>Rico</td><td>$7/semana</td></tr><tr><td>Luxuoso</td><td>$12/semana</td></tr></tbody></table><p>Miserável. Você vive em condições precárias, mal conseguindo sustentar-se. Sua moradia pode ser um barraco, uma tenda improvisada ou até mesmo a rua. A comida é escassa e de baixa qualidade, e o acesso a cuidados médicos ou segurança é quase inexistente. Você sobrevive com o mínimo possível e depende de favores, esmolas ou pequenos serviços para continuar.</p><p>Pobre. Você tem um teto sobre sua cabeça, mas ainda precisa contar moedas. Sua moradia é simples e pode ser um quarto alugado ou uma casa pequena, talvez compartilhada. Sua alimentação é básica, mas suficiente para não passar fome. Você veste roupas simples e raramente pode se dar ao luxo de gastar com entretenimento ou conforto.</p><p>Modesto. Um estilo de vida estável e confortável dentro da média. Você mora em um lugar decente, tem acesso a refeições balanceadas e pode gastar ocasionalmente com lazer. Suas roupas são de boa qualidade, e você consegue pagar por serviços básicos, como consultas médicas ou manutenção de equipamentos, sem grandes dificuldades.</p><p>Rico. O luxo começa a se tornar parte da sua vida. Você mora em uma residência ampla e bem equipada, se alimenta de pratos refinados e tem acesso a serviços exclusivos. Você pode contratar empregados, como cozinheiros ou guarda-costas, e tem influência na sociedade. Viagens, festas e itens de alta qualidade fazem parte do seu cotidiano.</p><p>Luxuoso. Você vive como a elite da sociedade, cercado por extravagância e privilégios. Sua residência pode ser uma mansão, um castelo ou até uma base particular. Você tem servos à sua disposição, se alimenta das melhores iguarias e viaja sem restrições. Além disso, possui contatos com figuras poderosas, influenciando os rumos do mundo ao seu redor.</p>"
+    },
+    "sort": 200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   }
+  ],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "LVGINUMo1n9AsiPx",
+  "name": "Traços de Armas",
+  "img": "systems/remasters-rpg/assets/icons/arma-corpo-a-corpo.svg",
+  "pages": [
+   {
+    "_id": "GWcNAoruumA7N6Ht",
+    "name": "Automática",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Automática</h4><p>Ao realizar um ataque com uma arma que possua este traço, você pode declarar que está utilizando-o. Realize um ataque, mas gaste 10 munições e receba um bônus de +2 no dano. Pode ser usado mais de uma vez, aumentando o custo em 10 munições e recebendo o bônus a cada utilização. A arma deve ter pelo menos 10 munições restantes.</p>"
+    },
+    "sort": 100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "9UuGgAQaQlLQMgPx",
+    "name": "Aparar",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Aparar</h4><p>Enquanto estiver empunhando uma arma com este traço, receba um bônus de estado para sua VD equivalente ao número descrito no traço.</p>"
+    },
+    "sort": 200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "1eWX1oUEowTC8qLi",
+    "name": "Alcance",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p>"
+    },
+    "sort": 300000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "lZG5Kk0erzCALkxP",
+    "name": "Assassino",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Assassino</h4><p>Uma arma com este traço que acerte um ataque em uma criatura sob a condição Desprevenido adiciona 1d4 de dano extra ao ataque.</p>"
+    },
+    "sort": 400000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "SnrPma6ZacpHtTp6",
+    "name": "Duas Mãos",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p>"
+    },
+    "sort": 500000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "rPCEUkCIf6SykeS4",
+    "name": "Energia",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Energia</h4><p>Armas com este traço causam dano elemental em vez de físico. Além disso, se for uma arma corpo a corpo, adicione BR ao dano em vez de Corpo.</p>"
+    },
+    "sort": 600000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "K4q9NdS6eKAz3wyC",
+    "name": "Especial",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul>"
+    },
+    "sort": 700000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "ovVrNWsAPdTgREmn",
+    "name": "Largo",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Largo</h4><p>Uma vez por turno, ao acertar um ataque com armas com este traço, você pode empurrar o alvo 1 unidade para longe de você, sem a necessidade de um teste.</p>"
+    },
+    "sort": 800000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "4rYcrGqfps3gfZGo",
+    "name": "Leve",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>"
+    },
+    "sort": 900000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "F7YNl6dQ2XUhLSqB",
+    "name": "Mortífero",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p>"
+    },
+    "sort": 1000000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "HzqaZmIe2dJ0yqL8",
+    "name": "Oscilante",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Oscilante</h4><p>Quando errar um ataque com armas com este traço, receba um bônus situacional de +2 no próximo ataque. O bônus é zerado após atingir um ataque ou guardar a arma.</p>"
+    },
+    "sort": 1100000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "1ec7SeTtcbAO8L0f",
+    "name": "Perfurante",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>"
+    },
+    "sort": 1200000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   },
+   {
+    "_id": "uJX8IdSdkoOxReE5",
+    "name": "Versátil",
+    "type": "text",
+    "title": {
+     "show": true,
+     "level": 1
+    },
+    "text": {
+     "format": 1,
+     "content": "<h4>Versátil</h4><p>Armas com este traço podem ser utilizadas com ambas as mãos, elevando seu dado de dano em um passo.</p>"
+    },
+    "sort": 1300000,
+    "flags": {
+     "remasters-rpg": {
+      "seeded": true
+     }
+    }
+   }
+  ],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

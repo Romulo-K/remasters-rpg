@@ -2,6 +2,31 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.12.0-alpha] - 2026-12-04 — Etapa 9: Compêndios
+
+### Added
+- Nove compêndios com o conteúdo do livro, na pasta "Remasters RPG" (subpastas Equipamentos, Personagem e Regras):
+  - **Armas** (41): corpo a corpo, à distância, de arremesso e improvisadas, com dano, distância, munição, peso,
+    preço e traços estruturados (Especial com o subtipo certo; Energia causa dano elemental). A descrição traz o
+    texto de cada traço.
+  - **Explosivos** (7), **Equipamentos** (25), **Veículos** (13, com HP, resistência, velocidade, passageiros e carga)
+    e **Venenos** (8, com três usos), incluindo as variações de Rank.
+  - **Vantagens** (93): Rank e requisito nos campos próprios; ações especiais destacadas com o custo (◆, ⟲, ◇).
+  - **Posturas e Golpes Especiais** (24): como Ações com custo (posturas = ação livre; golpes = 1, 2 ou reação).
+  - **Efeitos de Categoria** (75): todas as opções das categorias com o custo em PC (Amplificação de Atributo e
+    Característica Especial desdobradas por opção) e as 13 condições graduáveis para a categoria Condição.
+    Podem ser arrastados direto para uma Habilidade.
+  - **Regras** (diários): Condições, Condições Especiais (com tabelas de graus), Aflições, Serviços e Custo de Vida,
+    Traços de Armas.
+- Preenchimento automático: ao abrir o mundo, o Narrador atualiza os compêndios que mudaram (controle por hash),
+  mantendo os mesmos IDs e sem tocar no que o grupo criou dentro deles. Configuração "Reinstalar compêndios do livro"
+  para recriar na hora.
+- Ícones: 22 ícones próprios (categorias de habilidade, vantagem, postura, golpe, condição, aflição, explosivo,
+  veneno, veículo, equipamento e armas), mais os ícones por item que o sistema já tinha (katana, pistola, algemas…).
+  Itens novos recebem o ícone do seu tipo.
+- Gerador dos compêndios (`npm run build:compendia`, scripts em `scripts/compendia/`) e testes que conferem estrutura,
+  modelo de dados, ícones e valores do livro.
+
 ## [0.11.0-alpha] - 2026-12-04 — Etapa 8: Fichas de PN e Aliado
 
 ### Added

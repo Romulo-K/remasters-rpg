@@ -1,0 +1,2405 @@
+[
+ {
+  "_id": "NjuFVc0OMTITrV4r",
+  "name": "Alabarda",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/halberd.svg",
+  "system": {
+   "description": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Oscilante</h4><p>Quando errar um ataque com armas com este traço, receba um bônus situacional de +2 no próximo ataque. O bônus é zerado após atingir um ataque ou guardar a arma.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 16,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "alcance",
+      "value": 1
+     },
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "oscilante",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d10",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "7GnBUnUPoYw1ivMO",
+  "name": "Bastão",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/bo.svg",
+  "system": {
+   "description": "<h4>Aparar</h4><p>Enquanto estiver empunhando uma arma com este traço, receba um bônus de estado para sua VD equivalente ao número descrito no traço.</p><h4>Oscilante</h4><p>Quando errar um ataque com armas com este traço, receba um bônus situacional de +2 no próximo ataque. O bônus é zerado após atingir um ataque ou guardar a arma.</p><h4>Versátil</h4><p>Armas com este traço podem ser utilizadas com ambas as mãos, elevando seu dado de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 2,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "aparar",
+      "value": 1
+     },
+     {
+      "id": "oscilante",
+      "value": 0
+     },
+     {
+      "id": "versatil",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "NEzzpZzAbTHGi49R",
+  "name": "Chicote",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/whip.svg",
+  "system": {
+   "description": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul><h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 5,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "alcance",
+      "value": 2
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "chicote"
+     },
+     {
+      "id": "leve",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Wwt8CbMZ11yLemZL",
+  "name": "Corrente",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/harpoon-chain.svg",
+  "system": {
+   "description": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul><h4>Oscilante</h4><p>Quando errar um ataque com armas com este traço, receba um bônus situacional de +2 no próximo ataque. O bônus é zerado após atingir um ataque ou guardar a arma.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 2,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "alcance",
+      "value": 1
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "chicote"
+     },
+     {
+      "id": "oscilante",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "2o6W8tfd4Q7CnXIa",
+  "name": "Escudo",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/attached-shield.svg",
+  "system": {
+   "description": "<h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "escudo"
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 0,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "D0vyevCrGZ3unJPL",
+  "name": "Espada",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/broadsword.svg",
+  "system": {
+   "description": "<h4>Largo</h4><p>Uma vez por turno, ao acertar um ataque com armas com este traço, você pode empurrar o alvo 1 unidade para longe de você, sem a necessidade de um teste.</p><h4>Versátil</h4><p>Armas com este traço podem ser utilizadas com ambas as mãos, elevando seu dado de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 14,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "largo",
+      "value": 0
+     },
+     {
+      "id": "versatil",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "V14xBDJq7Bywn9QY",
+  "name": "Espada de Energia",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/sword-hilt.svg",
+  "system": {
+   "description": "<h4>Largo</h4><p>Uma vez por turno, ao acertar um ataque com armas com este traço, você pode empurrar o alvo 1 unidade para longe de você, sem a necessidade de um teste.</p><h4>Energia</h4><p>Armas com este traço causam dano elemental em vez de físico. Além disso, se for uma arma corpo a corpo, adicione BR ao dano em vez de Corpo.</p><h4>Versátil</h4><p>Armas com este traço podem ser utilizadas com ambas as mãos, elevando seu dado de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 24,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "largo",
+      "value": 0
+     },
+     {
+      "id": "energia",
+      "value": 0
+     },
+     {
+      "id": "versatil",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "elemental"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "R6msgxdTtQ8lhfgn",
+  "name": "Espada Curta",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/gladius.svg",
+  "system": {
+   "description": "<h4>Largo</h4><p>Uma vez por turno, ao acertar um ataque com armas com este traço, você pode empurrar o alvo 1 unidade para longe de você, sem a necessidade de um teste.</p><h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "largo",
+      "value": 0
+     },
+     {
+      "id": "leve",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "McKE15MkX7EzhhSJ",
+  "name": "Espada Grande",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/two-handed-sword.svg",
+  "system": {
+   "description": "<h4>Aparar</h4><p>Enquanto estiver empunhando uma arma com este traço, receba um bônus de estado para sua VD equivalente ao número descrito no traço.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Largo</h4><p>Uma vez por turno, ao acertar um ataque com armas com este traço, você pode empurrar o alvo 1 unidade para longe de você, sem a necessidade de um teste.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 20,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "aparar",
+      "value": 1
+     },
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "largo",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d10",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "7pns1fORyBvOJAhY",
+  "name": "Faca de Combate",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/bowie-knife.svg",
+  "system": {
+   "description": "<h4>Assassino</h4><p>Uma arma com este traço que acerte um ataque em uma criatura sob a condição Desprevenido adiciona 1d4 de dano extra ao ataque.</p><h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 8,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "assassino",
+      "value": 0
+     },
+     {
+      "id": "leve",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ZGHJ7nnN7P0rrD4B",
+  "name": "Foice",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/kusarigama.svg",
+  "system": {
+   "description": "<h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 5,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "leve",
+      "value": 0
+     },
+     {
+      "id": "mortifero",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "pAhtWXgkR6GvoCgj",
+  "name": "Foice Grande",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/scythe.svg",
+  "system": {
+   "description": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 18,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "alcance",
+      "value": 1
+     },
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "mortifero",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d10",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "yexuzY5y3iUYZSBx",
+  "name": "Garras",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/barbed-nails.svg",
+  "system": {
+   "description": "<h4>Assassino</h4><p>Uma arma com este traço que acerte um ataque em uma criatura sob a condição Desprevenido adiciona 1d4 de dano extra ao ataque.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul><h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 15,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "assassino",
+      "value": 0
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "soqueira"
+     },
+     {
+      "id": "perfurante",
+      "value": 1
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "HPkhnyF0E7kr1AtC",
+  "name": "Katana",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/katana.svg",
+  "system": {
+   "description": "<h4>Assassino</h4><p>Uma arma com este traço que acerte um ataque em uma criatura sob a condição Desprevenido adiciona 1d4 de dano extra ao ataque.</p><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p><h4>Versátil</h4><p>Armas com este traço podem ser utilizadas com ambas as mãos, elevando seu dado de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 20,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "assassino",
+      "value": 0
+     },
+     {
+      "id": "mortifero",
+      "value": 0
+     },
+     {
+      "id": "versatil",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "sZRxbXBICamKX3Dh",
+  "name": "Lança",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-corpo-a-corpo.svg",
+  "system": {
+   "description": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p><h4>Aparar</h4><p>Enquanto estiver empunhando uma arma com este traço, receba um bônus de estado para sua VD equivalente ao número descrito no traço.</p><h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "alcance",
+      "value": 1
+     },
+     {
+      "id": "aparar",
+      "value": 1
+     },
+     {
+      "id": "perfurante",
+      "value": 1
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "6dFhV8uXbwMf2S6M",
+  "name": "Lança Grande",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-corpo-a-corpo.svg",
+  "system": {
+   "description": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 16,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "alcance",
+      "value": 2
+     },
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "perfurante",
+      "value": 2
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d10",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "JxmZEWwVoKiK15KJ",
+  "name": "Machado",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/battered-axe.svg",
+  "system": {
+   "description": "<h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p><h4>Oscilante</h4><p>Quando errar um ataque com armas com este traço, receba um bônus situacional de +2 no próximo ataque. O bônus é zerado após atingir um ataque ou guardar a arma.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 12,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "mortifero",
+      "value": 0
+     },
+     {
+      "id": "oscilante",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "zBKxVYnAQIFY25ls",
+  "name": "Machado Grande",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/battle-axe.svg",
+  "system": {
+   "description": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p><h4>Oscilante</h4><p>Quando errar um ataque com armas com este traço, receba um bônus situacional de +2 no próximo ataque. O bônus é zerado após atingir um ataque ou guardar a arma.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 18,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "mortifero",
+      "value": 0
+     },
+     {
+      "id": "oscilante",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d10",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "IslzHoU9kXYrysZl",
+  "name": "Mangual",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/flail.svg",
+  "system": {
+   "description": "<h4>Alcance</h4><p>Uma arma com este traço tem sua distância de ataque aumentada em uma quantidade de unidades equivalente ao número descrito no traço.</p><h4>Oscilante</h4><p>Quando errar um ataque com armas com este traço, receba um bônus situacional de +2 no próximo ataque. O bônus é zerado após atingir um ataque ou guardar a arma.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "alcance",
+      "value": 1
+     },
+     {
+      "id": "oscilante",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "V3KDBUmYmMJAohYo",
+  "name": "Martelo",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/flat-hammer.svg",
+  "system": {
+   "description": "<h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p><h4>Versátil</h4><p>Armas com este traço podem ser utilizadas com ambas as mãos, elevando seu dado de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 5,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "mortifero",
+      "value": 0
+     },
+     {
+      "id": "versatil",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "CXzHvjfqqMYa7Um3",
+  "name": "Martelo Grande",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/war-pick.svg",
+  "system": {
+   "description": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Largo</h4><p>Uma vez por turno, ao acertar um ataque com armas com este traço, você pode empurrar o alvo 1 unidade para longe de você, sem a necessidade de um teste.</p><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 20,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "largo",
+      "value": 0
+     },
+     {
+      "id": "mortifero",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d10",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Q2wKlvjl5dotbFso",
+  "name": "Rapieira",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/stiletto.svg",
+  "system": {
+   "description": "<h4>Aparar</h4><p>Enquanto estiver empunhando uma arma com este traço, receba um bônus de estado para sua VD equivalente ao número descrito no traço.</p><h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 8,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "aparar",
+      "value": 1
+     },
+     {
+      "id": "perfurante",
+      "value": 1
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "jKv1uE0JndssqSS6",
+  "name": "Soqueira",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/brass-knuckles.svg",
+  "system": {
+   "description": "<h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul><h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 3,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "soqueira"
+     },
+     {
+      "id": "leve",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "6mOQiH2OEVKB7w4m",
+  "name": "Tonfa",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/baseball-bat.svg",
+  "system": {
+   "description": "<h4>Aparar</h4><p>Enquanto estiver empunhando uma arma com este traço, receba um bônus de estado para sua VD equivalente ao número descrito no traço.</p><h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 5,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "aparar",
+      "value": 1
+     },
+     {
+      "id": "leve",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "WjPaUoemBmrOq2JO",
+  "name": "Arco",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/bow-arrow.svg",
+  "system": {
+   "description": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul>",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 12,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "20",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "arco"
+     }
+    ],
+    "distance": {
+     "effective": 20,
+     "max": 40
+    },
+    "ammo": {
+     "value": 1,
+     "max": 1
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 2,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "yF52uqTEbLPFbb0G",
+  "name": "Bazuca",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/panzerfaust.svg",
+  "system": {
+   "description": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul>",
+   "quantity": 1,
+   "weight": 5.0,
+   "status": "stowed",
+   "price": 40,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "30",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "bazuca"
+     }
+    ],
+    "distance": {
+     "effective": 30,
+     "max": 60
+    },
+    "ammo": {
+     "value": 1,
+     "max": 1
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 4,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "vQTTnhYTVOXBqHK6",
+  "name": "Canhão",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/cannon-shot.svg",
+  "system": {
+   "description": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Energia</h4><p>Armas com este traço causam dano elemental em vez de físico. Além disso, se for uma arma corpo a corpo, adicione BR ao dano em vez de Corpo.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 25,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "20",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "energia",
+      "value": 0
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "bazuca"
+     }
+    ],
+    "distance": {
+     "effective": 20,
+     "max": 40
+    },
+    "ammo": {
+     "value": 3,
+     "max": 3
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 2,
+      "die": "d10",
+      "type": "elemental"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ApsFGXsdNXAq2NYq",
+  "name": "Canhão de Mão",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/revolver.svg",
+  "system": {
+   "description": "",
+   "quantity": 1,
+   "weight": 2.0,
+   "status": "stowed",
+   "price": 15,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "10",
+    "improvised": false,
+    "grip": "one",
+    "traits": [],
+    "distance": {
+     "effective": 10,
+     "max": 20
+    },
+    "ammo": {
+     "value": 6,
+     "max": 6
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 2,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Q9Ln53BGZARmhAkS",
+  "name": "Escopeta",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/sawed-off-shotgun.svg",
+  "system": {
+   "description": "<p><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8, 1d8 a 12 ou mais.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 20,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "4",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "escopeta"
+     },
+     {
+      "id": "mortifero",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 4,
+     "max": 12
+    },
+    "ammo": {
+     "value": 5,
+     "max": 5
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 3,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "DdKs63El0s16a9nH",
+  "name": "Lança Chamas",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-a-distancia.svg",
+  "system": {
+   "description": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Energia</h4><p>Armas com este traço causam dano elemental em vez de físico. Além disso, se for uma arma corpo a corpo, adicione BR ao dano em vez de Corpo.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 25,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "0",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "energia",
+      "value": 0
+     },
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "lanca-chamas"
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 4,
+     "max": 4
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 3,
+      "die": "d6",
+      "type": "elemental"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Xe3UDmunxXPuiAgl",
+  "name": "Metralhadora",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/machine-gun.svg",
+  "system": {
+   "description": "<h4>Automática</h4><p>Ao realizar um ataque com uma arma que possua este traço, você pode declarar que está utilizando-o. Realize um ataque, mas gaste 10 munições e receba um bônus de +2 no dano. Pode ser usado mais de uma vez, aumentando o custo em 10 munições e recebendo o bônus a cada utilização. A arma deve ter pelo menos 10 munições restantes.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>",
+   "quantity": 1,
+   "weight": 5.0,
+   "status": "stowed",
+   "price": 30,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "20",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "automatica",
+      "value": 0
+     },
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "perfurante",
+      "value": 1
+     }
+    ],
+    "distance": {
+     "effective": 20,
+     "max": 40
+    },
+    "ammo": {
+     "value": 40,
+     "max": 40
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 2,
+      "die": "d10",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "JD12TvXAmTYoljcl",
+  "name": "Pistola",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/colt-m1911.svg",
+  "system": {
+   "description": "<h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>",
+   "quantity": 1,
+   "weight": 1.0,
+   "status": "stowed",
+   "price": 10,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "15",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "leve",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 15,
+     "max": 30
+    },
+    "ammo": {
+     "value": 10,
+     "max": 10
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 2,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "N3rrpGai1UmkVIKv",
+  "name": "Rifle de Assalto",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/ak47.svg",
+  "system": {
+   "description": "<h4>Automática</h4><p>Ao realizar um ataque com uma arma que possua este traço, você pode declarar que está utilizando-o. Realize um ataque, mas gaste 10 munições e receba um bônus de +2 no dano. Pode ser usado mais de uma vez, aumentando o custo em 10 munições e recebendo o bônus a cada utilização. A arma deve ter pelo menos 10 munições restantes.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p>",
+   "quantity": 1,
+   "weight": 3.0,
+   "status": "stowed",
+   "price": 20,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "20",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "automatica",
+      "value": 0
+     },
+     {
+      "id": "duas-maos",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 20,
+     "max": 40
+    },
+    "ammo": {
+     "value": 20,
+     "max": 20
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 2,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "p5lcB1scmoq9iOyB",
+  "name": "Sniper",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/lee-enfield.svg",
+  "system": {
+   "description": "<h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p><h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>",
+   "quantity": 1,
+   "weight": 4.0,
+   "status": "stowed",
+   "price": 25,
+   "tags": [],
+   "weapon": {
+    "category": "ranged",
+    "range": "30",
+    "improvised": false,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     },
+     {
+      "id": "mortifero",
+      "value": 0
+     },
+     {
+      "id": "perfurante",
+      "value": 2
+     }
+    ],
+    "distance": {
+     "effective": 30,
+     "max": 60
+    },
+    "ammo": {
+     "value": 3,
+     "max": 3
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 3,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "5XjCuB0zAWUXd19y",
+  "name": "Bumerangue",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-de-arremesso.svg",
+  "system": {
+   "description": "<p><strong>Peso.</strong> 5 unidades têm taxa de peso 1; o preço vale para esse conjunto.</p><h4>Especial</h4><p>Certas armas possuem traços únicos, listados individualmente:</p><ul><li><strong>Arco.</strong> Pode ser recarregado com uma ação livre;</li><li><strong>Bazuca/Canhão.</strong> Os ataques acertam uma área de explosão média, os alvos realizam um teste de Reflexos CD 17, reduzida em 2 se o alvo estiver no segundo valor de distância;</li><li><strong>Bumerangue.</strong> Ao ser arremessado, retorna à mão de quem atacou no final do turno;</li><li><strong>Chicote/Corrente.</strong> Bônus de estado de +1 para a ação Agarrar enquanto empunhados;</li><li><strong>Escopeta.</strong> O dano varia com a distância: 3d8 até 4 unidades, 2d8 até 8 unidades, 1d8 a 12+ unidades;</li><li><strong>Escudo.</strong> Concede acesso à ação Levantar Escudo;</li><li><strong>Lança-Chamas.</strong> Os ataques acertam uma área de feixe média, se utilizar uma munição, ou uma área de feixe grande ao utilizar duas munições. Os alvos realizam um teste de Reflexos CD 17.</li><li><strong>Soqueiras/Garras.</strong> Você pode carregar ou utilizar outro item mesmo empunhando-as.</li></ul>",
+   "quantity": 5,
+   "weight": 0.2,
+   "status": "stowed",
+   "price": 1,
+   "tags": [],
+   "weapon": {
+    "category": "thrown",
+    "range": "10",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "especial",
+      "value": 0,
+      "subtype": "bumerangue"
+     },
+     {
+      "id": "arremessavel",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 10,
+     "max": 20
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "xGBUaeK0zWrvtPYK",
+  "name": "Chakram",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-de-arremesso.svg",
+  "system": {
+   "description": "<p><strong>Peso.</strong> 5 unidades têm taxa de peso 1; o preço vale para esse conjunto.</p><h4>Mortífero</h4><p>Quando obter um sucesso crítico com armas com este traço, aumente os dados de dano da sua arma em um passo antes de dobrar o dano.</p>",
+   "quantity": 5,
+   "weight": 0.2,
+   "status": "stowed",
+   "price": 1,
+   "tags": [],
+   "weapon": {
+    "category": "thrown",
+    "range": "10",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "mortifero",
+      "value": 0
+     },
+     {
+      "id": "arremessavel",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 10,
+     "max": 20
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "o10GuAnDPaMIruIq",
+  "name": "Faca de Arremesso",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-de-arremesso.svg",
+  "system": {
+   "description": "<p><strong>Peso.</strong> 10 unidades têm taxa de peso 1; o preço vale para esse conjunto.</p><h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p><h4>Perfurante</h4><p>Armas com este traço ignoram resistência igual ao valor descrito.</p>",
+   "quantity": 10,
+   "weight": 0.1,
+   "status": "stowed",
+   "price": 2,
+   "tags": [],
+   "weapon": {
+    "category": "thrown",
+    "range": "10",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "leve",
+      "value": 0
+     },
+     {
+      "id": "perfurante",
+      "value": 2
+     },
+     {
+      "id": "arremessavel",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 10,
+     "max": 20
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "SWyHfUpObUi6JTj9",
+  "name": "Shuriken",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/sharp-shuriken.svg",
+  "system": {
+   "description": "<p><strong>Peso.</strong> 10 unidades têm taxa de peso 1; o preço vale para esse conjunto.</p><h4>Assassino</h4><p>Uma arma com este traço que acerte um ataque em uma criatura sob a condição Desprevenido adiciona 1d4 de dano extra ao ataque.</p>",
+   "quantity": 10,
+   "weight": 0.1,
+   "status": "stowed",
+   "price": 2,
+   "tags": [],
+   "weapon": {
+    "category": "thrown",
+    "range": "10",
+    "improvised": false,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "assassino",
+      "value": 0
+     },
+     {
+      "id": "arremessavel",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 10,
+     "max": 20
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "MFARrvLkvixlAqgj",
+  "name": "Arma Improvisada (Pequeno)",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-improvisada.svg",
+  "system": {
+   "description": "<p>Arma improvisada: o personagem não adiciona o BR nos ataques. O Narrador pode mudar o tipo de dano conforme o objeto.</p><h4>Leve</h4><p>Ao realizar um ataque com armas que possuem este traço, sua P.R.A. é reduzida em 1.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": true,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "arremessavel",
+      "value": 0
+     },
+     {
+      "id": "leve",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d4",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "XeDzrH3ng1xJyoKT",
+  "name": "Arma Improvisada (Médio)",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-improvisada.svg",
+  "system": {
+   "description": "<p>Arma improvisada: o personagem não adiciona o BR nos ataques. O Narrador pode mudar o tipo de dano conforme o objeto.</p><h4>Versátil</h4><p>Armas com este traço podem ser utilizadas com ambas as mãos, elevando seu dado de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": true,
+    "grip": "one",
+    "traits": [
+     {
+      "id": "arremessavel",
+      "value": 0
+     },
+     {
+      "id": "versatil",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d6",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "IhIy5LM600wX8nn8",
+  "name": "Arma Improvisada (Grande)",
+  "type": "weapon",
+  "img": "systems/remasters-rpg/assets/icons/arma-improvisada.svg",
+  "system": {
+   "description": "<p>Arma improvisada: o personagem não adiciona o BR nos ataques. O Narrador pode mudar o tipo de dano conforme o objeto.</p><h4>Duas Mãos</h4><p>Uma arma com este traço precisa ser utilizada com duas mãos. Ainda é possível segurá-la com uma mão, porém, usá-la para o combate dessa forma é ineficiente.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "weapon": {
+    "category": "melee",
+    "range": "melee",
+    "improvised": true,
+    "grip": "two",
+    "traits": [
+     {
+      "id": "duas-maos",
+      "value": 0
+     }
+    ],
+    "distance": {
+     "effective": 0,
+     "max": 0
+    },
+    "ammo": {
+     "value": 0,
+     "max": 0
+    },
+    "hit": {
+     "attribute": "auto",
+     "bonuses": []
+    },
+    "damage": {
+     "attribute": "auto",
+     "base": {
+      "dice": 1,
+      "die": "d8",
+      "type": "physical"
+     },
+     "bonuses": []
+    }
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

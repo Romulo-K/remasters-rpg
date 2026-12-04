@@ -818,6 +818,13 @@
       "consumable": "Consumíveis e recursos.",
       "misc": "Itens diversos."
     },
+    "Compendia": {
+      "Updating": "Remasters RPG: atualizando os compêndios do livro…",
+      "Updated": "Compêndios atualizados: {list}.",
+      "Failed": "Falha ao atualizar o compêndio {name}. Veja o console (F12).",
+      "ReseedName": "Reinstalar compêndios do livro",
+      "ReseedHint": "Marque e salve para recriar agora o conteúdo do sistema nos compêndios (armas, vantagens, efeitos de categoria…). Itens criados pelo grupo dentro dos compêndios são mantidos."
+    },
     "Conditions": {
       "Dead": "Morto",
       "Title": "Condições",

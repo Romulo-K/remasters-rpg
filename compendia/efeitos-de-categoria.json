@@ -1,0 +1,1952 @@
+[
+ {
+  "_id": "BnsSXPMINECM5OHN",
+  "name": "Criação (Espaço Extradimensional)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-criacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Mochila sem fim; armazenamento de objetos dentro do corpo; entrada para outra dimensão.</p><p>Ao ser conjurada, a habilidade permite ao conjurador armazenar objetos em um espaço extradimensional enquanto estiver ativa. Utilizando uma ação, o conjurador pode colocar ou retirar objetos e criaturas do espaço extradimensional, desde que estejam dentro do alcance. Criaturas podem resistir a este efeito realizando um Teste de Determinação. O espaço extradimensional pode comportar uma taxa de peso de até cinco vezes o Bônus de Rank do conjurador. Criaturas presas no interior do espaço podem tentar escapar utilizando uma ação em seu turno para refazer o Teste de Determinação. Em um sucesso, os alvos reaparecem onde estavam antes de ficarem presas (ou no local mais próximo desocupado). Criaturas presas podem respirar e agir normalmente, mas não podem interagir com nada fora do espaço, nem têm ciência do que acontece fora dele. A característica Área determina o tamanho máximo dos alvos armazenáveis. Objetos retirados podem ser equipados automaticamente ou colocados em um espaço desocupado a até uma unidade de distância.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "criacao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ewTzvFA7yOPqQTPq",
+  "name": "Criação (Objetos Simples)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-criacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Raio de energia; pilastra de madeira; cubo de luz; rocha esférica.</p><p>Ao ser conjurada, a habilidade cria em um ponto dentro do alcance uma estrutura ou objeto de baixa complexidade sem detalhes, como uma parede, pilastra ou outra forma geométrica.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "criacao",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "JMvA2waPRkYzeaSV",
+  "name": "Criação (Objetos Complexos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-criacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Baú-armadilha; espada; barril de água ou frutas.</p><p>Ao ser conjurada, a habilidade cria em um ponto dentro do alcance uma estrutura com divisões simples (portas, janelas) ou objetos de baixa complexidade com poucos mecanismos, como um baú, armas corpo a corpo, um arco ou instrumentos. Ao comprar esta opção, você também pode criar as opções de Objetos Simples.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "criacao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "7c0xhT9tHRthYOlj",
+  "name": "Criação (Objetos Avançados)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-criacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Criar uma mansão; requisitar veículo reserva.</p><p>Ao ser conjurada, a habilidade cria em um ponto dentro do alcance uma estrutura, veículo ou objeto de alta complexidade, com detalhes e mecanismos sofisticados — armas de fogo, veículos, equipamentos eletrônicos e maquinários. Ao comprar esta opção, você também pode criar as opções de Objetos Simples e Objetos Complexos.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "criacao",
+   "cost": 12,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "WsIN7D07cJHGNYGE",
+  "name": "Criação (Munição)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-criacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Cartucho infinito; aljava de flechas de energia.</p><p>Ao ser conjurada, a habilidade cria um conjunto de munições para uma arma. Enquanto ativa, a arma não precisa de Cargas de Munição para realizar a ação Recarregar. Além disso, você pode alterar o tipo de dano causado pela arma.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "criacao",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "7ZaVEZ07rZ1Du2zv",
+  "name": "Criação (Venenos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-criacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Alquimia; aura maligna; compartimento secreto.</p><p>Ao ser conjurada, a habilidade cria uma quantidade de venenos igual à característica Alvos da habilidade. Os venenos criados por habilidades possuem apenas um uso.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "criacao",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "K5u2jIFCxibeukxB",
+  "name": "Controle (Armas)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Telecinese; magnetismo; nanorrobôs.</p><p>Ao ser conjurada, uma quantidade de armas igual à característica Alvos começa a flutuar dentro do alcance. Enquanto a habilidade estiver ativa, o conjurador pode gastar uma ação para mover ou atacar com um par de armas — elas se movem uma quantidade de unidades igual a 2 + Bônus de Rank; para atacar, faça um ataque de habilidade e, em um acerto, some Mente em vez de Corpo para o dano. Se uma arma controlada acertar um mesmo alvo adicione apenas um dado de dano adicional igual ao dado de dano da arma. Armas afetadas não podem ser utilizadas como requisito, ou se beneficiar, de nenhuma vantagem, exceto para realizar Ataques de Oportunidade.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "r8gGY6IW26aKOOb7",
+  "name": "Controle (Climático)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Dança ritualística; gritar para o céu; presença sobrenatural.</p><p>Ao ser conjurada, a habilidade adquire a capacidade de moldar o clima temporariamente em uma área. Escolha um clima (ver Clima, Capítulo 5) e aplique seus efeitos na região enquanto a habilidade estiver ativa. O tamanho da região é determinado pelo Rank do conjurador.</p><table><thead><tr><th>Rank</th><th>Área afetada</th></tr></thead><tbody><tr><td>D</td><td>Um quarteirão</td></tr><tr><td>C</td><td>Um bairro</td></tr><tr><td>B</td><td>Um distrito/zona de uma cidade</td></tr><tr><td>A</td><td>Uma cidade</td></tr><tr><td>S</td><td>Um país</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "qwucdd38YjAYVLuY",
+  "name": "Controle (Mudar Aparência)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Criar um disfarce; metamorfose; criar um sósia.</p><p>Ao ser conjurada e enquanto se manter ativa, a habilidade altera a aparência física das criaturas afetadas, incluindo roupas e itens equipados — mas não a voz nem itens empunhados. A partir do Rank B, a habilidade também altera a voz do alvo. Para se passar por outra criatura, ainda é necessária a ação Atuar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "L2D79kCDqXiIVapC",
+  "name": "Controle (Queda)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Pouso heroico; anulação de gravidade; mochila com paraquedas.</p><p>Ao ser conjurada, a habilidade faz com que uma criatura afetada torne-se imune a danos causados por queda, não receba a condição Derrubado ao cair, e tenha sua velocidade de queda reduzida para 5 unidades por rodada enquanto ativa. Se a criatura cair sobre outra, nenhum dano é causado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "WpkoX6Xh6GKgxKpE",
+  "name": "Controle (Sorte)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Ajuda sobrenatural; manipulação de probabilidade; acaso.</p><p>Ao ser conjurada, a habilidade concede um recurso especial chamado de ponto de destino. Você recebe um número de pontos de destino igual ao seu BR, eles voltam no início de uma nova cena. Pela duração você pode gastar pontos de destino para interagir com o ambiente no alcance de sua habilidade. Cada uso listado tem o custo em pontos listado em seguida.</p><p>Azar/Sorte (1~6). De alguma maneira algum efeito que depende do acaso, seja sorte ou azar, acontece mesmo sob condições improváveis. Como, por exemplo, uma câmera falhar, uma caça-níquel obter a combinação correta, um balde de tinta que passou despercebido aparece em cena. A palavra final do que é possível acontecer cabe ao narrador. Quanto mais este efeito afetar o mundo a sua volta maior deve ser o custo. Seus feitos ficam cada vez maiores e improváveis conforme avança de ranks, converse com o seu Narrador sobre suas ideias.</p><p>Benção/Maldição (1~6). O próximo teste do alvo recebe bônus ou penalidade, escolhido na criação da habilidade, igual ao número de pontos de destino gastos. Este efeito dura até o próximo teste ser realizado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "bYsqlkZ6hW9jQIZZ",
+  "name": "Controle (Transmutação)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Alquimia; revestimento; modelar objetos.</p><p>Ao ser conjurada, a habilidade altera pela duração as características de um número de objetos igual à característica Alvos. Os alvos devem possuir tamanho igual ou menor que a característica Área. As características que podem ser alteradas são: Material (compre o material afetado na tabela de Manifestação), Peso (aumenta ou diminui a Taxa de Peso em 2 + Bônus de Rank) e Forma (o tamanho da nova forma deve ser semelhante ao original).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "i5ubEdgIRJmlCmuf",
+  "name": "Controle (Posição)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Inversão gravitacional; empurrões de vento; telecinese.</p><p>Ao ser conjurada, a habilidade faz os alvos percorrerem uma direção por até 4 + Bônus de Rank unidades; esse movimento não gera Ataque de Oportunidade se a criatura for inimiga ao conjurador. O movimento pode gerar colisão — nesse caso, a habilidade se encerra na criatura. Uma criatura pode resistir com um Teste de Vigor; em uma falha, move-se na direção escolhida. Se a habilidade possuir Duração (Cena) ou maior, uma vez por rodada o conjurador pode gastar uma ação para repetir o efeito. Esta habilidade não concede a capacidade de voar — ao fim do movimento sem chão, os alvos ficam sujeitos à regra de Queda. Para voar, consulte a categoria Reforço.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 12,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "C36Ee533nkJf3R3I",
+  "name": "Controle (Máquinas)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Mãos de energia; hacking na internet; comandos remotos.</p><p>Ao ser conjurada e enquanto ativa, um personagem pode gastar uma ação para controlar ou interagir com um objeto dentro da característica Distância da habilidade — controlar circuitos eletrônicos, ligar um carro, abrir uma porta, visualizar por uma câmera de segurança, etc.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "txYiICAD2LokMU4q",
+  "name": "Controle (Teleporte)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Portal arcano; pintura em uma parede; abrir uma porta para outro lugar.</p><p>Conjurar exige um tempo mínimo de três ações consecutivas. Ao ser conjurada, a habilidade cria um portal dentro do Alcance que teletransporta quem o adentrar para um local definido pelo conjurador. O portal comporta uma criatura média (a característica Área o aumenta). Durante a criação, defina se é possível ver e ouvir o outro lado. O portal permanece ativo enquanto a habilidade estiver ativa; uma criatura gasta uma ação livre para entrar (não pode ser forçada, exceto se arrastada, geralmente pela ação Agarrar). O destino deve ser familiar ou conhecido em detalhes pelo conjurador (não é possível teletransportar-se para \"a base secreta do vilão\", mas sim para \"a base militar nas montanhas\"), ou alternativamente uma direção (\"300 metros ao norte e 200 a oeste\"). A distância máxima é definida pelo Rank do conjurador.</p><table><thead><tr><th>Rank</th><th>Distância máxima</th></tr></thead><tbody><tr><td>D</td><td>Um bairro</td></tr><tr><td>C</td><td>Uma região da mesma cidade</td></tr><tr><td>B</td><td>Duas cidades de um mesmo país</td></tr><tr><td>A</td><td>Dois países de um mesmo continente</td></tr><tr><td>S</td><td>Qualquer distância existente em um planeta</td></tr></tbody></table><p>Limites de um portal: a Opção de Categoria Controle (Teleporte) foi criada para encurtar distâncias, não para criar uma passagem literal entre dois pontos — os lados de um portal não interagem entre si a menos que uma criatura passe por ele primeiro (não é possível atacar através de um portal ou inundar uma sala abrindo um portal para o fundo do oceano). O Narrador pode adaptar esta lógica conforme necessário, mas deve pensar nas consequências (pressão da água, sucção no espaço, etc.).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "rtNB46AYzTVJqMXt",
+  "name": "Controle (Teleguiado)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-controle.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Mudança de direção através de energia ou pequenos portais; ricochetes.</p><p>Ao ser conjurada, um número de armas de arremesso ou à distância dentro do Alcance igual à característica Alvos tem seus projéteis teleguiados. Enquanto ativa, uma vez por rodada, ao errar um ataque à distância, o conjurador pode fazer o ataque mudar de trajetória e atingir outra criatura a até 5 unidades do alvo original, mantendo os mesmos modificadores do ataque original.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "controle",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Em8hQffUbeFylNlS",
+  "name": "Evocação (Evocar Aliado)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-evocao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Círculo místico; cartas mágicas.</p><p>Ao criar a habilidade, monte um aliado seguindo as regras de criação de aliado (Capítulo 5). Ao conjurar a habilidade, você evoca seu aliado dentro de um ponto dentro do Alcance da habilidade com o máximo de pontos de acerto.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "evocao",
+   "cost": 21,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Cjd631ISOU2V2tb2",
+  "name": "Identificação (Rastros)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Visão aprimorada; sensor de digitais ou espíritos; sexto sentido.</p><p>Ao ser conjurada, a habilidade revela a presença de elementos que marcam a passagem de uma criatura sobre um local — pegadas, digitais, sangue ou Reiki — sem a necessidade de um Teste Simples. A extensão é determinada pela característica Área. Se os rastros estiverem ocultos por habilidades, o conjurador deve realizar um Teste Simples de Investigar (Mente) contra a CDE.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "9Dj1GJ47VH4GkqMw",
+  "name": "Identificação (Pensamentos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Ler mentes; balões de pensamento; deduzir o que uma pessoa falará.</p><p>Ao ser conjurada, a habilidade cria uma ligação mental entre o conjurador e os alvos. Enquanto ativa, o conjurador pode ler os pensamentos dos alvos. Alvos que não desejem ter a mente lida podem realizar um Teste de Determinação; em um sucesso, a habilidade se encerra para eles e ficam imunes por 1 hora. Pode também detectar mentiras (alvos de Rank igual ou inferior falham automaticamente o teste, se usada exclusivamente para isso). Alternativamente, durante a criação, o conjurador pode fazer com que todos os alvos se comuniquem telepaticamente entre si enquanto ativa.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Ygofrh0rQeibAYhr",
+  "name": "Identificação (Compreender)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Mudança na compreensão de sons; dispositivo de tradução; legenda de fala.</p><p>Ao ser conjurada e enquanto ativa, a habilidade permite aos alvos conversar e compreender qualquer forma de comunicação ou idioma, incluindo falar com animais ou outras criaturas não humanas.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "4IOIIfRD1S5yOk0z",
+  "name": "Identificação (Ver o Invisível)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Mudança na visão; lanterna reveladora; dispositivos para detectar o sobrenatural.</p><p>Ao ser conjurada, os alvos adquirem o sentido especial Ver o Invisível enquanto a habilidade estiver ativa.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 18,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "FYz0sDUqh4b5ieso",
+  "name": "Identificação (Visão no Escuro)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Óculos de visão noturna; visão de gato.</p><p>Ao ser conjurada, as criaturas afetadas adquirem o sentido especial Visão no Escuro.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 12,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "J10ZDnDCCiR91UxB",
+  "name": "Identificação (Aprimorar Sentidos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Sentir o chão; aprimorar os próprios sentidos.</p><p>Enquanto ativa, a criatura afetada adquire um sentido especial escolhido na criação: Audição Aguçada, Faro Aguçado ou Visão Sísmica. Esta opção pode ser obtida mais de uma vez, adicionando um novo sentido a cada vez.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "hUxhxi0h3fSuCpk9",
+  "name": "Identificação (Passado)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Flashback; observar o passado de objetos tocados; livro de história.</p><p>Ao ser conjurada, o conjurador observa os últimos acontecimentos dentro de um local. O Rank do conjurador determina até quando no passado a cena pode ser observada.</p><table><thead><tr><th>Rank</th><th>Alcance no passado</th></tr></thead><tbody><tr><td>D</td><td>Até um dia</td></tr><tr><td>C</td><td>Até uma semana</td></tr><tr><td>B</td><td>Até um mês</td></tr><tr><td>A</td><td>Até um ano</td></tr><tr><td>S</td><td>Até um século</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 24,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "xFo9nHDaOPKOnCch",
+  "name": "Identificação (Futuro)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Previsões através de cartas ou leitura dos astros; visões do futuro.</p><p>Ao ser conjurada, o conjurador tem uma previsão. Deve declarar um objetivo ou ação que planeja realizar em até uma semana, com detalhes de execução; o Narrador responde de acordo com as opções abaixo. Olhar o futuro é apenas uma previsão — os resultados podem ser alterados mesmo depois de previstos.</p><ul><li><strong>Bons resultados.</strong> O objetivo poderá ser alcançado, e pode trazer consequências positivas ao conjurador.</li><li><strong>Resultado neutro.</strong> O resultado do objetivo é incerto, podendo haver consequências boas e ruins.</li><li><strong>Maus resultados.</strong> Além de falhar, o objetivo pode trazer consequências negativas ao conjurador.</li><li><strong>Nada.</strong> O objetivo definido não possui consequências significativas, ou é incapaz de acontecer.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 24,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "qmTO4WyI0lP9Hc4J",
+  "name": "Identificação (Localizar)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-identificacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Fio de energia ligado ao alvo; coordenadas flutuantes; olho flutuante.</p><p>Enquanto a habilidade estiver ativa, você percebe a posição de um alvo à sua escolha, como uma criatura, objeto, construção, cidade ou bioma. Quanto maior o seu Rank, mais precisa é a informação, e os benefícios de cada Rank são cumulativos. Ao tentar localizar uma criatura, ela realiza um Teste de Determinação contra a CDE da habilidade. Em uma falha, você a localiza.</p><p>Progressão por Rank Rank D — Direção. Você sabe em qual direção o alvo está: norte, sul, leste, oeste, cima ou baixo.</p><p>Rank C — Distância. Você adquire uma breve noção de quão longe o alvo está.</p><table><thead><tr><th>Resposta</th><th>Significado</th></tr></thead><tbody><tr><td>Ao alcance</td><td>Na mesma sala</td></tr><tr><td>Muito próximo</td><td>Na mesma construção ou rua</td></tr><tr><td>Próximo</td><td>No mesmo bairro</td></tr><tr><td>Distante</td><td>Na mesma cidade</td></tr><tr><td>Muito distante</td><td>Em outra cidade do mesmo país</td></tr><tr><td>Extremamente distante</td><td>Em outro país</td></tr><tr><td>Praticamente inalcançável</td><td>Em outro continente</td></tr></tbody></table><p>Rank B — Região. Você sabe dizer com exatidão em qual região o alvo está e tem um vislumbre do local onde ele se encontra, de acordo com a distância.</p><table><thead><tr><th>Resposta</th><th>O que você descobre</th></tr></thead><tbody><tr><td>Ao alcance</td><td>Onde o alvo está</td></tr><tr><td>Muito próximo</td><td>Em qual sala</td></tr><tr><td>Próximo</td><td>Em qual construção</td></tr><tr><td>Distante</td><td>Em qual bairro</td></tr><tr><td>Muito distante</td><td>Em qual cidade</td></tr><tr><td>Extremamente distante</td><td>Em qual região do país</td></tr><tr><td>Praticamente inalcançável</td><td>Em qual país</td></tr></tbody></table><p>Rank A — Precisão. Você sabe a localização exata do alvo, em quilômetros, metros e centímetros. Além disso, tem um breve vislumbre da construção e dos arredores onde ele está (uma biblioteca, um escritório, uma prisão, uma sala de aula, um depósito etc.).</p><p>Rank S — Projeção. Você pode projetar sua consciência até o alvo localizado, observando os arredores dele: vê, ouve e sente os cheiros do ambiente onde ele se encontra.</p><ul><li><strong>Percepção.</strong> Ao se projetar, todas as criaturas na cena do alvo realizam um Teste Simples de Reiki contra a CDE da habilidade. Em um sucesso, tornam-se cientes da sua presença.</li><li><strong>Interferência.</strong> Uma vez percebido, uma criatura treinada em Reiki pode gastar uma ação para interferir, realizando um Teste Simples de Reiki contra a CDE. Em um sucesso, causa 1d10 × BR de dano mental ao conjurador do Localizar. Em um sucesso crítico, causa o dobro do dano e pode escolher encerrar a habilidade.</li></ul><p>Alvos sob Omissão (Objetos) Um alvo afetado por uma habilidade com a Opção de Categoria Omissão (Objetos e Criaturas) pode ser localizado, dependendo do Rank do conjurador de cada habilidade:</p><ul><li>Rank do Localizar maior que o da Omissão. O Localizar encontra o alvo normalmente.</li><li><strong>Mesmo Rank.</strong> Realize um Teste Competido de Reiki entre o conjurador do Localizar e o conjurador da Omissão. Se o conjurador do Localizar vencer, ele encontra o alvo. Em caso de empate, vence o defensor (quem criou a Omissão).</li><li>Rank do Localizar menor que o da Omissão. O Localizar não encontra o alvo.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "identificacao",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "3xSwG9J0nswcQ16b",
+  "name": "Omissão (Objetos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-omissao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Cortina; camuflagem; tinta invisível.</p><p>Ao ser conjurada, a habilidade oculta uma quantidade de objetos igual à característica Alvos, deixando-os invisíveis enquanto ativa. Os objetos devem caber dentro da característica Área (na ausência dela, no máximo uma unidade de tamanho).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "omissao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "PB5c1sLjjv7wLupP",
+  "name": "Omissão (Fenômenos Sensoriais)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-omissao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Dispositivo especial; círculo ou selo mágico.</p><p>Ao ser conjurada, impede que um local ou um número de criaturas igual à característica Alvos produzam fenômenos sensoriais, como som e cheiro. Criaturas afetadas não podem falar e seus passos não podem ser ouvidos, concedendo um Bônus Situacional de +2 em Furtividade. Locais afetados tornam-se completamente silenciosos (elimina qualquer som produzido dentro deles) e criaturas dentro não ouvem sons externos. O tamanho corresponde à característica Área.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "omissao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "7YcoLxsDQoHbjBUv",
+  "name": "Omissão (Pensamentos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-omissao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Escudo mental; elmo de ferro.</p><p>Ao ser conjurada, protege a mente de um número de alvos igual à característica Alvos, evitando que sejam afetados por habilidades com a Opção de Categoria Identificação (Pensamentos) de Rank igual ou inferior ao do conjurador.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "omissao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "lmGR6g7gCtqWBTka",
+  "name": "Omissão (Sentidos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-omissao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Maldições; uma caixa mágica; truques sujos.</p><p>Ao ser conjurada, retira temporariamente um dos cinco sentidos das criaturas afetadas. Escolha um sentido durante a criação:</p><ul><li><strong>Audição.</strong> A criatura falha automaticamente em testes envolvendo audição, torna-se imune a danos e efeitos de som, e recebe Penalidade de Estado de -2 na ação Equilibrar-se.</li><li><strong>Tato.</strong> A criatura falha automaticamente em testes envolvendo tato (exceto Agarrar ou Desarmar) e recebe penalidade de estado -2 para ataques com arma.</li><li><strong>Visão.</strong> A criatura falha automaticamente em testes envolvendo visão; criaturas a mais de 1 unidade estão sob a condição Escondido para ela.</li><li><strong>Olfato/Paladar.</strong> A criatura falha automaticamente em testes envolvendo olfato e paladar, e recebe penalidade situacional de -2 em testes de atributo para resistir a venenos de inalação ou ingestão.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "omissao",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "v2coDafC14NQTzaD",
+  "name": "Omissão (Criaturas)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-omissao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Poção ou manto da invisibilidade; fazer sua presença ser ignorada; distorção de gravações.</p><p>Ao ser conjurada, um número de alvos tem sua presença omitida, ignorada ou camuflada. Enquanto ativa, os alvos estão sob a condição Invisível.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "omissao",
+   "cost": 18,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Yxfl3HR6zBLuHg0n",
+  "name": "Manipulação Mental (Criar Ilusão)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-manipulacao-mental.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Ponte ou objeto falso; um grupo de guerreiros; monstros.</p><p>Ao ser conjurada, a habilidade cria uma ilusão visual, sonora ou física em um ponto dentro do alcance. Uma criatura que observe com atenção pode gastar uma ação de Interagir para um Teste Simples de Investigação contra a CDE; em caso de sucesso, percebe que se trata de uma ilusão. A ilusão permanece enquanto a habilidade estiver ativa; o conjurador pode gastar uma ação para modificar sua aparência ou movê-la um número de unidades igual ao seu Bônus de Rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "manipulacao-mental",
+   "cost": 12,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "OMdu5bRPOn0sEbNp",
+  "name": "Manipulação Mental (Apagar Memória)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-manipulacao-mental.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Comando verbal; dispositivo de apagar memórias.</p><p>Ao ser conjurada, exclui de uma quantidade de criaturas igual à característica Alvos os conhecimentos sobre um acontecimento ou tópico vivenciado. Os alvos realizam um Teste de Determinação; em uma falha, têm suas memórias apagadas. Não é possível apagar funções básicas e vitais (respirar, andar, atacar, conjurar). O Rank do conjurador define até onde no passado a informação é afetada.</p><table><thead><tr><th>Rank</th><th>Alcance no passado</th></tr></thead><tbody><tr><td>D</td><td>Até um dia</td></tr><tr><td>C</td><td>Até uma semana</td></tr><tr><td>B</td><td>Até um mês</td></tr><tr><td>A</td><td>Até um ano</td></tr><tr><td>S</td><td>Até o nascimento da criatura</td></tr></tbody></table><p>Uma criatura afetada não percebe que suas memórias foram apagadas — mas se no futuro se tornar ciente disso, pode repetir o Teste de Determinação uma vez por dia; em um sucesso, relembra os acontecimentos.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "manipulacao-mental",
+   "cost": 24,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "2gYvZfnjmbQVtVKx",
+  "name": "Manipulação Mental (Possessão)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-manipulacao-mental.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Virar um fantasma; viagem astral; trocar de corpo; ventriloquismo.</p><p>Ao ser conjurada, permite ao conjurador adentrar a mente de uma criatura dentro do Alcance, possuindo e controlando totalmente seu corpo. A criatura realiza um Teste de Determinação; em uma falha, é possuída (criaturas de Rank inferior recebem -2 de penalidade; criaturas do tipo Chefão são imunes). Enquanto possuída, a criatura está Incapacitada mas ciente do que acontece; dano recebido pela criatura também causa dano mental ao conjurador, e vice-versa. Se o conjurador tentar ações suicidas, a habilidade se encerra automaticamente antes. Ações contra a própria índole da criatura (atacar entes queridos, gastar toda a fortuna) permitem repetir o teste; em um sucesso, ela retoma o controle e a habilidade se encerra. O conjurador escolhe se seu corpo original entra em transe ou desaparece e adentra o corpo do alvo. O conjurador usa sua própria ficha e iniciativa, mas seus atributos físicos são temporariamente substituídos pelos da criatura possuída. A frequência de repetição do teste depende da característica Duração.</p><table><thead><tr><th>Duração</th><th>Frequência do teste</th></tr></thead><tbody><tr><td>Instantânea</td><td>—</td></tr><tr><td>Cena</td><td>A cada 10 minutos</td></tr><tr><td>Dia</td><td>A cada 30 minutos</td></tr><tr><td>Permanente</td><td>A cada 1 hora</td></tr></tbody></table><p>Se o corpo do conjurador morrer enquanto ativa, a habilidade se encerra e o conjurador morre — a menos que possua Duração (Permanente), caso em que pode trocar de corpo com a criatura: a consciência dela é apagada gradualmente em 5 horas (repetindo o Teste de Determinação a cada hora); se falhar, sua consciência é substituída pela do conjurador, junto com todas as suas estatísticas. Uma criatura que resista à possessão (ou deixe de ser afetada) torna-se imune por 1 dia.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "manipulacao-mental",
+   "cost": 24,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "qy1Qcj8agBvbBZcf",
+  "name": "Manipulação Mental (Ordem)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-manipulacao-mental.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Comandos verbais; ventriloquismo; vodu.</p><p>Ao ser conjurada, impõe um comando definido pelo conjurador às criaturas afetadas. Elas realizam um Teste de Determinação; em uma falha, executam imediatamente o comando da melhor forma possível — após isso, a habilidade se encerra (criaturas de Rank inferior recebem -2 de penalidade situacional). O comando deve ser executável em no máximo uma ação (\"Largue sua arma\", \"Ataque seu aliado\", \"Ande até ali\"). A partir do Rank B, o conjurador pode definir comandos contínuos e condicionais (\"Vá embora quando pegar a carta\", \"Não fale em minha presença\") — a criatura realiza a ordem continuamente enquanto a habilidade estiver ativa, fazendo pausas essenciais (dormir, comer) se não especificado o contrário; o Narrador interpreta comandos ambíguos. Um conjurador não pode ordenar algo letal/nocivo à própria criatura, nem impedi-la de conjurar habilidades (tais comandos dão sucesso automático ao alvo); pode, porém, ordenar que conjure uma habilidade, se souber que ela é capaz. Uma criatura que resista a um comando contínuo torna-se imune a Controle (Ordem) do mesmo conjurador por 1 hora; enquanto afetada por um comando contínuo, pode repetir o teste na frequência definida pela Duração.</p><table><thead><tr><th>Duração</th><th>Frequência do teste</th></tr></thead><tbody><tr><td>Cena</td><td>No final de cada um de seus turnos</td></tr><tr><td>Dia</td><td>A cada 6 horas</td></tr><tr><td>Permanente</td><td>Uma vez a cada mês</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "manipulacao-mental",
+   "cost": 30,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "x9jtt8BZVPyzQQTA",
+  "name": "Manipulação Mental (Modificar Memória)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-manipulacao-mental.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Reescrever memórias com uma caneta; hipnose.</p><p>Ao ser conjurada, modifica em uma quantidade de criaturas igual à característica Alvos os conhecimentos sobre um acontecimento vivenciado. Os alvos realizam um Teste de Determinação; em uma falha, suas memórias são modificadas — passam a lembrar informações diferentes ou completamente falsas. O conjurador pode detalhar a modificação livremente, mas não pode fazer a criatura esquecer que um fato ocorreu (só alterar detalhes dele) — pode inclusive implantar memórias falsas. Não é possível fazer uma criatura aprender, desaprender ou modificar habilidades, treinamentos ou vantagens; se a modificação for muito divergente, a habilidade cria fatos para justificá-la. O Rank do conjurador define até onde no passado a informação é afetada.</p><table><thead><tr><th>Rank</th><th>Alcance no passado</th></tr></thead><tbody><tr><td>D</td><td>Até um dia</td></tr><tr><td>C</td><td>Até uma semana</td></tr><tr><td>B</td><td>Até um mês</td></tr><tr><td>A</td><td>Até um ano</td></tr><tr><td>S</td><td>Até o nascimento da criatura</td></tr></tbody></table><p>A criatura afetada não percebe a modificação — mas se no futuro obtiver provas (fotos, vídeos, informações), pode repetir o Teste de Determinação uma vez por dia; em um sucesso, relembra os fatos verdadeiros.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "manipulacao-mental",
+   "cost": 30,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "fLaQuuKOMJwkT87h",
+  "name": "Reforço (Amplificação de Atributo: Força)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p>Esta opção amplia temporariamente uma capacidade fundamental da criatura afetada. Ao adquirir Amplificação de Atributo, escolha uma das opções abaixo. A escolha determina quais rolagens e valores recebem o bônus da habilidade. Esta opção pode ser adquirida mais de uma vez, ocupando um espaço de categoria diferente a cada compra; sempre que fizer isso, escolha uma amplificação diferente.</p><p>O bônus concedido por esta opção aumenta conforme o Rank do conjurador:</p><table><thead><tr><th>Rank</th><th>Bônus</th></tr></thead><tbody><tr><td>D</td><td>+2</td></tr><tr><td>B</td><td>+3</td></tr><tr><td>S</td><td>+4</td></tr></tbody></table><p><strong>Aparências:</strong> Braços envoltos por energia; ossos e tendões reforçados; força liberada por adrenalina sobrenatural.</p><p>Enquanto a habilidade estiver ativa, as criaturas afetadas recebem um bônus de habilidade em todos os testes que se baseiem no atributo Corpo. Esse bônus também se aplica ao dano, à Capacidade de Carga e a dificuldade passiva de qualquer treinamento baseado no atributo. Este efeito não se aplica a ataques ou rolagens de acerto.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "qmxxUyEby4XznQVG",
+  "name": "Reforço (Amplificação de Atributo: Precisão)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p>Esta opção amplia temporariamente uma capacidade fundamental da criatura afetada. Ao adquirir Amplificação de Atributo, escolha uma das opções abaixo. A escolha determina quais rolagens e valores recebem o bônus da habilidade. Esta opção pode ser adquirida mais de uma vez, ocupando um espaço de categoria diferente a cada compra; sempre que fizer isso, escolha uma amplificação diferente.</p><p>O bônus concedido por esta opção aumenta conforme o Rank do conjurador:</p><table><thead><tr><th>Rank</th><th>Bônus</th></tr></thead><tbody><tr><td>D</td><td>+2</td></tr><tr><td>B</td><td>+3</td></tr><tr><td>S</td><td>+4</td></tr></tbody></table><p><strong>Aparências:</strong> Mãos guiadas por reiki, reflexos sobrenaturais, controle motor perfeito.</p><p>Enquanto a habilidade estiver ativa, as criaturas afetadas recebem um bônus de habilidade em todos os testes que se baseiem no atributo Coordenação. Esse bônus também se aplica a dificuldade passiva de qualquer treinamento baseado no atributo. Este efeito não se aplica a ataques ou rolagens de acerto. Além disso, ao realizar o primeiro ataque do turno, as criaturas afetadas podem rolar duas vezes e permanecer com o melhor resultado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "dOmw1WTwXczblGfx",
+  "name": "Reforço (Amplificação de Atributo: Agilidade)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p>Esta opção amplia temporariamente uma capacidade fundamental da criatura afetada. Ao adquirir Amplificação de Atributo, escolha uma das opções abaixo. A escolha determina quais rolagens e valores recebem o bônus da habilidade. Esta opção pode ser adquirida mais de uma vez, ocupando um espaço de categoria diferente a cada compra; sempre que fizer isso, escolha uma amplificação diferente.</p><p>O bônus concedido por esta opção aumenta conforme o Rank do conjurador:</p><table><thead><tr><th>Rank</th><th>Bônus</th></tr></thead><tbody><tr><td>D</td><td>+2</td></tr><tr><td>B</td><td>+3</td></tr><tr><td>S</td><td>+4</td></tr></tbody></table><p><strong>Aparências:</strong> Passos leves, corpo envolto por correntes de vento, velocidade sobrenatural.</p><p>Enquanto a habilidade estiver ativa, as criaturas afetadas recebem um bônus de habilidade em testes simples e de atributo que dependam de Agilidade. Criaturas afetadas recebem um aumento de velocidade, aplique o bônus em sua taxa de movimento. Este efeito não se aplica a ataques ou rolagens de acerto.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "lfrfhbTaBJsV36G3",
+  "name": "Reforço (Amplificação de Atributo: Intelecto)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p>Esta opção amplia temporariamente uma capacidade fundamental da criatura afetada. Ao adquirir Amplificação de Atributo, escolha uma das opções abaixo. A escolha determina quais rolagens e valores recebem o bônus da habilidade. Esta opção pode ser adquirida mais de uma vez, ocupando um espaço de categoria diferente a cada compra; sempre que fizer isso, escolha uma amplificação diferente.</p><p>O bônus concedido por esta opção aumenta conforme o Rank do conjurador:</p><table><thead><tr><th>Rank</th><th>Bônus</th></tr></thead><tbody><tr><td>D</td><td>+2</td></tr><tr><td>B</td><td>+3</td></tr><tr><td>S</td><td>+4</td></tr></tbody></table><p><strong>Aparências:</strong> Olhos com padrões de cálculo, memória acelerada, conexão direta com uma fonte de conhecimento.</p><p>Enquanto a habilidade estiver ativa, as criaturas afetadas recebem um bônus de habilidade em testes simples e de atributo que dependam de Mente incluindo dano. Esse bônus também se aplica a dificuldade passiva de qualquer treinamento baseado no atributo. Este efeito não se aplica a ataques ou à CDE de habilidades.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "xwQw3rCYZVVyN9Za",
+  "name": "Reforço (Amplificação de Atributo: Sentidos Aguçados)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p>Esta opção amplia temporariamente uma capacidade fundamental da criatura afetada. Ao adquirir Amplificação de Atributo, escolha uma das opções abaixo. A escolha determina quais rolagens e valores recebem o bônus da habilidade. Esta opção pode ser adquirida mais de uma vez, ocupando um espaço de categoria diferente a cada compra; sempre que fizer isso, escolha uma amplificação diferente.</p><p>O bônus concedido por esta opção aumenta conforme o Rank do conjurador:</p><table><thead><tr><th>Rank</th><th>Bônus</th></tr></thead><tbody><tr><td>D</td><td>+2</td></tr><tr><td>B</td><td>+3</td></tr><tr><td>S</td><td>+4</td></tr></tbody></table><p><strong>Aparências:</strong> Pupilas dilatadas, audição sobrenatural, instintos predatórios despertos.</p><p>Enquanto a habilidade estiver ativa, as criaturas afetadas recebem um bônus de habilidade em testes simples e de atributo que dependam de Atenção. Esse bônus também se aplica a dificuldade passiva de qualquer treinamento baseado no atributo e a Iniciativa.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Zf41N8Yoy8buoXyo",
+  "name": "Reforço (Amplificação de Atributo: Presença)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p>Esta opção amplia temporariamente uma capacidade fundamental da criatura afetada. Ao adquirir Amplificação de Atributo, escolha uma das opções abaixo. A escolha determina quais rolagens e valores recebem o bônus da habilidade. Esta opção pode ser adquirida mais de uma vez, ocupando um espaço de categoria diferente a cada compra; sempre que fizer isso, escolha uma amplificação diferente.</p><p>O bônus concedido por esta opção aumenta conforme o Rank do conjurador:</p><table><thead><tr><th>Rank</th><th>Bônus</th></tr></thead><tbody><tr><td>D</td><td>+2</td></tr><tr><td>B</td><td>+3</td></tr><tr><td>S</td><td>+4</td></tr></tbody></table><p><strong>Aparências:</strong> Aura majestosa, aura assassina, postura impossível de ignorar.</p><p>Enquanto a habilidade estiver ativa, as criaturas afetadas recebem um bônus de habilidade em testes simples e de atributo que dependam de Carisma incluindo dano. Esse bônus também se aplica a dificuldade passiva de qualquer treinamento baseado no atributo. Este efeito não se aplica a ataques ou à CDE de habilidades.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "2iYZxs9aYAJYZacz",
+  "name": "Reforço (Aumentar Ou Diminuir)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose em um gigante; pílulas de encolher.</p><p>Ao ser conjurada, o tamanho das criaturas afetadas (e tudo o que estiverem vestindo e segurando) aumenta ou diminui em um passo enquanto ativa. Durante a criação, defina se aumenta ou diminui. Para mais informações sobre mudança de tamanho, consulte o Capítulo 5. Esta opção pode ser comprada repetidas vezes, ocupando o mesmo espaço, alterando o tamanho em até 3 passos no máximo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 3,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "cqKlWYXVQyM6IDUA",
+  "name": "Reforço (Resistência)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Escudo de energia; pele de pedra.</p><p>Ao ser conjurada, concede um aumento temporário à resistência das criaturas afetadas — a um tipo de dano definido na criação, aumentado em um valor igual ao Bônus de Rank do conjurador, enquanto ativa. Esta opção pode ser comprada várias vezes, ocupando um espaço de categoria diferente a cada compra.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "03UnXJwJ5IPfaxvp",
+  "name": "Reforço (Vida Temporária)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Ficar mais resistente; escudo mágico.</p><p>Ao ser conjurada, concede às criaturas afetadas um surto de energia temporária enquanto ativa: 5 Pontos de Acerto Temporários no início de seus turnos (10 no Rank B, 15 no Rank S).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "x0rHY4TucDn4PYXT",
+  "name": "Reforço (Arma Natural)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose de garras; transmutar um objeto ao corpo.</p><p>Ao ser conjurada, transforma um membro das criaturas afetadas em uma arma natural (garras, chifres, lâminas). Enquanto ativa, a criatura pode atacar com ela: 1d6 de dano físico e um número de traços igual à metade do BR do conjurador (não pode possuir os traços Duas Mãos, Versátil e Especial). No Rank B o dano aumenta para 1d8, no Rank S para 1d10.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "0S1k1t4ZbtLrVVgW",
+  "name": "Reforço (Característica Especial: Voo)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>A criatura afetada adquire a capacidade de voar; ao realizar a ação Andar, pode mover-se no ar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 12,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "IeINxF907guNH3Bj",
+  "name": "Reforço (Característica Especial: Deslocamento Especial)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>A criatura adquire a capacidade de andar em outra superfície escolhida na criação: andar na água, ou andar em paredes e teto.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "9BOKqPJWHPtkTmjR",
+  "name": "Reforço (Característica Especial: Resistência Climática)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>A criatura obtém sucesso automático em Testes de Vigor para resistir a temperaturas extremas.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "yimmt5iYiEviAG0n",
+  "name": "Reforço (Característica Especial: Escavar)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>A criatura pode deslocar-se dentro de terra ou sólido equivalente; ao Andar, adentra o chão e move-se pelo subterrâneo (criaturas subterrâneas e de superfície não podem ter-se como alvo mutuamente).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "fsCHK93T8OSTCoVg",
+  "name": "Reforço (Característica Especial: Respiração Especial)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>A criatura pode respirar em qualquer ambiente, como debaixo d'água ou no espaço.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 3,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "LqYhXcMNevrA6Wl9",
+  "name": "Reforço (Característica Especial: Membros Múltiplos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>A criatura cria um novo par de membros (braços ou tentáculos). Não concede ações extras, mas permite agarrar criaturas maiores usando todos os membros, ou empunhar 4 itens; os membros contam como pares diferentes para requisitos de vantagem.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "BLidsQfJlrvNfmYk",
+  "name": "Reforço (Característica Especial: Membros Alongados)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>O alcance efetivo dos membros da criatura aumenta em um valor igual à metade do BR do conjurador.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "uIPOYu7MiI03QLiF",
+  "name": "Reforço (Característica Especial: Longevidade)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; reforço de reiki.</p><p>Ao ser conjurada, concede às criaturas afetadas uma característica especial enquanto ativa. Escolha uma das opções abaixo e adicione seu custo ao Custo Total da habilidade. Pode ser obtida mais de uma vez, adicionando uma nova característica especial e ocupando o mesmo espaço.</p><p>A criatura perde a necessidade de comer, beber, dormir, e para de envelhecer (ainda precisa de um Descanso para receber seus benefícios).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 6,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Aze4CskbhlQORwsf",
+  "name": "Reforço (Forma Amorfa)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Liquefazer; transformar-se em uma sombra ou pintura.</p><p>Ao ser conjurada, a criatura torna-se amorfa e capaz de se mover por locais apertados e unidades ocupadas enquanto ativa. Se a habilidade se encerrar dentro de um espaço pequeno, a criatura é movida para o espaço desocupado mais próximo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 12,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "PW7d61S62lu7qpBv",
+  "name": "Reforço (Forma Incorpórea)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Virar um fantasma; ignorar a colisão contra paredes.</p><p>Ao ser conjurada, a criatura torna-se incorpórea e capaz de atravessar superfícies sólidas (paredes, ou espaços ocupados por outras criaturas) enquanto ativa. Se a habilidade se encerrar dentro de uma superfície, é movida para o espaço desocupado mais próximo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "iqsSSzV1DAxPpwHI",
+  "name": "Reforço (Forma Animal)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-reforco.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Metamorfose; espíritos de animais; traje especial.</p><p>Ao ser conjurada, a criatura se transforma em um animal. Ao criar a habilidade, monte um aliado do tipo Animal seguindo as regras de criação de aliado (Capítulo 5). Enquanto ativa, a criatura assume a nova forma. Ela recebe acesso a todos os golpes, as características e as Naturezas Especiais desse aliado. Pode ser obtida repetidas vezes, ocupando o mesmo espaço, adicionando uma nova forma.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "reforco",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "kpX86UL63L3f6STx",
+  "name": "Recuperação (Ferimentos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-recuperacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Cura mágica; tratamento de emergência; poções.</p><p>Ao ser conjurada, cura ferimentos não fatais de um número de criaturas igual à característica Alvos: recuperam 1d8 + Mente de HP (a quantidade de d8s aumenta em 1 para cada Rank acima do D). Habilidades com esta opção não podem possuir duração maior que instantânea.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "recuperacao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "rzIplpXwRQOpqPu5",
+  "name": "Recuperação (Objetos)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-recuperacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Cola; remendo; reparos rápidos.</p><p>Ao ser conjurada, repara objetos (tamanho limitado pela característica Área). Siga as mesmas regras da opção Ferimentos para determinar o HP recuperado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "recuperacao",
+   "cost": 9,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "3krJU6yZOLew6JB0",
+  "name": "Recuperação (Regeneração)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-recuperacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Aceleração do fator de cura; próteses; cirurgia milagrosa.</p><p>Ao ser conjurada, recupera ferimentos fatais e membros perdidos. Enquanto ativa, a criatura afetada recupera 3 HP no início de seus turnos (somente se seu HP atual for menor que a metade do máximo), membros perdidos regeneram ao longo de uma cena, e ela obtém sucesso automático em checagens de incapacitação. Se conjurada fora de combate, a criatura recupera HP até a metade do máximo. No Rank B a cura no início do turno aumenta para 6, no Rank S para 9.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "recuperacao",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Yg1cKWXLMgz7EWE7",
+  "name": "Recuperação (Doença Ou Veneno)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-recuperacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Antídoto; água da fonte da juventude.</p><p>Ao ser conjurada, cura uma criatura de uma doença ou veneno de Rank igual ou inferior ao do conjurador que a esteja afetando. Enquanto ativa, a criatura afetada recebe um bônus de habilidade de +2 para testes de Vigor contra Venenos ou Doenças (+4 no Rank B, +6 no Rank S).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "recuperacao",
+   "cost": 12,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ftkQwtBTGgCYwc32",
+  "name": "Recuperação (Condição)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-recuperacao.svg",
+  "system": {
+   "description": "<p><strong>Aparências:</strong> Extintor de incêndio; palavras de inspiração; reiki inabalável.</p><p>Ao ser conjurada, torna uma criatura mais resistente a condições. Ao ser afetada pela primeira vez, escolhe uma condição que a esteja afetando e a encerra. Enquanto ativa, recebe um bônus de habilidade de +2 para Checagens contra condições.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "recuperacao",
+   "cost": 15,
+   "grade": 1,
+   "condition": "",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "hiKWH68t9GuPbDEo",
+  "name": "Condição (Apodrecimento)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/despair.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura sob esta condição não consegue se beneficiar normalmente de cura.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>Sempre que se curar, a criatura recebe 5 HP a menos de cura.</td></tr><tr><td>2º</td><td>Sempre que se curar, a criatura recebe 10 HP a menos de cura.</td></tr><tr><td>3º</td><td>Sempre que se curar, a criatura recebe 15 HP a menos de cura.</td></tr><tr><td>4º</td><td>Sempre que o alvo recuperar HP, em vez disso, sofre dano deteriorante no mesmo valor.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "apodrecimento",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "JQhd9BqLNhzCup2e",
+  "name": "Condição (Atordoado)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/atordoado.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura com esta condição está desnorteada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 em testes de Determinação.</td></tr><tr><td>2º</td><td>A criatura não pode realizar nenhuma reação.</td></tr><tr><td>3º</td><td>A criatura possui uma ação a menos em seu turno.</td></tr><tr><td>4º</td><td>A criatura possui duas ações a menos em seu turno.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "atordoado",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "gGJwbADbU1Pe49zC",
+  "name": "Condição (Desprotegido)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/desprotegido.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura sob esta condição tem suas defesas expostas.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 1.</td></tr><tr><td>2º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 2.</td></tr><tr><td>3º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 3.</td></tr><tr><td>4º</td><td>A resistência da criatura contra um tipo de dano escolhido pela fonte é reduzida em 4.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "desprotegido",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ooT91ENTXDRYnp9X",
+  "name": "Condição (Dormindo)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/dormindo.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>A criatura afetada por esta condição tem sua consciência alterada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 em testes de Observar.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 em sua VD.</td></tr><tr><td>3º</td><td>A criatura não pode realizar ações ou reações. Ao receber dano, ouvir um som alto, ou uma criatura gastar uma ação para sacudi-la, ela pode realizar uma checagem para encerrar a condição.</td></tr><tr><td>4º</td><td>A criatura não pode realizar ações ou reações, e não pode ser acordada por meios externos.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "dormindo",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "NWk8dk0IrOGbFdVg",
+  "name": "Condição (Efeito Contínuo)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/continuo-fisico.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura sob esta condição está continuamente sendo ferida. (O Narrador pode determinar meios alternativos de encerramento — por exemplo, pular na água para apagar chamas, ou tomar um antídoto para curar um envenenamento.)</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe 5 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr><tr><td>2º</td><td>A criatura recebe 10 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr><tr><td>3º</td><td>A criatura recebe 15 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr><tr><td>4º</td><td>A criatura recebe 20 de dano de um tipo determinado pela fonte no final de seu turno.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "efeito-continuo",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "DG8gDmqwiYjKLjyP",
+  "name": "Condição (Enfraquecido)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/enfraquecido.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura afetada por esta condição tem suas capacidades reduzidas.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 1 (não abaixo de 1).</td></tr><tr><td>2º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 2 (não abaixo de 1).</td></tr><tr><td>3º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 3 (não abaixo de 1).</td></tr><tr><td>4º</td><td>A criatura tem o valor de um atributo secundário, determinado pela fonte, reduzido em 4 (não abaixo de 1).</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "enfraquecido",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "MtkqVhKJcp95HFlh",
+  "name": "Condição (Enfurecido)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-condicao.svg",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura afetada por esta condição está cega de raiva.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -2 para ataques que não sejam contra a fonte.</td></tr><tr><td>2º</td><td>A criatura não pode se afastar voluntariamente da fonte.</td></tr><tr><td>3º</td><td>A criatura, em seu turno, precisa gastar uma ação para fazer algo nocivo contra a fonte.</td></tr><tr><td>4º</td><td>A criatura, em seu turno, precisa gastar duas ações para fazer algo nocivo contra a fonte.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "enfurecido",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "wKkcXTd61BUZi8tD",
+  "name": "Condição (Lentidão)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/lento.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura sob esta condição tem sua movimentação debilitada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura tem sua taxa de movimento reduzida em 1.</td></tr><tr><td>2º</td><td>A criatura considera qualquer unidade como terreno difícil.</td></tr><tr><td>3º</td><td>A criatura torna-se incapaz de realizar reações.</td></tr><tr><td>4º</td><td>A criatura possui uma ação a menos em seu turno.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "lentidao",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "hzxGrFzJ5aXb3oNb",
+  "name": "Condição (Marcado)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/marcado.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura sob esta condição está destacada do ambiente à sua volta.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>Uma criatura que tente rastrear o alvo recebe um bônus situacional de +1 em testes de Sobrevivência.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 para testes de Furtividade.</td></tr><tr><td>3º</td><td>A criatura recebe uma penalidade situacional de -3 de VD contra ataques à distância ou habilidades com a característica Distância.</td></tr><tr><td>4º</td><td>A criatura não pode se esconder de nenhuma forma da fonte da condição.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "marcado",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "9pDTckJDwny7uf9G",
+  "name": "Condição (Medo)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/medo.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura sob esta condição está abalada e hesitante.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 para ataques.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 para testes de Determinação.</td></tr><tr><td>3º</td><td>A criatura recebe uma penalidade situacional de -3 em qualquer teste simples que utilize um atributo mental.</td></tr><tr><td>4º</td><td>A criatura deve gastar uma ação em seu turno para se afastar da fonte.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "medo",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "vSSNsrfmBoDbp1di",
+  "name": "Condição (Pesado)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/categoria-condicao.svg",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura sob esta condição está sobrenaturalmente pesada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>O alvo afetado sempre deve realizar um teste para resistir a efeitos de Controle (Posição) e Controle (Teleporte), recebendo uma penalidade situacional de -2 nesse teste.</td></tr><tr><td>2º</td><td>O alvo afetado não pode sofrer efeitos das opções de categoria Controle (Posição) ou Controle (Teleporte).</td></tr><tr><td>3º</td><td>A criatura afetada só pode utilizar sua taxa de movimento para se deslocar por terra.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "pesado",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "zouEzCyGUaUsS3o2",
+  "name": "Condição (Cego)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/cego.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura afetada por esta condição tem sua principal maneira de localização, normalmente a visão, debilitada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>Ataques à distância têm uma penalidade situacional de -2.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 em qualquer teste simples.</td></tr><tr><td>3º</td><td>Ataques têm uma penalidade situacional de -3.</td></tr><tr><td>4º</td><td>A criatura falha automaticamente em qualquer teste relacionado à visão. Além disso, não pode declarar qualquer alvo, exceto se possuir outra forma de detecção.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "cego",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "p4MRynSLS03Lz4Ft",
+  "name": "Condição (Surdo)",
+  "type": "category-effect",
+  "img": "systems/remasters-rpg/assets/icons/surdo.png",
+  "system": {
+   "description": "<p>Inflige a condição; o alvo faz um teste de atributo para evitá-la. Grau 1–2 custa 3 PC; grau 3–4 custa 6 PC (graus 2/3/4 exigem Rank C/B/A). Ajuste o grau na ficha do efeito.</p><p>Uma criatura afetada por esta condição tem sua audição debilitada.</p><table><thead><tr><th>Grau</th><th>Efeito</th></tr></thead><tbody><tr><td>1º</td><td>A criatura recebe uma penalidade situacional de -1 para testes de iniciativa.</td></tr><tr><td>2º</td><td>A criatura recebe uma penalidade situacional de -2 em testes de Observar relacionados à audição.</td></tr><tr><td>3º</td><td>A criatura recebe uma penalidade situacional de -3 para testes simples que envolvam Carisma.</td></tr><tr><td>4º</td><td>A criatura falha automaticamente em qualquer teste relacionado à audição.</td></tr></tbody></table>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "category": "condicao",
+   "cost": 3,
+   "grade": 1,
+   "condition": "surdo",
+   "conditionDetail": "",
+   "castingActions": 0
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

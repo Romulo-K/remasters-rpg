@@ -2,10 +2,10 @@
   "id": "remasters-rpg",
   "title": "Remasters RPG",
   "description": "Sistema Remasters RPG (Edição Gold Revisada) para Foundry VTT — fichas, rolagens, habilidades, condições e combate conforme o livro.",
-  "version": "0.11.0-alpha",
+  "version": "0.12.0-alpha",
   "url": "https://github.com/Dehrangerz9/remasters-rpg",
   "manifest": "https://github.com/Dehrangerz9/remasters-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.11.0-alpha/remasters-rpg-0.11.0-alpha.zip",
+  "download": "https://github.com/Dehrangerz9/remasters-rpg/releases/download/v0.12.0-alpha/remasters-rpg-0.12.0-alpha.zip",
   "changelog": "https://github.com/Dehrangerz9/remasters-rpg/blob/main/CHANGELOG.md",
   "compatibility": {
     "minimum": "13",
@@ -103,5 +103,155 @@
     }
   },
   "initiative": "1d20 + @attributes.atencao.value",
-  "socket": true
+  "socket": true,
+  "packs": [
+    {
+      "name": "armas",
+      "label": "Armas",
+      "path": "packs/armas",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "explosivos",
+      "label": "Explosivos",
+      "path": "packs/explosivos",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "equipamentos",
+      "label": "Equipamentos",
+      "path": "packs/equipamentos",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "veiculos",
+      "label": "Veículos",
+      "path": "packs/veiculos",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "venenos",
+      "label": "Venenos",
+      "path": "packs/venenos",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "vantagens",
+      "label": "Vantagens",
+      "path": "packs/vantagens",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "artes-marciais",
+      "label": "Posturas e Golpes Especiais",
+      "path": "packs/artes-marciais",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "efeitos-de-categoria",
+      "label": "Efeitos de Categoria",
+      "path": "packs/efeitos-de-categoria",
+      "type": "Item",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "regras",
+      "label": "Regras: Condições, Aflições e Serviços",
+      "path": "packs/regras",
+      "type": "JournalEntry",
+      "system": "remasters-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Remasters RPG",
+      "sorting": "m",
+      "color": "#205f78",
+      "packs": [],
+      "folders": [
+        {
+          "name": "Equipamentos",
+          "sorting": "m",
+          "color": "#205f78",
+          "packs": [
+            "armas",
+            "explosivos",
+            "equipamentos",
+            "veiculos",
+            "venenos"
+          ]
+        },
+        {
+          "name": "Personagem",
+          "sorting": "m",
+          "color": "#6b4fa0",
+          "packs": [
+            "vantagens",
+            "artes-marciais",
+            "efeitos-de-categoria"
+          ]
+        },
+        {
+          "name": "Regras",
+          "sorting": "m",
+          "color": "#4f6168",
+          "packs": [
+            "regras"
+          ]
+        }
+      ]
+    }
+  ]
 }

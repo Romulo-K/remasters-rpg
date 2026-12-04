@@ -143,3 +143,7 @@ vite.config.ts.timestamp-*
 
 # Release artifacts are generated locally and should not be versioned.
 release/
+
+# Python
+__pycache__/
+*.pyc

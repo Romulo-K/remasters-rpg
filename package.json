@@ -1,6 +1,6 @@
 {
   "name": "remasters-rpg",
-  "version": "0.11.0-alpha",
+  "version": "0.12.0-alpha",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "watch:ts": "tsc -p tsconfig.json --watch",
     "watch:scss": "sass --watch scss/remasters-rpg.scss:dist/remasters-rpg.css",
     "release:package": "bash scripts/prepare-release.sh",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:compendia": "python3 scripts/compendia/icons.py && python3 scripts/compendia/extract.py"
   },
   "devDependencies": {
     "jsdom": "^25.0.1",

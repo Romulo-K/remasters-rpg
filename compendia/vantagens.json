@@ -1,0 +1,2048 @@
+[
+ {
+  "_id": "N3IujMop0bFVE6Ul",
+  "name": "Agarrar Aprimorado",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um mestre na arte de agarrar, empurrar e derrubar, não importa o tamanho, suas mãos são como cola, quando agarra, não solta mais. O personagem não possui restrição de tamanho para Empurrar ou Derrubar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Treinado em Atletismo",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "70xGLpIM0NVT0Qk2",
+  "name": "Aliado",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui a companhia de uma criatura amigável que o auxilia em sua jornada. O personagem recebe um aliado com quatro características. Se seu aliado morrer, ou tornar-se inacessível, outro toma seu lugar em dois dias. Para mais informações sobre aliados, consulte o Capítulo 5 – Regras Gerais, página 125.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "gWHplmdPrZmfCHQh",
+  "name": "Aperfeiçoador",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de aprimorar temporariamente as características de um item. Ao adquirir esta vantagem, escolha dois aperfeiçoamentos e, a cada novo Rank, receba mais um. Com uma ação, você pode escolher um item e aplicar um único aperfeiçoamento nele. Um item não pode estar sob dois aprimoramentos ao mesmo tempo.</p><ul><li><strong>Afiar.</strong> No próximo ataque, a arma ignora um valor igual a seu BR da resistência do inimigo.</li><li><strong>Pente Estendido.</strong> Até ser recarregada, a arma a distância tem suas munições dobradas.</li><li><strong>Peso Estratégico.</strong> No próximo ataque com uma arma corpo a corpo, receba um bônus de estado de +2.</li><li><strong>Estraçalhar.</strong> No próximo ataque, a arma recebe um dado de dano adicional.</li><li><strong>Mira Óptica.</strong> Durante uma cena, a arma pode considerar qualquer cobertura, exceto completa, como um passo menor.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Proficiente em Ofícios",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "zDHeeKQf9yL7Pwio",
+  "name": "Arqueiro I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você treinou arduamente para aprimorar suas técnicas de arquearia. Uma vez por turno, sempre que estiver empunhando um arco você pode realizar a ação especial Disparo Preciso.</p><h4>Disparo Preciso <span class=\"rmrpg-action-cost\">◆</span></h4><p>Realize um ataque a distância com o arco, os dados de dano são aumentados em um passo para este ataque.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "AXLuh4X5ShjB5AxL",
+  "name": "Arqueiro II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um arqueiro experiente, sua precisão é invejável. Quando realizar um ataque utilizando um arco, some seu BR ao dano.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Arqueiro I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "6b2zE6uARuVO5EQy",
+  "name": "Arqueiro III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprimorou sua técnica para que pudesse disparar várias flechas em sequência. Sempre que estiver empunhando um arco você pode realizar a ação especial Chuva de Flechas.</p><h4>Chuva de Flechas <span class=\"rmrpg-action-cost\">◆◆</span></h4><p>Posicione uma Área de Explosão Média no alcance do seu ataque, todas as criaturas na área devem realizar um teste de Reflexo (CD = 12 + Agilidade + BR). Utilize as regras normais para ataque em área, porém, considere o dano igual ao do arco.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Arqueiro II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ZvFc4o7ydohtla6D",
+  "name": "Arqueiro IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é uma lenda viva, histórias são contadas sobre seus disparos lendários. A ação especial Chuva de Flechas aumenta os dados de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Arqueiro III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "rdQyDKWvgv82wsAR",
+  "name": "Arremessador I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você adquiriu arremessos tão precisos que são capazes de acertar pontos vitais de seu oponente. Receba acesso à ação especial Arremesso Preciso. Além disso, quando atacar com armas de arremesso (ou utilizar a ação Arremesso Preciso) você pode sacar uma arma de arremesso.</p><h4>Arremesso Preciso <span class=\"rmrpg-action-cost\">◆</span></h4><p>Realize um ataque e aplique uma das opções abaixo junto ao dano.</p><ul><li><strong>Arremesso Arterial.</strong> Você atinge um ponto vital que causa sangramentos. O alvo está sob a condição Efeito Contínuo 2º (Deteriorante).</li><li><strong>Arremesso Debilitante.</strong> Você atinge uma perna ou articulação debilitando o movimento da criatura. O alvo recebe 1d4 de dano deteriorante para cada unidade que se mover.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "DdPC3Q9vLfz7uHR2",
+  "name": "Arremessador II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Sua velocidade lhe permite arremessar múltiplos projéteis em um piscar de olhos. Quando realizar um ataque com uma arma de arremesso (ou Arremesso Preciso), você pode gastar uma arma adicional (até um máximo de 3) para atingir criaturas diferentes. Cada alvo adicional recebe metade do dano total causado ao alvo principal. Você deve realizar um único teste de acerto. Se errar o alvo principal, todos os arremessos adicionais falham.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Arremessador I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Y9VhFDb0jVBrNswc",
+  "name": "Arremessador III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você dedicou tempo e esforço praticando técnicas de arremesso. Seus ataques com armas de arremesso causam estragos terríveis, quando utilizada por você as armas de arremesso aumentam o dano para d8.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Arremessador II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "c2p7K7sZeNo7Wmdw",
+  "name": "Arremessador IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui precisão e destreza inigualáveis, seus feitos são sobre-humanos. Quando atacar com armas de arremesso (ou utilizar a ação Arremesso Preciso) você pode atirar uma arma extra para receber o traço Perfurante com valor igual ao seu Bônus de Rank. Além disso, diminua o PRA para armas de arremesso em um (cumulativo com outras fontes).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Arremessador III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "vUoH5kT088DQWcZO",
+  "name": "Artista Marcial I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você passou por um árduo treinamento e se tornou proficiente em uma arte marcial. Receba acesso à ação Assumir Postura. Ao obter essa vantagem escolha uma postura e um golpe especial — para mais informações, consulte as seções Lista de Posturas e Golpes Especiais neste capítulo.</p><h4>Assumir Postura <span class=\"rmrpg-action-cost\">◇ Ação livre</span></h4><p>Você assume um estilo de luta. Uma vez por turno, receba os benefícios de uma postura que possua acesso até o fim da cena. Enquanto estiver em uma postura, você só pode utilizar ataques desarmados. Você só pode ter uma postura ativa por vez.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "3XbGSNVZDELSNylb",
+  "name": "Postura Adicional",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você expandiu seus conhecimentos nas artes marciais. Ao obter esta vantagem, escolha uma nova postura. Você pode pegar esta vantagem novamente escolhendo outra postura que ainda não possua.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Artista Marcial I",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "PrUqwa5E8Dp1EFyv",
+  "name": "Artista Marcial II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aperfeiçoou suas técnicas marciais, adquirindo movimentos únicos. Receba um golpe especial adicional. Além disso, seus ataques desarmados causam +1d6 de dano adicional.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Artista Marcial I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "KQ1HdEDqY4Lj6FwI",
+  "name": "Multidisciplinar",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você não se contenta com o básico e busca dominar todas as formas de combate. Ao obter essa vantagem, receba um golpe especial adicional. Para cada Rank acima do C, receba outro golpe especial.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Artista Marcial II",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "j2eRND8FAlnlwXUU",
+  "name": "Artista Marcial III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Sua mente e corpo sintonizaram-se de maneira inimaginável. Receba um golpe especial adicional. Além disso, escolha um atributo secundário (Vigor, Reflexos ou Determinação) e receba um bônus de estado de +1 nele enquanto estiver sob efeitos de uma postura.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Artista Marcial II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "El4QtjvAVG4cerI9",
+  "name": "Artista Marcial IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Sua técnica chegou a um nível de maestria lendário, você alcançou o nirvana. Receba um golpe especial adicional. Além disso, receba um bônus de estado de +1 em seus atributos secundários (cumulativo com Artista Marcial III) enquanto estiver sob efeitos de uma postura.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Artista Marcial III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "aNQinkJ5Y4WN4nQ9",
+  "name": "Avaliar Oponente",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de julgar seus oponentes apenas com um olhar. Realize um teste simples de Reiki (Atenção) com CD Moderada baseada no Rank do inimigo. Em um sucesso, o personagem descobre as seguintes informações sobre a criatura:</p><ul><li>Rank, HP e Resistências;</li><li>VD e Atributo Secundário mais alto;</li><li>Características Especiais, a cargo do narrador.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "RVTfueT2kNFrWGUU",
+  "name": "Bateria",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de compartilhar sua energia com outros seres. Você recebe a ação especial Compartilhar.</p><h4>Compartilhar <span class=\"rmrpg-action-cost\">◆</span></h4><p><strong>Requisito:</strong> Ter pelo menos uma carga de reiki.</p><p>Você toca em um alvo e ele recupera uma carga de reiki. Após isso, realize uma checagem de reiki. Se você perder uma carga, o alvo se torna imune a esta ação por uma cena.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "UEkiHHKGXEy1UKOY",
+  "name": "Conjuração Rápida",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Ao conjurar uma habilidade, você pode temporariamente reduzir o número de ações necessárias para conjurá-la em uma. Se o número de ações da habilidade for reduzido a zero, ela se torna uma ação livre. Você só pode utilizar esse efeito uma vez por Pausa.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "mYGINRxdQgmQWZrH",
+  "name": "Conjurador Carismático",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de utilizar sua aparência, voz ou presença para canalizar seus poderes. Utilize o seu valor de Carisma em vez de Mente para ataques, danos e CDE de suas habilidades.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "H2U1AupEJY3kuFEC",
+  "name": "Conjurador Especialista",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aperfeiçoou o processo de criação de habilidade. Todas as suas habilidades possuem um espaço de aprimoramento adicional.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Proficiente em Reiki",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "UmJatxrGJe0FUeJD",
+  "name": "Contatos",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui uma rede de contatos que é amigável ao seu personagem. Ela pode ajudá-lo com informações, recursos ou realizar pequenos favores. Uma vez por dia, gastando alguns minutos, você pode utilizar sua rede de contatos, selecione um dos efeitos abaixo:</p><ul><li><strong>Obter informação.</strong> Sua rede de contatos lhe dá informações básicas a respeito de um tópico. Na próxima vez que realizar a ação Pesquisar receba um Bônus Situacional de +4.</li><li><strong>Obter acesso a itens.</strong> Sua rede age como um intermediador para compras. Independente de qual cidade estiver, até o final do dia você obtém acesso a itens místicos do seu Rank.</li><li><strong>Veículo emprestado.</strong> Sua rede lhe empresta um veículo não militar. O veículo permanece com você até o final do dia; vendê-lo gera insatisfação de sua rede.</li><li><strong>Ajuda monetária.</strong> Você tem acesso a um cartão corporativo da sua rede de contatos. Obtenha 40 créditos, que só podem ser utilizados para comprar itens comuns e serviços básicos (não itens místicos). Ao requisitar ajuda monetária, você deve esperar um mês para usá-la novamente.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "S192IgNQB4gOYyFL",
+  "name": "Corajoso",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui sangue frio para o combate, sua mente é resistente ao medo. Receba acesso à ação especial Acalmar-se.</p><h4>Acalmar-Se <span class=\"rmrpg-action-cost\">⟲ Reação</span></h4><p><strong>Gatilho:</strong> Você é afetado pela condição Medo.</p><p>Você diminui a condição Medo em um grau. Caso seja reduzida abaixo do primeiro grau, encerre a condição.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "JfXsJXhuDH9GQsDt",
+  "name": "Corredor",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui uma velocidade impressionante. Sua taxa de movimento aumenta em 2 unidades. Além disso, ao realizar a ação Retirar-se você pode se mover metade de sua taxa de movimento em vez de uma unidade.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "z3lPG8jZtvSgvUBS",
+  "name": "Crítico Aprimorado I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprendeu a desequilibrar seus inimigos com seus golpes. Sempre que obtiver um Sucesso Crítico em um ataque, inflija uma das condições entre: Desajeitado ou Derrubado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "boIFA4VLVSW7jftX",
+  "name": "Crítico Aprimorado II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você treinou seus olhos para identificar pontos vitais do seu inimigo. Sempre que rolar um 19 no d20 em um ataque, obtenha um Sucesso Crítico.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Crítico Aprimorado I",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "T0ZgyOTP0faMpuRr",
+  "name": "Defesa Calculada",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui um raciocínio rápido capaz de antecipar os movimentos de seus inimigos. Você recebe acesso à ação especial Calcular Movimentos.</p><h4>Calcular Movimentos <span class=\"rmrpg-action-cost\">◆◆</span></h4><p>Você se concentra e prevê os próximos ataques do seu oponente. Até o início do seu próximo turno receba um bônus situacional de +4 em sua VD.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "i9BFIMQgZCpiXmKN",
+  "name": "Demolicionista I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um especialista na criação de explosivos. Ao final de cada Descanso você recebe uma quantidade de cápsulas explosivas iguais a 2 + Bônus de Rank. Gastando 10 minutos com um Kit de Construção você pode utilizar uma cápsula para criar dois explosivos de seu Rank ou inferior. Durante este período, você pode gastar uma cápsula adicional para criar 2 unidades do mesmo ou de outro explosivo. As cápsulas explosivas não possuem taxa de peso. Por serem itens temporários, as cápsulas e os explosivos criados por elas não possuem valor e não podem ser vendidos. Além disso, ao final de um Descanso perdem sua carga, não podendo mais ser utilizados.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "uPv1sZRwHPPBq3cV",
+  "name": "Demolicionista II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprendeu a manipular de maneira efetiva seus explosivos. Você obtém acesso à ação Bombardeio.</p><h4>Bombardeio <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você realiza a ação Interagir para sacar um explosivo e imediatamente o arremessa.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Demolicionista I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "ODdiPAw2HVxz6Zpk",
+  "name": "Demolicionista III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprendeu a tirar máximo proveito de suas cápsulas explosivas. Ao criar seus explosivos você cria três unidades em vez de duas. Adicionalmente, você pode acoplar o item Temporizador ou Sensor de Movimentos a eles. Além disso, receba acesso à ação especial Improvisar Explosivo.</p><h4>Improvisar Explosivo <span class=\"rmrpg-action-cost\">◆</span></h4><p><strong>Requisito:</strong> Uma carga explosiva.</p><p>Utilizando seu Kit de Construção você cria um explosivo. Escolha um explosivo de Rank igual ou inferior ao seu. Esse explosivo deve ser utilizado até o final de seu turno, caso contrário perde sua carga e não pode mais ser utilizado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Demolicionista II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "FDKrGkwfZkHrmP3j",
+  "name": "Arremesso Distante",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você masterizou formas de arremessar seus explosivos. A distância máxima que você pode arremessar um explosivo aumenta em um valor igual ao seu Bônus de Rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Demolicionista II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "tBeAmIpotKwmb3eh",
+  "name": "Demolicionista IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Os explosivos criados por você possuem uma assinatura única. Quando criar explosivos você pode adicionar um dos seguintes efeitos para quando um alvo falhar no teste:</p><ul><li>A criatura está sob a condição Marcado 4º.</li><li>A criatura está sob a condição Desprotegido 4º contra o mesmo tipo de dano causado pelo explosivo.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Demolicionista III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "dv9TBMS0gWsvOvPu",
+  "name": "Demolicionista V",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um fanático por explosivos. Sua genialidade lhe permitiu desenvolver uma superbomba. Ao obter esta vantagem escolha um tipo de superbomba, das opções abaixo. Ao finalizar um Descanso, você cria uma superbomba com taxa de peso 2. Esse item temporário não possui valor de venda e, se não utilizado, perde sua funcionalidade. Uma superbomba possui uma CD de 26 e o atributo secundário utilizado é definido de acordo com o tipo de dano causado: Reflexos para dano físico e elemental, Vigor para dano deteriorante e Determinação para dano mental.</p><ul><li><strong>Superbomba Tipo I.</strong> 10d10 de dano de um tipo à sua escolha, área de Explosão Grande.</li><li><strong>Superbomba Tipo II.</strong> 10d6 de dano de um tipo à sua escolha, área de Explosão Média. Em uma falha, criaturas atingidas recebem uma condição de 4º da lista de condições.</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Demolicionista IV",
+   "rank": "S"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "FGPK3ddnC7wfXKxP",
+  "name": "Escopeteiro I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você domina tiros de dispersão em curta distância. Enquanto estiver empunhando uma Escopeta receba acesso à ação especial Trilho de Chumbo.</p><h4>Trilho de Chumbo <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você realiza um disparo de dispersão. Realize um ataque em uma linha reta de 4 unidades. Compare a jogada de ataque contra a VD de cada uma das criaturas na linha. Se acertar, dê o dano normalmente; ao errar, a criatura recebe metade do dano.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "decvuurX0taRW3Do",
+  "name": "Escopeteiro II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Seus reflexos são calibrados para sair violentamente de qualquer aproximação. Quando uma criatura terminar uma ação de Andar em seu alcance corpo a corpo, você pode realizar um ataque com uma escopeta; após isso, movimente-se uma unidade sem provocar reações.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Escopeteiro I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "JsEcomzcW1OYhRtr",
+  "name": "Escopeteiro III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Seus movimentos coordenados permitem recarregar rapidamente sua arma. Enquanto estiver empunhando uma Escopeta, sempre que realizar a ação Andar você pode recarregar 1 munição ao final do movimento.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Escopeteiro II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "2di2plI6wknNqHLY",
+  "name": "Escudeiro I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprimorou sua defesa com o escudo para que os golpes recebidos fossem menos eficazes. Enquanto estiver empunhando um escudo você pode realizar a ação especial Bloqueio.</p><h4>Bloqueio <span class=\"rmrpg-action-cost\">⟲ Reação</span></h4><p><strong>Gatilho:</strong> Um oponente acerta um ataque em você.</p><p>Você intercepta com o escudo o golpe recebido. Subtraia (Bônus de Rank × 5) do golpe que engatilhou esta ação.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "DAXQV4X9xX3Ct4bD",
+  "name": "Escudeiro II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você dominou completamente as técnicas defensivas, sendo capaz de estendê-las a outros. Enquanto empunhar um Escudo você pode gastar uma reação e redirecionar para si um ataque que acertaria uma criatura em seu alcance.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Escudeiro I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "XrOIPlihIBWbes9j",
+  "name": "Escudeiro III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é versado na defesa utilizando escudo. A ação especial Levantar Escudo agora concede Cobertura Moderada para criaturas aliadas adjacentes até o início do seu próximo turno.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Escudeiro II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "WnyNJssYj5zdJ1l8",
+  "name": "Escudeiro IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um mestre no uso de escudos, sua defesa é como uma muralha impenetrável. Você pode realizar a ação Levantar Escudo com uma ação livre. Além disso, esta ação concede o bônus de VD para criaturas aliadas adjacentes.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Escudeiro III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "qQatMEMzB06hrfLU",
+  "name": "Esgrimista I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui habilidades excepcionais de esgrima. Enquanto estiver empunhando uma arma corpo a corpo com o traço Aparar, e nenhuma arma ou escudo na outra mão, você pode realizar a ação especial Contra-Ataque.</p><h4>Contra-Ataque <span class=\"rmrpg-action-cost\">⟲ Reação</span></h4><p><strong>Gatilho:</strong> Um oponente desfere um ataque corpo a corpo em você.</p><p>Você aproveita uma brecha na defesa de seu inimigo. Realize um ataque contra a criatura que engatilhou esta ação.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "B3itgFVUZApy8xQG",
+  "name": "Esgrimista II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprimorou suas técnicas de esgrima, seus golpes se tornaram mais poderosos. Enquanto estiver empunhando uma arma corpo a corpo com o traço Aparar, e nenhuma arma ou escudo na outra mão, você pode realizar a ação especial Estocada.</p><h4>Estocada <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você desfere um golpe com força centrada. Realize um ataque, ignore a resistência do alvo em metade do seu BR para esse ataque e adicione um dado de dano igual ao da arma.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Esgrimista I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "8u1ZHgdzamyNYdDK",
+  "name": "Esgrimista III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você utiliza movimentos elegantes e rápidos para distrair seus inimigos. Uma vez por turno, você pode realizar a ação Fintar com uma ação livre.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Esgrimista II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "apZs7MlhPpHIyzBl",
+  "name": "Esgrimista IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um mestre esgrimista, suas habilidades são tidas como modelo do mais alto refinamento. Você recebe uma reação adicional por rodada.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Esgrimista III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "7csX5q3l3ONPrjEc",
+  "name": "Franco-Atirador I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aperfeiçoou suas habilidades de atirar de longas distâncias. Enquanto estiver empunhando uma Sniper você pode realizar a ação especial Disparo de Precisão.</p><h4>Disparo de Precisão <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você dispara com uma precisão anormal. O próximo ataque a distância que realizar recebe um bônus situacional de +4 para acertar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "AaEIQvRTi8HdDeqI",
+  "name": "Franco-Atirador II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se tornou um observador do campo de batalha, isso lhe permite se posicionar estrategicamente. Antes de realizar um teste de iniciativa você pode realizar a ação Andar e Obter Cobertura, ou Andar e Esconder-se.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Franco-Atirador I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "f2QLtG2fsBd4huCw",
+  "name": "Franco-Atirador III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprimorou suas habilidades como franco-atirador e observador. Uma vez por turno, você pode gastar uma ação livre para realizar a ação Buscar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Franco-Atirador II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "XLGKQUhQYG9rEr3G",
+  "name": "Franco-Atirador IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se tornou uma lenda no campo de batalha, sua precisão é mortal. Ignore a penalidade por atirar além da distância efetiva com a Sniper.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Franco-Atirador III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "K9NsnPmENyxNQH5A",
+  "name": "Gatilho Rápido I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você desenvolveu uma velocidade impressionante com o gatilho. Quando realizar um ataque utilizando uma pistola ou canhão de mão você pode gastar 2 munições e receber um bônus de +2 no dano neste ataque, até o máximo de +6.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "YBEYrJeQgLPWNcnO",
+  "name": "Gatilho Rápido II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprendeu a esperar o momento exato para atirar. Enquanto estiver empunhando uma pistola ou canhão de mão você recebe acesso à ação especial Vigiar.</p><h4>Vigiar <span class=\"rmrpg-action-cost\">⟲ Reação</span></h4><p><strong>Gatilho:</strong> -</p><p>Você vigia atentamente seus arredores. Até o início do seu próximo turno, você pode realizar um ataque a distância contra uma criatura que realize a ação Andar dentro do alcance de sua arma.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Gatilho Rápido I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "oGyFg3cLkv5F4Jzv",
+  "name": "Gatilho Rápido III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de se mover fluidamente e executar disparos rápidos ao mesmo tempo. Uma vez por turno, quando realizar a ação Andar você pode imediatamente realizar um ataque utilizando uma pistola ou canhão de mão. Esse ataque pode ser realizado antes, durante ou depois do movimento.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Gatilho Rápido II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "d4gDYGABgJRg1EwG",
+  "name": "Gatilho Rápido IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui habilidades lendárias, sua rapidez ao gatilho é quase sobrenatural. Uma vez por turno, você pode realizar a ação especial Vigiar como uma ação livre. Além disso, seu bônus de dano aumenta para +3 e o máximo se torna +9.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Gatilho Rápido III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "RFdzH81eUORuWfI2",
+  "name": "Habilidade Favorita",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você treinou intensamente com uma única habilidade, tornando-se um especialista em sua conjuração. Escolha uma de suas habilidades; uma vez por cena você pode conjurá-la sem gastar reiki. Você pode trocar sua habilidade favorita utilizando um retreino de uma semana.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "HgkTUQqZ6APaFtxE",
+  "name": "Iniciativa Aprimorada I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você já se acostumou com o calor da batalha. Sempre que realizar um teste de iniciativa, adicione um bônus de estado igual a metade do seu bônus de rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "xx48mCsPDk1HTUsB",
+  "name": "Intimidador I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você sabe como inspirar medo no coração de qualquer tolo que cruzar seu caminho. A ação Amedrontar ou Coagir afeta uma quantidade de criaturas igual a 2 + bônus de rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Proficiente em Intimidar",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "kul4bSuzQUP7nMzO",
+  "name": "Intimidador II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de abalar os nervos e subjugar seus adversários. Alvos afetados pela ação Amedrontar agora sofrem Medo 2º. Além disso, agora seu alvo precisa apenas lhe ouvir.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Intimidador I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Hzz9GhfiC5AYXRWz",
+  "name": "Ladino I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você sabe se aproveitar das brechas na defesa de seu inimigo. Enquanto você estiver empunhando uma arma com o traço Assassino e uma criatura estiver sob a condição Desprevenido, substitua o dano do traço por uma quantidade de d6 iguais a metade do seu bônus de rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "lIvtDaniBPAktZk2",
+  "name": "Ladino II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de guiar um grupo de pessoas com maestria pelas sombras. Realize um teste simples de Furtividade e escolha até 5 criaturas; uma vez durante a cena elas podem utilizar este valor para testes da ação Esconder-se.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Proficiente em Furtividade, Ladino I",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "IMC0Z0pxmlEMaytF",
+  "name": "Ladino III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui um instinto quase sobrenatural para achar seus alvos. Você recebe acesso à ação especial Mácula do Caçador.</p><h4>Mácula do Caçador <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você seleciona uma criatura como seu alvo prioritário. Escolha uma criatura que esteja vendo ou rastreando; receba um Bônus de Estado de +2 em testes simples de Sobrevivência, Investigar e Observar relacionados a encontrar a criatura. Além disso, você recebe um bônus de estado de +2 em Ataques e Checagens da condição Escondido contra a criatura. A mácula dura por um dia; entretanto, apenas uma única criatura pode estar sob esse efeito por vez.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Ladino II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "2CkmbK2iZEjjYGeB",
+  "name": "Lutar com Duas Armas I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você adquiriu a capacidade de lutar eficientemente com duas armas. Uma vez por turno, enquanto estiver empunhando duas armas corpo a corpo com o traço Leve, você pode realizar a ação Golpe Duplo.</p><h4>Golpe Duplo <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você ataca com ambas as armas que estiver empunhando. Realize dois ataques, um para cada arma. Se ambos acertarem, combine seus danos para o propósito de redução de resistência. Entretanto, o segundo ataque não adiciona modificadores aos dados de dano. Aumente seu P.R.A. apenas ao fim dessa ação.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "sPZKf1PfZ1BYJHsM",
+  "name": "Lutar com Duas Armas II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Enquanto estiver empunhando duas armas corpo a corpo com o traço Leve, sua penalidade por repetir ações diminui em um (cumulativo com outras fontes).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Lutar Com Duas Armas I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "lJWjZDstqi0kAOpm",
+  "name": "Lutar com Duas Armas III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você expandiu suas capacidades defensivas enquanto luta com duas armas. Enquanto estiver empunhando duas armas corpo a corpo com o traço Leve, receba um bônus de estado de +1 em sua VD e ignore efeitos de flanqueamento.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Lutar Com Duas Armas II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "JPvyxzB7Bq2aVEZy",
+  "name": "Lutar com Duas Armas IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um monstro implacável no campo de batalha, seus golpes são rápidos e mortais. Enquanto estiver empunhando duas armas corpo a corpo com o traço Leve, você obtém acesso à ação Dança Mortal.</p><h4>Dança Mortal <span class=\"rmrpg-action-cost\">◆◆◆</span></h4><p>Você ataca com ambas as armas que estiver empunhando. Realize seis ataques, em sequência de dois ataques, um para cada arma. Após os dois primeiros ataques, sua P.R.A. aumenta. Você só pode realizar esta ação uma vez por Descanso.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Lutar Com Duas Armas III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "RadCNtzy6GxXsLgR",
+  "name": "Manipulador de Habilidades",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui um conhecimento profundo em Reiki, que lhe permite alterar características de suas habilidades quando conjurá-las. Receba acesso à ação Manipular Habilidade.</p><h4>Manipular Habilidade <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você altera brevemente a próxima habilidade que conjurar. Ao gastar uma ação você pode escolher uma das opções abaixo. Você só pode utilizar este efeito uma vez por rodada. Se você não conjurar uma habilidade até o fim do seu turno, os benefícios são perdidos.</p><ul><li>A próxima habilidade que você conjurar atingirá um alvo adicional.</li><li>A próxima habilidade que você conjurar terá sua distância aumentada em seis unidades.</li><li>Se a próxima habilidade possuir a característica Área, você pode alterar o tipo de área — por exemplo, de área de explosão para área de feixe.</li><li>Se a próxima habilidade requerer um ataque de habilidade e o alvo estiver atrás de uma cobertura, você pode considerar a cobertura como um tipo inferior (ex.: de total para pesada, ou de leve para nenhuma).</li></ul>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Proficiente em Reiki",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "RxFE448o5GPyHXfV",
+  "name": "Médico I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você adquiriu conhecimentos práticos de medicina que lhe permitem tratar ferimentos em situações adversas. Receba acesso à ação especial Medicina de Batalha.</p><h4>Medicina de Batalha <span class=\"rmrpg-action-cost\">◆</span></h4><p><strong>Requisito:</strong> Kit de Primeiros Socorros.</p><p>Você retira o kit de sua mochila e trata as feridas de uma criatura no alcance. O alvo recupera HP em um valor igual a 1d6 + Mente. A quantidade de d6s recuperados aumenta em 1 para cada Rank acima do D. Uma criatura só pode ser curada dessa forma uma vez por rodada.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Proficiente em Medicina",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "zWHAZmBCEVLxH4ed",
+  "name": "Médico II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você, através da experiência, desenvolveu uma maneira de atender várias pessoas ao mesmo tempo. Obtenha acesso à ação especial Avanço Médico.</p><h4>Avanço Médico <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você trata todas as criaturas em seu caminho. Realize a ação Andar e, durante o movimento, você pode realizar a ação Primeiro Socorros, Tratar Doença ou Veneno ou Medicina de Batalha em uma quantidade máxima de criaturas igual à metade do seu bônus de rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Médico I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "EShcZuhLqg29XPsg",
+  "name": "Médico III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se tornou uma referência na área médica, seus tratamentos são capazes de tratar as piores feridas. Ao realizar as ações Primeiro Socorros, Tratar Doença ou Veneno ou Medicina de Batalha em uma criatura, ela diminui em um grau as seguintes condições: Cego, Dormindo, Efeito Contínuo, Enfraquecido, Lentidão ou Surdo. Além disso, ao realizar a ação Primeiro Socorros em uma criatura, ela recupera HP (5 × bônus de rank). Após isso, a criatura alvo é imune a este efeito por um dia.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Médico II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "EtbrXC8ft9KOdKRp",
+  "name": "Médico IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se tornou capaz de realizar procedimentos milagrosos. Se uma criatura tiver morrido dentro de uma hora, você é capaz de trazê-la de volta à vida realizando, com um Kit de Primeiros Socorros, uma cirurgia que dura uma cena. Realize um Teste Simples de Medicina com CD Difícil para o Rank S; em um sucesso, você traz a criatura de volta à vida. Uma falha te impossibilita de tentar novamente. Ao ser ressuscitada, uma criatura permanece incapacitada por uma cena, após isso recupera 1 HP, e está sob o efeito da condição Fadigado por uma semana (incapaz de ser removida). Criaturas sem órgãos essenciais como o coração são incapazes de serem revividas, a não ser que sejam alvo de uma habilidade com a Opção de Categoria Recuperação (Regeneração).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Médico III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "he4IEAeC2Gbn8ZN9",
+  "name": "Mochileiro",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você está acostumado a carregar grandes quantidades de peso. Sua taxa de peso é calculada da seguinte maneira: 10 + Corpo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "A1tWMxk6ANeWKDTa",
+  "name": "Multifunção I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui uma velocidade de ataque impressionante. Diminua em um sua penalidade por repetir ações (cumulativa com outras fontes).</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "yYdDBr6DKTBo1BBg",
+  "name": "Oportunista",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se tornou atento às brechas dos seus inimigos. O personagem obtém acesso à ação Ataque de Oportunidade.</p><h4>Ataque de Oportunidade <span class=\"rmrpg-action-cost\">⟲ Reação</span></h4><p><strong>Gatilho:</strong> Uma criatura entra no seu alcance ou realiza uma ação de Interagir, Andar, Ajudar ou Levantar.</p><p>Você realiza um ataque corpo a corpo contra a criatura. Se o ataque for um acerto crítico, a ação ou movimento é interrompido.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "fmRXJ94PgEIDKmKt",
+  "name": "Perito",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se dedicou a expandir seu repertório de conhecimento. Escolha dois novos treinamentos para se tornar proficiente. Você pode obter essa vantagem mais vezes.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "nCTie9sj7oKbwJW6",
+  "name": "Rajada de Energia",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você masterizou o uso eficiente de seu reiki. Receba um ataque à distância de habilidade chamado Rajada de Energia. Este ataque utiliza o seu atributo Mente para ataque e dano; seu dano é de 2d4 Deteriorante, Elemental ou Mental à sua escolha, possui alcance de 12 unidades e não possui traços. Ao alcançar o Rank B seu dano aumenta para 3d4, e no Rank S se torna 4d4. Se você possuir a vantagem Conjurador Carismático, pode utilizar Carisma para esse ataque.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Proficiente em Reiki",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "h4a8x0EEZNuqLHYs",
+  "name": "Reaproveitar Energia",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você aprendeu a captar os resquícios de energia no ambiente. Receba acesso à ação Defesa Mística.</p><h4>Defesa Mística <span class=\"rmrpg-action-cost\">⟲ Reação</span></h4><p><strong>Gatilho:</strong> -</p><p>Se até o final do seu turno você conjurar uma habilidade com a característica Destruição, você aumenta o valor de sua resistência (do mesmo tipo do dano da habilidade) até o início do seu próximo turno em um valor igual ao seu bônus de rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "adYHlHRdWzHRXHVV",
+  "name": "Rico I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é acostumado aos luxos da alta classe, dispondo da maioria das regalias que a sociedade pode oferecer. Durante a criação de personagem, você possui o dobro de créditos iniciais. Além disso, receba 40 créditos no início de cada mês.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Xno7RhIGYQ7AHICy",
+  "name": "Rico II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você pode nadar em dinheiro se quiser, dispondo de todas as regalias que o seu cartão de crédito sem limites pode pagar. Durante a criação de personagem, você possui o dobro de créditos iniciais. Além disso, receba 80 créditos no início de cada mês.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "xbzuydLma9GLNCQ4",
+  "name": "Salto Aprimorado",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você pode saltar grandes distância sem dificuldades. A ação Salto a Distância pode ser realizada sem a necessidade da ação Andar. Além disso, você pode utilizar o treinamento de Acrobatismo em vez de Atletismo nas ações de Salto a Distância e Salto em Altura</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "QpWnEZNeZZgRL9X5",
+  "name": "Saque Rápido",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui as mãos mais velozes da cidade. Uma vez por turno, com uma ação livre, o personagem pode realizar a ação Interagir para sacar uma arma.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "8Rnz0WkphbWa3Ns4",
+  "name": "Saúde de Ferro",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui uma resistência natural à maioria dos venenos e doenças. Receba um bônus de estado igual à metade do seu bônus de rank contra efeitos de doenças ou venenos.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "P5ijz3jP066fCiAq",
+  "name": "Sem Misericórdia",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você golpeia com toda sua força sem pensar duas vezes. Uma vez por rodada, você pode rolar novamente os dados de dano de um ataque ou habilidade. Você escolhe qual dos resultados será utilizado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "hDRVE2Gjjgz4gHhr",
+  "name": "Talento Confiável",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você pode sempre confiar em suas habilidades. Quando realizar um teste simples em um treinamento que seja proficiente, você pode abdicar de rolar e obter um 10 na rolagem.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Qklv2xpj0TrdHr53",
+  "name": "Sentinela I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é capaz de impor sua presença no campo de batalha. Enquanto estiver empunhando uma arma com o traço Alcance, receba acesso à reação Interceptar.</p><h4>Interceptar <span class=\"rmrpg-action-cost\">⟲ Reação</span></h4><p><strong>Gatilho:</strong> Uma criatura entra ou sai do seu alcance.</p><p>Você pune uma criatura que passe por você. Realize um ataque corpo a corpo contra a criatura que engatilhou essa reação; se acertar, seu movimento é interrompido e ela é empurrada uma unidade para trás.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "W5fCpjOhVzAHDGVx",
+  "name": "Sentinela II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você controla cada centímetro do campo de batalha como se fosse a palma da sua mão. Quando utilizar a reação Interceptar, você pode se mover metade da sua taxa de movimento sem gerar reações.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Sentinela I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "NR6ZHSCFcbkTDqdi",
+  "name": "Sentinela III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se tornou praticamente onipresente durante o combate, é quase impossível escapar de você. Enquanto estiver empunhando uma arma com o traço Alcance, receba acesso à ação Golpe de Varredura.</p><h4>Golpe de Varredura <span class=\"rmrpg-action-cost\">◆◆</span></h4><p>Você realiza um único ataque contra todas as criaturas adjacentes. Compare o resultado de seu ataque contra as VDs, e role o dano uma única vez. Se este ataque acertar pelo menos três criaturas, cause dois dados de dano adicionais.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Sentinela II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "sErz6SqnIHqIR89t",
+  "name": "Soldado I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você fez diversos treinamentos táticos que o tornaram uma ameaça em campo. Enquanto estiver empunhando uma arma com o traço Automática você pode realizar a ação Bullet Hell.</p><h4>Bullet Hell <span class=\"rmrpg-action-cost\">◆</span></h4><p>Você dispara incontáveis vezes em uma área. Gaste 10 munições; todas as criaturas em uma Área de Feixe Médio devem realizar um teste de Reflexos com CD (12 + Agilidade + bônus de rank). Siga normalmente as regras para ataque em área; o dano sofrido é igual aos dados de dano da arma.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "6DooATRgEgMHCDBV",
+  "name": "Soldado II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui diversas experiências do calor do campo de batalha. Uma vez por rodada, ao realizar a ação Atacar (com uma arma com o traço Automática) ou Bullet Hell, você pode imediatamente realizar outro ataque. Além disso, quando realizar a ação Andar você imediatamente pode usar a ação Recarregar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Soldado I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "4l0NdazBKq2hlK9q",
+  "name": "Soldado III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você não solta o gatilho enquanto todas as ameaças não forem neutralizadas. A ação especial Bullet Hell inflige a condição Desprevenido às criaturas que falham no teste de Reflexo. Além disso, sua área para o Bullet Hell se torna um Feixe Grande.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Soldado II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "epPnct17TpLrDjtL",
+  "name": "Soldado IV",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é um soldado lendário, sua presença é demoníaca no campo de batalha. A ação especial Bullet Hell aumenta os dados de dano em um passo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Soldado III",
+   "rank": "A"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "nYwjmmJbyjLn2yEz",
+  "name": "Vanguardeiro I",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você está acostumado à brutalidade da linha de frente, seus golpes se tornam mais pesados e poderosos. Enquanto estiver empunhando uma arma corpo a corpo com o traço Duas Mãos ou Versátil (utilizando as duas mãos), obtenha acesso à ação Golpe Poderoso.</p><h4>Golpe Poderoso <span class=\"rmrpg-action-cost\">◆◆</span></h4><p>Você desfere um golpe de enorme força. Realize um ataque; se acertar, a arma utilizada causa +1d8 de dano adicional. No Rank B, a quantidade de dados adicionais aumenta para dois, e no Rank S para três.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "P73OIHlUvnGrLuuc",
+  "name": "Vanguardeiro II",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você é uma máquina imparável na linha de frente. No início de uma cena você recebe HP temporário em um valor igual a Corpo + bônus de rank.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Vanguardeiro I",
+   "rank": "C"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "38XAmBO3Smh1sc1J",
+  "name": "Vanguardeiro III",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você se tornou uma máquina de guerra. Uma vez por rodada, ao reduzir uma criatura a 0 HP enquanto estiver empunhando uma arma corpo a corpo com o traço Duas Mãos ou Versátil (utilizando as duas mãos), recupere uma ação.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "Vanguardeiro II",
+   "rank": "B"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "mpYnTnbH9yX4atKv",
+  "name": "Veloz",
+  "type": "feat",
+  "img": "systems/remasters-rpg/assets/icons/vantagem.svg",
+  "system": {
+   "description": "<p>Você possui um estilo de luta rápido e preciso. Quando atacar com armas corpo a corpo, adicione seu modificador de Agilidade em vez de Corpo às rolagens de dano.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [],
+   "requirements": "",
+   "rank": "D"
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

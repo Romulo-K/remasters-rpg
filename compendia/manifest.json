@@ -1,0 +1,49 @@
+{
+ "packs": {
+  "armas": {
+   "type": "Item",
+   "count": 41,
+   "hash": "95d9a409c674"
+  },
+  "explosivos": {
+   "type": "Item",
+   "count": 7,
+   "hash": "01e94bffebcd"
+  },
+  "equipamentos": {
+   "type": "Item",
+   "count": 25,
+   "hash": "9cbee47944e7"
+  },
+  "veiculos": {
+   "type": "Item",
+   "count": 13,
+   "hash": "b9302b18e2dd"
+  },
+  "venenos": {
+   "type": "Item",
+   "count": 8,
+   "hash": "17db0b10bd0d"
+  },
+  "vantagens": {
+   "type": "Item",
+   "count": 93,
+   "hash": "fa5d48969d94"
+  },
+  "artes-marciais": {
+   "type": "Item",
+   "count": 24,
+   "hash": "768b59ca60bd"
+  },
+  "efeitos-de-categoria": {
+   "type": "Item",
+   "count": 75,
+   "hash": "cb4c9d09bbe1"
+  },
+  "regras": {
+   "type": "JournalEntry",
+   "count": 5,
+   "hash": "0b6f6ce46c3f"
+  }
+ }
+}

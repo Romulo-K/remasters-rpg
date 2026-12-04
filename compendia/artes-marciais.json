@@ -1,0 +1,770 @@
+[
+ {
+  "_id": "loCMfN0hkzT24xUP",
+  "name": "Postura Pesada",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/postura.svg",
+  "system": {
+   "description": "<p><strong>Postura (Artista Marcial).</strong> Assumida com a ação livre Assumir Postura; dura até o fim da cena. Só uma postura ativa por vez.</p><p>Você assume um estilo brutal, deixando seus golpes devastadores. O dano de seus ataques desarmados torna-se d6 e adquirem o traço Largo. Enquanto estiver sob efeitos dessa postura, receba um bônus de estado de +2 para testes de Agarrar e Empurrar, e um bônus situacional de +1 para Vigor.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "postura",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "free"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "j0o0r1BV5XYTxfOs",
+  "name": "Postura Veloz",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/postura.svg",
+  "system": {
+   "description": "<p><strong>Postura (Artista Marcial).</strong> Assumida com a ação livre Assumir Postura; dura até o fim da cena. Só uma postura ativa por vez.</p><p>Você assume um estilo rápido e fluido, seus golpes parecem uma dança. O dano de seus ataques desarmados torna-se d6 e adquirem o traço Leve. Enquanto estiver sob efeitos dessa postura, aumente sua taxa de movimento em 2. Além disso, uma vez por rodada, com uma ação livre, você pode realizar a ação Retirar-se.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "postura",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "free"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "j5c9QLVDxywLfOQE",
+  "name": "Postura Trapaceira",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/postura.svg",
+  "system": {
+   "description": "<p><strong>Postura (Artista Marcial).</strong> Assumida com a ação livre Assumir Postura; dura até o fim da cena. Só uma postura ativa por vez.</p><p>Você assume um estilo que golpeia onde dói. O dano de seus ataques desarmados torna-se d6 e adquirem o traço Assassino. Enquanto estiver sob efeitos dessa postura, receba um bônus situacional de +1 para testes de Determinação. Além disso, com uma reação você pode realizar a ação Derrubar sempre que um oponente errar um ataque em você.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "postura",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "free"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Voix4ojaG8ng98YX",
+  "name": "Postura Energética",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/postura.svg",
+  "system": {
+   "description": "<p><strong>Postura (Artista Marcial).</strong> Assumida com a ação livre Assumir Postura; dura até o fim da cena. Só uma postura ativa por vez.</p><p>Você assume um estilo que utiliza o seu reiki para canalizar seus golpes. O dano de seus ataques desarmados torna-se d6 e adquirem o traço Alcance 1. Enquanto estiver sob efeitos dessa postura, receba um bônus situacional de +1 para testes de Determinação. Adicionalmente, seus ataques desarmados podem utilizar Mente em vez de Corpo como modificador de dano.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "postura",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "free"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "gVh3quI8NkVHiVoB",
+  "name": "Postura Improvisada",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/postura.svg",
+  "system": {
+   "description": "<p><strong>Postura (Artista Marcial).</strong> Assumida com a ação livre Assumir Postura; dura até o fim da cena. Só uma postura ativa por vez.</p><p>Você adquire uma pseudopostura que permite atacar com qualquer coisa. O dano de seus ataques desarmados torna-se d6. Você pode escolher substituir os dados de dano de armas improvisadas pelos de seu ataque desarmado. Adicione seu bônus de rank em ataques com armas improvisadas. Qualquer efeito que necessite de um ataque desarmado pode ser utilizado com armas improvisadas. Enquanto estiver sob efeitos dessa postura, receba um bônus situacional de +1 para testes de Vigor. Além disso, uma vez por turno, quando estiver utilizando uma arma improvisada, você pode causar +1d6 de dano ao custo da arma se quebrar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "postura",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "free"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "KHQ9XOD3xyxNTB6Z",
+  "name": "Postura Tradicional",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/postura.svg",
+  "system": {
+   "description": "<p><strong>Postura (Artista Marcial).</strong> Assumida com a ação livre Assumir Postura; dura até o fim da cena. Só uma postura ativa por vez.</p><p>Você assume um estilo de luta baseado em armas. Enquanto estiver sob os efeitos dessa postura, qualquer efeito que necessite de um ataque desarmado pode ser utilizado com as armas Bastão, Chicote, Corrente, Espada Curta, Soqueira e Tonfa. Estas armas não podem ser utilizadas para quaisquer outras vantagens enquanto permanecer nesta postura. Além disso, uma vez por rodada, com uma reação, quando um oponente errar um golpe contra você, realize a ação Desarmar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "postura",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "free"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "IfUz0RpsLKQfVo0M",
+  "name": "Achado Não É Roubado",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p>Você aproveita o embalo do seu golpe para pegar ou roubar um item. Realize um ataque desarmado e, em seguida, a ação Interagir ou Roubar.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "04yylkg14K8qrCtw",
+  "name": "Acupuntura",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p>Você dominou a arte milenar da acupuntura. Realize um ataque desarmado. Em um acerto, além dos efeitos normais, o alvo deve realizar um teste de Vigor. Em uma falha, ele perderá uma ação em seu próximo turno.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "2"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "r9E3AnAWJj5bNiKE",
+  "name": "Agarrão Rápido",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Gatilho:</strong> Uma criatura dentro do seu alcance realiza a ação Interagir, Andar ou Ajudar.</p><p>Você segura um inimigo ao seu alcance. Realize a ação Agarrar contra o alvo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "reacao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "reaction"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "nMQrqxNNuZKWrCHQ",
+  "name": "Avanço Foguete",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p>Você avança com velocidade contra seu inimigo. Realize a ação Salto a Distância. Se, durante o salto, você passar por uma criatura, realize um ataque desarmado. Em um acerto, a criatura fica sob a condição Derrubado. Após isso, você pousa em um espaço adjacente ao inimigo.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "2"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "cOdpjX67vp8CyRoU",
+  "name": "Bate Estaca Aéreo",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p>Você segura seu inimigo durante a queda e o arremessa contra o solo. Salte em direção a uma criatura que esteja a até 2 + Bônus de Rank unidades de você e realize a ação Agarrar. Se obtiver sucesso, aplique a regra de Queda imediatamente, com exceção de que a queda será considerada 2 unidades maior. Você não recebe dano de queda proveniente dessa ação.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "0Pc5ZJOylYhmwVzk",
+  "name": "Chute Empurrão",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p>Você chuta seu inimigo em uma direção. Realize um ataque desarmado. Em um acerto, além dos efeitos normais, o alvo é lançado 2 + Bônus de Rank unidades em uma direção à sua escolha.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "Id9PUhbuorfEZzqR",
+  "name": "Enxurrada de Golpes",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Estar sob a postura veloz.</p><p>Você desfere diversos golpes rápidos de uma vez. Realize dois ataques desarmados contra um alvo utilizando seu valor atual de P.R.A. Se ambos os ataques acertarem, some os danos antes de aplicar as resistências do alvo. Você só pode utilizar este golpe uma vez por turno. Se seus ataques estiverem sob os efeitos de Imbuir, os dados de Imbuição são somados apenas uma vez.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "yIrmwkugU9yjZtls",
+  "name": "Golpe de Abertura",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p>Você joga seu joelho contra a cabeça do alvo. Realize um ataque desarmado. Em um acerto, além dos efeitos normais, o alvo está sob a condição Confusão até o final de seu próximo turno.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "2"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "rOqdit87XGvENaO9",
+  "name": "Golpe de Habilidade",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Ser capaz de conjurar a habilidade.</p><p>Você imbui uma habilidade em um golpe para desferir um ataque combinado. Faça um ataque desarmado e adicione os dados de dano da habilidade, porém, continue utilizando Corpo como modificador de dano. A habilidade escolhida deve requisitar um ataque de habilidade e possuir a característica Destruição. Se a habilidade usada for a distância não aplique o dano do golpe desarmado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "2"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "0ByT4asHz5AkKch6",
+  "name": "Golpe Multipostura",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Possuir mais de uma postura.</p><p>Você é capaz de se adaptar rapidamente durante as lutas. Realize dois ataques desarmados utilizando seu valor atual de P.R.A. Após o primeiro ataque, você pode imediatamente realizar a ação Assumir Postura.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "2"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "dsM9JyTdPxmzzRbI",
+  "name": "Golpe Trocado",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Gatilho:</strong> Você é acertado por um ataque corpo a corpo.</p><p>Você aprimorou seu corpo para reagir rapidamente a estímulos externos. Reduza o dano recebido pelo ataque que disparou essa reação em um valor igual ao seu Bônus de Rank. Após isso, realize um ataque desarmado contra a criatura que o acertou.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "reacao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "reaction"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "GQChNfzMvSrINeJL",
+  "name": "Meia Lua para Frente",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Não estar sob a condição Derrubado.</p><p>Você executa um chute alto e golpeia seu inimigo no momento em que cai ao chão. Realize um ataque desarmado; este golpe possui o traço Alcance 1 e causa 1d6 de dano adicional.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "2"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "F6VtqRB4OHOJM4at",
+  "name": "Quebrar",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Estar empunhando uma arma improvisada.</p><p>Você bate com força com o objeto que esteja segurando. Realize um ataque com a arma improvisada. Em um acerto, cause um dado de dano adicional. Se acertar, a arma que você utilizou é destruída.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "0M1xXCw6bePdy35Q",
+  "name": "Rasteira",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Estar sob a postura trapaceira.</p><p>Você desfere um golpe baixo contra seu oponente. Realize um ataque desarmado. Em caso de acerto, além dos efeitos normais, a criatura deve realizar um Teste de Reflexos. Se falhar, ficará sob a condição Derrubado. Você só pode usar este golpe uma vez por turno.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "3Ra7QUnCd6vao0KM",
+  "name": "Retomada Rápida",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Estar sob a condição Derrubado.</p><p>Você rapidamente volta ao combate. Realize a ação Levantar sem provocar reações e, em seguida, execute um ataque desarmado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "8zwOc2YfTTNWLe2S",
+  "name": "Soco Concentrado",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Estar sob a postura pesada.</p><p>Você canaliza toda a sua força em um poderoso golpe. Realize um ataque desarmado. Em um acerto, cause 2d6 de dano adicionais. Além disso, o alvo deve realizar um Teste de Vigor. Em uma falha, ele é arremessado 5 unidades para trás e fica sob a condição Derrubado. Opcionalmente você pode utilizar esse golpe com três ações e causar 4d6 de dano adicional.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "2"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "7X1WXLpbO7TeiClr",
+  "name": "Sufocar",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Estar agarrando uma criatura.</p><p>Você sufoca seu inimigo. A criatura agarrada deve realizar um Teste de Vigor. Em caso de falha, ela entra automaticamente sob Asfixia, porém o dano por turno se torna igual ao dano de seu ataque desarmado, acrescido de 1d6 de dano adicional. Em um sucesso, a criatura recebe metade desse dano. No turno em que esse golpe for usado, você não precisa gastar uma ação para manter a criatura agarrada.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ },
+ {
+  "_id": "3zd0rvFarrAcA5GN",
+  "name": "Suplex",
+  "type": "acao",
+  "img": "systems/remasters-rpg/assets/icons/golpe-especial.svg",
+  "system": {
+   "description": "<p><strong>Golpe especial (Artista Marcial).</strong> Só pode ser usado sob uma postura. Testes de atributo: CD = 12 + Coordenação + BR.</p><p><strong>Requisito:</strong> Estar agarrando uma criatura.</p><p>Você arremessa o alvo por cima de sua cabeça. Realize um ataque desarmado contra uma criatura que esteja agarrando; além dos efeitos normais, a criatura fica sob a condição Derrubado.</p>",
+   "quantity": 1,
+   "weight": 0,
+   "status": "stowed",
+   "price": 0,
+   "tags": [
+    {
+     "name": "acao",
+     "tooltip": ""
+    },
+    {
+     "name": "golpe-especial",
+     "tooltip": ""
+    }
+   ],
+   "action": {
+    "cost": "1"
+   }
+  },
+  "effects": [],
+  "flags": {
+   "remasters-rpg": {
+    "seeded": true
+   }
+  }
+ }
+]

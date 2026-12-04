@@ -23,6 +23,7 @@ npm run build
 cp system.json "${RELEASE_DIR}/system.json"
 zip -r "$ZIP_PATH" \
   assets \
+  compendia \
   dist \
   lang \
   templates \
