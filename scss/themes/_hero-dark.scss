@@ -1,92 +1,92 @@
-// Tema Vilões (Heróis escuro): a contraparte sombria do Heróis claro — quase preto arroxeado, degradê roxo
-// fechado no cabeçalho, verde-ácido como cor de destaque e tinta preta de quadrinho. Cores menos saturadas,
-// contraste alto para leitura (textos ≥ 7:1). Id interno "hero-dark" mantido por compatibilidade.
+// Tema Heróis (escuro): quadrinho/mangá de herói em tons fechados — azul-marinho profundo, verde-azulado de
+// uniforme, vermelho tijolo e dourado envelhecido. Cores pouco saturadas, tinta preta e retícula discreta.
+// Contraste: textos ≥ 7,5:1; branco em botões e abas ≥ 6:1.
 .rmrpg-theme-hero-dark {
   color-scheme: dark;
 
-  --rm-bg: #09070d;
-  // Brilho roxo no alto + retícula discreta. Um tamanho por camada (o brilho não se repete).
-  --rm-bg-image: radial-gradient(ellipse 75% 45% at 50% -8%, rgba(126, 58, 190, 0.22), transparent 70%),
-    radial-gradient(rgba(176, 140, 230, 0.07) 1.1px, transparent 1.3px);
+  --rm-bg: #0b111d;
+  // Luz suave verde-azulada no alto + retícula de mangá. Um tamanho por camada.
+  --rm-bg-image: radial-gradient(ellipse 75% 45% at 50% -8%, rgba(70, 150, 135, 0.16), transparent 70%),
+    radial-gradient(rgba(170, 195, 230, 0.07) 1.1px, transparent 1.3px);
   --rm-bg-size: 100% 100%, 9px 9px;
-  --rm-surface: #130f1a;
-  --rm-surface-2: #1a1424;
-  --rm-surface-3: #251c33;
-  --rm-border: #3a2c50;
+  --rm-surface: #141b2b;
+  --rm-surface-2: #1a2337;
+  --rm-surface-3: #243049;
+  --rm-border: #34425f;
   --rm-border-strong: #000000;
   --rm-card-border: #000000;
 
-  --rm-text: #ece6f3;
-  --rm-text-soft: #cfc4dd;
-  --rm-text-muted: #b2a5c6;
+  --rm-text: #eef1f6;
+  --rm-text-soft: #cdd5e2;
+  --rm-text-muted: #aab4c7;
 
-  // Violeta escuro nos botões; verde-ácido como cor de texto de destaque.
-  --rm-accent: #5b2a9e;
-  --rm-accent-strong: #44207a;
-  --rm-accent-hover: #6c35b8;
-  --rm-accent-muted: #3d2a5c;
-  --rm-accent-soft: #221830;
-  --rm-accent-text: #a6d65a;
+  // Azul-herói fechado nos botões; dourado envelhecido como cor de destaque de texto.
+  --rm-accent: #2d5c96;
+  --rm-accent-strong: #22497a;
+  --rm-accent-hover: #3769a8;
+  --rm-accent-muted: #2c4366;
+  --rm-accent-soft: #1e2a40;
+  --rm-accent-text: #e3bf5c;
   --rm-on-accent: #ffffff;
-  --rm-accent-ring: rgba(166, 214, 90, 0.45);
+  --rm-accent-ring: rgba(227, 191, 92, 0.45);
 
-  --rm-attack: #d9465f;
-  --rm-arcane: #b58cf0;
+  --rm-attack: #d0645b;
+  --rm-arcane: #a596e0;
 
-  --rm-danger: #c8324c;
-  --rm-danger-soft: #3a121c;
-  --rm-danger-border: #8a2a3d;
-  --rm-danger-text: #f3a3b1;
-  --rm-success: #7fb33c;
-  --rm-success-soft: #1a2812;
-  --rm-success-border: #4d6e26;
-  --rm-success-text: #bfe58a;
-  --rm-warning: #d6a12e;
-  --rm-warning-soft: #33280f;
-  --rm-warning-border: #7a5d1c;
-  --rm-warning-text: #f0cf7e;
-  --rm-on-warning: #121212;
+  --rm-danger: #b94a43;
+  --rm-danger-soft: #3a1a1c;
+  --rm-danger-border: #7e3532;
+  --rm-danger-text: #f0a9a2;
+  --rm-success: #3f9a6a;
+  --rm-success-soft: #16301f;
+  --rm-success-border: #2f6b4a;
+  --rm-success-text: #a8e0bd;
+  --rm-warning: #d1a23f;
+  --rm-warning-soft: #33290f;
+  --rm-warning-border: #7a5f22;
+  --rm-warning-text: #efd08a;
+  --rm-on-warning: #14110a;
 
-  --rm-hp-from: #4f8a2a;
-  --rm-hp-to: #8fc94c;
-  --rm-reiki-from: #5b2a9e;
-  --rm-reiki-to: #a23ccf;
-  --rm-temp: #a6d65a;
-  --rm-bar-track: #050308;
+  --rm-hp-from: #3a8f5c;
+  --rm-hp-to: #66b97c;
+  --rm-reiki-from: #c99a38;
+  --rm-reiki-to: #d27a3c;
+  --rm-temp: #7fcdb6;
+  --rm-bar-track: #070b14;
   --rm-bar-text: #ffffff;
   --rm-bar-text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
 
-  --rm-input-bg: #0c0912;
+  --rm-input-bg: #0d1320;
   --rm-input-border: #000000;
 
-  // Cabeçalho: degradê roxo fechado, com raios e linhas quase imperceptíveis.
-  --rm-header-bg: linear-gradient(120deg, #120a1f 0%, #2a1145 48%, #4a1763 100%);
-  --rm-header-image: repeating-conic-gradient(from 0deg at 84% 50%, rgba(166, 214, 90, 0.07) 0deg 4deg, transparent 4deg 11deg);
-  --rm-on-header: #a6d65a;
-  --rm-on-header-soft: #ece6f3;
-  --rm-tab-text: #ece6f3;
-  --rm-tab-hover-bg: #251c33;
-  --rm-tab-active-bg: linear-gradient(135deg, #5b2a9e, #7a2a8f);
+  // Cabeçalho: diagonal azul-marinho → verde-azulado, com raios dourados suaves.
+  --rm-header-bg: linear-gradient(120deg, #111d33 0%, #1b3550 50%, #1d5148 100%);
+  --rm-header-image: repeating-conic-gradient(from 0deg at 84% 50%, rgba(227, 191, 92, 0.09) 0deg 4deg, transparent 4deg 11deg);
+  --rm-on-header: #e9c45e;
+  --rm-on-header-soft: #eef1f6;
+  --rm-tab-text: #eef1f6;
+  --rm-tab-hover-bg: #243049;
+  --rm-tab-active-bg: #a8403a;
   --rm-tab-active-text: #ffffff;
 
   --rm-radius: 4px;
   --rm-radius-sm: 3px;
   --rm-card-border-width: 2px;
-  --rm-shadow: 4px 4px 0 #000000, inset 0 2px 0 rgba(126, 58, 190, 0.55);
+  --rm-shadow: 4px 4px 0 #000000, inset 0 2px 0 rgba(227, 191, 92, 0.35);
   --rm-shadow-raised: 6px 6px 0 #000000;
   --rm-button-shadow: 2px 2px 0 #000000;
 
-  // Tinta e cores de quadrinho (legendas verde-ácido, faixas carmim/violeta/ácido)
+  // Tinta e cores de quadrinho (legendas douradas; faixas vermelho tijolo / azul / dourado)
   --rm-ink: #000000;
-  --rm-pop-yellow: #a6d65a;
-  --rm-pop-red: #b02a45;
-  --rm-pop-blue: #6c35b8;
+  --rm-pop-yellow: #e0b54e;
+  --rm-pop-red: #a8403a;
+  --rm-pop-blue: #2d5c96;
   --rm-on-pop: #ffffff;
-  --rm-caption-text: #0b0a0f;
-  --rm-caption-icon: #3a145c;
+  --rm-caption-text: #14110a;
+  --rm-caption-icon: #8e2f29;
   --rm-name-outline: #000000;
-  --rm-pill-bg: #1a1424;
-  --rm-pill-text: #ece6f3;
+  --rm-pill-bg: #1a2337;
+  --rm-pill-text: #eef1f6;
 
   --rm-font-display: "RMRPG Bangers", "Impact", sans-serif;
   --rm-display-weight: 400;
@@ -99,18 +99,18 @@
 
 // Acabamentos só da versão escura.
 .rmrpg-theme-hero-dark {
-  // Nome verde-ácido com contorno preto e sombra 3D roxa.
+  // Nome dourado com contorno preto e sombra 3D vermelho tijolo, como título de capa.
   .rmrpg-sheet.rmrpg-actor-sheet .charname input,
   .rmrpg-sheet.rmrpg-item-sheet .sheet-header .charname input,
   .chat-message .message-content .rmrpg-item-card-title {
-    text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 4px 4px 0 #5b2a9e;
+    text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 4px 4px 0 #8e2f29;
   }
 
   .rmrpg-sheet.rmrpg-actor-sheet {
     .stat-label,
     .resistance-label,
     .attribute-label {
-      color: #a6d65a;
+      color: #e3bf5c;
     }
 
     .stat-value,
@@ -123,21 +123,21 @@
     }
 
     .derived-item i {
-      color: #a6d65a;
+      color: #7fcdb6;
     }
 
     .stat-tile {
-      box-shadow: 4px 4px 0 #000, inset 0 2px 0 rgba(126, 58, 190, 0.55);
+      box-shadow: 4px 4px 0 #000, inset 0 2px 0 rgba(227, 191, 92, 0.35);
     }
 
     .header-art {
+      // Linhas de velocidade bem leves por cima dos raios.
       background-image: var(--rm-header-image),
-        repeating-linear-gradient(120deg, transparent 0 26px, rgba(255, 255, 255, 0.025) 26px 28px);
+        repeating-linear-gradient(120deg, transparent 0 26px, rgba(255, 255, 255, 0.03) 26px 28px);
     }
 
-    // Selos do cabeçalho: escuros com contorno de tinta; o de Rank em carmim.
     .rank-pill {
-      background: #b02a45;
+      background: #a8403a;
       color: #ffffff;
     }
   }

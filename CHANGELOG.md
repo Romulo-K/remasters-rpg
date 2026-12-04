@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.0-rc.6] - 2026-12-04 — Etapa 11: Heróis escuro em tom de mangá de herói
+
+### Changed
+- Tema escuro dos Heróis volta a se chamar **Heróis (escuro)** e deixa o tom vilanesco: quadrinho/mangá de herói
+  em tons fechados e pouco saturados — azul-marinho profundo, verde-azulado de uniforme, vermelho tijolo e
+  dourado envelhecido. Cabeçalho em diagonal marinho → verde-azulado com raios dourados suaves, nome dourado
+  com contorno preto e sombra vermelho tijolo, legendas douradas, botões azul-herói e aba ativa vermelho tijolo.
+  Contraste dos textos ≥ 7,5:1.
+
 ## [1.1.0-rc.5] - 2026-12-04 — Etapa 11: acentos, números e tema Vilões
 
 ### Fixed

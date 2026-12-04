@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Remasters RPG 1.1.0-rc.5
+# Roteiro de teste manual — Remasters RPG 1.1.0-rc.6
 
 Siga na ordem num **mundo novo** e depois repita os blocos 1 e 2 num **mundo antigo** (para conferir a migração).
 Deixe o console aberto (F12) o tempo todo: qualquer erro vermelho com `remasters-rpg` é falha, mesmo que a tela
@@ -10,7 +10,7 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 0. Instalação e abertura
 
-- [ ] O sistema aparece como **Remasters RPG 1.1.0-rc.5** em Sistemas de Jogo, sem aviso de compatibilidade.
+- [ ] O sistema aparece como **Remasters RPG 1.1.0-rc.6** em Sistemas de Jogo, sem aviso de compatibilidade.
 - [ ] Ao abrir o mundo como Narrador, nenhum erro no console.
 - [ ] A barra lateral de compêndios mostra a pasta **Remasters RPG** com Equipamentos, Personagem e Regras.
 - [ ] Os 9 compêndios abrem e têm itens (Armas 41, Explosivos 7, Equipamentos 25, Veículos 13, Venenos 8,
@@ -97,7 +97,7 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 9. Temas e diálogos
 
-Para cada tema (**Claro**, **Escuro**, **Punk City**, **Heróis**, **Vilões (Heróis escuro)**) em "Seu tema":
+Para cada tema (**Claro**, **Escuro**, **Punk City**, **Heróis**, **Heróis (escuro)**) em "Seu tema":
 - [ ] Ficha de PJ: todas as abas legíveis, nenhum texto escuro sobre fundo escuro (ou claro sobre claro).
 - [ ] Campos (HP, Reiki, atributos, seletores de treinamento) mostram o valor com contraste.
 - [ ] Ficha de item (arma, habilidade, vantagem) e ficha de Aliado.
