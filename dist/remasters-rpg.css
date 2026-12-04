@@ -93,6 +93,29 @@
 .application.rmrpg.sheet .rmrpg-sheet {
   color: #234;
 }
+.application.rmrpg.sheet .rmrpg-sheet h1,
+.application.rmrpg.sheet .rmrpg-sheet h2,
+.application.rmrpg.sheet .rmrpg-sheet h3,
+.application.rmrpg.sheet .rmrpg-sheet h4,
+.application.rmrpg.sheet .rmrpg-sheet label {
+  color: inherit;
+  text-shadow: none;
+}
+.application.rmrpg.sheet .rmrpg-sheet input,
+.application.rmrpg.sheet .rmrpg-sheet select,
+.application.rmrpg.sheet .rmrpg-sheet textarea {
+  color: #234;
+}
+.application.rmrpg.sheet .rmrpg-sheet input::placeholder,
+.application.rmrpg.sheet .rmrpg-sheet textarea::placeholder {
+  color: #7a8a90;
+}
+
+.punk-city.application.rmrpg.sheet .rmrpg-sheet input,
+.punk-city.application.rmrpg.sheet .rmrpg-sheet select,
+.punk-city.application.rmrpg.sheet .rmrpg-sheet textarea {
+  color: #f1d6dc;
+}
 
 .punk-city.application.rmrpg.sheet .rmrpg-sheet {
   color: #f1d6dc;

@@ -23,9 +23,37 @@
     min-height: 0;
   }
 
-  // Ficha sem tema do Foundry (themes: null): cores próprias.
+  // Ficha sem tema do Foundry (themes: null): cores próprias, como na ficha clássica.
   .rmrpg-sheet {
     color: #234;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    label {
+      color: inherit;
+      text-shadow: none;
+    }
+
+    input,
+    select,
+    textarea {
+      color: #234;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #7a8a90;
+    }
+  }
+}
+
+.punk-city.application.rmrpg.sheet .rmrpg-sheet {
+  input,
+  select,
+  textarea {
+    color: #f1d6dc;
   }
 }
 

@@ -6,6 +6,7 @@ import { applySheetTheme } from "../../ui/theme.js";
 import { bindSheetTabs } from "../../ui/tabs.js";
 import { enrichItemContext } from "../shared/enrich.js";
 import { submitV2Form } from "../shared/v2-form.js";
+import { safeStep } from "../shared/safe-step.js";
 import { buildItemContext } from "./context.js";
 import { activateItemListeners } from "./listeners.js";
 import { transformItemSubmit } from "./submit.js";
@@ -51,9 +52,9 @@ export const createItemSheetV2 = () => {
         async _onRender(context, options) {
             await super._onRender?.(context, options);
             const root = this.element;
-            applySheetTheme(this);
-            bindSheetTabs(root, this.tabGroups, ITEM_TAB_DEFAULTS);
-            activateItemListeners(this, wrapDom(root));
+            safeStep("abas", () => bindSheetTabs(root, this.tabGroups, ITEM_TAB_DEFAULTS));
+            safeStep("ações da ficha", () => activateItemListeners(this, wrapDom(root)));
+            safeStep("tema", () => applySheetTheme(this));
         }
         _processFormData(_event, _form, formData) {
             const expanded = foundry.utils.expandObject({ ...(formData?.object ?? {}) });

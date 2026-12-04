@@ -5,6 +5,7 @@ import { applySheetTheme } from "../../ui/theme.js";
 import { bindSheetTabs } from "../../ui/tabs.js";
 import { enrichActorContext } from "../shared/enrich.js";
 import { submitV2Form } from "../shared/v2-form.js";
+import { safeStep } from "../shared/safe-step.js";
 import { buildActorContext } from "./context.js";
 import { activateActorListeners } from "./listeners.js";
 import { collapseCustomSkills } from "./submit.js";
@@ -52,9 +53,9 @@ export const createActorSheetV2 = () => {
         async _onRender(context, options) {
             await super._onRender?.(context, options);
             const root = this.element;
-            applySheetTheme(this);
-            bindSheetTabs(root, this.tabGroups, ACTOR_TAB_DEFAULTS);
-            activateActorListeners(this, wrapDom(root));
+            safeStep("abas", () => bindSheetTabs(root, this.tabGroups, ACTOR_TAB_DEFAULTS));
+            safeStep("ações da ficha", () => activateActorListeners(this, wrapDom(root)));
+            safeStep("tema", () => applySheetTheme(this));
         }
         _processFormData(_event, _form, formData) {
             const flat = { ...(formData?.object ?? {}) };
