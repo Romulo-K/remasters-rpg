@@ -1,0 +1,102 @@
+{
+  "RMRPG": {
+    "Attack": {
+      "PraLight": "MAP (Light)",
+      "Oscillating": "Swinging",
+      "OscillatingReady": "Missed last attack: +2 on the next one",
+      "BeyondRange": "Beyond effective range",
+      "Cover": {
+        "light": "Light cover",
+        "moderate": "Moderate cover",
+        "heavy": "Heavy cover"
+      },
+      "NoAmmo": "{name} is out of ammo. Reload before attacking.",
+      "Unarmed": "Unarmed",
+      "PraCounter": "Attacks this turn: {count}",
+      "PraHint": "The repeated action penalty (−5) applies automatically from your 2nd attack in your turn. Ability attacks and reactions don't count.",
+      "Improvised": "Improvised weapon",
+      "ImprovisedHint": "Does not add Rank Bonus to attacks.",
+      "Ammo": "Ammo",
+      "Reload": "Reload",
+      "GripHint": "Versatile: wielding with two hands raises the damage die one step.",
+      "GripOne": "One hand",
+      "GripTwo": "Two hands",
+      "TraitsTitle": "Traits",
+      "Distance": "Range (effective/max)",
+      "DistanceEffective": "Effective range",
+      "DistanceMax": "Maximum range",
+      "AssassinExtra": "Assassin (target Flat-footed)",
+      "PiercingLabel": "Piercing (ignores resistance)",
+      "AutomaticUses": "Automatic: uses (+2 damage and −10 ammo each, max {max})",
+      "PiercingBadge": "Piercing {value}",
+      "CriticalBadge": "Critical (×2)",
+      "AutomaticBadge": "Automatic ×{uses}",
+      "PiercingIgnored": "{value} ignored",
+      "MultiplierApplied": "Multiplier ×{value}",
+      "SoakApplied": "Absorb: −{value}",
+      "TempAbsorbed": "Temporary HP absorbed {value} ({before} → {after})",
+      "DamageTaken": "{name} took {damage} damage.",
+      "NoActiveGM": "No active GM to apply damage to this target.",
+      "SentToGM": "Damage to {name} sent to the GM.",
+      "NotOwner": "Only the character's owner can roll this damage.",
+      "ParryBonus": "Parry +{value}",
+      "Traits": {
+        "automatica": "Automatic",
+        "aparar": "Parry",
+        "alcance": "Reach",
+        "assassino": "Assassin",
+        "duas-maos": "Two-Handed",
+        "energia": "Energy",
+        "especial": "Special",
+        "largo": "Wide",
+        "leve": "Light",
+        "mortifero": "Deadly",
+        "oscilante": "Swinging",
+        "perfurante": "Piercing",
+        "versatil": "Versatile",
+        "arremessavel": "Throwable"
+      },
+      "TraitHints": {
+        "automatica": "Spend 10 ammo per use for +2 damage (stackable).",
+        "aparar": "State bonus to Defense equal to the value while wielded.",
+        "alcance": "Increases attack range by units.",
+        "assassino": "+1d4 damage against Flat-footed creatures.",
+        "duas-maos": "Must be wielded with two hands.",
+        "energia": "Elemental instead of physical damage; melee adds Rank Bonus instead of Body.",
+        "especial": "Weapon-specific rule (choose the type).",
+        "largo": "Once per turn on a hit, push the target 1 unit.",
+        "leve": "Reduces the repeated action penalty by 1.",
+        "mortifero": "On a critical success, raise the damage die one step before doubling.",
+        "oscilante": "On a miss, +2 situational on the next attack (reset on hit or sheathe).",
+        "perfurante": "Ignores resistance equal to the value.",
+        "versatil": "With two hands, raises the damage die one step.",
+        "arremessavel": "Can be thrown."
+      },
+      "SpecialSubtypes": {
+        "arco": "Bow (reload as free action)",
+        "bazuca": "Bazooka/Cannon (medium burst, Reflex DC 17)",
+        "bumerangue": "Boomerang (returns at end of turn)",
+        "chicote": "Whip/Chain (+1 to Grab)",
+        "escopeta": "Shotgun (damage by distance)",
+        "escudo": "Shield (Raise Shield)",
+        "lanca-chamas": "Flamethrower (line, Reflex DC 17)",
+        "soqueira": "Knuckles/Claws (hand stays free)"
+      }
+    },
+    "Item": {
+      "Weapon": {
+        "AutoAttribute": "Automatic"
+      }
+    },
+    "Actor": {
+      "Damage": {
+        "Soak": "Absorb (2×RB)",
+        "Half": "Half (½)",
+        "Double": "Double (×2)"
+      },
+      "Actions": {
+        "Pra": "MAP"
+      }
+    }
+  }
+}

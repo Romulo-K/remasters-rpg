@@ -74,6 +74,9 @@
         {{#if hasManualDefense}}
         <small>{{localize "RMRPG.Actor.Defense.ManualValue"}} {{defenseManual}}</small>
         {{/if}}
+        {{#if defenseParry}}
+        <small class="vd-parry">{{localize "RMRPG.Attack.ParryBonus" value=defenseParry}}</small>
+        {{/if}}
       </section>
 
       <section class="status-card movement-card">

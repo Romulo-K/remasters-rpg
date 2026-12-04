@@ -9,6 +9,33 @@
         buttonTitle=(localize "RMRPG.Actor.Actions.AddAttack")
         buttonIcon="fas fa-plus"
       }}
+      {{#if praInfo.onTurn}}
+      <div class="attack-pra-counter" title="{{localize 'RMRPG.Attack.PraHint'}}">
+        <i class="fas fa-redo" aria-hidden="true"></i> {{praInfo.label}}
+      </div>
+      {{/if}}
+      <div class="action-list attack-list attack-list-unarmed">
+        <div class="action-item-row attack-item-row is-unarmed">
+          <i class="fas fa-fist-raised action-item-icon attack-unarmed-icon" aria-hidden="true"></i>
+          <div class="attack-item-body">
+            <div class="attack-item-header">
+              <span class="action-item-name">{{unarmedAttack.name}}</span>
+              <span class="attack-item-category">{{unarmedAttack.categoryLabel}}</span>
+            </div>
+            <div class="attack-actions">
+              <button type="button" class="attack-btn attack-btn-primary" data-action="roll-unarmed">
+                {{localize "RMRPG.Actor.Actions.Attack1"}} {{unarmedAttack.attackModLabel}}
+              </button>
+              <button type="button" class="attack-btn attack-btn-damage" data-action="roll-unarmed-damage" title="{{unarmedAttack.damageFormula}}">
+                {{localize "RMRPG.Actor.Actions.Damage"}} ({{unarmedAttack.damageFormula}})
+              </button>
+              <button type="button" class="attack-btn attack-btn-critical" data-action="roll-unarmed-damage" data-critical="true" title="{{unarmedAttack.critFormula}}">
+                {{localize "RMRPG.Actor.Actions.Critical"}}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
       {{#if attackItems.length}}
       <div class="action-list attack-list" data-group="attack">
         {{#each attackItems}}
@@ -32,6 +59,15 @@
               </button>
               {{/if}}
             </div>
+            {{#if this.isWeapon}}
+            <div class="attack-item-meta">
+              {{#if this.categoryLabel}}<span class="attack-item-category">{{this.categoryLabel}}</span>{{/if}}
+              {{#if this.improvised}}<span class="attack-trait is-improvised">{{localize "RMRPG.Attack.Improvised"}}</span>{{/if}}
+              {{#each this.traitLabels}}<span class="attack-trait">{{this}}</span>{{/each}}
+              {{#if this.oscillatingReady}}<span class="attack-trait is-active" title="{{localize 'RMRPG.Attack.OscillatingReady'}}">{{localize "RMRPG.Attack.Oscillating"}} +2</span>{{/if}}
+              <span class="attack-damage-preview" title="{{localize 'RMRPG.Actor.Actions.Damage'}}">{{this.damageFormula}}</span>
+            </div>
+            {{/if}}
             {{#if this.isReady}}
             <div class="attack-actions">
               <button
@@ -53,7 +89,7 @@
                 data-pra="true"
                 data-damage-formula="{{this.damageFormula}}"
               >
-                {{localize "RMRPG.Actor.Actions.Pra"}} {{this.praModLabel}} (MAP -5)
+                {{localize "RMRPG.Actor.Actions.Pra"}} {{this.praModLabel}}
               </button>
               <button
                 type="button"
@@ -80,6 +116,19 @@
             </div>
             {{/if}}
             <div class="attack-weapon-controls">
+              {{#if this.usesAmmo}}
+              <span class="attack-ammo {{#if this.ammoEmpty}}is-empty{{/if}}" title="{{localize 'RMRPG.Attack.Ammo'}}">
+                <i class="fas fa-box" aria-hidden="true"></i> {{this.ammoValue}}/{{this.ammoMax}}
+              </span>
+              <button type="button" class="weapon-control-btn" data-action="weapon-reload" data-id="{{this.id}}">
+                {{localize "RMRPG.Attack.Reload"}}
+              </button>
+              {{/if}}
+              {{#if this.isVersatile}}
+              <button type="button" class="weapon-control-btn {{#if this.twoHanded}}is-active{{/if}}" data-action="weapon-grip-toggle" data-id="{{this.id}}" title="{{localize 'RMRPG.Attack.GripHint'}}">
+                {{#if this.twoHanded}}{{localize "RMRPG.Attack.GripTwo"}}{{else}}{{localize "RMRPG.Attack.GripOne"}}{{/if}}
+              </button>
+              {{/if}}
               {{#if this.canDraw}}
               <button
                 type="button"

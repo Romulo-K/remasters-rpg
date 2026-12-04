@@ -22,6 +22,10 @@ export type RunCheckFlowInput = {
     itemName?: string;
     itemId?: string;
   } | null;
+  attack?: {
+    category: string;
+    itemId?: string;
+  } | null;
   reikiSurge?: {
     sheet?: any;
     triggerModifierKey?: string;
@@ -51,7 +55,8 @@ export const runCheckFlow = async (input: RunCheckFlowInput): Promise<CheckResul
     passosDeSucessos: input.passosDeSucessos,
     passosDeFalha: input.passosDeFalha,
     breakdownTags: input.breakdownTags ?? buildBreakdownTags(result.modifiers),
-    damageButton: input.damageButton ?? null
+    damageButton: input.damageButton ?? null,
+    attack: input.attack ?? null
   });
 
   if (input.reikiSurge) {

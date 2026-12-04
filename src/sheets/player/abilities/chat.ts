@@ -309,6 +309,8 @@ const rollAbilityAttack = async (actor: any, item: any) => {
     modifiers,
     useTargetDc: true,
     damageButton,
+    // Ataques de habilidade não sofrem nem contam para o P.R.A.
+    attack: { category: "ability", itemId: String(item?.id ?? "") },
     reikiSurge: {
       triggerModifierKey: REIKI_SURGE_MODIFIER_KEY
     }

@@ -23,6 +23,7 @@ export const buildActorContext = async (sheet, context) => {
     context.derivedDeterminacao = Number(context.system.derived?.determinacao ?? 0);
     context.derivedIniciativa = Number(context.system.derived?.iniciativa ?? 0);
     context.defenseCalculated = Number(context.system.defense?.calculated ?? 12 + context.derivedReflexo);
+    context.defenseParry = Number(context.system.defense?.parry ?? 0);
     context.defenseManual = Number(context.system.defense?.value ?? 0);
     context.hasManualDefense = context.defenseManual > 0;
     context.movementRate = Number(context.system.movement?.rate ?? 5);

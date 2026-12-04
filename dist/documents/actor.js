@@ -1,3 +1,4 @@
+import { computeParryBonus, normalizeTraits } from "../rules/attacks.js";
 import { RANK_BONUS_BY_RANK, SYSTEM_ID } from "../constants.js";
 import { calculateAbilityCost, normalizeAbilityData, sanitizeAbilityData } from "../abilities/rules.js";
 import { resolveAbilityCategories } from "../abilities/category-links.js";
@@ -106,8 +107,15 @@ class RMRPGGenericActor extends Actor {
         };
         system.movement.effective = computeEffectiveMovement(system.movement.rate, encumbrance);
         const manualDefense = this.asNumber(system.defense?.value);
-        const calculatedDefense = manualDefense > 0 ? this.roundDown(manualDefense) : this.roundDown(12 + reflexo);
+        // Aparar: bônus de estado na VD enquanto a arma está empunhada (não acumula; vale o maior).
+        const wieldedTraits = (this.items?.contents ?? [])
+            .filter((item) => item.type === "weapon" && String(item.system?.status ?? "") === "hand")
+            .map((item) => normalizeTraits(item.system?.weapon?.traits));
+        const parryBonus = computeParryBonus(wieldedTraits);
+        const baseDefense = manualDefense > 0 ? this.roundDown(manualDefense) : this.roundDown(12 + reflexo);
+        const calculatedDefense = baseDefense + parryBonus;
         system.defense ??= {};
+        system.defense.parry = parryBonus;
         system.defense.calculated = calculatedDefense;
         const resistance = system.resistance ?? {};
         const physicalRes = this.asNumber(resistance.physical);

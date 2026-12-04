@@ -5,6 +5,7 @@ import { RMRPGActorSheet } from "./sheets/actor/sheet.js";
 import { RMRPGItemSheet } from "./sheets/item/sheet.js";
 import { syncAbilitiesForCategoryEffect } from "./abilities/category-effects.js";
 import { setupCheckChatInteractions } from "./sheets/player/rolls/chat.js";
+import { registerDamageSocket, setupDamageCardInteractions } from "./sheets/player/rolls/damage-apply.js";
 import { setupAbilityCastChatInteractions } from "./sheets/player/abilities/chat.js";
 import { INITIATIVE_DECIMALS, INITIATIVE_FORMULA } from "./rules/initiative.js";
 import { registerMigrationSetting, runPendingMigrations } from "./migrations/runner.js";
@@ -31,6 +32,10 @@ const deleteLinkedCategoryEffectsForAbility = async (abilityItem) => {
 };
 Hooks.once("init", () => {
     console.log(`${SYSTEM_ID} | Initializing system`);
+    // Ganchos de cartões do chat registrados cedo: o histórico renderiza antes do "ready".
+    setupCheckChatInteractions();
+    setupAbilityCastChatInteractions();
+    setupDamageCardInteractions();
     loadTemplates([
         `systems/${SYSTEM_ID}/templates/actors/partials/left-column.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/header.hbs`,
@@ -124,8 +129,7 @@ Hooks.once("setup", () => {
 Hooks.once("ready", () => {
     console.log(`${SYSTEM_ID} | Ready`);
     applyPunkCityTheme(Boolean(game.settings.get(SYSTEM_ID, "punkCityTheme")));
-    setupCheckChatInteractions();
-    setupAbilityCastChatInteractions();
+    registerDamageSocket();
     void runPendingMigrations();
 });
 Hooks.on("updateItem", (item) => {

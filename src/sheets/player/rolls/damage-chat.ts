@@ -116,6 +116,17 @@ export const buildDamageChatContent = async (result: DamageRollResult) => {
     damageLabel: localize("RMRPG.Actor.Actions.Damage"),
     halfLabel: localize("RMRPG.Actor.Damage.Half"),
     doubleLabel: localize("RMRPG.Actor.Damage.Double"),
-    soakLabel: localize("RMRPG.Actor.Damage.Soak")
+    soakLabel: localize("RMRPG.Actor.Damage.Soak"),
+    parts: result.parts.map((part) => ({
+      amount: part.amount,
+      label: getDamageTypeLabel(part.type as any),
+      css: DAMAGE_TYPE_META[part.type as keyof typeof DAMAGE_TYPE_META]?.css ?? "none"
+    })),
+    hasParts: result.parts.length > 1 || (result.parts.length === 1 && result.parts[0].type !== "none"),
+    piercing: result.piercing,
+    piercingLabel: localize("RMRPG.Attack.PiercingBadge", { value: result.piercing }),
+    isCritical: result.criticalMultiplier >= 2,
+    criticalLabel: localize("RMRPG.Attack.CriticalBadge"),
+    automaticLabel: result.automaticUses > 0 ? localize("RMRPG.Attack.AutomaticBadge", { uses: result.automaticUses }) : ""
   });
 };

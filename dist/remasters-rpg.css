@@ -2091,6 +2091,166 @@
   font-style: italic;
 }
 
+.rmrpg-sheet .attack-pra-counter {
+  background: rgba(181, 73, 47, 0.12);
+  border: 1px solid rgba(181, 73, 47, 0.35);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  margin-bottom: 0.35rem;
+  padding: 0.15rem 0.45rem;
+}
+.rmrpg-sheet .attack-unarmed-icon {
+  align-items: center;
+  display: flex;
+  font-size: 1.4rem;
+  justify-content: center;
+}
+.rmrpg-sheet .attack-item-category {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 0.7rem;
+  margin-left: 0.4rem;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .attack-item-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.15rem 0 0.25rem;
+}
+.rmrpg-sheet .attack-trait {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 3px;
+  font-size: 0.68rem;
+  padding: 0.05rem 0.35rem;
+}
+.rmrpg-sheet .attack-trait.is-active {
+  background: #b5492f;
+  color: #fff;
+}
+.rmrpg-sheet .attack-trait.is-improvised {
+  border: 1px dashed rgba(0, 0, 0, 0.55);
+}
+.rmrpg-sheet .attack-damage-preview {
+  color: rgba(0, 0, 0, 0.55);
+  font-family: monospace;
+  font-size: 0.72rem;
+  margin-left: auto;
+}
+.rmrpg-sheet .attack-ammo {
+  font-size: 0.75rem;
+  margin-right: 0.3rem;
+}
+.rmrpg-sheet .attack-ammo.is-empty {
+  color: #b5492f;
+  font-weight: 700;
+}
+.rmrpg-sheet .weapon-control-btn.is-active {
+  background: #b5492f;
+  color: #fff;
+}
+.rmrpg-sheet .vd-parry {
+  color: rgba(0, 0, 0, 0.55);
+  display: block;
+}
+
+.rmrpg.sheet.item .weapon-field-checkbox {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.rmrpg.sheet.item .weapon-field-checkbox small {
+  color: rgba(0, 0, 0, 0.55);
+  flex-basis: 100%;
+}
+.rmrpg.sheet.item .weapon-field-pair {
+  align-items: center;
+  display: grid;
+  gap: 0.3rem;
+  grid-template-columns: 1fr 4rem auto 4rem;
+}
+.rmrpg.sheet.item .weapon-traits {
+  display: grid;
+  gap: 0.25rem 0.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0.5rem;
+}
+.rmrpg.sheet.item .weapon-trait-row {
+  align-items: center;
+  display: flex;
+  gap: 0.3rem;
+  min-height: 1.8rem;
+}
+.rmrpg.sheet.item .weapon-trait-row label {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 0.3rem;
+}
+.rmrpg.sheet.item .weapon-trait-row input[type=number] {
+  width: 3.2rem;
+}
+.rmrpg.sheet.item .weapon-trait-row select {
+  max-width: 9rem;
+}
+.rmrpg.sheet.item .weapon-trait-row.is-enabled label span {
+  font-weight: 700;
+}
+
+.rmrpg-damage-card .rmrpg-damage-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  justify-content: center;
+  margin: 0.2rem 0;
+}
+.rmrpg-damage-card .rmrpg-damage-part {
+  border-radius: 3px;
+  font-size: 0.75rem;
+  padding: 0.05rem 0.35rem;
+}
+.rmrpg-damage-card .rmrpg-damage-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+.rmrpg-damage-card .rmrpg-damage-badge.is-critical {
+  color: #b5492f;
+}
+
+.rmrpg-damage-dialog-extras {
+  display: grid;
+  gap: 0.35rem;
+}
+.rmrpg-damage-dialog-extras .rmrpg-damage-extra {
+  align-items: center;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr 4.5rem;
+}
+
+.rmrpg-damage-result-card .rmrpg-damage-result-source,
+.rmrpg-damage-result-card .rmrpg-damage-result-line {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 0.75rem;
+}
+.rmrpg-damage-result-card .rmrpg-damage-result-types {
+  list-style: none;
+  margin: 0.25rem 0;
+  padding: 0;
+}
+.rmrpg-damage-result-card .rmrpg-damage-result-types li {
+  display: flex;
+  font-size: 0.8rem;
+  justify-content: space-between;
+}
+.rmrpg-damage-result-card .rmrpg-damage-result-piercing {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 0.7rem;
+}
+
 .rmrpg-sheet .grid-2 {
   align-items: center;
   column-gap: 0.75rem;

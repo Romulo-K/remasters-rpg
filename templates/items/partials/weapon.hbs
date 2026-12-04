@@ -35,18 +35,53 @@
               {{selectOptions weaponCategoryOptions selected=weapon.category valueAttr="value" labelAttr="label"}}
             </select>
           </div>
-          <div class="weapon-field">
-            <label>{{localize "RMRPG.Item.Weapon.RangeLabel"}}</label>
-            <select name="system.weapon.range">
-              {{selectOptions weaponRangeOptions selected=weapon.range valueAttr="value" labelAttr="label"}}
-            </select>
+          <label class="weapon-field weapon-field-checkbox">
+            <input type="checkbox" name="system.weapon.improvised" {{checked weapon.improvised}} />
+            <span>{{localize "RMRPG.Attack.Improvised"}}</span>
+            <small>{{localize "RMRPG.Attack.ImprovisedHint"}}</small>
+          </label>
+          {{#if weapon.showRanged}}
+          <div class="weapon-field weapon-field-pair">
+            <label>{{localize "RMRPG.Attack.Distance"}}</label>
+            <input type="number" name="system.weapon.distance.effective" value="{{weapon.distance.effective}}" min="0" step="1" title="{{localize 'RMRPG.Attack.DistanceEffective'}}" />
+            <span>/</span>
+            <input type="number" name="system.weapon.distance.max" value="{{weapon.distance.max}}" min="0" step="1" title="{{localize 'RMRPG.Attack.DistanceMax'}}" />
+          </div>
+          {{/if}}
+          {{#if weapon.showAmmo}}
+          <div class="weapon-field weapon-field-pair">
+            <label>{{localize "RMRPG.Attack.Ammo"}}</label>
+            <input type="number" name="system.weapon.ammo.value" value="{{weapon.ammo.value}}" min="0" step="1" />
+            <span>/</span>
+            <input type="number" name="system.weapon.ammo.max" value="{{weapon.ammo.max}}" min="0" step="1" />
+          </div>
+          {{/if}}
+
+          <div class="weapon-section-title">{{localize "RMRPG.Attack.TraitsTitle"}}</div>
+          <div class="weapon-traits">
+            {{#each weaponTraitRows}}
+            <div class="weapon-trait-row {{#if this.enabled}}is-enabled{{/if}}" title="{{this.hint}}">
+              <label>
+                <input type="checkbox" name="rmrpgTraits.{{this.id}}.enabled" {{checked this.enabled}} />
+                <span>{{this.label}}</span>
+              </label>
+              {{#if this.valued}}
+              <input type="number" name="rmrpgTraits.{{this.id}}.value" value="{{this.value}}" min="0" step="1" />
+              {{/if}}
+              {{#if this.isSpecial}}
+              <select name="rmrpgTraits.{{this.id}}.subtype">
+                {{selectOptions ../specialSubtypeOptions selected=this.subtype valueAttr="value" labelAttr="label"}}
+              </select>
+              {{/if}}
+            </div>
+            {{/each}}
           </div>
 
           <div class="weapon-section-title">{{localize "RMRPG.Item.Weapon.HitTitle"}}</div>
           <div class="weapon-field">
             <label>{{localize "RMRPG.Item.Weapon.AttributeMod"}}</label>
             <select name="system.weapon.hit.attribute">
-              {{selectOptions attributeOptionsWithNone selected=weapon.hit.attribute valueAttr="value" labelAttr="label"}}
+              {{selectOptions hitAttributeOptions selected=weapon.hit.attribute valueAttr="value" labelAttr="label"}}
             </select>
           </div>
           <div class="weapon-bonus-list">
@@ -86,7 +121,7 @@
           <div class="weapon-field">
             <label>{{localize "RMRPG.Item.Weapon.AttributeMod"}}</label>
             <select name="system.weapon.damage.attribute">
-              {{selectOptions attributeOptionsWithNone selected=weapon.damage.attribute valueAttr="value" labelAttr="label"}}
+              {{selectOptions damageAttributeOptions selected=weapon.damage.attribute valueAttr="value" labelAttr="label"}}
             </select>
           </div>
           <div class="weapon-damage-base">

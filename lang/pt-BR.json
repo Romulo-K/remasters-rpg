@@ -31,7 +31,7 @@
         "NewReaction": "Nova Reação",
         "Drag": "Arraste para reordenar",
         "Attack1": "Atacar 1",
-        "Pra": "PRA",
+        "Pra": "P.R.A",
         "PraPenalty": "Penalidade por Repetir Ações",
         "Damage": "Dano",
         "Critical": "Dano Crítico",
@@ -79,9 +79,9 @@
       },
       "Damage": {
         "Normal": "Normal",
-        "Double": "Dobro",
-        "Half": "Metade",
-        "Soak": "Resistir",
+        "Double": "Dobro (×2)",
+        "Half": "Metade (½)",
+        "Soak": "Absorver (2×BR)",
         "Block": "Bloquear"
       },
       "Advancements": {
@@ -244,124 +244,92 @@
         "Immobile": "Imóvel"
       }
     },
-    "Chat": {
-      "ReikiLoss": "{name} rolou {total} e perdeu uma carga de Reiki.",
-      "ReikiNoLoss": "{name} rolou {total} e não perdeu carga de Reiki.",
-      "DamageApplied": "{name} recebeu {damage} de dano.",
-      "DamageAbsorbed": "{name} absorveu {soak} de dano e recebeu {damage} de dano."
-    },
-    "Common": {
-      "Roll": "Rolar",
-      "Description": "Descrição",
-      "Tags": "Tags"
-    },
-    "Dialogs": {
-      "InvalidNumber": "Insira valores numéricos válidos.",
-      "Attributes": {
-        "Title": "Definir Atributos",
-        "Hint": "Valores de criação (1 a 10). Os aumentos das evoluções são somados automaticamente.",
-        "EvolutionIncrease": "das evoluções"
+    "Attack": {
+      "PraLight": "P.R.A (Leve)",
+      "Oscillating": "Oscilante",
+      "OscillatingReady": "Errou o último ataque: +2 no próximo",
+      "BeyondRange": "Além da distância efetiva",
+      "Cover": {
+        "light": "Cobertura leve",
+        "moderate": "Cobertura moderada",
+        "heavy": "Cobertura pesada"
       },
-      "HP": {
-        "Title": "Definir Pontos de Vida",
-        "Current": "PV Atual",
-        "Max": "PV Máximo",
-        "Temp": "PV Temporário",
-        "Bonus": "Ajuste de HP máximo",
-        "BonusHint": "O máximo é 20 + 5 por evolução + 10 por evolução com +10 HP + 15 dos Toques Finais. Use o ajuste para vantagens e outros efeitos."
+      "NoAmmo": "{name} está sem munição. Recarregue antes de atacar.",
+      "Unarmed": "Desarmado",
+      "PraCounter": "Ataques neste turno: {count}",
+      "PraHint": "A P.R.A (−5) é aplicada automaticamente a partir do 2º ataque do seu turno. Ataques de habilidade e reações não contam.",
+      "Improvised": "Arma improvisada",
+      "ImprovisedHint": "Não soma o Bônus de Rank no ataque.",
+      "Ammo": "Munição",
+      "Reload": "Recarregar",
+      "GripHint": "Versátil: usar com as duas mãos eleva o dado de dano em um passo.",
+      "GripOne": "Uma mão",
+      "GripTwo": "Duas mãos",
+      "TraitsTitle": "Traços",
+      "Distance": "Distância (efetiva/máxima)",
+      "DistanceEffective": "Distância efetiva",
+      "DistanceMax": "Distância máxima",
+      "AssassinExtra": "Assassino (alvo Desprevenido)",
+      "PiercingLabel": "Perfuração (ignora resistência)",
+      "AutomaticUses": "Automática: usos (+2 de dano e −10 munições cada, máx. {max})",
+      "PiercingBadge": "Perfurante {value}",
+      "CriticalBadge": "Crítico (×2)",
+      "AutomaticBadge": "Automática ×{uses}",
+      "PiercingIgnored": "{value} ignorada",
+      "MultiplierApplied": "Multiplicador ×{value}",
+      "SoakApplied": "Absorver: −{value}",
+      "TempAbsorbed": "HP temporário absorveu {value} ({before} → {after})",
+      "DamageTaken": "{name} sofreu {damage} de dano.",
+      "NoActiveGM": "Nenhum Mestre ativo para aplicar o dano neste alvo.",
+      "SentToGM": "Dano em {name} enviado ao Mestre para aplicação.",
+      "NotOwner": "Só o dono do personagem pode rolar este dano.",
+      "ParryBonus": "Aparar +{value}",
+      "Traits": {
+        "automatica": "Automática",
+        "aparar": "Aparar",
+        "alcance": "Alcance",
+        "assassino": "Assassino",
+        "duas-maos": "Duas Mãos",
+        "energia": "Energia",
+        "especial": "Especial",
+        "largo": "Largo",
+        "leve": "Leve",
+        "mortifero": "Mortífero",
+        "oscilante": "Oscilante",
+        "perfurante": "Perfurante",
+        "versatil": "Versátil",
+        "arremessavel": "Arremessável"
       },
-      "Defense": {
-        "Title": "Definir VD",
-        "Manual": "VD Manual",
-        "BlankForAuto": "Deixe em branco para auto"
+      "TraitHints": {
+        "automatica": "Gaste 10 munições por uso para +2 de dano (acumulável).",
+        "aparar": "Bônus de estado na VD igual ao valor enquanto empunhada.",
+        "alcance": "Aumenta a distância de ataque em unidades.",
+        "assassino": "+1d4 de dano contra criaturas Desprevenidas.",
+        "duas-maos": "Precisa ser usada com as duas mãos.",
+        "energia": "Dano elemental em vez de físico; corpo a corpo soma BR em vez de Corpo.",
+        "especial": "Regra única da arma (escolha o tipo).",
+        "largo": "Uma vez por turno, ao acertar, empurra o alvo 1 unidade.",
+        "leve": "Reduz a P.R.A em 1.",
+        "mortifero": "No sucesso crítico, eleva o dado de dano em um passo antes de dobrar.",
+        "oscilante": "Ao errar, +2 situacional no próximo ataque (zera ao acertar ou guardar).",
+        "perfurante": "Ignora resistência igual ao valor.",
+        "versatil": "Com as duas mãos, eleva o dado de dano em um passo.",
+        "arremessavel": "Pode ser arremessada."
       },
-      "Reiki": {
-        "Title": "Definir Cargas de Reiki",
-        "Current": "Cargas Atuais",
-        "Max": "Cargas Máximas",
-        "Bonus": "Ajuste de cargas",
-        "BonusHint": "O máximo é BR + 1. Use o ajuste para vantagens e outros efeitos."
-      },
-      "Derived": {
-        "Title": "Configurar Derivados",
-        "Modifier": "Modificador"
-      },
-      "Resistance": {
-        "Title": "Definir Resistências"
-      },
-      "Roll": {
-        "Title": "Rolando {label}",
-        "Modifier": "Modificador",
-        "Type": "Tipo",
-        "Value": "Valor",
-        "Outcome": "Resultado",
-        "Include": "Incluir",
-        "Add": "Adicionar",
-        "ModifierPlaceholder": "Modificador",
-        "SkillBonus": "Bônus de Perícia",
-        "AttackBonus": "Modificador de Ataque",
-        "BonusFallback": "Bônus {index}",
-        "InvalidModifier": "Insira um nome e valor numérico válidos para o modificador.",
-        "Outcomes": {
-          "CriticalSuccess": "Sucesso Crítico",
-          "Success": "Sucesso",
-          "Failure": "Falha",
-          "CriticalFailure": "Falha Crítica"
-        },
-        "Types": {
-          "Attribute": "Atributo",
-          "State": "Estado",
-          "Skill": "Treinamento",
-          "Situational": "Situacional",
-          "Untyped": "Sem Tipo",
-          "Rank": "Bônus de Rank",
-          "Training": "Treinamento",
-          "Ability": "Habilidade"
-        },
-        "IgnoredSameType": "ignorado: outro bônus do mesmo tipo é maior"
-      },
-      "Damage": {
-        "Title": "Rolagem de Dano: {label}",
-        "ChatTitle": "Rolagem de Dano: {label}",
-        "Dice": "Dados",
-        "Label": "Rótulo",
-        "Formula": "Fórmula",
-        "Modifiers": "Modificadores",
-        "TypeValue": "Tipo / Valor",
-        "Roll": "Rolar Dano",
-        "BaseDamage": "Dano Base",
-        "BonusDamage": "Dano Bônus {index}",
-        "NoSelection": "Nenhuma parte selecionada",
-        "InvalidDamagePart": "Insira rótulo e fórmula válidos para a parte de dano.",
-        "TagAttack": "Ataque"
+      "SpecialSubtypes": {
+        "arco": "Arco (recarga com ação livre)",
+        "bazuca": "Bazuca/Canhão (explosão média, Reflexos CD 17)",
+        "bumerangue": "Bumerangue (retorna no fim do turno)",
+        "chicote": "Chicote/Corrente (+1 em Agarrar)",
+        "escopeta": "Escopeta (dano varia com a distância)",
+        "escudo": "Escudo (Levantar Escudo)",
+        "lanca-chamas": "Lança-Chamas (feixe, Reflexos CD 17)",
+        "soqueira": "Soqueiras/Garras (mão livre)"
       }
     },
-    "Errors": {
-      "SelectSingleTarget": "Selecione exatamente um alvo ou token controlado.",
-      "SelectOneOrMoreTargets": "Selecione um ou mais alvos ou tokens controlados.",
-      "CastSourceNotFound": "Nao foi possivel resolver a origem da conjuracao neste card do chat.",
-      "NoReikiToCast": "Sem cargas de reiki: não é possível conjurar habilidades."
-    },
     "Item": {
-      "Name": "Nome do Item",
-      "Chat": "Chat",
-      "Feat": {
-        "RequirementField": "Requisito de vantagem",
-        "Requirements": "Requisitos",
-        "Rank": "Rank",
-        "Description": "Descrição"
-      },
-      "Equipment": {
-        "Weight": "Peso",
-        "Quantity": "Quantidade",
-        "Status": "Status"
-      },
-      "Status": {
-        "Stowed": "Guardado",
-        "InHand": "Em Mãos",
-        "Dropped": "Largado"
-      },
       "Weapon": {
+        "AutoAttribute": "Automático",
         "Summary": "Sumário",
         "DescriptionTab": "Descrição",
         "DetailsTab": "Detalhes",
@@ -396,6 +364,24 @@
           "Deteriorating": "Deteriorante",
           "None": "Sem tipo"
         }
+      },
+      "Name": "Nome do Item",
+      "Chat": "Chat",
+      "Feat": {
+        "RequirementField": "Requisito de vantagem",
+        "Requirements": "Requisitos",
+        "Rank": "Rank",
+        "Description": "Descrição"
+      },
+      "Equipment": {
+        "Weight": "Peso",
+        "Quantity": "Quantidade",
+        "Status": "Status"
+      },
+      "Status": {
+        "Stowed": "Guardado",
+        "InHand": "Em Mãos",
+        "Dropped": "Largado"
       },
       "Action": {
         "Cost": {
@@ -636,6 +622,104 @@
         "CostLabel": "Custo PC",
         "NewName": "Novo Efeito de Categoria"
       }
+    },
+    "Chat": {
+      "ReikiLoss": "{name} rolou {total} e perdeu uma carga de Reiki.",
+      "ReikiNoLoss": "{name} rolou {total} e não perdeu carga de Reiki.",
+      "DamageApplied": "{name} recebeu {damage} de dano.",
+      "DamageAbsorbed": "{name} absorveu {soak} de dano e recebeu {damage} de dano."
+    },
+    "Common": {
+      "Roll": "Rolar",
+      "Description": "Descrição",
+      "Tags": "Tags"
+    },
+    "Dialogs": {
+      "InvalidNumber": "Insira valores numéricos válidos.",
+      "Attributes": {
+        "Title": "Definir Atributos",
+        "Hint": "Valores de criação (1 a 10). Os aumentos das evoluções são somados automaticamente.",
+        "EvolutionIncrease": "das evoluções"
+      },
+      "HP": {
+        "Title": "Definir Pontos de Vida",
+        "Current": "PV Atual",
+        "Max": "PV Máximo",
+        "Temp": "PV Temporário",
+        "Bonus": "Ajuste de HP máximo",
+        "BonusHint": "O máximo é 20 + 5 por evolução + 10 por evolução com +10 HP + 15 dos Toques Finais. Use o ajuste para vantagens e outros efeitos."
+      },
+      "Defense": {
+        "Title": "Definir VD",
+        "Manual": "VD Manual",
+        "BlankForAuto": "Deixe em branco para auto"
+      },
+      "Reiki": {
+        "Title": "Definir Cargas de Reiki",
+        "Current": "Cargas Atuais",
+        "Max": "Cargas Máximas",
+        "Bonus": "Ajuste de cargas",
+        "BonusHint": "O máximo é BR + 1. Use o ajuste para vantagens e outros efeitos."
+      },
+      "Derived": {
+        "Title": "Configurar Derivados",
+        "Modifier": "Modificador"
+      },
+      "Resistance": {
+        "Title": "Definir Resistências"
+      },
+      "Roll": {
+        "Title": "Rolando {label}",
+        "Modifier": "Modificador",
+        "Type": "Tipo",
+        "Value": "Valor",
+        "Outcome": "Resultado",
+        "Include": "Incluir",
+        "Add": "Adicionar",
+        "ModifierPlaceholder": "Modificador",
+        "SkillBonus": "Bônus de Perícia",
+        "AttackBonus": "Modificador de Ataque",
+        "BonusFallback": "Bônus {index}",
+        "InvalidModifier": "Insira um nome e valor numérico válidos para o modificador.",
+        "Outcomes": {
+          "CriticalSuccess": "Sucesso Crítico",
+          "Success": "Sucesso",
+          "Failure": "Falha",
+          "CriticalFailure": "Falha Crítica"
+        },
+        "Types": {
+          "Attribute": "Atributo",
+          "State": "Estado",
+          "Skill": "Treinamento",
+          "Situational": "Situacional",
+          "Untyped": "Sem Tipo",
+          "Rank": "Bônus de Rank",
+          "Training": "Treinamento",
+          "Ability": "Habilidade"
+        },
+        "IgnoredSameType": "ignorado: outro bônus do mesmo tipo é maior"
+      },
+      "Damage": {
+        "Title": "Rolagem de Dano: {label}",
+        "ChatTitle": "Rolagem de Dano: {label}",
+        "Dice": "Dados",
+        "Label": "Rótulo",
+        "Formula": "Fórmula",
+        "Modifiers": "Modificadores",
+        "TypeValue": "Tipo / Valor",
+        "Roll": "Rolar Dano",
+        "BaseDamage": "Dano Base",
+        "BonusDamage": "Dano Bônus {index}",
+        "NoSelection": "Nenhuma parte selecionada",
+        "InvalidDamagePart": "Insira rótulo e fórmula válidos para a parte de dano.",
+        "TagAttack": "Ataque"
+      }
+    },
+    "Errors": {
+      "SelectSingleTarget": "Selecione exatamente um alvo ou token controlado.",
+      "SelectOneOrMoreTargets": "Selecione um ou mais alvos ou tokens controlados.",
+      "CastSourceNotFound": "Nao foi possivel resolver a origem da conjuracao neste card do chat.",
+      "NoReikiToCast": "Sem cargas de reiki: não é possível conjurar habilidades."
     },
     "Conditions": {
       "Overloaded": "Sobrecarregado"

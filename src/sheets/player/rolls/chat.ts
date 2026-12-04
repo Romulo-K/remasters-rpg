@@ -4,6 +4,7 @@ import { CHECK_FLAG, rollSkillOrDerivedCheck } from "./check.js";
 import { SYSTEM_ID } from "../../../constants.js";
 import { spendProtagonism } from "../../../actions/protagonism.js";
 import { SECOND_CHANCE_MIN_DIE } from "../../../rules/protagonism.js";
+import { UNARMED_ATTACK_ID } from "../../../actions/attack.js";
 
 const resolveActor = async (uuid: string) => {
   if (!uuid) return null;
@@ -35,7 +36,35 @@ const handleSecondChance = async (chatItem: any) => {
     breakdownTags: [...(Array.isArray(data.breakdownTags) ? data.breakdownTags : []), game.i18n.localize("RMRPG.Protagonism.SecondChance.Tag")],
     damageButton: data.damageButton ?? null,
     minDie: SECOND_CHANCE_MIN_DIE,
-    isSecondChance: true
+    isSecondChance: true,
+    attack: data.attack ?? null
+  });
+};
+
+/** Botão de dano do cartão de teste: usa o resultado salvo (crítico → ×2 e Mortífero). */
+const handleRollDamage = async (chatItem: any, trigger: HTMLElement) => {
+  const data = chatItem?.getFlag?.(SYSTEM_ID, CHECK_FLAG) ?? {};
+  const formula = String(trigger.dataset.formula ?? "").trim();
+  const itemName = String(trigger.dataset.itemName ?? "").trim();
+  const itemId = String(data?.attack?.itemId ?? trigger.dataset.itemId ?? "").trim();
+  const actorId = String(trigger.dataset.actorId ?? "");
+  const actor = (await resolveActor(String(data.actorUuid ?? ""))) ?? (actorId ? game.actors?.get(actorId) : null);
+  if (!actor) return;
+  if (!actor.isOwner) {
+    ui.notifications?.warn(game.i18n.localize("RMRPG.Attack.NotOwner"));
+    return;
+  }
+  const unarmed = itemId === UNARMED_ATTACK_ID;
+  const item = !unarmed && itemId ? actor.items?.get(itemId) ?? null : null;
+  const critical = data?.outcome === "critical-success";
+  await rollDamageWithDialog({
+    actor,
+    item,
+    unarmed,
+    critical,
+    fallbackFormula: formula === "attack" ? "" : formula,
+    itemName,
+    sourceLabel: itemName || game.i18n.localize("RMRPG.Actor.Actions.Damage")
   });
 };
 
@@ -89,21 +118,7 @@ export const setupCheckChatInteractions = () => {
         "check-roll-damage": async (event, trigger) => {
           event.preventDefault();
           event.stopPropagation();
-          const formula = String(trigger.dataset.formula ?? "").trim();
-          if (!formula) return;
-          const actorId = String(trigger.dataset.actorId ?? "");
-          const itemName = String(trigger.dataset.itemName ?? "").trim();
-          const itemId = String(trigger.dataset.itemId ?? "").trim();
-          const actor = actorId ? game.actors?.get(actorId) : null;
-          const item = itemId && actor ? actor.items?.get(itemId) : null;
-          await rollDamageWithDialog({
-            actor,
-            item,
-            fallbackFormula: formula,
-            itemName,
-            sourceLabel: itemName || game.i18n.localize("RMRPG.Actor.Actions.Damage"),
-            criticalMultiplier: 1
-          });
+          await handleRollDamage(chatItem, trigger);
         }
       });
     });

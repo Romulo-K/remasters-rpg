@@ -2,6 +2,34 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.6.0-alpha] - 2026-12-03 — Etapa 3: Ataques e dano
+
+### Changed
+- Atributos de ataque conforme o livro: corpo a corpo usa Coordenação (dano + Corpo); a distância e arremesso usam
+  Agilidade (sem atributo no dano); habilidades usam o atributo de conjuração no ataque e no dano. O padrão das armas
+  agora é "Automático", com opção de sobrescrever (inclui "Bônus de Rank" para o dano).
+- Dano de Destruição soma o atributo de conjuração (Mente, ou Carisma com Conjurador Carismático).
+- Sucesso Crítico no ataque: o botão de dano do cartão já rola com dano final ×2 (sem precisar escolher).
+- Cartões de dano funcionam depois de recarregar a página e para qualquer usuário; o dano é dividido por tipo.
+- Botão "Resistir" passou a se chamar "Absorver (2×BR)" e faz a checagem de reiki do alvo.
+
+### Added
+- Traços estruturados nas armas (Automática, Aparar, Alcance, Assassino, Duas Mãos, Energia, Especial, Largo, Leve,
+  Mortífero, Oscilante, Perfurante, Versátil, Arremessável) com efeitos automáticos:
+  Aparar soma bônus de estado na VD; Leve reduz a P.R.A; Mortífero eleva o dado no crítico; Versátil eleva o dado com
+  duas mãos (botão Uma mão/Duas mãos); Energia troca o dano para elemental e soma BR; Assassino oferece +1d4
+  (marcado sozinho se o alvo estiver Desprevenido); Oscilante dá +2 após errar; Perfurante ignora resistência;
+  Automática gasta 10 munições por +2 de dano.
+- P.R.A automática: no seu turno em combate, a partir do 2º ataque aplica −5 (−4 com Leve). Ataques de habilidade
+  e reações não contam. Fora de combate continua o botão manual.
+- Ataque desarmado (1d4 + Corpo) sempre disponível na aba Ações.
+- Munição com contador, consumo por ataque e botão Recarregar; distância efetiva/máxima nas armas a distância.
+- Arma improvisada (não soma BR no ataque).
+- Modificadores opcionais no ataque a distância: além da distância efetiva (−5) e coberturas (−2/−4/−6).
+- Aplicação de dano: resistência por tipo (dano sem tipo não é reduzido), perfuração, HP temporário absorve
+  primeiro, Absorver, vários alvos de uma vez e envio ao Mestre quando o jogador não é dono do alvo.
+- Migração automática (versão 3) das armas existentes, convertendo tags como "Leve" e "Perfurante 1" em traços.
+
 ## [0.5.1-alpha] - 2026-12-03 — Etapa 2.5: Ajustes
 
 ### Fixed

@@ -8,6 +8,7 @@ import { applyItemThemeClass } from "./theme.js";
 import { buildItemContext } from "./context.js";
 import { activateItemListeners } from "./listeners.js";
 import { mergeManagedTags } from "../../utils/tags.js";
+import { traitsFromForm } from "./context/weapon.js";
 const coerceIndexedCollection = (value) => {
     if (Array.isArray(value))
         return value;
@@ -112,6 +113,13 @@ export class RMRPGItemSheet extends ItemSheet {
         if (weapon?.damage?.bonuses && !Array.isArray(weapon.damage.bonuses)) {
             weapon.damage.bonuses = normalizeBonusArray(weapon.damage.bonuses);
         }
+        // Editor de traços: converte o mapa do formulário na lista estruturada system.weapon.traits.
+        if (expanded?.rmrpgTraits && this.item.type === "weapon") {
+            expanded.system ??= {};
+            expanded.system.weapon ??= {};
+            expanded.system.weapon.traits = traitsFromForm(expanded.rmrpgTraits);
+        }
+        delete expanded.rmrpgTraits;
         if (this.item.type === "ability") {
             expanded.system = expanded.system ?? {};
             const submittedAbility = expanded.system?.ability;

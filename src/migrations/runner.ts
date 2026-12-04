@@ -1,11 +1,12 @@
 import { SYSTEM_ID } from "../constants.js";
 import { migrateActorProgression } from "./actor-progression.js";
+import { migrateWeaponItem } from "./weapon-attacks.js";
 
 /**
  * Versão atual do esquema de dados do sistema. Cada migração nova incrementa este número.
- * 1 = 0.3.x, 2 = Etapa 2 (progressão automática).
+ * 1 = 0.3.x, 2 = Etapa 2 (progressão automática), 3 = Etapa 3 (armas, traços e dano).
  */
-export const CURRENT_MIGRATION_VERSION = 2;
+export const CURRENT_MIGRATION_VERSION = 3;
 export const MIGRATION_SETTING = "migrationVersion";
 
 type ActorMigration = (source: any) => Record<string, unknown>;
@@ -13,6 +14,23 @@ type ActorMigration = (source: any) => Record<string, unknown>;
 /** Migrações por versão de destino. */
 const ACTOR_MIGRATIONS: Record<number, ActorMigration> = {
   2: migrateActorProgression
+};
+
+type ItemMigration = (source: any) => Record<string, unknown>;
+
+/** Migrações de itens por versão de destino (itens do mundo e itens embutidos em atores). */
+const ITEM_MIGRATIONS: Record<number, ItemMigration> = {
+  3: migrateWeaponItem
+};
+
+const collectItemUpdates = (source: any, fromVersion: number) => {
+  const updates: Record<string, unknown> = {};
+  for (let version = fromVersion + 1; version <= CURRENT_MIGRATION_VERSION; version += 1) {
+    const migrate = ITEM_MIGRATIONS[version];
+    if (!migrate) continue;
+    Object.assign(updates, migrate(source));
+  }
+  return updates;
 };
 
 export const registerMigrationSetting = () => {
@@ -38,9 +56,19 @@ const collectActorUpdates = (source: any, fromVersion: number) => {
 const migrateActorDocument = async (actor: any, fromVersion: number) => {
   const source = actor.toObject();
   const updates = collectActorUpdates(source, fromVersion);
-  if (!Object.keys(updates).length) return false;
-  await actor.update(updates, { render: false, rmrpgMigration: true });
-  return true;
+  let changed = false;
+  if (Object.keys(updates).length) {
+    await actor.update(updates, { render: false, rmrpgMigration: true });
+    changed = true;
+  }
+  const itemUpdates = (source.items ?? [])
+    .map((itemSource: any) => ({ _id: itemSource._id, ...collectItemUpdates(itemSource, fromVersion) }))
+    .filter((entry: Record<string, unknown>) => Object.keys(entry).length > 1);
+  if (itemUpdates.length) {
+    await actor.updateEmbeddedDocuments("Item", itemUpdates, { render: false, rmrpgMigration: true });
+    changed = true;
+  }
+  return changed;
 };
 
 /**
@@ -53,7 +81,7 @@ export const runPendingMigrations = async () => {
   if (stored >= CURRENT_MIGRATION_VERSION) return;
 
   // Mundo novo, sem atores: nada a migrar.
-  const hasActors = (game.actors?.size ?? 0) > 0;
+  const hasActors = (game.actors?.size ?? 0) > 0 || (game.items?.size ?? 0) > 0;
   if (!hasActors) {
     await game.settings.set(SYSTEM_ID, MIGRATION_SETTING, CURRENT_MIGRATION_VERSION);
     return;
@@ -69,6 +97,19 @@ export const runPendingMigrations = async () => {
     } catch (error) {
       failed += 1;
       console.error(`${SYSTEM_ID} | Falha ao migrar o ator ${actor?.name}`, error);
+    }
+  }
+
+  for (const item of game.items?.contents ?? []) {
+    try {
+      const updates = collectItemUpdates(item.toObject(), stored);
+      if (Object.keys(updates).length) {
+        await item.update(updates, { render: false, rmrpgMigration: true });
+        migrated += 1;
+      }
+    } catch (error) {
+      failed += 1;
+      console.error(`${SYSTEM_ID} | Falha ao migrar o item ${item?.name}`, error);
     }
   }
 

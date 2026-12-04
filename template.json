@@ -54,7 +54,8 @@
         },
         "defense": {
           "value": 0,
-          "calculated": 0
+          "calculated": 0,
+          "parry": 0
         },
         "resistance": {
           "physical": 0,
@@ -254,12 +255,23 @@
       "weapon": {
         "category": "melee",
         "range": "melee",
+        "improvised": false,
+        "grip": "one",
+        "traits": [],
+        "distance": {
+          "effective": 0,
+          "max": 0
+        },
+        "ammo": {
+          "value": 0,
+          "max": 0
+        },
         "hit": {
-          "attribute": "corpo",
+          "attribute": "auto",
           "bonuses": []
         },
         "damage": {
-          "attribute": "none",
+          "attribute": "auto",
           "base": {
             "dice": 1,
             "die": "d6",

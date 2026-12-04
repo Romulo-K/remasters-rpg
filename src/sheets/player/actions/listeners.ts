@@ -1,11 +1,11 @@
 import type { RollModifier } from "../../actor/config.js";
-import { localize, normalizeBonusArray } from "../../global-functions/utils.js";
-import { getAttributeLabel } from "../../actor/helpers.js";
+import { localize } from "../../global-functions/utils.js";
 import { rollDamageWithDialog } from "../rolls/damage.js";
 import { runCheckFlow } from "../rolls/flow.js";
 import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../rolls/modifiers.js";
 import { bindDataActions } from "../../../ui/events/data-action-router.js";
 import { getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
+import { clearOscillating, reloadWeapon, rollWeaponAttack } from "../../../actions/attack.js";
 
 const ACTION_CREATE_MAP: Record<string, { tag: string; nameKey: string; cost: string }> = {
   attack: {
@@ -47,12 +47,40 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
       const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await item.update({ "system.status": "stowed" });
+      await clearOscillating(item);
     },
     "action-item-drop": async (event, trigger) => {
       event.preventDefault();
       const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await item.update({ "system.status": "dropped" });
+      await clearOscillating(item);
+    },
+    "weapon-reload": async (event, trigger) => {
+      event.preventDefault();
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
+      if (!item || item.type !== "weapon") return;
+      await reloadWeapon(item);
+    },
+    "weapon-grip-toggle": async (event, trigger) => {
+      event.preventDefault();
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
+      if (!item || item.type !== "weapon") return;
+      const current = String(item.system?.weapon?.grip ?? "one");
+      await item.update({ "system.weapon.grip": current === "two" ? "one" : "two" });
+    },
+    "roll-unarmed": async (event) => {
+      event.preventDefault();
+      await rollWeaponAttack({ actor: sheet.actor, item: null, sheet });
+    },
+    "roll-unarmed-damage": async (event, trigger) => {
+      event.preventDefault();
+      await rollDamageWithDialog({
+        actor: sheet.actor,
+        unarmed: true,
+        critical: String(trigger.dataset.critical ?? "") === "true",
+        sourceLabel: localize("RMRPG.Attack.Unarmed")
+      });
     },
     "roll-attack": async (event, trigger) => {
       event.preventDefault();
@@ -60,48 +88,13 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
       const isPra = String(trigger.dataset.pra ?? "") === "true";
       const damageFormula = String(trigger.dataset.damageFormula ?? "").trim();
       const item = id ? sheet.actor.items?.get(id) : null;
-      const rankBonus = Number(sheet.actor.system.rank?.bonus ?? 0);
+      if (item?.type === "weapon") {
+        await rollWeaponAttack({ actor: sheet.actor, item, sheet, manualPra: isPra });
+        return;
+      }
       const modifiers: RollModifier[] = [];
 
-      if (item?.type === "weapon") {
-        const hit = item.system?.weapon?.hit ?? {};
-        const hitAttr = String(hit.attribute ?? "none");
-        const hitAttrValue = hitAttr !== "none" ? Number(sheet.actor.system.attributes?.[hitAttr]?.value ?? 0) : 0;
-        if (hitAttr !== "none") {
-          modifiers.push(
-            createModifier({
-              key: "attribute",
-              name: getAttributeLabel(hitAttr),
-              kind: "attribute",
-              value: hitAttrValue
-            })
-          );
-        }
-
-        const hitBonuses = normalizeBonusArray(hit.bonuses);
-        hitBonuses.forEach((bonus: any, index: number) => {
-          const value = Number(bonus?.value ?? 0);
-          const label = String(bonus?.label ?? "").trim();
-          modifiers.push(
-            createModifier({
-              key: `hit-bonus-${index}`,
-              name: label || localize("RMRPG.Dialogs.Roll.BonusFallback", { index: index + 1 }),
-              kind: "untyped",
-              value,
-              checked: value !== 0
-            })
-          );
-        });
-
-        modifiers.push(
-          createModifier({
-            key: "rank-bonus",
-            name: localize("RMRPG.Actor.RankBonus"),
-            kind: "rank",
-            value: rankBonus
-          })
-        );
-      } else {
+      {
         const mod = Number(trigger.dataset.mod ?? 0);
         modifiers.push(
           createModifier({
@@ -154,14 +147,15 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
       const id = String(trigger.dataset.id ?? "");
       const formula = String(trigger.dataset.formula ?? "").trim();
       const multiplier = Number(trigger.dataset.damageMultiplier ?? 1);
-      if (!formula) return;
       const item = id ? sheet.actor.items?.get(id) : null;
+      if (!formula && item?.type !== "weapon") return;
       await rollDamageWithDialog({
         actor: sheet.actor,
         item,
         fallbackFormula: formula,
         itemName: String(item?.name ?? ""),
         sourceLabel: item ? `${item.name}` : localize("RMRPG.Actor.Actions.Damage"),
+        critical: multiplier >= 2,
         criticalMultiplier: Number.isFinite(multiplier) ? multiplier : 1
       });
     },

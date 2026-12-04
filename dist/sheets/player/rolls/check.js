@@ -105,7 +105,7 @@ const buildCheckChatContent = async (params) => {
         secondChanceLabel: localize("RMRPG.Protagonism.SecondChance.Button")
     });
 };
-export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc = null, targetInfoLabel = "", passosDeSucessos = 0, passosDeFalha = 0, breakdownTags = [], damageButton = null, minDie = null, isSecondChance = false }) => {
+export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc = null, targetInfoLabel = "", passosDeSucessos = 0, passosDeFalha = 0, breakdownTags = [], damageButton = null, minDie = null, isSecondChance = false, attack = null }) => {
     const total = Number.isFinite(Number(totalModifier)) ? Math.floor(Number(totalModifier)) : 0;
     const safeMinDie = Number.isFinite(Number(minDie)) && Number(minDie) > 1 ? Math.min(20, Math.floor(Number(minDie))) : null;
     const dieFormula = safeMinDie ? `1d20min${safeMinDie}` : "1d20";
@@ -157,6 +157,7 @@ export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc 
                     passosDeFalha: failureSteps,
                     breakdownTags,
                     damageButton,
+                    attack,
                     outcome,
                     isSecondChance: Boolean(isSecondChance),
                     secondChanceUsed: false

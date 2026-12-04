@@ -1,0 +1,197 @@
+// Etapa 3 — ataques, traços, munição e dano por tipo.
+$accent: #b5492f;
+$muted: rgba(0, 0, 0, 0.55);
+
+.rmrpg-sheet {
+  .attack-pra-counter {
+    background: rgba(181, 73, 47, 0.12);
+    border: 1px solid rgba(181, 73, 47, 0.35);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-bottom: 0.35rem;
+    padding: 0.15rem 0.45rem;
+  }
+
+  .attack-unarmed-icon {
+    align-items: center;
+    display: flex;
+    font-size: 1.4rem;
+    justify-content: center;
+  }
+
+  .attack-item-category {
+    color: $muted;
+    font-size: 0.7rem;
+    margin-left: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .attack-item-meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0.15rem 0 0.25rem;
+  }
+
+  .attack-trait {
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+    font-size: 0.68rem;
+    padding: 0.05rem 0.35rem;
+
+    &.is-active {
+      background: $accent;
+      color: #fff;
+    }
+
+    &.is-improvised {
+      border: 1px dashed $muted;
+    }
+  }
+
+  .attack-damage-preview {
+    color: $muted;
+    font-family: monospace;
+    font-size: 0.72rem;
+    margin-left: auto;
+  }
+
+  .attack-ammo {
+    font-size: 0.75rem;
+    margin-right: 0.3rem;
+
+    &.is-empty {
+      color: $accent;
+      font-weight: 700;
+    }
+  }
+
+  .weapon-control-btn.is-active {
+    background: $accent;
+    color: #fff;
+  }
+
+  .vd-parry {
+    color: $muted;
+    display: block;
+  }
+}
+
+.rmrpg.sheet.item {
+  .weapon-field-checkbox {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+
+    small {
+      color: $muted;
+      flex-basis: 100%;
+    }
+  }
+
+  .weapon-field-pair {
+    align-items: center;
+    display: grid;
+    gap: 0.3rem;
+    grid-template-columns: 1fr 4rem auto 4rem;
+  }
+
+  .weapon-traits {
+    display: grid;
+    gap: 0.25rem 0.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 0.5rem;
+  }
+
+  .weapon-trait-row {
+    align-items: center;
+    display: flex;
+    gap: 0.3rem;
+    min-height: 1.8rem;
+
+    label {
+      align-items: center;
+      display: flex;
+      flex: 1;
+      gap: 0.3rem;
+    }
+
+    input[type="number"] {
+      width: 3.2rem;
+    }
+
+    select {
+      max-width: 9rem;
+    }
+
+    &.is-enabled label span {
+      font-weight: 700;
+    }
+  }
+}
+
+.rmrpg-damage-card {
+  .rmrpg-damage-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    justify-content: center;
+    margin: 0.2rem 0;
+  }
+
+  .rmrpg-damage-part {
+    border-radius: 3px;
+    font-size: 0.75rem;
+    padding: 0.05rem 0.35rem;
+  }
+
+  .rmrpg-damage-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+
+    &.is-critical {
+      color: $accent;
+    }
+  }
+}
+
+.rmrpg-damage-dialog-extras {
+  display: grid;
+  gap: 0.35rem;
+
+  .rmrpg-damage-extra {
+    align-items: center;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: 1fr 4.5rem;
+  }
+}
+
+.rmrpg-damage-result-card {
+  .rmrpg-damage-result-source,
+  .rmrpg-damage-result-line {
+    color: $muted;
+    font-size: 0.75rem;
+  }
+
+  .rmrpg-damage-result-types {
+    list-style: none;
+    margin: 0.25rem 0;
+    padding: 0;
+
+    li {
+      display: flex;
+      font-size: 0.8rem;
+      justify-content: space-between;
+    }
+  }
+
+  .rmrpg-damage-result-piercing {
+    color: $muted;
+    font-size: 0.7rem;
+  }
+}

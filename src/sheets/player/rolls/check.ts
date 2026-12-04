@@ -22,6 +22,11 @@ export type RollCheckOptions = {
     itemName?: string;
     itemId?: string;
   } | null;
+  /** Metadados do ataque (categoria e item) usados pelo botão de dano. */
+  attack?: {
+    category: string;
+    itemId?: string;
+  } | null;
   /** Valor mínimo do d20 (Segunda Chance: 9 ou menos conta como 10). */
   minDie?: number | null;
   /** Indica que esta rolagem já é a Segunda Chance (não oferece outra). */
@@ -168,7 +173,8 @@ export const rollSkillOrDerivedCheck = async ({
   breakdownTags = [],
   damageButton = null,
   minDie = null,
-  isSecondChance = false
+  isSecondChance = false,
+  attack = null
 }: RollCheckOptions): Promise<CheckResult> => {
   const total = Number.isFinite(Number(totalModifier)) ? Math.floor(Number(totalModifier)) : 0;
   const safeMinDie = Number.isFinite(Number(minDie)) && Number(minDie) > 1 ? Math.min(20, Math.floor(Number(minDie))) : null;
@@ -225,6 +231,7 @@ export const rollSkillOrDerivedCheck = async ({
           passosDeFalha: failureSteps,
           breakdownTags,
           damageButton,
+          attack,
           outcome,
           isSecondChance: Boolean(isSecondChance),
           secondChanceUsed: false

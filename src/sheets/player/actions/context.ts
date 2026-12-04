@@ -1,40 +1,37 @@
-import { normalizeBonusArray, formatSigned } from "../../global-functions/utils.js";
+import { formatSigned } from "../../global-functions/utils.js";
+import { SYSTEM_ID } from "../../../constants.js";
+import { computePraPenalty, hasTrait, RANK_BONUS_ATTRIBUTE, resolveWeaponDie, VALUED_TRAITS } from "../../../rules/attacks.js";
+import { normalizeWeaponData, type NormalizedWeapon } from "../../../rules/weapon-data.js";
+import { getAttackWeapon, getPraState, OSCILLATING_FLAG } from "../../../actions/attack.js";
 import { collectTagNames } from "../../../utils/tags.js";
 
 const getItemTags = (item: any) => {
   return new Set(collectTagNames([item?.type, ...(Array.isArray(item?.system?.tags) ? item.system.tags : [])]).map((tag) => tag.toLowerCase()));
 };
 
-const buildDamageFormula = (item: any, context: any) => {
-  const damage = item.system?.weapon?.damage ?? {};
-  const baseDice = Number(damage.base?.dice ?? 0);
-  const baseDie = String(damage.base?.die ?? "d6");
-  const parts: string[] = [];
-
-  if (baseDice > 0) {
-    parts.push(`${baseDice}${baseDie}`);
-  } else {
-    parts.push("0");
-  }
-
-  const attrKey = String(damage.attribute ?? "none");
-  const attrValue = attrKey !== "none" ? Number(context.system.attributes?.[attrKey]?.value ?? 0) : 0;
-  if (attrValue !== 0) {
-    parts.push(formatSigned(Math.floor(attrValue)));
-  }
-
-  const bonusParts = normalizeBonusArray(damage.bonuses).map((bonus: any) => String(bonus?.formula ?? "").trim());
-  for (const formula of bonusParts) {
-    if (!formula) continue;
-    if (formula.startsWith("+") || formula.startsWith("-")) {
-      parts.push(formula);
-    } else {
-      parts.push(`+${formula}`);
-    }
-  }
-
-  return parts.join(" ");
+const attrValue = (context: any, key: string) => {
+  if (key === "none") return 0;
+  if (key === RANK_BONUS_ATTRIBUTE) return Math.trunc(Number(context.rankBonus ?? context.system?.rank?.bonus ?? 0));
+  return Math.trunc(Number(context.system.attributes?.[key]?.value ?? 0));
 };
+
+const describeWeaponDamage = (weapon: NormalizedWeapon, context: any, critical = false) => {
+  const die = resolveWeaponDie({ die: weapon.die, traits: weapon.traits, twoHanded: weapon.grip === "two", critical });
+  const parts: string[] = [weapon.dice > 0 ? `${weapon.dice}${die}` : "0"];
+  const attr = attrValue(context, weapon.resolvedDamageAttribute);
+  if (attr !== 0) parts.push(formatSigned(attr));
+  for (const bonus of weapon.damageBonuses) {
+    parts.push(bonus.formula.startsWith("+") || bonus.formula.startsWith("-") ? bonus.formula : `+${bonus.formula}`);
+  }
+  const formula = parts.join(" ");
+  return critical ? `(${formula}) × 2` : formula;
+};
+
+const describeTraits = (weapon: NormalizedWeapon) =>
+  weapon.traits.map((trait) => {
+    const name = game.i18n.localize(`RMRPG.Attack.Traits.${trait.id}`);
+    return VALUED_TRAITS.has(trait.id) ? `${name} ${trait.value}` : name;
+  });
 
 const buildActionList = (items: any[], tag: string, exclude: string[] = []) =>
   items
@@ -57,28 +54,58 @@ const buildActionList = (items: any[], tag: string, exclude: string[] = []) =>
 export const applyPlayerActionsContext = (context: any) => {
   const allItems = context.actor.items?.contents ?? [];
   const rawAttackItems = allItems.filter((item: any) => item.type === "weapon" || getItemTags(item).has("ataque"));
+  const rankBonus = Math.trunc(Number(context.rankBonus ?? context.system?.rank?.bonus ?? 0));
+  const pra = getPraState(context.actor);
+  context.praInfo = {
+    onTurn: pra.onTurn,
+    attacks: pra.previousAttacks,
+    label: game.i18n.format("RMRPG.Attack.PraCounter", { count: pra.previousAttacks })
+  };
+
+  const buildAttackRow = (weapon: NormalizedWeapon, rowContext: { praBase: number }) => {
+    const hitAttr = weapon.resolvedHitAttribute;
+    const hitBonusTotal = weapon.hitBonuses.reduce((total, bonus) => total + bonus.value, 0);
+    const attackMod = attrValue(context, hitAttr) + hitBonusTotal + (weapon.improvised ? 0 : rankBonus);
+    const praPenalty = computePraPenalty({ previousAttacks: 1, category: weapon.category, light: weapon.light });
+    return {
+      attackMod,
+      praMod: attackMod + praPenalty + rowContext.praBase,
+      attackModLabel: formatSigned(attackMod),
+      praModLabel: formatSigned(attackMod + praPenalty),
+      damageFormula: describeWeaponDamage(weapon, context),
+      critFormula: describeWeaponDamage(weapon, context, true),
+      traitLabels: describeTraits(weapon),
+      hasTraits: weapon.traits.length > 0,
+      categoryLabel: game.i18n.localize(`RMRPG.Item.Weapon.Category.${weapon.category[0].toUpperCase()}${weapon.category.slice(1)}`)
+    };
+  };
+
+  const unarmed = getAttackWeapon(null);
+  context.unarmedAttack = {
+    name: game.i18n.localize("RMRPG.Attack.Unarmed"),
+    ...buildAttackRow(unarmed, { praBase: 0 })
+  };
 
   context.attackItems = rawAttackItems
     .map((item: any) => {
       const isWeapon = item.type === "weapon";
-      const hit = item.system?.weapon?.hit ?? {};
-      const hitAttr = String(hit.attribute ?? "none");
-      const hitAttrValue = hitAttr !== "none" ? Number(context.system.attributes?.[hitAttr]?.value ?? 0) : 0;
-      const hitBonuses = normalizeBonusArray(hit.bonuses);
-      const hitBonusTotal = hitBonuses.reduce((total: number, bonus: any) => total + Number(bonus?.value ?? 0), 0);
-      const rankBonus = Number(context.rankBonus ?? 0);
-      const attackMod = isWeapon ? Math.floor(hitAttrValue + hitBonusTotal + rankBonus) : 0;
-      const praMod = attackMod - 5;
-
-      const damageFormula = isWeapon ? buildDamageFormula(item, context) : "0";
-      const critFormula = `(${damageFormula}) * 2`;
+      const weapon = isWeapon ? normalizeWeaponData(item.system?.weapon) : null;
+      const row = weapon
+        ? buildAttackRow(weapon, { praBase: 0 })
+        : {
+            attackMod: 0,
+            praMod: -5,
+            attackModLabel: formatSigned(0),
+            praModLabel: formatSigned(-5),
+            damageFormula: "0",
+            critFormula: "0",
+            traitLabels: [] as string[],
+            hasTraits: false,
+            categoryLabel: ""
+          };
 
       const status = String(item.system?.status ?? "stowed");
       const isReady = !isWeapon || status === "hand";
-      const isStowed = isWeapon && status !== "hand";
-      const canDraw = isWeapon && status !== "hand";
-      const canSheathe = isWeapon && status === "hand";
-      const canDrop = isWeapon && status === "hand";
 
       return {
         id: String(item.id ?? ""),
@@ -88,16 +115,19 @@ export const applyPlayerActionsContext = (context: any) => {
         isWeapon,
         canDelete: !isWeapon,
         isReady,
-        isStowed,
-        canDraw,
-        canSheathe,
-        canDrop,
-        attackMod,
-        praMod,
-        attackModLabel: formatSigned(attackMod),
-        praModLabel: formatSigned(praMod),
-        damageFormula,
-        critFormula
+        isStowed: isWeapon && status !== "hand",
+        canDraw: isWeapon && status !== "hand",
+        canSheathe: isWeapon && status === "hand",
+        canDrop: isWeapon && status === "hand",
+        ...row,
+        usesAmmo: Boolean(weapon?.usesAmmo),
+        ammoValue: weapon?.ammo.value ?? 0,
+        ammoMax: weapon?.ammo.max ?? 0,
+        ammoEmpty: Boolean(weapon?.usesAmmo && weapon.ammo.value < 1),
+        isVersatile: Boolean(weapon && hasTrait(weapon.traits, "versatil")),
+        twoHanded: weapon?.grip === "two",
+        improvised: Boolean(weapon?.improvised),
+        oscillatingReady: Boolean(weapon && hasTrait(weapon.traits, "oscilante") && item.getFlag?.(SYSTEM_ID, OSCILLATING_FLAG))
       };
     })
     .filter((entry: any) => entry.id && entry.name)

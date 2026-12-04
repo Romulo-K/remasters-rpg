@@ -132,6 +132,18 @@ export const openDamageRollDialog = async (title, initialData) => {
           <button type="button" data-role="add-modifier">${escapeHtml(localize("RMRPG.Dialogs.Roll.Add"))}</button>
         </div>
       </section>
+      <section class="rmrpg-damage-dialog-section rmrpg-damage-dialog-extras">
+        <label class="rmrpg-damage-extra">
+          <span>${escapeHtml(localize("RMRPG.Attack.PiercingLabel"))}</span>
+          <input type="number" min="0" step="1" data-role="piercing" value="${Math.max(0, toSafeInteger(initialData.piercing, 0))}" />
+        </label>
+        ${initialData.automatic
+        ? `<label class="rmrpg-damage-extra">
+          <span>${escapeHtml(localize("RMRPG.Attack.AutomaticUses", { max: initialData.automatic.maxUses }))}</span>
+          <input type="number" min="0" max="${initialData.automatic.maxUses}" step="1" data-role="automatic-uses" value="0" ${initialData.automatic.maxUses < 1 ? "disabled" : ""} />
+        </label>`
+        : ""}
+      </section>
       <div class="rmrpg-damage-dialog-preview" data-role="damage-preview"></div>
     </div>
   `;
@@ -163,11 +175,18 @@ export const openDamageRollDialog = async (title, initialData) => {
             icon: "<i class='fas fa-dice-d20'></i>"
         },
         defaultButton: "roll",
-        submit: () => ({
-            entries: entries.map((entry) => ({ ...entry })),
-            modifiers: modifiers.map((modifier) => ({ ...modifier })),
-            criticalMultiplier: initialData.criticalMultiplier
-        }),
+        submit: (html) => {
+            const maxUses = initialData.automatic?.maxUses ?? 0;
+            const rawUses = toSafeInteger(html.find("[data-role='automatic-uses']").val(), 0);
+            return {
+                entries: entries.map((entry) => ({ ...entry })),
+                modifiers: modifiers.map((modifier) => ({ ...modifier })),
+                criticalMultiplier: initialData.criticalMultiplier,
+                piercing: Math.max(0, toSafeInteger(html.find("[data-role='piercing']").val(), 0)),
+                automaticUses: Math.min(maxUses, Math.max(0, rawUses)),
+                automaticDamageType: initialData.automatic?.damageType ?? "physical"
+            };
+        },
         render: (html) => {
             const addDamageLabel = html.find("[data-role='add-damage-label']");
             const addDamageFormula = html.find("[data-role='add-damage-formula']");
