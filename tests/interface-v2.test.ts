@@ -148,3 +148,27 @@ describe("tema Punk City nas fichas", () => {
     expect(v1.options.classes).toContain("punk-city");
   });
 });
+
+describe("diálogos DialogV2", () => {
+  it("nunca passa opções com valor undefined (regressão: rolagens não abriam)", async () => {
+    vi.resetModules();
+    const calls: any[] = [];
+    const hasUndefined = (value: any): boolean =>
+      value !== null && typeof value === "object" && !Array.isArray(value)
+        ? Object.values(value).some((entry) => entry === undefined || hasUndefined(entry))
+        : false;
+    (globalThis as any).game = { i18n: { localize: (key: string) => key } };
+    (globalThis as any).foundry = {
+      applications: { api: { DialogV2: { wait: async (options: any) => (calls.push(options), null) } } }
+    };
+    const { openFormDialog } = await import("../src/ui/dialogs/form-dialog");
+    await openFormDialog({ title: "Teste", content: "<form><input name='x'></form>" });
+    await openFormDialog({ title: "Largo", content: "<p>ok</p>", width: 480 });
+    expect(calls).toHaveLength(2);
+    expect(calls.some(hasUndefined)).toBe(false);
+    expect(calls[0].position).toBeUndefined();
+    expect("position" in calls[0]).toBe(false);
+    expect(calls[1].position).toEqual({ width: 480 });
+    expect(calls[0].content).not.toContain("<form");
+  });
+});

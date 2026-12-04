@@ -23,10 +23,10 @@ export const openFormDialog = async (config) => {
     };
     const rootOf = (arg) => firstElement(arg?.element ?? arg);
     try {
-        const result = await DialogV2.wait({
+        // Atenção: o DialogV2 não aceita chaves com valor undefined (ex.: position), só as omitidas.
+        const options = {
             window: { title: config.title },
             classes: ["rmrpg", "rmrpg-dialog"],
-            position: config.width ? { width: config.width } : undefined,
             content,
             rejectClose: false,
             buttons: [
@@ -54,7 +54,10 @@ export const openFormDialog = async (config) => {
                 const root = rootOf(dialog);
                 config.render?.(contentOf(root), wrapDom(root));
             }
-        });
+        };
+        if (config.width)
+            options.position = { width: config.width };
+        const result = await DialogV2.wait(options);
         if (result && typeof result === "object" && "value" in result)
             return result.value;
         return null;

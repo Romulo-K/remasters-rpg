@@ -53,10 +53,10 @@ export const openFormDialog = async <T>(config: OpenFormDialogConfig<T>): Promis
   const rootOf = (arg: any): HTMLElement | null => firstElement(arg?.element ?? arg);
 
   try {
-    const result = await DialogV2.wait({
+    // Atenção: o DialogV2 não aceita chaves com valor undefined (ex.: position), só as omitidas.
+    const options: Record<string, unknown> = {
       window: { title: config.title },
       classes: ["rmrpg", "rmrpg-dialog"],
-      position: config.width ? { width: config.width } : undefined,
       content,
       rejectClose: false,
       buttons: [
@@ -83,7 +83,9 @@ export const openFormDialog = async <T>(config: OpenFormDialogConfig<T>): Promis
         const root = rootOf(dialog);
         config.render?.(contentOf(root), wrapDom(root));
       }
-    });
+    };
+    if (config.width) options.position = { width: config.width };
+    const result = await DialogV2.wait(options);
     if (result && typeof result === "object" && "value" in result) return (result as { value: T }).value;
     return null;
   } catch (error) {

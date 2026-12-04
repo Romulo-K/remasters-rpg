@@ -23,42 +23,36 @@
     min-height: 0;
   }
 
-  // Ficha sem tema do Foundry (themes: null): cores próprias, como na ficha clássica.
+  // Ficha sem tema do Foundry (themes: null): cor base própria (só herança, nada forçado nos campos).
   .rmrpg-sheet {
     color: #234;
-
-    h1,
-    h2,
-    h3,
-    h4,
-    label {
-      color: inherit;
-      text-shadow: none;
-    }
-
-    input,
-    select,
-    textarea {
-      color: #234;
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: #7a8a90;
-    }
-  }
-}
-
-.punk-city.application.rmrpg.sheet .rmrpg-sheet {
-  input,
-  select,
-  textarea {
-    color: #f1d6dc;
   }
 }
 
 .punk-city.application.rmrpg.sheet .rmrpg-sheet {
   color: #f1d6dc;
+}
+
+/*
+ * Neutraliza estilos padrão do v13 para elementos da ApplicationV2 que a ficha clássica não recebia.
+ * Especificidade baixa de propósito: as regras dos componentes (.rmrpg-sheet .classe) continuam valendo.
+ */
+.rmrpg-sheet button {
+  min-height: 0;
+  min-width: 0;
+}
+
+.rmrpg-sheet input[type="checkbox"]::before,
+.rmrpg-sheet input[type="checkbox"]::after {
+  content: none;
+  display: none;
+}
+
+// Caixas de marcar sem estilo próprio: aparência nativa, como na ficha clássica.
+.rmrpg-sheet input[type="checkbox"]:not([class]) {
+  appearance: auto;
+  height: 1rem;
+  width: 1rem;
 }
 
 // Editor de texto rico (<prose-mirror>) com a mesma aparência do editor clássico.
