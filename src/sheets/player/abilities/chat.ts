@@ -13,7 +13,7 @@ import { rollReikiSurge } from "../rolls/reiki.js";
 import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
 import { bindChatCardActions, registerChatMessageHook } from "../../../ui/chat/hooks.js";
 import { ACTIVE_ABILITY_FLAG, CAST_FLAG, SYSTEM_ID } from "../../../constants.js";
-import { normalizeAbilityData } from "../../../abilities/rules.js";
+import { abilityRestrictionIds, normalizeAbilityData } from "../../../abilities/rules.js";
 import { resolveAbilityCategories } from "../../../abilities/category-links.js";
 import {
   DURATION_LEVEL,
@@ -297,7 +297,7 @@ const buildCastInfoLines = (actor: any, item: any, cde: number) => {
     manual: ability.castingTime,
     characteristics: ability.characteristics,
     categoryActions: categories.map((entry: any) => Number(entry.castingActions ?? 0)),
-    restrictionId: ability.restrictions.id,
+    restrictionIds: abilityRestrictionIds(ability),
     enhancements: enhancementIds
   });
   const plan = resolveCastReikiPlan(item);
@@ -315,12 +315,11 @@ const buildCastInfoLines = (actor: any, item: any, cde: number) => {
     const detail = entry.conditionDetail ? ` (${entry.conditionDetail})` : "";
     lines.push({ label: localize("RMRPG.Item.Ability.Category.Condicao"), value: `${name} ${Number(entry.grade ?? 1)}º${detail}` });
   }
-  if (ability.restrictions.id && ability.restrictions.id !== "custom") {
+  for (const id of abilityRestrictionIds(ability)) {
+    if (id === "custom") continue;
     lines.push({
       label: localize("RMRPG.Item.Ability.Restrictions.Title"),
-      value: `${localize(`RMRPG.Item.Ability.Restrictions.List.${ability.restrictions.id}.Name`)} — ${localize(
-        `RMRPG.Item.Ability.Restrictions.List.${ability.restrictions.id}.Desc`
-      )}`
+      value: `${localize(`RMRPG.Item.Ability.Restrictions.List.${id}.Name`)} — ${localize(`RMRPG.Item.Ability.Restrictions.List.${id}.Desc`)}`
     });
   }
   if (features.duration === DURATION_LEVEL.hours) {
@@ -614,7 +613,7 @@ export const sendCastAbilityToChat = async (sheet: any, item: any) => {
 
   const { ability } = getAbilityData(item);
   // Nociva: o conjurador sofre 10 de dano sem tipo.
-  if (ability.restrictions.id === "nociva") {
+  if (abilityRestrictionIds(ability).includes("nociva")) {
     await applyDamageToActor(actor, {
       targetUuid: String(actor.uuid ?? ""),
       sourceActorUuid: String(actor.uuid ?? ""),

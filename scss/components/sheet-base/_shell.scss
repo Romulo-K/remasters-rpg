@@ -207,21 +207,19 @@
     transition: border-color 0.15s ease, transform 0.15s ease;
     width: 96px;
 
-    // Ícone de câmera ao passar o mouse: o clique vai para a imagem (editImage).
-    &.is-editable::after {
+    // Ao passar o mouse: sombra escura suave e ícone de câmera (o clique atravessa até a imagem → editImage).
+    .portrait-edit-hint {
       align-items: center;
-      background: color-mix(in srgb, var(--rm-text) 45%, transparent);
-      color: var(--rm-surface);
-      content: "\f030";
+      background: rgba(0, 0, 0, 0.32);
+      color: var(--rm-on-pop);
       display: flex;
-      font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Free";
-      font-size: 1.4rem;
-      font-weight: 900;
+      font-size: 1.3rem;
       inset: 0;
       justify-content: center;
       opacity: 0;
       pointer-events: none;
       position: absolute;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
       transition: opacity 0.15s ease;
     }
 
@@ -229,7 +227,7 @@
       border-color: var(--rm-on-header);
       transform: scale(1.03);
 
-      &::after {
+      .portrait-edit-hint {
         opacity: 1;
       }
     }

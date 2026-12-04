@@ -119,8 +119,8 @@ export const resolveCastingTime = (params) => {
         const actions = id === "2-actions" ? 2 : id === "3-actions" ? 3 : id === "1-action" ? 1 : 0;
         return { id, actions, automatic: false };
     }
-    const restriction = normalizeRestrictionId(params.restrictionId);
-    if (restriction === "ritualistica")
+    const restrictions = new Set([params.restrictionId, ...(params.restrictionIds ?? [])].map(normalizeRestrictionId));
+    if (restrictions.has("ritualistica"))
         return { id: "scene", actions: 0, automatic: true };
     let actions = 1;
     const hasArea = characteristicLevel(params.characteristics, "area") > 0;
@@ -129,7 +129,7 @@ export const resolveCastingTime = (params) => {
         actions = 2;
     for (const value of params.categoryActions ?? [])
         actions = Math.max(actions, toInt(value, 0));
-    if (restriction === "lenta")
+    if (restrictions.has("lenta"))
         actions += 1;
     if ((params.enhancements ?? []).includes("conjuracao-reativa") && actions <= 1) {
         return { id: "reaction", actions: 1, automatic: true };

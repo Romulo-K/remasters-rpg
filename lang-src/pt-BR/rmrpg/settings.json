@@ -19,6 +19,10 @@
           "hero": "Heróis",
           "hero-dark": "Heróis (escuro)"
         }
+      },
+      "MultipleRestrictions": {
+        "Name": "Várias restrições por habilidade (regra da casa)",
+        "Hint": "Permite adicionar mais de uma restrição a uma habilidade. Pelo livro, cada habilidade pode ter apenas uma restrição; desligue para seguir o livro."
       }
     }
   }

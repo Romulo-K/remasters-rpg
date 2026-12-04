@@ -117,6 +117,8 @@ export type AbilityData = {
   characteristics: AbilityCharacteristicEntry[];
   enhancements: AbilityEnhancementEntry[];
   restrictions: AbilityRestrictions;
+  /** Restrições adicionais (regra da casa: o livro permite só uma; ver configuração "multipleRestrictions"). */
+  extraRestrictions: AbilityRestrictions[];
   /** Manifestação (material) das habilidades de Criação. */
   manifestation: string;
 };
@@ -485,17 +487,40 @@ export const normalizeAbilityData = (raw: any): AbilityData => {
     characteristics: normalizeEntries(ability.characteristics, { id: "", level: 1, damageType: "", areaType: "" }),
     enhancements: normalizeEntries(ability.enhancements, { id: "" }),
     manifestation: normalizeManifestation(ability.manifestation),
-    restrictions: {
-      id: normalizeRestrictionId(ability.restrictions?.id),
-      description: String(ability.restrictions?.description ?? ""),
-      advances: restrictionAdvances(ability.restrictions?.id, ability.restrictions?.advances),
-      advancesTarget:
-        ability.restrictions?.advancesTarget === "" || ability.restrictions?.advancesTarget === null
-          ? null
-          : Number(ability.restrictions?.advancesTarget)
-    }
+    restrictions: normalizeRestriction(ability.restrictions),
+    extraRestrictions: (Array.isArray(ability.extraRestrictions)
+      ? ability.extraRestrictions
+      : ability.extraRestrictions && typeof ability.extraRestrictions === "object"
+        ? Object.values(ability.extraRestrictions)
+        : []
+    )
+      .filter((entry: unknown) => entry && typeof entry === "object")
+      .map((entry: any) => normalizeRestriction(entry))
   };
 };
+
+const normalizeRestriction = (raw: any): AbilityRestrictions => ({
+  id: normalizeRestrictionId(raw?.id),
+  description: String(raw?.description ?? ""),
+  advances: restrictionAdvances(raw?.id, raw?.advances),
+  advancesTarget: raw?.advancesTarget === "" || raw?.advancesTarget === null || raw?.advancesTarget === undefined ? null : Number(raw?.advancesTarget)
+});
+
+/** Todas as restrições da habilidade (principal + adicionais). */
+export const abilityRestrictionList = (ability: Pick<AbilityData, "restrictions" | "extraRestrictions">) => [
+  ability.restrictions,
+  ...(ability.extraRestrictions ?? [])
+];
+
+/** Ids das restrições do livro presentes na habilidade (sem vazias). */
+export const abilityRestrictionIds = (ability: Pick<AbilityData, "restrictions" | "extraRestrictions">) =>
+  abilityRestrictionList(ability)
+    .map((entry) => entry?.id ?? "")
+    .filter((id) => id);
+
+/** Avanços somados de todas as restrições que miram a característica de índice `index`. */
+export const restrictionAdvancesFor = (ability: Pick<AbilityData, "restrictions" | "extraRestrictions">, index: number) =>
+  abilityRestrictionList(ability).reduce((total, entry) => total + (entry?.advancesTarget === index ? entry.advances : 0), 0);
 
 const mergeModifiers = (base: AbilityModifier, next: AbilityModifier) => ({
   categorySlots: (base.categorySlots ?? 0) + (next.categorySlots ?? 0),
@@ -571,31 +596,31 @@ export const sanitizeAbilityData = (raw: any, _options?: AbilityRuleContext): Ab
       };
     });
 
+  // Avanços das restrições: cada uma mira uma característica; somadas, não passam do máximo dela.
   const maxIndex = ability.characteristics.length - 1;
-  if (!Number.isFinite(ability.restrictions.advancesTarget ?? NaN)) {
-    ability.restrictions.advancesTarget = null;
-  }
-  if (ability.restrictions.advancesTarget === null || ability.restrictions.advancesTarget < 0) {
-    ability.restrictions.advancesTarget = null;
-  } else if (ability.restrictions.advancesTarget > maxIndex) {
-    ability.restrictions.advancesTarget = null;
-  }
-
-  // Restrições do livro definem os avanços (1 a 3); "custom" usa o valor manual.
-  ability.restrictions.advances = restrictionAdvances(ability.restrictions.id, ability.restrictions.advances);
-
-  if (ability.restrictions.advancesTarget !== null) {
-    const target = ability.characteristics[ability.restrictions.advancesTarget];
-    const rule = target ? characteristicMap.get(target.id) : null;
-    if (rule) {
-      const maxOverride = modifiers.characteristicMaxOverrides?.[rule.id] ?? rule.max;
-      const maxAdvances = Math.max(0, maxOverride - target.level);
-      ability.restrictions.advances = clampInteger(ability.restrictions.advances, 0, maxAdvances);
-    } else {
-      ability.restrictions.advances = 0;
+  const usedByTarget = new Map<number, number>();
+  for (const restriction of abilityRestrictionList(ability)) {
+    if (!Number.isFinite(restriction.advancesTarget ?? NaN)) restriction.advancesTarget = null;
+    if (restriction.advancesTarget !== null && (restriction.advancesTarget < 0 || restriction.advancesTarget > maxIndex)) {
+      restriction.advancesTarget = null;
     }
-  } else {
-    ability.restrictions.advances = 0;
+    // Restrições do livro definem os avanços (1 a 3); "custom" usa o valor manual.
+    restriction.advances = restrictionAdvances(restriction.id, restriction.advances);
+    if (restriction.advancesTarget === null) {
+      restriction.advances = 0;
+      continue;
+    }
+    const target = ability.characteristics[restriction.advancesTarget];
+    const rule = target ? characteristicMap.get(target.id) : null;
+    if (!rule) {
+      restriction.advances = 0;
+      continue;
+    }
+    const maxOverride = modifiers.characteristicMaxOverrides?.[rule.id] ?? rule.max;
+    const used = usedByTarget.get(restriction.advancesTarget) ?? 0;
+    const room = Math.max(0, maxOverride - target.level - used);
+    restriction.advances = clampInteger(restriction.advances, 0, room);
+    usedByTarget.set(restriction.advancesTarget, used + restriction.advances);
   }
 
   ability.enhancements = ability.enhancements

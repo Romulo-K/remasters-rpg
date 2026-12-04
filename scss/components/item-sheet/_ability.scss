@@ -524,3 +524,57 @@
     }
   }
 }
+
+// Restrições adicionais (regra da casa).
+.rmrpg-sheet.rmrpg-item-sheet,
+.rmrpg-sheet .rmrpg-item-sheet {
+  .ability-extra-restriction {
+    background: var(--rm-surface-2);
+    border: 1px solid var(--rm-border);
+    border-left: 3px solid var(--rm-accent);
+    border-radius: var(--rm-radius-sm);
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .ability-extra-restriction-head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .ability-extra-restriction-grid {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 2fr) 5rem minmax(0, 1.4fr);
+
+    .ability-field-group {
+      display: grid;
+      gap: 0.2rem;
+      margin: 0;
+      min-width: 0;
+    }
+
+    select,
+    input {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
+  .ability-extra-restriction-description {
+    min-height: 3rem;
+    resize: vertical;
+    width: 100%;
+  }
+
+  .ability-restriction-hint.is-warning {
+    color: var(--rm-warning-text);
+  }
+
+  .ability-section > .ability-add[data-action="ability-restriction-add"] {
+    margin-top: 0.6rem;
+  }
+}

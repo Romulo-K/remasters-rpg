@@ -2,6 +2,8 @@ import { isCharacterActor } from "../../../actors/kinds.js";
 import { localize } from "../../global-functions/utils.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
 import { openSkillSettings } from "./dialogs.js";
+import { confirmDialog } from "../../../ui/dialogs/form-dialog.js";
+import { escapeHtml } from "../../../utils/text.js";
 import { runCheckFlow } from "../rolls/flow.js";
 import { conditionModifiersFor } from "../../../actions/condition-modifiers.js";
 import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../rolls/modifiers.js";
@@ -95,6 +97,10 @@ export const bindPlayerSkillListeners = (sheet, html) => {
         const skills = sheet.actor.system.player?.skills ?? {};
         const custom = Array.isArray(skills.custom) ? [...skills.custom] : [];
         if (index >= custom.length)
+            return;
+        const name = String(event.currentTarget.dataset.label ?? custom[index]?.label ?? "");
+        const confirmed = await confirmDialog(localize("RMRPG.Actor.Skills.Remove"), `<p>${game.i18n.format("RMRPG.Actor.Skills.RemoveConfirm", { name: escapeHtml(name) })}</p>`);
+        if (!confirmed)
             return;
         custom.splice(index, 1);
         await sheet.actor.update({ "system.player.skills.custom": custom });

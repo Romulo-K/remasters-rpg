@@ -146,6 +146,8 @@ export const resolveCastingTime = (params: {
   characteristics: CharacteristicLike[];
   categoryActions?: number[];
   restrictionId?: unknown;
+  /** Todas as restrições (principal + adicionais); somam-se ao restrictionId. */
+  restrictionIds?: unknown[];
   enhancements?: string[];
 }): ResolvedCastingTime => {
   const manual = String(params.manual ?? "auto");
@@ -154,15 +156,15 @@ export const resolveCastingTime = (params: {
     const actions = id === "2-actions" ? 2 : id === "3-actions" ? 3 : id === "1-action" ? 1 : 0;
     return { id, actions, automatic: false };
   }
-  const restriction = normalizeRestrictionId(params.restrictionId);
-  if (restriction === "ritualistica") return { id: "scene", actions: 0, automatic: true };
+  const restrictions = new Set([params.restrictionId, ...(params.restrictionIds ?? [])].map(normalizeRestrictionId));
+  if (restrictions.has("ritualistica")) return { id: "scene", actions: 0, automatic: true };
 
   let actions = 1;
   const hasArea = characteristicLevel(params.characteristics, "area") > 0;
   const targets = characteristicLevel(params.characteristics, "alvos");
   if (hasArea || targets >= 2) actions = 2;
   for (const value of params.categoryActions ?? []) actions = Math.max(actions, toInt(value, 0));
-  if (restriction === "lenta") actions += 1;
+  if (restrictions.has("lenta")) actions += 1;
 
   if ((params.enhancements ?? []).includes("conjuracao-reativa") && actions <= 1) {
     return { id: "reaction", actions: 1, automatic: true };

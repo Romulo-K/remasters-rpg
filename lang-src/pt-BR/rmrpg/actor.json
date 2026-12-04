@@ -178,7 +178,9 @@
         "Persuadir": "Persuadir",
         "Sobrevivencia": "Sobrevivência",
         "Reiki": "Reiki",
-        "Tecnologia": "Tecnologia"
+        "Tecnologia": "Tecnologia",
+        "Remove": "Excluir treinamento",
+        "RemoveConfirm": "Excluir o treinamento <strong>{name}</strong>? Esta ação não pode ser desfeita."
       },
       "Personal": {
         "Appearance": {

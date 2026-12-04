@@ -73,6 +73,15 @@ export const transformItemSubmit = (item: any, expanded: any) => {
         const submittedCategories = coerceIndexedCollection((submittedAbility as any).categories);
         const submittedCharacteristics = coerceIndexedCollection((submittedAbility as any).characteristics);
         const submittedEnhancements = coerceIndexedCollection((submittedAbility as any).enhancements);
+        const submittedExtraRestrictions = coerceIndexedCollection((submittedAbility as any).extraRestrictions);
+        if (submittedExtraRestrictions) {
+          // Mescla por posição com as existentes (o formulário pode não trazer todos os campos).
+          const current = Array.isArray(item.system?.ability?.extraRestrictions) ? item.system.ability.extraRestrictions : [];
+          (submittedAbility as any).extraRestrictions = submittedExtraRestrictions.map((entry: any, index: number) => ({
+            ...(current[index] ?? {}),
+            ...(entry ?? {})
+          }));
+        }
         if (submittedCategories) {
           (submittedAbility as any).categories = submittedCategories;
         }

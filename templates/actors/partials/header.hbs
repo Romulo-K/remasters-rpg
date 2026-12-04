@@ -5,6 +5,7 @@
   {{!-- A ação nativa editImage do Foundry só aceita o próprio <img>: a moldura é só decoração. --}}
   <div class="portrait-frame{{#if editable}} is-editable{{/if}}">
     <img class="profile-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" title="{{localize 'RMRPG.Actor.ChangePortrait'}}" />
+    {{#if editable}}<span class="portrait-edit-hint" aria-hidden="true"><i class="fas fa-camera"></i></span>{{/if}}
   </div>
 
   <div class="header-identity">

@@ -43,7 +43,7 @@
 
       <div class="skills-list">
         {{#each skillEntries}}
-        <div class="skill-row">
+        <div class="skill-row{{#if this.isCustom}} is-custom{{/if}}">
           <button
             type="button"
             class="skill-label-roll"
@@ -72,6 +72,11 @@
             {{selectOptions ../attributeOptions selected=this.attribute valueAttr="value" labelAttr="label"}}
           </select>
           <input class="skill-trained-toggle" type="checkbox" name="{{this.trainedPath}}" {{checked this.trained}} {{#if this.locked}}disabled title="{{localize 'RMRPG.Summon.FixedSkills'}}"{{/if}} />
+          {{#if this.isCustom}}
+          <button type="button" class="skill-remove" data-action="remove-skill" data-index="{{this.customIndex}}" data-label="{{this.displayLabel}}" aria-label="{{localize 'RMRPG.Actor.Skills.Remove'}}" title="{{localize 'RMRPG.Actor.Skills.Remove'}}">
+            <i class="fas fa-trash" aria-hidden="true"></i>
+          </button>
+          {{/if}}
         </div>
         {{/each}}
       </div>

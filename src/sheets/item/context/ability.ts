@@ -15,6 +15,8 @@ import {
   normalizeAbilityData
 } from "../../../abilities/rules.js";
 import { resolveAbilityCategories } from "../../../abilities/category-links.js";
+import { abilityRestrictionIds, restrictionAdvancesFor } from "../../../abilities/rules.js";
+import { SYSTEM_ID } from "../../../constants.js";
 import { RANK_BONUS_BY_RANK } from "../../../constants.js";
 import { DERIVED_CONFIG } from "../../actor/config.js";
 import {
@@ -116,8 +118,8 @@ export const applyAbilityItemContext = (context: any, item: any) => {
     const limits = describeCharacteristicLimits(entry.id, modifiers, { actorRank });
     const levelChoices = getCharacteristicLevelChoices(entry.id, localize);
     const level = clampInteger(Number(entry.level ?? limits.min), limits.min, limits.max);
-    const isRestrictionTarget = ability.restrictions.advancesTarget === index;
-    const restrictionAdvances = isRestrictionTarget ? ability.restrictions.advances : 0;
+    const restrictionAdvances = restrictionAdvancesFor(ability, index);
+    const isRestrictionTarget = restrictionAdvances > 0 || ability.restrictions.advancesTarget === index;
     const effectiveLevel = clampInteger(level + restrictionAdvances, limits.min, limits.max);
     const selectedBaseChoice = levelChoices.find((choice) => Number(choice.level) === level) ?? null;
     const selectedEffectiveChoice = levelChoices.find((choice) => Number(choice.level) === effectiveLevel) ?? selectedBaseChoice;
@@ -186,7 +188,7 @@ export const applyAbilityItemContext = (context: any, item: any) => {
     manual: "auto",
     characteristics: ability.characteristics,
     categoryActions: resolvedCategories.map((entry: any) => Number(entry.castingActions ?? 0)),
-    restrictionId: ability.restrictions.id
+    restrictionIds: abilityRestrictionIds(ability)
   });
   const issueKeys: Record<string, string> = {
     duplicate: "RMRPG.Item.Ability.Enhancements.Duplicate",
@@ -231,14 +233,14 @@ export const applyAbilityItemContext = (context: any, item: any) => {
     manual: ability.castingTime,
     characteristics: ability.characteristics,
     categoryActions: resolvedCategories.map((entry: any) => Number(entry.castingActions ?? 0)),
-    restrictionId: ability.restrictions.id,
+    restrictionIds: abilityRestrictionIds(ability),
     enhancements: enhancementIds
   });
   const autoCasting = resolveCastingTime({
     manual: "auto",
     characteristics: ability.characteristics,
     categoryActions: resolvedCategories.map((entry: any) => Number(entry.castingActions ?? 0)),
-    restrictionId: ability.restrictions.id,
+    restrictionIds: abilityRestrictionIds(ability),
     enhancements: enhancementIds
   });
   context.abilityCastingResolved = castingResolved;
@@ -313,6 +315,26 @@ export const applyAbilityItemContext = (context: any, item: any) => {
   context.abilityCharacteristicLimitExceeded =
     costInfo.limits.characteristics !== null && ability.characteristics.length > costInfo.limits.characteristics;
   context.abilityRestrictionTargets = restrictionTargets;
+
+  // Restrições adicionais (regra da casa).
+  let multipleRestrictions = true;
+  try {
+    multipleRestrictions = Boolean(game.settings.get(SYSTEM_ID, "multipleRestrictions"));
+  } catch {
+    multipleRestrictions = true;
+  }
+  context.abilityMultipleRestrictions = multipleRestrictions;
+  context.abilityExtraRestrictions = (ability.extraRestrictions ?? []).map((entry, index) => ({
+    index,
+    number: index + 2,
+    id: entry.id,
+    description: entry.description,
+    advances: entry.advances,
+    advancesTarget: entry.advancesTarget === null || Number.isNaN(entry.advancesTarget) ? "" : String(entry.advancesTarget),
+    isCustom: entry.id === CUSTOM_RESTRICTION || !entry.id,
+    hint: entry.id && entry.id !== CUSTOM_RESTRICTION ? localize(`RMRPG.Item.Ability.Restrictions.List.${entry.id}.Desc`) : ""
+  }));
+  context.abilityHasExtraRestrictions = context.abilityExtraRestrictions.length > 0;
   context.abilityHasOverRankingCharacteristics = characteristics.some((entry) => Boolean(entry.overRanking));
   context.abilityRestrictionsPlaceholder = localize("RMRPG.Item.Ability.Restrictions.Placeholder");
   const features = resolveAbilityFeatures({

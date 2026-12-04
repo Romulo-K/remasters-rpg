@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Remasters RPG 1.1.0-rc.6
+# Roteiro de teste manual — Remasters RPG 1.2.0-rc.1
 
 Siga na ordem num **mundo novo** e depois repita os blocos 1 e 2 num **mundo antigo** (para conferir a migração).
 Deixe o console aberto (F12) o tempo todo: qualquer erro vermelho com `remasters-rpg` é falha, mesmo que a tela
@@ -10,7 +10,7 @@ Foundry: ______  Data: ______  Testador: ______
 
 ## 0. Instalação e abertura
 
-- [ ] O sistema aparece como **Remasters RPG 1.1.0-rc.6** em Sistemas de Jogo, sem aviso de compatibilidade.
+- [ ] O sistema aparece como **Remasters RPG 1.2.0-rc.1** em Sistemas de Jogo, sem aviso de compatibilidade.
 - [ ] Ao abrir o mundo como Narrador, nenhum erro no console.
 - [ ] A barra lateral de compêndios mostra a pasta **Remasters RPG** com Equipamentos, Personagem e Regras.
 - [ ] Os 9 compêndios abrem e têm itens (Armas 41, Explosivos 7, Equipamentos 25, Veículos 13, Venenos 8,
@@ -26,6 +26,7 @@ Foundry: ______  Data: ______  Testador: ______
 - [ ] Atributos aceitam só 1–10. HP máximo, PC e Cargas de Reiki (BR + 1) recalculam ao adicionar evoluções.
 - [ ] Evoluções: escolher Vantagem / +10 HP / Aprimoramento; na 4ª evolução aparece o aumento de atributo.
 - [ ] Toques Finais (+15 HP, Vantagem ou Aprimoramento) e os contadores permitidos × usados.
+- [ ] Treinamento adicionado: a lixeira pede confirmação e exclui só ele.
 - [ ] Aspectos na aba Pessoal; **Usar PP** abre o diálogo com os usos gerais e os do aspecto.
 - [ ] Editores de texto (aparência, história, anotações) salvam e mostram links/rolagens enriquecidos.
 - [ ] Trocar o retrato pela imagem do cabeçalho.
@@ -63,6 +64,9 @@ Foundry: ______  Data: ______  Testador: ______
 - [ ] Categoria Condição: alvo que falha recebe a condição (pelo Narrador se o jogador não for dono).
 - [ ] Habilidade ativa (Duração Cena+) aparece com **Encerrar**; Duração (Dia) reduz 1 carga máxima.
 - [ ] Aviso de PC gastos acima do total.
+- [ ] **Adicionar restrição** (regra da casa): duas restrições somam avanços na característica escolhida; Lenta
+      em uma restrição adicional soma 1 ação; remover a restrição volta ao normal.
+- [ ] Desligar "Várias restrições por habilidade": o botão some e aparece o aviso do livro.
 
 ## 5. Condições, combate e morte
 

@@ -27,6 +27,36 @@
     gap: 0.35rem;
     grid-template-columns: minmax(0, 1fr) 122px 1.1rem;
     padding: 0.28rem 0.35rem;
+
+    // Treinamentos adicionados: coluna extra para o botão de excluir.
+    &.is-custom {
+      grid-template-columns: minmax(0, 1fr) 122px 1.1rem 1.5rem;
+    }
+  }
+
+  .skill-remove {
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--rm-radius-sm);
+    box-shadow: none;
+    color: var(--rm-danger-text);
+    display: inline-flex;
+    font-size: 0.75rem;
+    height: 1.5rem;
+    justify-content: center;
+    opacity: 0.7;
+    padding: 0;
+    width: 1.5rem;
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus-visible {
+      background: var(--rm-danger-soft);
+      border-color: var(--rm-danger-border);
+      box-shadow: none;
+      color: var(--rm-danger-text);
+      opacity: 1;
+    }
   }
 
   .skill-label-roll {

@@ -181,7 +181,11 @@
               "Name": "Sacrifício",
               "Desc": "Sacrifica temporariamente 1 ponto de atributo (volta após um dia)."
             }
-          }
+          },
+          "Add": "Adicionar restrição",
+          "Remove": "Remover restrição",
+          "ExtraTitle": "Restrição",
+          "BookRuleWarning": "Pelo livro, cada habilidade tem apenas uma restrição. Esta habilidade tem restrições adicionais de quando a regra da casa estava ligada."
         },
         "ReikiPlan": {
           "Title": "Reiki",

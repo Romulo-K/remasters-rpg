@@ -39,7 +39,14 @@ describe("modelos de dados = antigo template.json", () => {
   });
   for (const [type, schemaFn] of Object.entries(ITEM_SCHEMAS)) {
     it(`Item ${type}`, () => {
-      expect((schemaFn as any)(initialFactory)).toEqual(resolveLegacy("Item", type));
+      const model = (schemaFn as any)(initialFactory);
+      if (type === "ability") {
+        // Habilidade ganhou extraRestrictions (regra da casa, Etapa 11+), mantendo todos os campos antigos.
+        expect(model).toMatchObject(resolveLegacy("Item", type));
+        expect(model.ability.extraRestrictions).toEqual([]);
+      } else {
+        expect(model).toEqual(resolveLegacy("Item", type));
+      }
     });
   }
   it("todos os tipos do system.json têm modelo", () => {

@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.0-rc.1] - 2026-12-04 — Regras da casa e ajustes
+
+### Added
+- **Várias restrições por habilidade** (regra da casa; o livro permite só uma). Botão "Adicionar restrição" na
+  ficha de habilidade: cada restrição adicional tem tipo, avanços, característica alvo, dica do livro e
+  descrição, e pode ser removida. Os avanços de todas as restrições se somam na característica escolhida, sem
+  passar do máximo dela; Lenta, Ritualística e Nociva valem vindas de qualquer restrição; o cartão de
+  conjuração lista todas. Configuração do mundo **Várias restrições por habilidade (regra da casa)**, ligada por
+  padrão; desligada, a ficha segue o livro e avisa se a habilidade já tiver restrições adicionais.
+- **Excluir treinamentos adicionados**: botão de lixeira em cada treinamento personalizado, com confirmação
+  (o tratador já existia, mas nenhum botão o acionava).
+
+### Fixed
+- Retrato ao passar o mouse: o ícone de câmera aparecia como um retângulo preto (fonte de ícones inexistente
+  no Foundry) e a camada ficava branca nos temas escuros. Agora é o ícone do Font Awesome sobre uma sombra
+  escura suave.
+
+### Changed
+- Heróis (escuro) um pouco mais saturado (azul, verde-azulado, dourado e vermelho mais vivos), mantendo o tom
+  fechado e o contraste (textos ≥ 7,5:1).
+
 ## [1.1.0-rc.6] - 2026-12-04 — Etapa 11: Heróis escuro em tom de mangá de herói
 
 ### Changed

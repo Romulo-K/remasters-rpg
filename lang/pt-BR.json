@@ -205,6 +205,8 @@
         "Sobrevivencia": "Sobrevivência",
         "Reiki": "Reiki",
         "Tecnologia": "Tecnologia",
+        "Remove": "Excluir treinamento",
+        "RemoveConfirm": "Excluir o treinamento <strong>{name}</strong>? Esta ação não pode ser desfeita.",
         "Proficient": "Proficientes",
         "AllowanceHint": "4 na criação + 1 a cada quatro evoluções (até o Rank A)."
       },
@@ -701,7 +703,11 @@
               "Name": "Sacrifício",
               "Desc": "Sacrifica temporariamente 1 ponto de atributo (volta após um dia)."
             }
-          }
+          },
+          "Add": "Adicionar restrição",
+          "Remove": "Remover restrição",
+          "ExtraTitle": "Restrição",
+          "BookRuleWarning": "Pelo livro, cada habilidade tem apenas uma restrição. Esta habilidade tem restrições adicionais de quando a regra da casa estava ligada."
         },
         "AdditionalSettings": {
           "Tab": "Configurações Adicionais",
@@ -984,6 +990,10 @@
           "hero": "Heróis",
           "hero-dark": "Heróis (escuro)"
         }
+      },
+      "MultipleRestrictions": {
+        "Name": "Várias restrições por habilidade (regra da casa)",
+        "Hint": "Permite adicionar mais de uma restrição a uma habilidade. Pelo livro, cada habilidade pode ter apenas uma restrição; desligue para seguir o livro."
       }
     },
     "Dialogs": {

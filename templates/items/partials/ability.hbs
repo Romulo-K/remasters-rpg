@@ -254,6 +254,52 @@
               </div>
             </div>
           </div>
+
+          {{!-- Restrições adicionais (regra da casa; o livro permite só uma). --}}
+          {{#each abilityExtraRestrictions}}
+          <div class="ability-extra-restriction" data-index="{{this.index}}">
+            <div class="ability-extra-restriction-head">
+              <div class="ability-section-title">{{localize "RMRPG.Item.Ability.Restrictions.ExtraTitle"}} {{this.number}}</div>
+              <button type="button" class="ability-remove" data-action="ability-restriction-remove" data-index="{{this.index}}" aria-label="{{localize 'RMRPG.Item.Ability.Restrictions.Remove'}}" title="{{localize 'RMRPG.Item.Ability.Restrictions.Remove'}}">
+                <i class="fas fa-trash" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="ability-extra-restriction-grid">
+              <label class="ability-field-group">
+                <span class="ability-section-title">{{localize "RMRPG.Item.Ability.Restrictions.TypeLabel"}}</span>
+                <select name="system.ability.extraRestrictions.{{this.index}}.id">
+                  {{selectOptions @root.abilityRestrictionOptions selected=this.id valueAttr="value" labelAttr="label"}}
+                </select>
+              </label>
+              <label class="ability-field-group">
+                <span class="ability-section-title">{{localize "RMRPG.Item.Ability.Restrictions.Advances"}}</span>
+                <input type="number" name="system.ability.extraRestrictions.{{this.index}}.advances" value="{{this.advances}}" min="0" max="3" step="1" {{#unless this.isCustom}}readonly{{/unless}} />
+              </label>
+              <label class="ability-field-group">
+                <span class="ability-section-title">{{localize "RMRPG.Item.Ability.Restrictions.TargetLabel"}}</span>
+                <select name="system.ability.extraRestrictions.{{this.index}}.advancesTarget">
+                  <option value="">{{localize "RMRPG.Item.Ability.Restrictions.TargetPlaceholder"}}</option>
+                  {{selectOptions @root.abilityRestrictionTargets selected=this.advancesTarget valueAttr="value" labelAttr="label"}}
+                </select>
+              </label>
+            </div>
+            {{#if this.hint}}
+            <div class="ability-restriction-hint">{{this.hint}}</div>
+            {{/if}}
+            <textarea class="ability-extra-restriction-description" name="system.ability.extraRestrictions.{{this.index}}.description" rows="2" placeholder="{{@root.abilityRestrictionsPlaceholder}}">{{this.description}}</textarea>
+          </div>
+          {{/each}}
+
+          {{#if abilityMultipleRestrictions}}
+          <button type="button" class="ability-add" data-action="ability-restriction-add">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            {{localize "RMRPG.Item.Ability.Restrictions.Add"}}
+          </button>
+          {{else}}
+          {{#if abilityHasExtraRestrictions}}
+          <div class="ability-restriction-hint is-warning">{{localize "RMRPG.Item.Ability.Restrictions.BookRuleWarning"}}</div>
+          {{/if}}
+          {{/if}}
         </section>
       </div>
     </div>

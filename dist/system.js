@@ -132,6 +132,15 @@ Hooks.once("init", () => {
         type: Boolean,
         default: false
     });
+    // Regra da casa (Etapa 11+): o livro permite só uma restrição por habilidade.
+    game.settings.register(SYSTEM_ID, "multipleRestrictions", {
+        name: "RMRPG.Settings.MultipleRestrictions.Name",
+        hint: "RMRPG.Settings.MultipleRestrictions.Hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: true
+    });
 });
 Hooks.once("setup", () => {
     console.log(`${SYSTEM_ID} | Setup complete`);

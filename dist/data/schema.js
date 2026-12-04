@@ -164,6 +164,8 @@ export const abilityItemSchema = (f) => ({
         characteristics: f.any([]),
         enhancements: f.any([]),
         restrictions: f.schema({ id: f.string(""), description: f.html(), advances: f.number(0), advancesTarget: f.any("") }),
+        // Restrições adicionais (regra da casa): [{ id, description, advances, advancesTarget }].
+        extraRestrictions: f.any([]),
         manifestation: f.string("")
     }),
     abilityConfig: f.schema({
