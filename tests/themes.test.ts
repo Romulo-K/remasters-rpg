@@ -145,7 +145,7 @@ describe("SCSS dos temas", () => {
   });
 });
 
-describe("legendas dos temas Heróis", () => {
+describe("acabamento de quadrinho (Heróis e Vilões)", () => {
   // A estrutura da coluna (.rmrpg-sheet.rmrpg-actor-sheet .status-card h3) zera o espaçamento dos títulos;
   // a legenda do tema precisa de um seletor mais específico, senão as letras escapam da caixa.
   it("o título dos cartões da coluna tem seletor mais específico que a estrutura", () => {
@@ -155,13 +155,25 @@ describe("legendas dos temas Heróis", () => {
     }
   });
 
-  it("os Vilões têm acabamento próprio, diferente do herói", () => {
-    const villain = readFileSync(join(ROOT, "scss/themes/_villain-extras.scss"), "utf8");
+  it("Heróis e Vilões: quadrinho americano sem mudar o alinhamento da ficha padrão", () => {
+    for (const theme of ["hero", "hero-dark", "villain"]) {
+      const tokens = readFileSync(join(ROOT, `scss/themes/_${theme}.scss`), "utf8");
+      expect(tokens, theme).toContain("--rm-card-border-width: 1px;"); // mesma borda da ficha padrão
+      expect(tokens, theme).toContain('--rm-font-display: "RMRPG Bebas Neue"'); // fonte da Punk City
+      expect(tokens, theme).not.toContain("Bangers");
+      expect(tokens, theme).toContain("--rm-header-image-size:"); // retícula do cabeçalho
+    }
+    const comic = readFileSync(join(ROOT, "scss/themes/_comic.scss"), "utf8");
     const hero = readFileSync(join(ROOT, "scss/themes/_hero-extras.scss"), "utf8");
+    const villain = readFileSync(join(ROOT, "scss/themes/_villain-extras.scss"), "utf8");
+    // Nada de inclinar, girar ou mudar medidas: só cor, tinta e sombra.
+    for (const [name, css] of [["comic", comic], ["hero", hero], ["villain", villain]]) {
+      expect(css, name).not.toMatch(/skew|rotate\(|clip-path|padding|margin|font-size|width:|height:/);
+    }
+    expect(hero).toContain("comic-finish(");
+    expect(villain).toContain("$dir: -1"); // sombra do vilão para a esquerda
     expect(hero).not.toContain("rmrpg-theme-villain");
     expect(villain).not.toContain("rmrpg-theme-hero");
-    expect(villain).toContain("skewX(10deg)"); // inclinação ao contrário do herói (-8deg)
-    expect(villain).toContain("clip-path");
   });
 
   it("as fontes de impacto têm métricas fixas (iguais no Windows e no Linux)", () => {

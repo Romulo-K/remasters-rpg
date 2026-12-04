@@ -1,39 +1,37 @@
-// Tema Vilões: a contraparte sombria dos Heróis, com forma própria — quase preto arroxeado, degradê roxo
-// fechado, verde-ácido de destaque. Acabamentos diferentes do herói em _villain-extras.scss (legendas
-// invertidas e inclinadas ao contrário, cantos cortados, sombras para a esquerda, abas em seta, listras tóxicas).
+// Tema Vilões: a capa do vilão no quadrinho americano — quase preto arroxeado, degradê roxo no cabeçalho com
+// retícula verde-ácida, carmim e verde-ácido de destaque. Mesma organização e fontes da ficha padrão / Punk City;
+// o que distingue do herói: sombra de painel jogada para a esquerda, aba ativa verde-ácida e títulos marcados
+// por uma barra lateral em vez do sublinhado (_villain-extras.scss).
 .rmrpg-theme-villain {
   color-scheme: dark;
 
-  --rm-bg: #09070d;
-  // Brilho roxo no alto + retícula discreta. Um tamanho por camada (o brilho não se repete).
-  --rm-bg-image: radial-gradient(ellipse 75% 45% at 50% -8%, rgba(126, 58, 190, 0.22), transparent 70%),
-    radial-gradient(rgba(176, 140, 230, 0.07) 1.1px, transparent 1.3px);
-  --rm-bg-size: 100% 100%, 9px 9px;
-  --rm-surface: #130f1a;
-  --rm-surface-2: #1a1424;
-  --rm-surface-3: #251c33;
-  --rm-border: #3a2c50;
+  --rm-bg: #0a0710;
+  --rm-bg-image: radial-gradient(rgba(180, 140, 230, 0.06) 1px, transparent 1.25px);
+  --rm-bg-size: 8px 8px;
+  --rm-surface: #140f1c;
+  --rm-surface-2: #1b1426;
+  --rm-surface-3: #261c35;
+  --rm-border: #3a2c52;
   --rm-border-strong: #000000;
   --rm-card-border: #000000;
 
-  --rm-text: #ece6f3;
-  --rm-text-soft: #cfc4dd;
-  --rm-text-muted: #b2a5c6;
+  --rm-text: #efe9f5;
+  --rm-text-soft: #d0c6de;
+  --rm-text-muted: #a99cbf;
 
-  // Violeta escuro nos botões; verde-ácido como cor de texto de destaque.
-  --rm-accent: #5b2a9e;
-  --rm-accent-strong: #44207a;
-  --rm-accent-hover: #6c35b8;
+  --rm-accent: #6a2fb5;
+  --rm-accent-strong: #52248d;
+  --rm-accent-hover: #7b3bcc;
   --rm-accent-muted: #3d2a5c;
-  --rm-accent-soft: #221830;
-  --rm-accent-text: #a6d65a;
+  --rm-accent-soft: #231833;
+  --rm-accent-text: #a8e05f;
   --rm-on-accent: #ffffff;
-  --rm-accent-ring: rgba(166, 214, 90, 0.45);
+  --rm-accent-ring: rgba(168, 224, 95, 0.45);
 
-  --rm-attack: #d9465f;
+  --rm-attack: #e04563;
   --rm-arcane: #b58cf0;
 
-  --rm-danger: #c8324c;
+  --rm-danger: #c22a4b;
   --rm-danger-soft: #3a121c;
   --rm-danger-border: #8a2a3d;
   --rm-danger-text: #f3a3b1;
@@ -49,53 +47,51 @@
 
   --rm-hp-from: #4f8a2a;
   --rm-hp-to: #8fc94c;
-  --rm-reiki-from: #5b2a9e;
-  --rm-reiki-to: #a23ccf;
-  --rm-temp: #a6d65a;
+  --rm-reiki-from: #6a2fb5;
+  --rm-reiki-to: #b03fd6;
+  --rm-temp: #a8e05f;
   --rm-bar-track: #050308;
   --rm-bar-text: #ffffff;
   --rm-bar-text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
 
-  --rm-input-bg: #0c0912;
-  --rm-input-border: #000000;
+  --rm-input-bg: #0d0913;
+  --rm-input-border: #44335f;
 
-  // Cabeçalho: degradê roxo fechado, com raios e linhas quase imperceptíveis.
-  --rm-header-bg: linear-gradient(120deg, #120a1f 0%, #2a1145 48%, #4a1763 100%);
-  // Listras diagonais de perigo + vinheta escura nas bordas (no lugar dos raios do herói).
-  --rm-header-image: radial-gradient(ellipse at 30% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
-    repeating-linear-gradient(-55deg, rgba(166, 214, 90, 0.06) 0 14px, transparent 14px 30px);
-  --rm-on-header: #a6d65a;
-  --rm-on-header-soft: #ece6f3;
-  --rm-tab-text: #ece6f3;
-  --rm-tab-hover-bg: #251c33;
-  --rm-tab-active-bg: linear-gradient(135deg, #5b2a9e, #7a2a8f);
-  --rm-tab-active-text: #ffffff;
+  // Cabeçalho: degradê roxo fechado com retícula verde-ácida.
+  --rm-header-bg: linear-gradient(115deg, #12091f 0%, #2d1150 55%, #5a1a78 100%);
+  --rm-header-image: radial-gradient(rgba(168, 224, 95, 0.13) 1.3px, transparent 1.6px);
+  --rm-header-image-size: 7px 7px;
+  --rm-on-header: #ffffff;
+  --rm-on-header-soft: rgba(239, 233, 245, 0.86);
+  --rm-tab-text: #d0c6de;
+  --rm-tab-hover-bg: #261c35;
+  --rm-tab-active-bg: #a8e05f;
+  --rm-tab-active-text: #0d0a12;
 
-  --rm-radius: 2px;
-  --rm-radius-sm: 2px;
-  --rm-card-border-width: 2px;
-  // Sombra jogada para a esquerda, com brilho roxo (o herói projeta para a direita).
-  --rm-shadow: -4px 4px 0 #000000, 0 0 14px rgba(126, 58, 190, 0.22);
-  --rm-shadow-raised: -6px 6px 0 #000000, 0 0 22px rgba(126, 58, 190, 0.35);
+  // Sombra de painel para a esquerda (o herói projeta para a direita).
+  --rm-radius: 4px;
+  --rm-radius-sm: 3px;
+  --rm-card-border-width: 1px;
+  --rm-shadow: -3px 3px 0 #000000;
+  --rm-shadow-raised: -4px 4px 0 #000000;
   --rm-button-shadow: -2px 2px 0 #000000;
 
-  // Tinta e cores de quadrinho (usadas nos acabamentos dos Vilões)
   --rm-ink: #000000;
-  --rm-pop-yellow: #a6d65a;
-  --rm-pop-red: #b02a45;
-  --rm-pop-blue: #6c35b8;
+  --rm-pop-yellow: #a8e05f;
+  --rm-pop-red: #c22a4b;
+  --rm-pop-blue: #6a2fb5;
   --rm-on-pop: #ffffff;
-  --rm-caption-text: #0b0a0f;
-  --rm-caption-icon: #3a145c;
+  --rm-caption-text: #efe9f5;
+  --rm-caption-icon: #a8e05f;
   --rm-name-outline: #000000;
-  --rm-pill-bg: #1a1424;
-  --rm-pill-text: #ece6f3;
+  --rm-pill-bg: #1b1426;
+  --rm-pill-text: #efe9f5;
 
-  --rm-font-display: "RMRPG Bangers", "Impact", sans-serif;
+  --rm-font-display: "RMRPG Bebas Neue", var(--font-primary, "Signika"), sans-serif;
   --rm-display-weight: 400;
   --rm-display-transform: uppercase;
-  --rm-display-spacing: 0.09em;
-  --rm-title-size: 1.05rem;
-  --rm-name-size: 2.5rem;
-  --rm-number-font: "RMRPG Bangers", "Impact", sans-serif;
+  --rm-display-spacing: 0.08em;
+  --rm-title-size: 0.98rem;
+  --rm-name-size: 2.2rem;
+  --rm-number-font: "RMRPG Bebas Neue", var(--font-primary, "Signika"), sans-serif;
 }

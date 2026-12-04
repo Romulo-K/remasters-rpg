@@ -1,0 +1,134 @@
+@use "sass:list";
+
+// Acabamento de quadrinho americano (DC/Marvel) compartilhado pelos temas Heróis, Heróis (escuro) e Vilões.
+// Regra de ouro: nada aqui muda tamanho, espaçamento ou posição dos elementos — a ficha mantém exatamente o
+// alinhamento da ficha padrão. Só cor, contorno de tinta (box-shadow, não borda nova), sombra chapada de painel,
+// sublinhado das chamadas e retícula.
+// $dir: 1 = sombra para a direita (herói), -1 = para a esquerda (vilão).
+// $number-shadow: cor da sombra chapada dos números grandes.
+// $stripes: cores das faixas no topo dos atributos (repetidas de três em três).
+// $title-line: espessura do sublinhado das chamadas.
+@mixin comic-finish($dir: 1, $number-shadow: #000000, $stripes: (), $title-line: 0.16em, $title-glow: none) {
+  .rmrpg-sheet {
+    // Botões chapados "afundam" ao toque, como um painel pressionado (só no clique; nada muda em repouso).
+    button:not(:disabled):active {
+      box-shadow: none;
+      transform: translate(#{$dir * 1px}, 1px);
+    }
+
+    // Chamadas de seção: texto reto na fonte da ficha, com o sublinhado grosso da cor de destaque — como a
+    // chamada de capa. Seletor mais específico que a estrutura da coluna (que define cor e margem dos títulos).
+    &.rmrpg-actor-sheet .status-card h3,
+    &.rmrpg-actor-sheet .attributes-title,
+    .status-card h3,
+    .attributes-title,
+    .section-header h3,
+    .section-title {
+      color: var(--rm-caption-text);
+      text-decoration-color: var(--rm-pop-yellow);
+      text-decoration-line: underline;
+      text-decoration-skip-ink: none;
+      text-decoration-thickness: $title-line;
+      text-shadow: $title-glow;
+      text-underline-offset: 0.2em;
+    }
+
+    &.rmrpg-actor-sheet .status-card h3 i,
+    .status-card h3 i,
+    .section-header h3 i {
+      color: var(--rm-caption-icon);
+    }
+
+    // Números grandes com sombra chapada.
+    .stat-value,
+    .attribute-value-input,
+    .derived-value,
+    .resistance-value {
+      text-shadow: #{$dir * 2px} 2px 0 $number-shadow;
+    }
+
+    // Botões que são só texto (nome do item, da vantagem, do treinamento) não ganham a sombra de painel.
+    .item-name,
+    .feat-name,
+    .skill-label-roll {
+      box-shadow: none;
+    }
+
+    // Barras com contorno de tinta.
+    .value-bar {
+      box-shadow: 0 0 0 1px var(--rm-ink);
+    }
+  }
+
+  .rmrpg-sheet.rmrpg-actor-sheet {
+    // Retícula do cabeçalho: mais forte do lado direito, sumindo para a esquerda (atrás do nome).
+    .header-art {
+      mask-image: linear-gradient(#{90deg + $dir * 10deg + (1 - $dir) * 80deg}, transparent 25%, #000 85%);
+    }
+
+    .charname input {
+      text-shadow: #{$dir * 2px} 2px 0 var(--rm-name-outline);
+    }
+
+    // Selos com contorno de tinta (box-shadow, para não mudar o tamanho).
+    .rank-pill {
+      background: var(--rm-pop-red);
+      box-shadow: 0 0 0 1px var(--rm-ink), #{$dir * 2px} 2px 0 var(--rm-ink);
+      color: var(--rm-on-pop);
+    }
+
+    .bonus-pill,
+    .type-pill {
+      background: var(--rm-pill-bg);
+      border-color: var(--rm-ink);
+      color: var(--rm-pill-text);
+    }
+
+    .protagonism-track .dot.is-active {
+      background: var(--rm-pop-red);
+      border-color: var(--rm-on-header);
+      color: var(--rm-on-pop);
+    }
+
+    .protagonism-use {
+      background: var(--rm-pop-yellow);
+      border-color: var(--rm-ink);
+      box-shadow: var(--rm-button-shadow);
+      color: var(--rm-ink);
+
+      &:not(:disabled):hover {
+        background: var(--rm-pop-yellow);
+        border-color: var(--rm-ink);
+        color: var(--rm-ink);
+      }
+    }
+
+    .portrait-frame {
+      border-color: var(--rm-ink);
+      box-shadow: #{$dir * 3px} 3px 0 var(--rm-ink);
+    }
+
+    .sheet-tabs .item.active {
+      box-shadow: var(--rm-button-shadow);
+    }
+
+    @if list.length($stripes) > 0 {
+      @for $i from 1 through list.length($stripes) {
+        .attribute-card:nth-child(#{list.length($stripes)}n + #{$i})::before {
+          background: list.nth($stripes, $i);
+        }
+      }
+    }
+  }
+
+  .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
+    .profile-img {
+      border-color: var(--rm-ink);
+      box-shadow: #{$dir * 3px} 3px 0 var(--rm-ink);
+    }
+
+    .charname input {
+      text-shadow: #{$dir * 2px} 2px 0 var(--rm-name-outline);
+    }
+  }
+}

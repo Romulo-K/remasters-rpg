@@ -442,6 +442,7 @@ body.rmrpg-mobile {
   .rmrpg-sheet.rmrpg-actor-sheet {
     > .mobile-status {
       background: var(--rm-header-image), var(--rm-header-bg);
+      background-size: var(--rm-header-image-size), auto;
       border: var(--rm-card-border-width) solid var(--rm-card-border);
       border-radius: var(--rm-radius);
       box-shadow: var(--rm-shadow);

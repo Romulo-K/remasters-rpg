@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.0-rc.2] - 2026-12-04 — Heróis e Vilões no estilo quadrinho americano
+
+### Changed
+- Temas **Heróis**, **Heróis (escuro)** e **Vilões** refeitos do zero com estética de quadrinho americano
+  (DC/Marvel), mantendo a organização, as medidas e as fontes da ficha padrão e da Punk City (Bebas Neue nos
+  títulos e números, Signika no texto). Saíram as legendas inclinadas, a fonte Bangers, os quadros girados, as
+  abas em seta e os cantos cortados — o alinhamento agora é idêntico ao da ficha padrão.
+- A cara de quadrinho vem só de cor e tinta, sem mudar tamanhos: contorno de tinta e sombra chapada de painel
+  nos cartões, retícula (pontos Ben-Day) no fundo e no cabeçalho, chamadas de seção com sublinhado grosso de
+  cor de destaque, números com sombra chapada, selos com contorno, faixas de cor no topo dos atributos.
+  - **Heróis**: papel claro, cabeçalho azul de capa com retícula, aba ativa e Rank em vermelho, chamadas com
+    sublinhado amarelo, faixas vermelho/azul/amarelo.
+  - **Heróis (escuro)**: azul-marinho, cabeçalho em degradê de azul, destaques dourados, aba ativa vermelha.
+  - **Vilões**: quase preto arroxeado, cabeçalho roxo com retícula verde-ácida, sombra de painel para a
+    esquerda, aba ativa verde-ácida, nome em verde-ácido com brilho roxo, faixas roxo/carmim/ácido.
+- Novo token `--rm-header-image-size` (tamanho da retícula do cabeçalho), usado nas fichas, no cartão de item do
+  chat e na barra de status do celular.
+
 ## [1.4.0-rc.1] - 2026-12-04 — Ficha de celular (Etapa 13)
 
 ### Added

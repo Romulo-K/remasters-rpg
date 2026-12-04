@@ -66,6 +66,8 @@
   // Cabeçalho e abas
   --rm-header-bg: linear-gradient(120deg, #1d4f7a 0%, #2a6f97 100%);
   --rm-header-image: none;
+  // Tamanho da camada de desenho do cabeçalho (retícula dos temas de quadrinho).
+  --rm-header-image-size: auto;
   --rm-on-header: #ffffff;
   --rm-on-header-soft: rgba(255, 255, 255, 0.78);
   --rm-tab-bg: transparent;

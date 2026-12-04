@@ -187,6 +187,7 @@
 
   .header-art {
     background-image: var(--rm-header-image);
+    background-size: var(--rm-header-image-size);
     inset: 0;
     pointer-events: none;
     position: absolute;
@@ -944,6 +945,7 @@
 // Cabeçalho no mesmo padrão da ficha de ator.
 .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
   background: var(--rm-header-image), var(--rm-header-bg);
+  background-size: var(--rm-header-image-size), auto;
   border: var(--rm-card-border-width) solid var(--rm-card-border);
   border-radius: var(--rm-radius);
   box-shadow: var(--rm-shadow-raised);

@@ -974,6 +974,7 @@
   .rmrpg-item-card-head {
     align-items: center;
     background: var(--rm-header-image), var(--rm-header-bg);
+    background-size: var(--rm-header-image-size), auto;
     border-radius: var(--rm-radius-sm);
     color: var(--rm-on-header);
     display: flex;
