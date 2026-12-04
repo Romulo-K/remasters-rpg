@@ -50,10 +50,14 @@
         "Types": {
           "Attribute": "Attribute",
           "State": "State",
-          "Skill": "Skill",
+          "Skill": "Training",
           "Situational": "Situational",
-          "Untyped": "Untyped"
-        }
+          "Untyped": "Untyped",
+          "Rank": "Rank Bonus",
+          "Training": "Training",
+          "Ability": "Ability"
+        },
+        "IgnoredSameType": "ignored: a larger modifier of the same type applies"
       },
       "Damage": {
         "Title": "Damage Roll: {label}",

@@ -4,6 +4,9 @@ import { resolveAbilityCategories } from "../abilities/category-links.js";
 import { rollSkillOrDerivedCheck } from "../sheets/player/rolls/check.js";
 import { DERIVED_CONFIG } from "../sheets/actor/config.js";
 import { formatSigned } from "../sheets/global-functions/utils.js";
+import { runCheckFlow } from "../sheets/player/rolls/flow.js";
+import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../sheets/player/rolls/modifiers.js";
+import { computeInitiativeTiebreak } from "../rules/initiative.js";
 
 type Rank = (typeof RANKS)[number];
 const DERIVED_LABEL_BY_KEY = new Map(DERIVED_CONFIG.map((entry) => [entry.key, entry.labelKey]));
@@ -133,24 +136,64 @@ class RMRPGGenericActor extends Actor {
     return roll;
   }
 
+  /** Dados de rolagem com o desempate de iniciativa (Atenção, depois PJ antes de PN). */
+  getRollData() {
+    const data = super.getRollData() ?? {};
+    return {
+      ...data,
+      initiativeTiebreak: computeInitiativeTiebreak(this.system?.attributes?.atencao?.value, this.type === "player")
+    };
+  }
+
+  /**
+   * Teste de Atributo (Reflexo, Vigor, Determinação) com diálogo de modificadores.
+   * A Iniciativa é rolada pelo rastreador de combate quando há um combate ativo.
+   */
   async rollDerived(
     derivedKey: string,
-    options: { dc?: number | null; passosDeSucessos?: number; passosDeFalha?: number } = {}
+    options: { dc?: number | null; passosDeSucessos?: number; passosDeFalha?: number; skipDialog?: boolean } = {}
   ) {
-    const value = this.asNumber(this.system.derived?.[derivedKey]);
     const derivedLabelKey = DERIVED_LABEL_BY_KEY.get(derivedKey);
     const derivedLabel = derivedLabelKey ? game.i18n.localize(derivedLabelKey) : derivedKey;
-    const result = await rollSkillOrDerivedCheck({
+
+    if (derivedKey === "iniciativa" && game.combat) {
+      await this.rollInitiative({ createCombatants: true });
+      return null;
+    }
+
+    const value = this.asNumber(this.system.derived?.[derivedKey]);
+
+    if (options.skipDialog) {
+      const result = await rollSkillOrDerivedCheck({
+        actor: this,
+        label: `${derivedLabel}`,
+        totalModifier: value,
+        dc: options.dc,
+        passosDeSucessos: options.passosDeSucessos,
+        passosDeFalha: options.passosDeFalha,
+        breakdownTags: [`${derivedLabel} ${formatSigned(value)}`]
+      });
+      return result.roll;
+    }
+
+    const modifiers = [
+      createModifier({ key: "derived", name: derivedLabel, kind: "attribute", value }),
+      createSurgeModifier(this)
+    ];
+
+    const result = await runCheckFlow({
       actor: this,
       label: `${derivedLabel}`,
-      totalModifier: value,
-      dc: options.dc,
+      dialogTitle: game.i18n.format("RMRPG.Dialogs.Roll.Title", { label: derivedLabel }),
+      modifiers,
+      dc: options.dc ?? null,
       passosDeSucessos: options.passosDeSucessos,
       passosDeFalha: options.passosDeFalha,
-      breakdownTags: [`${derivedLabel} ${formatSigned(value)}`]
+      reikiSurge: { triggerModifierKey: REIKI_SURGE_MODIFIER_KEY }
     });
-    return result.roll;
+    return result?.roll ?? null;
   }
+
 
   async rollSkill(
     skillLabel: string,

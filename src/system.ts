@@ -6,6 +6,7 @@ import { RMRPGItemSheet } from "./sheets/item/sheet.js";
 import { syncAbilitiesForCategoryEffect } from "./abilities/category-effects.js";
 import { setupCheckChatInteractions } from "./sheets/player/rolls/chat.js";
 import { setupAbilityCastChatInteractions } from "./sheets/player/abilities/chat.js";
+import { INITIATIVE_DECIMALS, INITIATIVE_FORMULA } from "./rules/initiative.js";
 
 const applyPunkCityTheme = (enabled: boolean) => {
   document.body?.classList.toggle("punk-city", enabled);
@@ -59,6 +60,12 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/chat/cards/damage.hbs`,
     `systems/${SYSTEM_ID}/templates/chat/cards/cast.hbs`
   ]);
+
+  // Iniciativa: d20 + Atenção, com desempate por Atenção e PJ antes de PN (livro, Cap. 6).
+  CONFIG.Combat.initiative = {
+    formula: INITIATIVE_FORMULA,
+    decimals: INITIATIVE_DECIMALS
+  };
 
   CONFIG.Actor.documentClass = RMRPGActor;
   CONFIG.Item.documentClass = RMRPGItem;

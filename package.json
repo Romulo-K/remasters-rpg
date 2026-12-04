@@ -1,6 +1,6 @@
 {
   "name": "remasters-rpg",
-  "version": "0.3.0-alpha",
+  "version": "0.4.0-alpha",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,10 +10,12 @@
     "build:scss": "sass scss/remasters-rpg.scss dist/remasters-rpg.css --no-source-map",
     "watch:ts": "tsc -p tsconfig.json --watch",
     "watch:scss": "sass --watch scss/remasters-rpg.scss:dist/remasters-rpg.css",
-    "release:package": "bash scripts/prepare-release.sh"
+    "release:package": "bash scripts/prepare-release.sh",
+    "test": "vitest run"
   },
   "devDependencies": {
     "sass": "^1.93.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
   }
 }

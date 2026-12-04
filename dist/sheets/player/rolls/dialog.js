@@ -1,33 +1,43 @@
-import { formatSigned, localize, sumModifiers } from "../../global-functions/utils.js";
+import { formatSigned, localize } from "../../global-functions/utils.js";
 import { openFormDialog } from "../../../ui/dialogs/form-dialog.js";
+import { escapeHtml } from "../item-summary.js";
+import { normalizeModifierKind } from "../../../rules/modifiers.js";
+import { appliedModifierFlags, getCustomModifierKindOptions, getModifierKindLabel, totalModifiers } from "./modifiers.js";
 export const openRollDialog = async (title, modifiers, allowCustom = true) => {
     const rollLabel = localize("RMRPG.Common.Roll");
-    const typeOptions = [
-        localize("RMRPG.Dialogs.Roll.Types.Attribute"),
-        localize("RMRPG.Dialogs.Roll.Types.State"),
-        localize("RMRPG.Dialogs.Roll.Types.Skill"),
-        localize("RMRPG.Dialogs.Roll.Types.Situational"),
-        localize("RMRPG.Dialogs.Roll.Types.Untyped")
-    ];
-    const state = modifiers.map((modifier) => ({
-        ...modifier,
-        value: Math.floor(Number(modifier.value) || 0),
-        checked: Boolean(modifier.checked)
-    }));
-    const renderRows = () => state
-        .map((modifier, index) => {
-        const valueLabel = formatSigned(modifier.value);
-        return `
-            <tr>
-              <td>${modifier.name}</td>
-              <td>${modifier.type}</td>
+    const typeOptions = getCustomModifierKindOptions();
+    const defaultCustomKind = "situational";
+    const ignoredLabel = localize("RMRPG.Dialogs.Roll.IgnoredSameType");
+    const state = modifiers.map((modifier) => {
+        const kind = normalizeModifierKind(modifier.kind);
+        return {
+            ...modifier,
+            kind,
+            type: modifier.type || getModifierKindLabel(kind),
+            value: Math.floor(Number(modifier.value) || 0),
+            checked: Boolean(modifier.checked)
+        };
+    });
+    const renderRows = () => {
+        const applied = appliedModifierFlags(state);
+        return state
+            .map((modifier, index) => {
+            const valueLabel = formatSigned(modifier.value);
+            const ignored = modifier.checked && modifier.value !== 0 && !applied[index];
+            return `
+            <tr class="${ignored ? "is-ignored" : ""}">
+              <td>${escapeHtml(modifier.name)}${ignored ? ` <em class="rmrpg-roll-ignored">(${escapeHtml(ignoredLabel)})</em>` : ""}</td>
+              <td>${escapeHtml(modifier.type)}</td>
               <td>${valueLabel}</td>
               <td><input type="checkbox" class="modifier-toggle" data-index="${index}" ${modifier.checked ? "checked" : ""} /></td>
             </tr>
           `;
-    })
+        })
+            .join("");
+    };
+    const typeOptionsHtml = typeOptions
+        .map((option) => `<option value="${option.value}" ${option.value === defaultCustomKind ? "selected" : ""}>${escapeHtml(option.label)}</option>`)
         .join("");
-    const typeOptionsHtml = typeOptions.map((option) => `<option value="${option}">${option}</option>`).join("");
     const content = `
       <div class="rmrpg-roll-dialog">
         <table class="rmrpg-roll-table">
@@ -58,7 +68,7 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
       </div>
     `;
     const updateRollLabel = (html) => {
-        const total = sumModifiers(state);
+        const total = totalModifiers(state);
         const label = `${rollLabel} (${formatSigned(total)})`;
         html.closest(".dialog").find(".dialog-button.roll").html(label);
     };
@@ -68,7 +78,7 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
             if (!Number.isFinite(index) || index < 0 || index >= state.length)
                 return;
             state[index].checked = Boolean(event.currentTarget.checked);
-            updateRollLabel(html);
+            syncTable(html);
         });
     };
     const syncTable = (html) => {
@@ -86,7 +96,7 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
         },
         defaultButton: "roll",
         submit: () => ({
-            total: sumModifiers(state),
+            total: totalModifiers(state),
             modifiers: state.map((modifier) => ({ ...modifier }))
         }),
         render: (html) => {
@@ -99,20 +109,21 @@ export const openRollDialog = async (title, modifiers, allowCustom = true) => {
             html.find("[data-role='modifier-add']").on("click", () => {
                 const name = String(nameInput.val() ?? "").trim();
                 const value = Number(valueInput.val());
-                const type = String(typeSelect.val() ?? "");
+                const kind = normalizeModifierKind(String(typeSelect.val() ?? defaultCustomKind));
                 if (!name || !Number.isFinite(value)) {
                     ui.notifications.error(localize("RMRPG.Dialogs.Roll.InvalidModifier"));
                     return;
                 }
                 state.push({
                     name,
-                    type,
+                    kind,
+                    type: getModifierKindLabel(kind),
                     value: Math.floor(value),
                     checked: true
                 });
                 nameInput.val("");
                 valueInput.val("");
-                typeSelect.val(typeOptions[typeOptions.length - 1] ?? typeOptions[0] ?? "");
+                typeSelect.val(defaultCustomKind);
                 syncTable(html);
             });
         }

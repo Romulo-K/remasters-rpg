@@ -1,4 +1,6 @@
 import { normalizeDamageType } from "../../../abilities/normalizers.js";
+import { normalizeModifierKind } from "../../../rules/modifiers.js";
+import { createModifier } from "./modifiers.js";
 import { formatSigned, localize } from "../../global-functions/utils.js";
 import { openFormDialog } from "../../../ui/dialogs/form-dialog.js";
 import { escapeHtml } from "../item-summary.js";
@@ -88,7 +90,10 @@ export const openDamageRollDialog = async (title, initialData) => {
     const modifiers = initialData.modifiers.map((modifier) => ({ ...modifier }));
     const typeOptions = getModifierTypeOptions();
     const damageTypeOptions = getDamageTypeOptions();
-    const typeOptionsHtml = typeOptions.map((option) => `<option value="${escapeAttr(option)}">${escapeHtml(option)}</option>`).join("");
+    const defaultCustomKind = "situational";
+    const typeOptionsHtml = typeOptions
+        .map((option) => `<option value="${escapeAttr(option.value)}" ${option.value === defaultCustomKind ? "selected" : ""}>${escapeHtml(option.label)}</option>`)
+        .join("");
     const damageTypeOptionsHtml = damageTypeOptions
         .map((option) => `<option value="${option.value}">${escapeHtml(option.label)}</option>`)
         .join("");
@@ -195,23 +200,24 @@ export const openDamageRollDialog = async (title, initialData) => {
             html.find("[data-role='add-modifier']").on("click", () => {
                 const name = sanitizeFormula(addModifierName.val());
                 const rawValue = Number(addModifierValue.val());
-                const type = sanitizeFormula(addModifierType.val()) || typeOptions[typeOptions.length - 1];
+                const kind = normalizeModifierKind(sanitizeFormula(addModifierType.val()) || defaultCustomKind);
                 const damageType = normalizeDamageType(addModifierDamageType.val());
                 if (!name || !Number.isFinite(rawValue)) {
                     ui.notifications.error(localize("RMRPG.Dialogs.Roll.InvalidModifier"));
                     return;
                 }
                 modifiers.push({
-                    key: `custom-modifier-${modifiers.length + 1}`,
-                    name,
-                    type,
-                    value: Math.floor(rawValue),
-                    checked: true,
+                    ...createModifier({
+                        key: `custom-modifier-${modifiers.length + 1}`,
+                        name,
+                        kind,
+                        value: rawValue
+                    }),
                     damageType
                 });
                 addModifierName.val("");
                 addModifierValue.val("");
-                addModifierType.val(typeOptions[typeOptions.length - 1] ?? typeOptions[0] ?? "");
+                addModifierType.val(defaultCustomKind);
                 addModifierDamageType.val("none");
                 sync(html);
             });

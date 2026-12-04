@@ -6,6 +6,7 @@ import { collectItemTags } from "../item-summary.js";
 import { rollDamageWithDialog } from "../rolls/damage.js";
 import { rollSkillOrDerivedCheck } from "../rolls/check.js";
 import { runCheckFlow } from "../rolls/flow.js";
+import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../rolls/modifiers.js";
 import { rollReikiSurge } from "../rolls/reiki.js";
 import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
 import { bindChatCardActions, registerChatMessageHook } from "../../../ui/chat/hooks.js";
@@ -186,41 +187,48 @@ const buildAttackModifiers = (actor: any, config: AbilityConfigData): RollModifi
   const rankBonus = Math.floor(Number(actor?.system?.rank?.bonus ?? 0));
   const manualBonus = Math.floor(Number(config.attack.manualBonus ?? 0));
 
-  modifiers.push({
-    key: "attribute",
-    name: getAttributeLabel(attributeKey),
-    type: localize("RMRPG.Dialogs.Roll.Types.Attribute"),
-    value: attributeValue,
-    checked: true
-  });
-  modifiers.push({
-    key: "rank-bonus",
-    name: localize("RMRPG.Actor.RankBonus"),
-    type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-    value: rankBonus,
-    checked: true
-  });
+  modifiers.push(
+    createModifier({
+      key: "attribute",
+      name: getAttributeLabel(attributeKey),
+      kind: "attribute",
+      value: attributeValue
+    })
+  );
+  modifiers.push(
+    createModifier({
+      key: "rank-bonus",
+      name: localize("RMRPG.Actor.RankBonus"),
+      kind: "rank",
+      value: rankBonus
+    })
+  );
 
   if (manualBonus !== 0) {
-    modifiers.push({
-      key: "manual-bonus",
-      name: localize("RMRPG.Item.Ability.AdditionalSettings.Attack.ManualBonus"),
-      type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-      value: manualBonus,
-      checked: true
-    });
+    modifiers.push(
+      createModifier({
+        key: "manual-bonus",
+        name: localize("RMRPG.Item.Ability.AdditionalSettings.Attack.ManualBonus"),
+        kind: "untyped",
+        value: manualBonus
+      })
+    );
   }
 
   config.attack.bonuses.forEach((entry, index) => {
     if (!entry.label && entry.value === 0) return;
-    modifiers.push({
-      key: `ability-attack-bonus-${index}`,
-      name: entry.label || localize("RMRPG.Dialogs.Roll.BonusFallback", { index: index + 1 }),
-      type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-      value: Math.floor(Number(entry.value ?? 0)),
-      checked: Number(entry.value ?? 0) !== 0
-    });
+    modifiers.push(
+      createModifier({
+        key: `ability-attack-bonus-${index}`,
+        name: entry.label || localize("RMRPG.Dialogs.Roll.BonusFallback", { index: index + 1 }),
+        kind: "untyped",
+        value: Number(entry.value ?? 0),
+        checked: Number(entry.value ?? 0) !== 0
+      })
+    );
   });
+
+  modifiers.push(createSurgeModifier(actor));
 
   return modifiers;
 };
@@ -300,7 +308,10 @@ const rollAbilityAttack = async (actor: any, item: any) => {
     dialogTitle: title,
     modifiers,
     useTargetDc: true,
-    damageButton
+    damageButton,
+    reikiSurge: {
+      triggerModifierKey: REIKI_SURGE_MODIFIER_KEY
+    }
   });
 };
 

@@ -2,8 +2,9 @@ import { localize } from "../../global-functions/utils.js";
 import { SYSTEM_ID } from "../../../constants.js";
 import { formatSigned } from "../../../utils/text.js";
 import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
+import { resolveCheckOutcome, type CheckOutcome } from "../../../rules/checks.js";
 
-export type CheckOutcome = "critical-success" | "success" | "failure" | "critical-failure";
+export type { CheckOutcome } from "../../../rules/checks.js";
 
 export type RollCheckOptions = {
   actor: any;
@@ -29,21 +30,11 @@ export type CheckResult = {
   outcome: CheckOutcome | null;
 };
 
-const OUTCOME_LEVELS: CheckOutcome[] = ["critical-failure", "failure", "success", "critical-success"];
-const OUTCOME_TO_LEVEL = new Map<CheckOutcome, number>(
-  OUTCOME_LEVELS.map((outcome, index) => [outcome, index])
-);
-
 const OUTCOME_LABEL_KEY: Record<CheckOutcome, string> = {
   "critical-success": "RMRPG.Dialogs.Roll.Outcomes.CriticalSuccess",
   success: "RMRPG.Dialogs.Roll.Outcomes.Success",
   failure: "RMRPG.Dialogs.Roll.Outcomes.Failure",
   "critical-failure": "RMRPG.Dialogs.Roll.Outcomes.CriticalFailure"
-};
-
-const clampOutcomeLevel = (value: number) => {
-  if (!Number.isFinite(value)) return 0;
-  return Math.max(0, Math.min(OUTCOME_LEVELS.length - 1, Math.floor(value)));
 };
 
 const toStepValue = (value: unknown) => {
@@ -65,21 +56,6 @@ const extractNaturalD20 = (roll: any) => {
   const activeResult = Array.isArray(d20.results) ? d20.results.find((entry: any) => entry?.active !== false) : null;
   const value = Number(activeResult?.result ?? d20.total);
   return Number.isFinite(value) ? Math.floor(value) : null;
-};
-
-const resolveBaseOutcome = (total: number, dc: number, naturalD20: number | null): CheckOutcome => {
-  if (naturalD20 === 1) return "critical-failure";
-  if (naturalD20 === 20 || total >= dc + 5) return "critical-success";
-  if (total >= dc) return "success";
-  return "failure";
-};
-
-const applyOutcomeSteps = (base: CheckOutcome, passosDeSucessos: number, passosDeFalha: number, naturalD20: number | null) => {
-  // Natural 1 and natural 20 always lock the extreme result.
-  if (naturalD20 === 1 || naturalD20 === 20) return base;
-  const baseLevel = OUTCOME_TO_LEVEL.get(base) ?? 0;
-  const shiftedLevel = clampOutcomeLevel(baseLevel + passosDeSucessos - passosDeFalha);
-  return OUTCOME_LEVELS[shiftedLevel];
 };
 
 const buildFormulaLabel = (totalModifier: number) => {
@@ -193,8 +169,13 @@ export const rollSkillOrDerivedCheck = async ({
 
   let outcome: CheckOutcome | null = null;
   if (normalizedDc !== null) {
-    const baseOutcome = resolveBaseOutcome(rollTotal, normalizedDc, naturalD20);
-    outcome = applyOutcomeSteps(baseOutcome, successSteps, failureSteps, naturalD20);
+    outcome = resolveCheckOutcome({
+      total: rollTotal,
+      dc: normalizedDc,
+      naturalD20,
+      successSteps,
+      failureSteps
+    });
   }
 
   const content = await buildCheckChatContent({

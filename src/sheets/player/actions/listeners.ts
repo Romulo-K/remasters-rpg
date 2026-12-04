@@ -1,8 +1,9 @@
-import { RollModifier } from "../../actor/config.js";
+import type { RollModifier } from "../../actor/config.js";
 import { localize, normalizeBonusArray } from "../../global-functions/utils.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
 import { rollDamageWithDialog } from "../rolls/damage.js";
 import { runCheckFlow } from "../rolls/flow.js";
+import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../rolls/modifiers.js";
 import { bindDataActions } from "../../../ui/events/data-action-router.js";
 import { getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
 
@@ -67,65 +68,63 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
         const hitAttr = String(hit.attribute ?? "none");
         const hitAttrValue = hitAttr !== "none" ? Number(sheet.actor.system.attributes?.[hitAttr]?.value ?? 0) : 0;
         if (hitAttr !== "none") {
-          modifiers.push({
-            key: "attribute",
-            name: getAttributeLabel(hitAttr),
-            type: localize("RMRPG.Dialogs.Roll.Types.Attribute"),
-            value: Math.floor(hitAttrValue),
-            checked: true
-          });
+          modifiers.push(
+            createModifier({
+              key: "attribute",
+              name: getAttributeLabel(hitAttr),
+              kind: "attribute",
+              value: hitAttrValue
+            })
+          );
         }
 
         const hitBonuses = normalizeBonusArray(hit.bonuses);
         hitBonuses.forEach((bonus: any, index: number) => {
           const value = Number(bonus?.value ?? 0);
           const label = String(bonus?.label ?? "").trim();
-          modifiers.push({
-            key: `hit-bonus-${index}`,
-            name: label || localize("RMRPG.Dialogs.Roll.BonusFallback", { index: index + 1 }),
-            type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-            value: Math.floor(value),
-            checked: value !== 0
-          });
+          modifiers.push(
+            createModifier({
+              key: `hit-bonus-${index}`,
+              name: label || localize("RMRPG.Dialogs.Roll.BonusFallback", { index: index + 1 }),
+              kind: "untyped",
+              value,
+              checked: value !== 0
+            })
+          );
         });
 
-        modifiers.push({
-          key: "rank-bonus",
-          name: localize("RMRPG.Actor.RankBonus"),
-          type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-          value: Math.floor(rankBonus),
-          checked: true
-        });
+        modifiers.push(
+          createModifier({
+            key: "rank-bonus",
+            name: localize("RMRPG.Actor.RankBonus"),
+            kind: "rank",
+            value: rankBonus
+          })
+        );
       } else {
         const mod = Number(trigger.dataset.mod ?? 0);
-        modifiers.push({
-          key: "attack-mod",
-          name: localize("RMRPG.Dialogs.Roll.AttackBonus"),
-          type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-          value: Math.floor(mod),
-          checked: true
-        });
+        modifiers.push(
+          createModifier({
+            key: "attack-mod",
+            name: localize("RMRPG.Dialogs.Roll.AttackBonus"),
+            kind: "untyped",
+            value: mod
+          })
+        );
       }
 
       if (isPra) {
-        modifiers.push({
-          key: "pra",
-          name: localize("RMRPG.Actor.Actions.PraPenalty"),
-          type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-          value: -5,
-          checked: true
-        });
+        modifiers.push(
+          createModifier({
+            key: "pra",
+            name: localize("RMRPG.Actor.Actions.PraPenalty"),
+            kind: "untyped",
+            value: -5
+          })
+        );
       }
 
-      if (rankBonus !== 0) {
-        modifiers.push({
-          key: "reiki-surge",
-          name: localize("RMRPG.Actor.Reiki.Surge"),
-          type: localize("RMRPG.Dialogs.Roll.Types.State"),
-          value: Math.floor(rankBonus),
-          checked: false
-        });
-      }
+      modifiers.push(createSurgeModifier(sheet.actor));
 
       const title = localize("RMRPG.Dialogs.Roll.Title", {
         label: item?.name ?? localize("RMRPG.Actor.Actions.Attacks")
@@ -146,7 +145,7 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
             : null,
         reikiSurge: {
           sheet,
-          triggerModifierKey: "reiki-surge"
+          triggerModifierKey: REIKI_SURGE_MODIFIER_KEY
         }
       });
     },

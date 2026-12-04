@@ -1,3 +1,5 @@
+import { sumStackedModifiers, type StackableModifier } from "../../rules/modifiers.js";
+
 export { formatSigned } from "../../utils/text.js";
 
 export const localize = (key: string, data?: Record<string, any>) =>
@@ -26,5 +28,5 @@ export const normalizeBonusArray = (bonuses: unknown) => {
   return [];
 };
 
-export const sumModifiers = (modifiers: { value: number; checked: boolean }[]) =>
-  modifiers.reduce((total, modifier) => total + (modifier.checked ? modifier.value : 0), 0);
+/** Soma respeitando as regras de acúmulo por tipo (livro, Cap. 5). */
+export const sumModifiers = (modifiers: StackableModifier[]) => sumStackedModifiers(modifiers);

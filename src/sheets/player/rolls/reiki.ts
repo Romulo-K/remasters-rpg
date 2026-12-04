@@ -1,5 +1,6 @@
 import { localize } from "../../global-functions/utils.js";
 import { escapeHtml } from "../item-summary.js";
+import { isReikiCheckFailure, REIKI_CHECK_DC } from "../../../rules/reiki.js";
 
 const buildReikiChatContent = (params: {
   actor: any;
@@ -46,8 +47,8 @@ export const rollReikiSurge = async (
   const roll = await new Roll("1d6").evaluate();
   const total = Number(roll.total ?? 0);
   const speaker = ChatMessage.getSpeaker({ actor: sheet.actor });
-  const thresholdRaw = Number(options.lossThreshold ?? 3);
-  const lossThreshold = Number.isFinite(thresholdRaw) ? Math.max(1, Math.floor(thresholdRaw)) : 3;
+  const thresholdRaw = Number(options.lossThreshold ?? REIKI_CHECK_DC);
+  const lossThreshold = Number.isFinite(thresholdRaw) ? Math.max(1, Math.floor(thresholdRaw)) : REIKI_CHECK_DC;
 
   const reikiData = sheet.actor.system.player?.reiki ?? {};
   const current = Math.max(0, Math.floor(Number(reikiData.current ?? 0)));
@@ -55,7 +56,7 @@ export const rollReikiSurge = async (
 
   let next = current;
   let messageKey = "RMRPG.Chat.ReikiNoLoss";
-  if (total < lossThreshold) {
+  if (isReikiCheckFailure(total, lossThreshold)) {
     next = Math.max(0, current - 1);
     messageKey = "RMRPG.Chat.ReikiLoss";
   }

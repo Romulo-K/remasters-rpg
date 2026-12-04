@@ -74,7 +74,8 @@
         "Evolutions": "Evoluções"
       },
       "Reiki": {
-        "Surge": "Surto de Reiki"
+        "Surge": "Surto de Reiki",
+        "SurgeOvercome": "Surto de Reiki — Ultrapassar Limites"
       },
       "Damage": {
         "Normal": "Normal",
@@ -267,10 +268,14 @@
         "Types": {
           "Attribute": "Atributo",
           "State": "Estado",
-          "Skill": "Habilidade",
+          "Skill": "Treinamento",
           "Situational": "Situacional",
-          "Untyped": "Sem Tipo"
-        }
+          "Untyped": "Sem Tipo",
+          "Rank": "Bônus de Rank",
+          "Training": "Treinamento",
+          "Ability": "Habilidade"
+        },
+        "IgnoredSameType": "ignorado: outro bônus do mesmo tipo é maior"
       },
       "Damage": {
         "Title": "Rolagem de Dano: {label}",

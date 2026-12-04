@@ -60,6 +60,9 @@ export const ITEM_STATUS_ICONS: Record<string, string> = {
 export type RollModifier = {
   key?: string;
   name: string;
+  /** Tipo mecânico do modificador (ver src/rules/modifiers.ts). */
+  kind?: import("../../rules/modifiers.js").ModifierKind;
+  /** Rótulo exibido do tipo. */
   type: string;
   value: number;
   checked: boolean;

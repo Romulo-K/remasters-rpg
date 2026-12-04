@@ -2,6 +2,8 @@ import { normalizeDamageType } from "../../../abilities/normalizers.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
 import { localize, normalizeBonusArray } from "../../global-functions/utils.js";
 import { collectTagNames } from "../../../utils/tags.js";
+import { resolveAppliedModifiers } from "../../../rules/modifiers.js";
+import { createModifier, getCustomModifierKindOptions } from "./modifiers.js";
 const DESTRUCTION_DIE_BY_LEVEL = {
     1: "",
     2: "d4",
@@ -53,13 +55,7 @@ const toEvaluableFormula = (value) => {
     return trimmed;
 };
 export const getDamageTypeLabel = (damageType) => localize(DAMAGE_TYPE_META[damageType].labelKey);
-export const getModifierTypeOptions = () => [
-    localize("RMRPG.Dialogs.Roll.Types.Attribute"),
-    localize("RMRPG.Dialogs.Roll.Types.State"),
-    localize("RMRPG.Dialogs.Roll.Types.Skill"),
-    localize("RMRPG.Dialogs.Roll.Types.Situational"),
-    localize("RMRPG.Dialogs.Roll.Types.Untyped")
-];
+export const getModifierTypeOptions = () => getCustomModifierKindOptions();
 export const getDamageTypeOptions = () => Object.keys(DAMAGE_TYPE_META).map((key) => ({
     value: key,
     label: localize(DAMAGE_TYPE_META[key].labelKey)
@@ -101,11 +97,12 @@ export const buildDamageEntriesFromItem = (actor, item) => {
         if (attributeKey !== "none") {
             const attributeValue = toSafeInteger(actor?.system?.attributes?.[attributeKey]?.value, 0);
             modifiers.push({
-                key: "damage-attribute",
-                name: getAttributeLabel(attributeKey),
-                type: localize("RMRPG.Dialogs.Roll.Types.Attribute"),
-                value: attributeValue,
-                checked: true,
+                ...createModifier({
+                    key: "damage-attribute",
+                    name: getAttributeLabel(attributeKey),
+                    kind: "attribute",
+                    value: attributeValue
+                }),
                 damageType: baseType
             });
         }
@@ -195,7 +192,11 @@ export const evaluateDamageTerms = async (entries) => {
 export const evaluateDamageRollResult = async (params) => {
     const { actor, item, itemName = "", sourceLabel = "", dialogResult } = params;
     const rolledTerms = await evaluateDamageTerms(dialogResult.entries);
-    const selectedModifiers = dialogResult.modifiers.filter((modifier) => modifier.checked).map((entry) => ({ ...entry }));
+    // Regras de acúmulo por tipo: modificadores do mesmo tipo não somam (livro, Cap. 5).
+    const appliedFlags = resolveAppliedModifiers(dialogResult.modifiers);
+    const selectedModifiers = dialogResult.modifiers
+        .filter((modifier, index) => modifier.checked && appliedFlags[index])
+        .map((entry) => ({ ...entry }));
     const modifierTotal = selectedModifiers.reduce((sum, modifier) => sum + toSafeInteger(modifier.value, 0), 0);
     const subtotal = rolledTerms.reduce((sum, term) => sum + term.total, 0) + modifierTotal;
     const safeMultiplier = Number.isFinite(Number(dialogResult.criticalMultiplier)) ? Number(dialogResult.criticalMultiplier) : 1;

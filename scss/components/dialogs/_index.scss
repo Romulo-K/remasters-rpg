@@ -274,3 +274,15 @@
     opacity: 0.75;
   }
 }
+
+// Modificadores ignorados pela regra de acúmulo (mesmo tipo, vale só o maior).
+.rmrpg-roll-table tr.is-ignored td {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.rmrpg-roll-table tr.is-ignored td:first-child .rmrpg-roll-ignored {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.85em;
+}

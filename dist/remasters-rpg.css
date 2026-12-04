@@ -3302,6 +3302,17 @@
   opacity: 0.75;
 }
 
+.rmrpg-roll-table tr.is-ignored td {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.rmrpg-roll-table tr.is-ignored td:first-child .rmrpg-roll-ignored {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.85em;
+}
+
 .chat-message:has(.rmrpg-check-card) {
   background: transparent;
   border: 0;

@@ -2,18 +2,12 @@ import { localize } from "../../global-functions/utils.js";
 import { SYSTEM_ID } from "../../../constants.js";
 import { formatSigned } from "../../../utils/text.js";
 import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
-const OUTCOME_LEVELS = ["critical-failure", "failure", "success", "critical-success"];
-const OUTCOME_TO_LEVEL = new Map(OUTCOME_LEVELS.map((outcome, index) => [outcome, index]));
+import { resolveCheckOutcome } from "../../../rules/checks.js";
 const OUTCOME_LABEL_KEY = {
     "critical-success": "RMRPG.Dialogs.Roll.Outcomes.CriticalSuccess",
     success: "RMRPG.Dialogs.Roll.Outcomes.Success",
     failure: "RMRPG.Dialogs.Roll.Outcomes.Failure",
     "critical-failure": "RMRPG.Dialogs.Roll.Outcomes.CriticalFailure"
-};
-const clampOutcomeLevel = (value) => {
-    if (!Number.isFinite(value))
-        return 0;
-    return Math.max(0, Math.min(OUTCOME_LEVELS.length - 1, Math.floor(value)));
 };
 const toStepValue = (value) => {
     const parsed = Number(value ?? 0);
@@ -36,23 +30,6 @@ const extractNaturalD20 = (roll) => {
     const activeResult = Array.isArray(d20.results) ? d20.results.find((entry) => entry?.active !== false) : null;
     const value = Number(activeResult?.result ?? d20.total);
     return Number.isFinite(value) ? Math.floor(value) : null;
-};
-const resolveBaseOutcome = (total, dc, naturalD20) => {
-    if (naturalD20 === 1)
-        return "critical-failure";
-    if (naturalD20 === 20 || total >= dc + 5)
-        return "critical-success";
-    if (total >= dc)
-        return "success";
-    return "failure";
-};
-const applyOutcomeSteps = (base, passosDeSucessos, passosDeFalha, naturalD20) => {
-    // Natural 1 and natural 20 always lock the extreme result.
-    if (naturalD20 === 1 || naturalD20 === 20)
-        return base;
-    const baseLevel = OUTCOME_TO_LEVEL.get(base) ?? 0;
-    const shiftedLevel = clampOutcomeLevel(baseLevel + passosDeSucessos - passosDeFalha);
-    return OUTCOME_LEVELS[shiftedLevel];
 };
 const buildFormulaLabel = (totalModifier) => {
     if (totalModifier === 0)
@@ -135,8 +112,13 @@ export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc 
     const failureSteps = toStepValue(passosDeFalha);
     let outcome = null;
     if (normalizedDc !== null) {
-        const baseOutcome = resolveBaseOutcome(rollTotal, normalizedDc, naturalD20);
-        outcome = applyOutcomeSteps(baseOutcome, successSteps, failureSteps, naturalD20);
+        outcome = resolveCheckOutcome({
+            total: rollTotal,
+            dc: normalizedDc,
+            naturalD20,
+            successSteps,
+            failureSteps
+        });
     }
     const content = await buildCheckChatContent({
         actor,

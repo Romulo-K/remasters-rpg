@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.0-alpha] - 2026-12-03 — Etapa 1: Testes e rolagens
+
+### Changed (alinhamento com o livro Remasters — Edição Gold Revisada)
+- Graus de sucesso: sucesso crítico agora exige 20 natural ou total ≥ CD + 10 (antes CD + 5).
+- Falha catastrófica agora ocorre com 1 natural ou total ≤ CD − 10 (antes só 1 natural).
+- Modificadores de rolagem passam a ter tipo mecânico (Atributo, Bônus de Rank, Treinamento, Estado,
+  Habilidade, Situacional, Sem Tipo). Entre bônus do mesmo tipo vale só o maior, e o mesmo para
+  penalidades; penalidades sem tipo sempre acumulam. O diálogo mostra riscados os modificadores ignorados.
+  A regra também vale para os modificadores do diálogo de dano.
+- Surto de Reiki (Ultrapassar Limites) usa a tabela do livro: D/C +2, B/A +3, S +4, como bônus de habilidade,
+  disponível em ataques com arma, ataques de habilidade, testes simples (treinamentos) e testes de atributo.
+
+### Added
+- Iniciativa configurada como d20 + Atenção, com desempate por Atenção e PJ antes de PN.
+  Rolar Iniciativa pela ficha durante um combate rola no rastreador de combate.
+- Testes de atributo (Reflexo, Vigor, Determinação) pela ficha agora abrem o diálogo de modificadores.
+- Módulos de regra puros em `src/rules/` (checks, modifiers, reiki, initiative) com testes automáticos (`npm test`).
+
 ## [0.2.0-alpha] - 2026-02-19
 
 ### Added

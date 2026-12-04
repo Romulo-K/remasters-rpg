@@ -2,6 +2,7 @@ import { localize } from "../../global-functions/utils.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
 import { openSkillSettings } from "./dialogs.js";
 import { runCheckFlow } from "../rolls/flow.js";
+import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../rolls/modifiers.js";
 export const bindPlayerSkillListeners = (sheet, html) => {
     html.find("[data-action='roll-skill']").on("click", async (event) => {
         event.preventDefault();
@@ -16,38 +17,28 @@ export const bindPlayerSkillListeners = (sheet, html) => {
         const rankBonus = Number(sheet.actor.system.rank?.bonus ?? 0);
         const attributeValue = Number(sheet.actor.system.attributes?.[attribute]?.value ?? 0);
         const modifiers = [
-            {
+            createModifier({
                 key: "attribute",
                 name: getAttributeLabel(attribute),
-                type: localize("RMRPG.Dialogs.Roll.Types.Attribute"),
-                value: Math.floor(attributeValue),
-                checked: true
-            },
-            {
+                kind: "attribute",
+                value: attributeValue
+            }),
+            createModifier({
                 key: "skill-bonus",
                 name: localize("RMRPG.Dialogs.Roll.SkillBonus"),
-                type: localize("RMRPG.Dialogs.Roll.Types.Skill"),
-                value: Math.floor(bonus),
+                kind: "training",
+                value: bonus,
                 checked: bonus !== 0
-            },
-            {
+            }),
+            createModifier({
                 key: "rank-bonus",
                 name: localize("RMRPG.Actor.RankBonus"),
-                type: localize("RMRPG.Dialogs.Roll.Types.Untyped"),
-                value: Math.floor(rankBonus),
+                kind: "rank",
+                value: rankBonus,
                 checked: trained
-            }
+            }),
+            createSurgeModifier(sheet.actor)
         ];
-        const reikiValue = Math.floor(rankBonus / 2);
-        if (reikiValue !== 0) {
-            modifiers.push({
-                key: "reiki-surge",
-                name: localize("RMRPG.Actor.Reiki.Surge"),
-                type: localize("RMRPG.Dialogs.Roll.Types.State"),
-                value: reikiValue,
-                checked: false
-            });
-        }
         const title = localize("RMRPG.Dialogs.Roll.Title", { label: label || localize("RMRPG.Actor.Skills.Title") });
         await runCheckFlow({
             actor: sheet.actor,
@@ -56,7 +47,7 @@ export const bindPlayerSkillListeners = (sheet, html) => {
             modifiers,
             reikiSurge: {
                 sheet,
-                triggerModifierKey: "reiki-surge"
+                triggerModifierKey: REIKI_SURGE_MODIFIER_KEY
             }
         });
     });

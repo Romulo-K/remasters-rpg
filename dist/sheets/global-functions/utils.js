@@ -1,3 +1,4 @@
+import { sumStackedModifiers } from "../../rules/modifiers.js";
 export { formatSigned } from "../../utils/text.js";
 export const localize = (key, data) => data ? game.i18n.format(key, data) : game.i18n.localize(key);
 export const parseNumericInput = (rawValue) => {
@@ -21,4 +22,5 @@ export const normalizeBonusArray = (bonuses) => {
     }
     return [];
 };
-export const sumModifiers = (modifiers) => modifiers.reduce((total, modifier) => total + (modifier.checked ? modifier.value : 0), 0);
+/** Soma respeitando as regras de acúmulo por tipo (livro, Cap. 5). */
+export const sumModifiers = (modifiers) => sumStackedModifiers(modifiers);
