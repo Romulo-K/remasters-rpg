@@ -201,7 +201,7 @@
   .section-action {
     @extend %inline-center;
     @include cm.icon-action-button(t.$control-lg, t.$control-lg, t.$radius-pill);
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
     padding: 0;
   }
 }

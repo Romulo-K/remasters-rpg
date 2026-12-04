@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.0-rc.3] - 2026-12-04 — Etapa 11: ajustes finos
+
+### Fixed
+- Letras cortadas nos títulos de seção dos temas Heróis (a fonte inclinada passava da caixa) e nos números
+  com fontes de impacto (HP, Reiki, atributos, VD/Movimento).
+- Ficha de habilidade sem rolagem (nem barra, nem roda do mouse): agora o corpo de toda ficha de item rola
+  sozinho, sem depender de alturas em porcentagem.
+- Texto em cor de destaque com pouco contraste nos temas escuros (selos de etiqueta, rótulos): passou a usar a
+  cor de leitura do tema.
+
+### Changed
+- **Cartão de item no chat** redesenhado: cabeçalho com ícone, tipo e categoria; estatísticas da arma (dano com
+  atributo e tipo, empunhadura, alcance, munição, perfuração, peso, preço); traços em selos; descrição com cada
+  traço em subtítulo destacado. Segue o tema escolhido.
+- **Heróis (escuro)** mais heroico e com contraste alto (textos de 7:1 a 17:1): capa com diagonal azul/vermelha,
+  raios dourados e linhas de velocidade; nome em amarelo com contorno preto e sombra 3D vermelha; holofote
+  dourado no fundo; botões vermelhos, aba ativa dourada, filete dourado nos cartões e rótulos dos números em
+  dourado.
+- Selos do cabeçalho do item nos temas Heróis com fundo sólido e contorno de tinta, mantendo as cores de
+  categoria (verde) e de traço ofensivo (vermelho).
+
 ## [1.1.0-rc.2] - 2026-12-04 — Etapa 11: ajustes
 
 ### Added

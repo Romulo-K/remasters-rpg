@@ -1,14 +1,52 @@
-<div class="rmrpg-item-chat">
-  <h2>{{itemName}}</h2>
-  <p>
-    <strong>{{tagsLabel}}:</strong>
-    {{#if hasTags}}
-      {{#each tags}}
-        <span class="item-chat-tag">{{rmrpgTag this}}</span>
-      {{/each}}
-    {{else}}
-      <span class="item-chat-tag item-chat-tag-empty">-</span>
-    {{/if}}
-  </p>
-  <div class="rmrpg-item-chat-body">{{{description}}}</div>
-</div>
+{{!-- Cartão de item no chat (Etapa 11): ícone, tipo, estatísticas, traços e descrição. --}}
+<article class="rmrpg-item-card rmrpg-item-card--{{itemType}}">
+  {{> "systems/remasters-rpg/templates/chat/cards/_meta-header.hbs"
+    headerClass="rmrpg-feat-header"
+    avatarClass="rmrpg-feat-avatar"
+    metaClass="rmrpg-feat-meta"
+    nameClass="rmrpg-feat-name"
+    userClass="rmrpg-feat-user"
+    actorImg=actorImg
+    actorName=actorName
+    createdBy=createdBy
+  }}
+
+  <header class="rmrpg-item-card-head">
+    {{#if itemImg}}<img class="rmrpg-item-card-icon" src="{{itemImg}}" alt="" />{{/if}}
+    <div class="rmrpg-item-card-titles">
+      <h3 class="rmrpg-item-card-title">{{itemName}}</h3>
+      <div class="rmrpg-item-card-subtitle">
+        <i class="fas {{typeIcon}}" aria-hidden="true"></i>
+        <span>{{typeLabel}}</span>
+        {{#if categoryLabel}}<span class="rmrpg-item-card-dot">•</span><span>{{categoryLabel}}</span>{{/if}}
+      </div>
+    </div>
+  </header>
+
+  {{#if hasStats}}
+  <dl class="rmrpg-item-card-stats">
+    {{#each stats}}
+    <div class="rmrpg-item-card-stat">
+      <dt><i class="fas {{this.icon}}" aria-hidden="true"></i> {{this.label}}</dt>
+      <dd>{{this.value}}</dd>
+    </div>
+    {{/each}}
+  </dl>
+  {{/if}}
+
+  {{#if hasTraits}}
+  <div class="rmrpg-item-card-traits" aria-label="{{traitsLabel}}">
+    {{#each traits}}<span class="rmrpg-item-card-trait">{{this}}</span>{{/each}}
+  </div>
+  {{/if}}
+
+  {{#if hasTags}}
+  <div class="rmrpg-item-card-traits rmrpg-item-card-tags" aria-label="{{tagsLabel}}">
+    {{#each tags}}<span class="rmrpg-item-card-trait is-tag">{{rmrpgTag this}}</span>{{/each}}
+  </div>
+  {{/if}}
+
+  {{#if hasDescription}}
+  <section class="rmrpg-item-card-description">{{{description}}}</section>
+  {{/if}}
+</article>

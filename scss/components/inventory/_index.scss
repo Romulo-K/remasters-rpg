@@ -95,7 +95,7 @@
   .category-count {
     background: var(--rm-accent-soft);
     border-radius: 999px;
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
     font-size: 0.7rem;
     font-weight: 700;
     padding: 0.1rem 0.5rem;
@@ -105,7 +105,7 @@
     @include m.icon-action-button(1.55rem, 1.55rem, 6px);
 
     &:hover {
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
     }
   }
 
@@ -185,7 +185,7 @@
     white-space: nowrap;
 
     &:hover {
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
     }
   }
 
@@ -211,7 +211,7 @@
 
   .qty-btn {
     @include m.icon-action-button(1.6rem, 1.6rem, 6px);
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
   }
 
   .item-weight {
@@ -233,7 +233,7 @@
 
   .item-status.status-hand {
     border-color: var(--rm-accent);
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
   }
 
   .item-status.status-dropped {
@@ -245,7 +245,7 @@
     @include m.icon-action-button(2rem, 2rem, 6px);
 
     &:hover {
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
     }
   }
 

@@ -6,7 +6,7 @@
       background: var(--rm-surface-2);
       border: 1px solid var(--rm-border);
       border-radius: 5px;
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
       display: inline-flex;
       font-size: 0.62rem;
       font-weight: 700;
@@ -19,7 +19,7 @@
 
     .tag-pill.is-locked {
       background: var(--rm-accent-soft);
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
     }
 
     .tag-pill.is-category {
@@ -75,7 +75,7 @@
       background: var(--rm-surface);
       border: 1px dashed var(--rm-border);
       border-radius: 999px;
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
       cursor: pointer;
       display: inline-flex;
       height: 1.4rem;
@@ -148,7 +148,7 @@
     }
 
     .tag-suggestion-name {
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
       font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.04em;

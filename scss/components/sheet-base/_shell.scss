@@ -31,6 +31,9 @@
 .rmrpg-sheet {
   color: var(--rm-text);
   font-family: var(--rm-font-body);
+  // Altura da janela: sem isso o corpo da ficha não tem limite e a rolagem some (fichas de item).
+  height: 100%;
+  min-height: 0;
 
   // Números sem as setinhas do navegador (ocupam espaço e desalinham os valores).
   input[type="number"] {
@@ -376,7 +379,7 @@
     &:not(:disabled):hover {
       background: var(--rm-on-header);
       border-color: var(--rm-on-header);
-      color: var(--rm-accent);
+      color: var(--rm-accent-strong);
     }
   }
 
@@ -432,10 +435,11 @@
   .stat-tile .stat-input {
     background: transparent;
     border: 1px dashed transparent;
-    height: 2rem;
-    padding: 0;
+    height: 2.3rem;
+    line-height: normal;
+    padding: 0 0.2em;
     text-align: center;
-    width: 4rem;
+    width: 4.2rem;
 
     &:hover {
       border-color: var(--rm-border-strong);
@@ -630,17 +634,19 @@
   }
 
   .bar-input {
+    line-height: normal;
+    overflow: visible;
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--rm-radius-sm);
     box-shadow: none;
     color: inherit;
     font: inherit;
-    height: 1.25rem;
-    padding: 0 0.15rem;
+    height: 1.45rem;
+    padding: 0 0.25rem 0 0.1rem;
     text-align: right;
     text-shadow: inherit;
-    width: 2.6rem;
+    width: 2.9rem;
 
     &:hover {
       border-color: color-mix(in srgb, var(--rm-bar-text) 40%, transparent);
@@ -859,9 +865,9 @@
     font-family: var(--rm-number-font);
     font-size: 2rem;
     font-weight: 700;
-    height: 2.4rem;
-    line-height: 1;
-    padding: 0;
+    height: 2.6rem;
+    line-height: normal;
+    padding: 0 0.2em;
     text-align: center;
     width: 100%;
 
@@ -906,7 +912,28 @@
   }
 }
 
-// ---------- Ficha de item: cabeçalho no mesmo padrão da ficha de ator ----------
+// ---------- Ficha de item ----------
+// Cabeçalho e abas fixos; só o corpo rola (roda do mouse e barra de rolagem).
+.rmrpg-sheet.rmrpg-item-sheet {
+  display: flex;
+  flex-direction: column;
+
+  > .sheet-header,
+  > nav.tabs {
+    flex: 0 0 auto;
+  }
+
+  > .sheet-body {
+    // Base 0: ocupa o espaço que sobra em vez de crescer com o conteúdo.
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+// Cabeçalho no mesmo padrão da ficha de ator.
 .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
   background: var(--rm-header-image), var(--rm-header-bg);
   border: var(--rm-card-border-width) solid var(--rm-card-border);

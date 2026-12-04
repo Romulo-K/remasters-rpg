@@ -1,86 +1,90 @@
-// Tema Heróis (escuro): o mesmo quadrinho numa edição noturna — céu azul-noite, retícula clara,
-// tinta preta, amarelo de destaque e explosão de ação em vermelho e roxo.
+// Tema Heróis (escuro): capa noturna de quadrinho de herói — holofote dourado sobre azul-meia-noite,
+// tinta preta, vermelho de capa e dourado de emblema. Contraste alto para leitura (textos ≥ 7:1).
 .rmrpg-theme-hero-dark {
   color-scheme: dark;
 
-  --rm-bg: #0f1326;
-  --rm-bg-image: radial-gradient(rgba(140, 170, 255, 0.11) 1.1px, transparent 1.3px);
-  --rm-bg-size: 9px 9px;
-  --rm-surface: #1a1f38;
-  --rm-surface-2: #212746;
-  --rm-surface-3: #2c3358;
-  --rm-border: #3a4370;
-  --rm-border-strong: #050508;
-  --rm-card-border: #050508;
+  --rm-bg: #0a0e1f;
+  // Holofote no alto + retícula. Um tamanho por camada (o holofote não se repete).
+  --rm-bg-image: radial-gradient(ellipse 70% 45% at 50% -5%, rgba(255, 210, 63, 0.16), transparent 70%),
+    radial-gradient(rgba(150, 180, 255, 0.12) 1.1px, transparent 1.3px);
+  --rm-bg-size: 100% 100%, 9px 9px;
+  --rm-surface: #161b33;
+  --rm-surface-2: #1d2342;
+  --rm-surface-3: #283057;
+  --rm-border: #4a5590;
+  --rm-border-strong: #000000;
+  --rm-card-border: #000000;
 
-  --rm-text: #f6f1e3;
-  --rm-text-soft: #c9c4b4;
-  --rm-text-muted: #8d8a9c;
+  --rm-text: #fdf9ee;
+  --rm-text-soft: #e6e0cf;
+  --rm-text-muted: #b2b6cf;
 
-  --rm-accent: #3d7bff;
-  --rm-accent-strong: #2a5fd6;
-  --rm-accent-hover: #5a8fff;
-  --rm-accent-muted: #2d3f75;
-  --rm-accent-soft: #1d2b55;
-  --rm-accent-text: #8fb3ff;
+  // Vermelho de capa nos botões; dourado como cor de texto de destaque (lê bem no escuro).
+  --rm-accent: #d81f26;
+  --rm-accent-strong: #a8141a;
+  --rm-accent-hover: #f0333a;
+  --rm-accent-muted: #7a2a35;
+  --rm-accent-soft: #3a1823;
+  --rm-accent-text: #ffd23f;
   --rm-on-accent: #ffffff;
-  --rm-accent-ring: rgba(61, 123, 255, 0.45);
+  --rm-accent-ring: rgba(255, 210, 63, 0.5);
 
-  --rm-attack: #ff4a3d;
-  --rm-arcane: #b07bff;
+  --rm-attack: #ff5a4f;
+  --rm-arcane: #c39bff;
 
   --rm-danger: #ff3b30;
-  --rm-danger-soft: #3f1418;
-  --rm-danger-border: #8a2a2a;
-  --rm-danger-text: #ff8a80;
+  --rm-danger-soft: #45161b;
+  --rm-danger-border: #b0353a;
+  --rm-danger-text: #ffaaa3;
   --rm-success: #2fc25a;
-  --rm-success-soft: #13301f;
-  --rm-success-border: #2b6b40;
-  --rm-success-text: #7ee59b;
+  --rm-success-soft: #123320;
+  --rm-success-border: #3a8a55;
+  --rm-success-text: #9af0b4;
   --rm-warning: #ffd400;
-  --rm-warning-soft: #3a3110;
-  --rm-warning-border: #7a6514;
-  --rm-warning-text: #ffe066;
+  --rm-warning-soft: #3d3310;
+  --rm-warning-border: #a08414;
+  --rm-warning-text: #ffe680;
   --rm-on-warning: #121212;
 
-  --rm-hp-from: #1fae45;
-  --rm-hp-to: #7ad94a;
-  --rm-reiki-from: #ffcf00;
-  --rm-reiki-to: #ff8a00;
+  --rm-hp-from: #1fb44a;
+  --rm-hp-to: #8ae35a;
+  --rm-reiki-from: #ffd400;
+  --rm-reiki-to: #ff7a00;
   --rm-temp: #ffd400;
-  --rm-bar-track: #0a0d1c;
+  --rm-bar-track: #060914;
   --rm-bar-text: #ffffff;
   --rm-bar-text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
 
-  --rm-input-bg: #11152b;
-  --rm-input-border: #050508;
+  --rm-input-bg: #0e1226;
+  --rm-input-border: #000000;
 
-  // Explosão de ação noturna: raios amarelos sobre vermelho e roxo.
-  --rm-header-bg: linear-gradient(120deg, #7a1022 0%, #3b1468 100%);
-  --rm-header-image: repeating-conic-gradient(from 0deg at 82% 55%, rgba(255, 212, 0, 0.16) 0deg 5deg, transparent 5deg 12deg);
+  // Capa: diagonal azul-herói / vermelho-capa com raios dourados.
+  --rm-header-bg: linear-gradient(112deg, #0b2470 0%, #1a46c4 46%, #000000 46.4%, #000000 47.2%, #b3121f 47.6%, #e8262b 100%);
+  --rm-header-image: repeating-conic-gradient(from 0deg at 84% 50%, rgba(255, 212, 0, 0.26) 0deg 4deg, transparent 4deg 11deg);
   --rm-on-header: #ffd400;
-  --rm-on-header-soft: #f6f1e3;
-  --rm-tab-text: #f6f1e3;
-  --rm-tab-hover-bg: #2c3358;
-  --rm-tab-active-bg: #ff3b30;
-  --rm-tab-active-text: #ffffff;
+  --rm-on-header-soft: #ffffff;
+  --rm-tab-text: #fdf9ee;
+  --rm-tab-hover-bg: #283057;
+  --rm-tab-active-bg: #ffd400;
+  --rm-tab-active-text: #121212;
 
   --rm-radius: 4px;
   --rm-radius-sm: 3px;
   --rm-card-border-width: 2px;
-  --rm-shadow: 4px 4px 0 #000000;
+  --rm-shadow: 4px 4px 0 #000000, inset 0 3px 0 rgba(255, 210, 63, 0.55);
   --rm-shadow-raised: 6px 6px 0 #000000;
   --rm-button-shadow: 2px 2px 0 #000000;
 
   // Tinta e cores de quadrinho
-  --rm-ink: #050508;
+  --rm-ink: #000000;
   --rm-pop-yellow: #ffd400;
-  --rm-pop-red: #ff3b30;
-  --rm-pop-blue: #3d7bff;
+  --rm-pop-red: #e8262b;
+  --rm-pop-blue: #2f6bff;
   --rm-on-pop: #ffffff;
   --rm-caption-text: #121212;
+  --rm-caption-icon: #c4161c;
   --rm-name-outline: #000000;
-  --rm-pill-bg: #f6f1e3;
+  --rm-pill-bg: #fdf9ee;
   --rm-pill-text: #121212;
 
   --rm-font-display: "RMRPG Bangers", "Impact", sans-serif;
@@ -88,6 +92,48 @@
   --rm-display-transform: uppercase;
   --rm-display-spacing: 0.06em;
   --rm-title-size: 1.05rem;
-  --rm-name-size: 2.4rem;
+  --rm-name-size: 2.5rem;
   --rm-number-font: "RMRPG Bangers", "Impact", sans-serif;
+}
+
+// Acabamentos só da versão escura.
+.rmrpg-theme-hero-dark {
+  // Nome com contorno preto completo e sombra 3D vermelha, como título de capa.
+  .rmrpg-sheet.rmrpg-actor-sheet .charname input,
+  .rmrpg-sheet.rmrpg-item-sheet .sheet-header .charname input,
+  .chat-message .message-content .rmrpg-item-card-title {
+    text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 5px 5px 0 #b3121f;
+  }
+
+  .rmrpg-sheet.rmrpg-actor-sheet {
+    // Rótulos dos números em dourado, números brancos com contorno.
+    .stat-label,
+    .resistance-label,
+    .attribute-label {
+      color: #ffd23f;
+    }
+
+    .stat-value,
+    .stat-tile .stat-input,
+    .attribute-value-input,
+    .resistance-value,
+    .derived-value {
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .derived-item i {
+      color: #ffd23f;
+    }
+
+    .stat-tile {
+      box-shadow: 4px 4px 0 #000, inset 0 3px 0 rgba(255, 210, 63, 0.55);
+    }
+
+    .header-art {
+      // Linhas de velocidade por cima dos raios.
+      background-image: var(--rm-header-image),
+        repeating-linear-gradient(112deg, transparent 0 26px, rgba(255, 255, 255, 0.05) 26px 28px);
+    }
+  }
 }

@@ -5,6 +5,15 @@
       "ReikiNoLoss": "{name} rolou {total} e não perdeu carga de Reiki.",
       "DamageApplied": "{name} recebeu {damage} de dano.",
       "DamageAbsorbed": "{name} absorveu {soak} de dano e recebeu {damage} de dano."
+    },
+    "ItemChat": {
+      "Damage": "Dano",
+      "Grip": "Empunhadura",
+      "Range": "Alcance",
+      "Piercing": "Perfuração",
+      "Weight": "Peso",
+      "Price": "Preço",
+      "Traits": "Traços"
     }
   }
 }

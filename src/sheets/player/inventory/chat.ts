@@ -1,17 +1,97 @@
 import { ChatMessage, enrichHTML } from "../../../foundry/compat.js";
 import { collectItemTags } from "../item-summary.js";
-import { renderChatCard } from "../../../ui/chat/render.js";
+import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
+import { normalizeWeaponData } from "../../../rules/weapon-data.js";
+import { RANK_BONUS_ATTRIBUTE, VALUED_TRAITS } from "../../../rules/attacks.js";
 
-export const sendInventoryItemToChat = async (sheet: any, item: any) => {
-  const tags = collectItemTags(item);
-  const description = await enrichHTML(String(item.system?.description ?? ""));
+type Localize = (key: string) => string;
+export type ItemChatStat = { label: string; value: string; icon: string };
 
-  const content = await renderChatCard("inventory-item", {
-    itemName: String(item.name ?? "-"),
-    tagsLabel: game.i18n.localize("RMRPG.Common.Tags"),
+const capitalize = (value: string) => (value ? `${value[0].toUpperCase()}${value.slice(1)}` : value);
+const ITEM_TYPE_ICONS: Record<string, string> = {
+  weapon: "fa-khanda",
+  consumable: "fa-flask",
+  item: "fa-box-open",
+  misc: "fa-toolbox"
+};
+
+const attributeLabel = (key: string, localize: Localize) => {
+  if (!key || key === "none") return "";
+  if (key === RANK_BONUS_ATTRIBUTE) return localize("RMRPG.Actor.RankBonus");
+  return localize(`RMRPG.Actor.Attributes.${capitalize(key)}`);
+};
+
+/** Dados do cartão de item no chat (puro, para teste). */
+export const buildItemChatData = (item: any, localize: Localize) => {
+  const type = String(item?.type ?? "item");
+  const system = item?.system ?? {};
+  const stats: ItemChatStat[] = [];
+  let traits: string[] = [];
+  let categoryLabel = "";
+
+  if (type === "weapon") {
+    const weapon = normalizeWeaponData(system.weapon);
+    categoryLabel = localize(`RMRPG.Item.Weapon.Category.${capitalize(weapon.category)}`);
+    const attr = attributeLabel(weapon.resolvedDamageAttribute, localize);
+    const dice = weapon.dice > 0 ? `${weapon.dice}${weapon.die}` : "0";
+    const damageType = localize(`RMRPG.Item.Weapon.DamageType.${capitalize(weapon.damageType)}`);
+    stats.push({ label: localize("RMRPG.ItemChat.Damage"), value: `${dice}${attr ? ` + ${attr}` : ""} · ${damageType}`, icon: "fa-burst" });
+    stats.push({
+      label: localize("RMRPG.ItemChat.Grip"),
+      value: localize(weapon.grip === "two" ? "RMRPG.Attack.GripTwo" : "RMRPG.Attack.GripOne"),
+      icon: "fa-hand-fist"
+    });
+    if (weapon.category !== "melee" && (weapon.distance.effective > 0 || weapon.distance.max > 0)) {
+      stats.push({ label: localize("RMRPG.ItemChat.Range"), value: `${weapon.distance.effective} / ${weapon.distance.max}`, icon: "fa-crosshairs" });
+    }
+    if (weapon.usesAmmo && weapon.ammo.max > 0) {
+      stats.push({ label: localize("RMRPG.Attack.Ammo"), value: `${weapon.ammo.value} / ${weapon.ammo.max}`, icon: "fa-box-archive" });
+    }
+    if (weapon.piercing > 0) {
+      stats.push({ label: localize("RMRPG.ItemChat.Piercing"), value: String(weapon.piercing), icon: "fa-arrow-right-to-bracket" });
+    }
+    traits = weapon.traits.map((trait) => {
+      const name = localize(`RMRPG.Attack.Traits.${trait.id}`);
+      return VALUED_TRAITS.has(trait.id) ? `${name} ${trait.value}` : name;
+    });
+  }
+
+  const weight = Number(system.weight);
+  if (Number.isFinite(weight) && system.weight !== undefined && system.weight !== null) {
+    stats.push({ label: localize("RMRPG.ItemChat.Weight"), value: String(weight), icon: "fa-weight-hanging" });
+  }
+  const price = Number(system.price);
+  if (Number.isFinite(price) && price > 0) {
+    stats.push({ label: localize("RMRPG.ItemChat.Price"), value: `$${price}`, icon: "fa-coins" });
+  }
+
+  const tags = type === "weapon" ? [] : collectItemTags(item).filter((tag) => tag.toLowerCase() !== type);
+  return {
+    itemName: String(item?.name ?? "-"),
+    itemImg: String(item?.img ?? ""),
+    itemType: type,
+    typeIcon: ITEM_TYPE_ICONS[type] ?? "fa-box-open",
+    typeLabel: localize(`TYPES.Item.${type}`),
+    categoryLabel,
+    stats,
+    hasStats: stats.length > 0,
+    traits,
+    hasTraits: traits.length > 0,
+    traitsLabel: localize("RMRPG.ItemChat.Traits"),
     tags,
     hasTags: tags.length > 0,
-    description
+    tagsLabel: localize("RMRPG.Common.Tags"),
+    descriptionLabel: localize("RMRPG.Common.Description")
+  };
+};
+
+export const sendInventoryItemToChat = async (sheet: any, item: any) => {
+  const description = await enrichHTML(String(item.system?.description ?? ""));
+  const content = await renderChatCard("inventory-item", {
+    ...getChatMeta(sheet.actor),
+    ...buildItemChatData(item, (key) => game.i18n.localize(key)),
+    description,
+    hasDescription: description.trim().length > 0
   });
 
   await ChatMessage.create({

@@ -103,7 +103,7 @@ $warn-soft: var(--rm-danger-soft);
   }
 
   .progression-value {
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
     font-size: 0.95rem;
   }
 
@@ -159,7 +159,7 @@ $warn-soft: var(--rm-danger-soft);
   }
 
   .milestone-label {
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
     font-size: 0.78rem;
     font-weight: 700;
   }

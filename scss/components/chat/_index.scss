@@ -961,3 +961,185 @@
     margin-bottom: 0;
   }
 }
+
+// ---------- Cartão de item no chat (Etapa 11) ----------
+@include c.chat-message-reset(".rmrpg-item-card");
+
+.chat-message .message-content {
+  .rmrpg-item-card {
+    @include c.chat-card-frame(0.45rem, true);
+    overflow: hidden;
+  }
+
+  .rmrpg-item-card-head {
+    align-items: center;
+    background: var(--rm-header-image), var(--rm-header-bg);
+    border-radius: var(--rm-radius-sm);
+    color: var(--rm-on-header);
+    display: flex;
+    gap: 0.55rem;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .rmrpg-item-card-icon {
+    background: var(--rm-surface);
+    border: 2px solid var(--rm-on-header-soft);
+    border-radius: var(--rm-radius-sm);
+    flex: none;
+    height: 42px;
+    object-fit: cover;
+    width: 42px;
+  }
+
+  .rmrpg-item-card-titles {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .rmrpg-item-card-title {
+    border: 0;
+    color: var(--rm-on-header);
+    font-family: var(--rm-font-display);
+    font-size: 1.15rem;
+    font-weight: var(--rm-display-weight);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin: 0;
+    padding-right: 0.2em;
+  }
+
+  .rmrpg-item-card-subtitle {
+    align-items: center;
+    color: var(--rm-on-header-soft);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.66rem;
+    font-weight: 700;
+    gap: 0.3rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .rmrpg-item-card-stats {
+    display: grid;
+    gap: 0.3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .rmrpg-item-card-stat {
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
+    border-left: 3px solid var(--rm-accent);
+    border-radius: var(--rm-radius-sm);
+    display: grid;
+    gap: 0.05rem;
+    padding: 0.22rem 0.4rem;
+
+    dt {
+      color: var(--rm-text-soft);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin: 0;
+      text-transform: uppercase;
+
+      i {
+        color: var(--rm-accent-text);
+      }
+    }
+
+    dd {
+      color: var(--rm-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    &:first-child {
+      border-left-color: var(--rm-attack);
+      grid-column: 1 / -1;
+    }
+  }
+
+  .rmrpg-item-card-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .rmrpg-item-card-trait {
+    background: var(--rm-accent-soft);
+    border: 1px solid var(--rm-accent-muted);
+    border-radius: 999px;
+    color: var(--rm-accent-text);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    padding: 0.14rem 0.5rem;
+    text-transform: uppercase;
+
+    &.is-tag {
+      background: var(--rm-surface-2);
+      border-color: var(--rm-border);
+      color: var(--rm-text-soft);
+    }
+  }
+
+  .rmrpg-item-card-description {
+    background: var(--rm-surface);
+    border: 1px solid var(--rm-border);
+    border-radius: var(--rm-radius-sm);
+    color: var(--rm-text);
+    display: grid;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+    line-height: 1.35;
+    padding: 0.4rem 0.5rem;
+
+    > * {
+      margin: 0;
+    }
+
+    // Cada traço da descrição vira um subtítulo com faixa de destaque.
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      border-bottom: 0;
+      border-left: 3px solid var(--rm-attack);
+      color: var(--rm-text);
+      font-family: var(--rm-font-display);
+      font-size: 0.82rem;
+      font-weight: var(--rm-display-weight);
+      letter-spacing: var(--rm-display-spacing);
+      line-height: 1.2;
+      margin-top: 0.25rem;
+      padding: 0 0.25em 0 0.4rem;
+      text-transform: var(--rm-display-transform);
+    }
+
+    > h1:first-child,
+    > h2:first-child,
+    > h3:first-child,
+    > h4:first-child,
+    > h5:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      color: var(--rm-text);
+    }
+
+    strong {
+      color: var(--rm-accent-text);
+    }
+
+    a {
+      color: var(--rm-accent-text);
+    }
+  }
+}

@@ -30,30 +30,12 @@
       text-transform: uppercase;
     }
 
+    // Sem rolagem própria: o corpo da ficha (.sheet-body) é a única área que rola, em qualquer aba.
+    // (Alturas em % encadeadas aqui dependiam do núcleo do Foundry e travavam a rolagem.)
     .ability-layout {
       display: flex;
       flex-direction: column;
-      flex: 1 1 auto;
       gap: 0.85rem;
-      height: 100%;
-      min-height: 0;
-    }
-
-    .ability-tab-content {
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-
-    .ability-tab-content > .tab[data-tab="details"] {
-      max-height: 100%;
-      overflow-y: auto;
-      padding-right: 0.2rem;
-    }
-
-    .ability-tab-content > .tab[data-tab="additional-settings"] {
-      max-height: 100%;
-      overflow-y: auto;
-      padding-right: 0.2rem;
     }
 
     .ability-details {
@@ -97,7 +79,7 @@
     }
 
     .ability-section-title {
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -310,7 +292,7 @@
     }
 
     .ability-characteristic-meta {
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
       font-size: 0.72rem;
       font-weight: 700;
       text-align: center;
@@ -442,7 +424,7 @@
     .item-name {
       background: transparent;
       border: none;
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
       cursor: pointer;
       font-size: 0.78rem;
       font-weight: 700;
@@ -461,7 +443,7 @@
       background: var(--rm-surface);
       border: 1px dashed var(--rm-border);
       border-radius: 8px;
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
       cursor: pointer;
       display: inline-flex;
       font-size: 0.75rem;

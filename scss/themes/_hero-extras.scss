@@ -19,12 +19,19 @@
       border: 2px solid var(--rm-ink);
       box-shadow: 2px 2px 0 var(--rm-ink);
       color: var(--rm-caption-text);
-      padding: 0.12rem 0.5rem 0.05rem;
+      line-height: 1.25;
+      overflow: visible;
+      // A Bangers é inclinada: a última letra passa da largura do texto; folga à direita para não cortar.
+      padding: 0.1rem 0.85rem 0.05rem 0.5rem;
       transform: skewX(-8deg);
+      white-space: nowrap;
+    }
 
-      i {
-        color: var(--rm-pop-red);
-      }
+    // Mais específico que a regra da estrutura (que pinta os ícones de azul).
+    &.rmrpg-actor-sheet .status-card h3 i,
+    .status-card h3 i,
+    .section-header h3 i {
+      color: var(--rm-caption-icon);
     }
 
     .value-bar,
@@ -38,6 +45,7 @@
 
   .rmrpg-sheet.rmrpg-actor-sheet {
     .charname input {
+      padding-right: 0.3em;
       text-shadow: 3px 3px 0 var(--rm-name-outline);
     }
 
@@ -121,6 +129,31 @@
   }
 
   .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
+    // Selos sobre a capa: fundo sólido e contorno de tinta, mantendo o significado da cor.
+    .tag-pill,
+    .ability-cost-pill {
+      background: var(--rm-pill-bg);
+      border: 2px solid var(--rm-ink);
+      box-shadow: 2px 2px 0 var(--rm-ink);
+      color: var(--rm-pill-text);
+    }
+
+    .tag-pill.is-category {
+      background: #2fc25a;
+      color: #08130c;
+    }
+
+    .tag-pill.offensive-trait {
+      background: var(--rm-pop-red);
+      color: #ffffff;
+    }
+
+    .tag-add {
+      background: var(--rm-pop-blue);
+      border: 2px solid var(--rm-ink);
+      color: #ffffff;
+    }
+
     .profile-img {
       border: 3px solid var(--rm-ink);
       box-shadow: 3px 3px 0 var(--rm-ink);
@@ -128,6 +161,7 @@
     }
 
     .charname input {
+      padding-right: 0.3em;
       text-shadow: 2px 2px 0 var(--rm-name-outline);
     }
   }

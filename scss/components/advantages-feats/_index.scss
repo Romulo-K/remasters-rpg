@@ -90,12 +90,12 @@
     white-space: nowrap;
 
     &:hover {
-      color: var(--rm-accent);
+      color: var(--rm-accent-text);
     }
   }
 
   .feat-row.is-expanded .feat-name {
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
   }
 
   .feat-actions {
@@ -116,7 +116,7 @@
   .feat-edit,
   .feat-remove {
     @include c.icon-action-button(1.8rem, 6px);
-    color: var(--rm-accent);
+    color: var(--rm-accent-text);
   }
 
   .feat-remove {
