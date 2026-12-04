@@ -1,0 +1,268 @@
+// Tema Vilões — acabamento próprio, de propósito diferente do herói:
+// - legendas invertidas (caixa preta, letra verde-ácido, contorno verde), inclinadas para o outro lado e com
+//   cantos cortados;
+// - cartões com cantos assimétricos e sombra para a esquerda;
+// - abas em seta, barras com listras tóxicas, faixas de perigo nos atributos;
+// - botões "afundam" para a esquerda.
+$acid: #a6d65a;
+$acid-glow: rgba(166, 214, 90, 0.35);
+$void: #0b0710;
+$violet: #5b2a9e;
+$violet-glow: rgba(126, 58, 190, 0.8);
+$crimson: #b02a45;
+$cut: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+$cut-inner: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+
+.rmrpg-theme-villain {
+  .rmrpg-sheet {
+    button:not(:disabled):active {
+      box-shadow: none;
+      transform: translate(-2px, 2px);
+    }
+
+    button:not(:disabled):hover {
+      box-shadow: var(--rm-button-shadow), 0 0 10px $acid-glow;
+    }
+
+    // Legendas invertidas: caixa preta com letra verde-ácido; a borda verde é a camada de trás (::before) e o
+    // miolo preto a da frente (::after), as duas com cantos cortados e inclinadas ao contrário do herói.
+    &.rmrpg-actor-sheet .status-card h3,
+    &.rmrpg-actor-sheet .attributes-title,
+    .status-card h3,
+    .attributes-title,
+    .section-header h3,
+    .section-title {
+      align-items: center;
+      align-self: flex-start;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      color: $acid;
+      display: inline-flex;
+      gap: 0.4em;
+      isolation: isolate;
+      line-height: 1;
+      margin: 0 0 0 0.2em;
+      // Mesma folga medida dos Heróis (acentos em cima, cedilha embaixo) + espaço para os cantos cortados.
+      padding: 0.6em 1em 0.26em 0.85em;
+      position: relative;
+      text-shadow: 0 0 6px $acid-glow;
+      transform: none;
+      white-space: nowrap;
+
+      &::before,
+      &::after {
+        content: "";
+        inset: 0;
+        position: absolute;
+        transform: skewX(10deg);
+        z-index: -1;
+      }
+
+      &::before {
+        background: $acid;
+        clip-path: $cut;
+      }
+
+      &::after {
+        background: $void;
+        clip-path: $cut-inner;
+        inset: 2px;
+      }
+    }
+
+    &.rmrpg-actor-sheet .status-card h3 i,
+    .status-card h3 i,
+    .section-header h3 i {
+      color: #c79bff;
+      text-shadow: none;
+    }
+
+    // Cartões com cantos assimétricos (o herói usa cantos iguais).
+    .status-card,
+    .attributes-section,
+    .effects-section,
+    .ability-section,
+    .stat-tile {
+      border-radius: 0 16px 0 16px;
+    }
+
+    .value-bar,
+    .derived-item,
+    .resistance-item,
+    .attribute-card,
+    .temp-box {
+      border: 2px solid #000;
+    }
+
+    // Barras com listras tóxicas por cima do degradê.
+    .hp-fill {
+      background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.22) 0 6px, transparent 6px 12px),
+        linear-gradient(90deg, var(--rm-hp-from), var(--rm-hp-to));
+    }
+
+    .reiki-fill {
+      background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.22) 0 6px, transparent 6px 12px),
+        linear-gradient(90deg, var(--rm-reiki-from), var(--rm-reiki-to));
+    }
+  }
+
+  .rmrpg-sheet.rmrpg-actor-sheet {
+    .sheet-header {
+      border-radius: 0 22px 0 22px;
+    }
+
+    .charname input {
+      color: $acid;
+      padding-right: 0.3em;
+      text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 16px $violet-glow;
+    }
+
+    .rank-pill {
+      background: $crimson;
+      border: 2px solid #000;
+      color: #ffffff;
+    }
+
+    .bonus-pill,
+    .type-pill {
+      background: $void;
+      border: 1px solid $acid;
+      color: $acid;
+    }
+
+    .protagonism-use {
+      background: $void;
+      border: 2px solid $acid;
+      box-shadow: -2px 2px 0 #000;
+      color: $acid;
+    }
+
+    .protagonism-track .dot {
+      background: $void;
+      border-color: $acid;
+
+      &.is-active {
+        background: $acid;
+        border-color: #000;
+        color: $void;
+      }
+    }
+
+    // Retrato inclinado ao contrário, com moldura verde de cantos cortados.
+    .portrait-frame {
+      border: 3px solid $acid;
+      border-radius: 0 18px 0 18px;
+      box-shadow: -4px 4px 0 #000, 0 0 16px $violet-glow;
+      transform: rotate(2deg);
+    }
+
+    .stat-tile:nth-child(2) {
+      transform: rotate(-1.5deg);
+    }
+
+    .stat-label,
+    .resistance-label,
+    .attribute-label {
+      color: $acid;
+    }
+
+    .stat-tile .stat-value,
+    .stat-tile .stat-input,
+    .attribute-value-input,
+    .resistance-value,
+    .derived-value {
+      color: #ffffff;
+      font-weight: 400;
+      text-shadow: -2px 2px 0 #000, 0 0 10px $violet-glow;
+    }
+
+    .derived-item i {
+      color: $acid;
+    }
+
+    // Abas em seta; a ativa em degradê roxo com borda verde.
+    .sheet-tabs .item {
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+      font-weight: 700;
+      padding-left: 1rem;
+      padding-right: 1rem;
+
+      &.active {
+        box-shadow: inset 0 0 0 2px $acid;
+      }
+    }
+
+    // Faixas de perigo (diagonais) no topo dos atributos, alternando verde, violeta e carmim.
+    .attribute-card::before {
+      height: 6px;
+    }
+
+    .attribute-card:nth-child(3n + 1)::before {
+      background: repeating-linear-gradient(-45deg, $acid 0 6px, #000 6px 9px);
+    }
+
+    .attribute-card:nth-child(3n + 2)::before {
+      background: repeating-linear-gradient(-45deg, #8b4fd6 0 6px, #000 6px 9px);
+    }
+
+    .attribute-card:nth-child(3n)::before {
+      background: repeating-linear-gradient(-45deg, #d9465f 0 6px, #000 6px 9px);
+    }
+
+    .attribute-value-input {
+      font-size: 2.3rem;
+    }
+  }
+
+  .rmrpg-sheet.rmrpg-item-sheet .sheet-header {
+    border-radius: 0 18px 0 18px;
+
+    .profile-img {
+      border: 3px solid $acid;
+      border-radius: 0 12px 0 12px;
+      box-shadow: -3px 3px 0 #000;
+      transform: rotate(2deg);
+    }
+
+    .charname input {
+      color: $acid;
+      padding-right: 0.3em;
+      text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 14px $violet-glow;
+    }
+
+    .tag-pill,
+    .ability-cost-pill {
+      background: $void;
+      border: 1px solid $acid;
+      color: $acid;
+    }
+
+    .tag-pill.is-category {
+      background: $acid;
+      border-color: #000;
+      color: $void;
+    }
+
+    .tag-pill.offensive-trait {
+      background: $crimson;
+      border-color: #000;
+      color: #ffffff;
+    }
+
+    .tag-add {
+      background: $violet;
+      border: 2px solid $acid;
+      color: #ffffff;
+    }
+  }
+
+  .chat-message .message-content .rmrpg-item-card-title {
+    color: $acid;
+    text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 12px $violet-glow;
+  }
+
+  .chat-message .message-content .rmrpg-item-card-head {
+    border-radius: 0 14px 0 14px;
+  }
+}

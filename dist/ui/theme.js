@@ -5,14 +5,15 @@ import { openApplications } from "../foundry/compat.js";
  * Temas do sistema (Etapa 11). Cada tema só redefine os tokens de cor/fonte
  * (scss/themes/); fichas, diálogos e cartões de chat usam apenas os tokens.
  */
-export const THEMES = ["light", "dark", "punk-city", "hero", "hero-dark"];
+export const THEMES = ["light", "dark", "punk-city", "hero", "hero-dark", "villain"];
 /** Esquema base de cada tema: decide se os elementos nativos do Foundry ficam claros ou escuros. */
 export const THEME_SCHEME = {
     light: "light",
     dark: "dark",
     "punk-city": "dark",
     hero: "light",
-    "hero-dark": "dark"
+    "hero-dark": "dark",
+    villain: "dark"
 };
 export const WORLD_THEME_SETTING = "defaultTheme";
 export const USER_THEME_SETTING = "sheetTheme";
@@ -111,7 +112,8 @@ const themeChoices = (withWorld) => ({
     dark: "RMRPG.Settings.Theme.Choices.dark",
     "punk-city": "RMRPG.Settings.Theme.Choices.punk-city",
     hero: "RMRPG.Settings.Theme.Choices.hero",
-    "hero-dark": "RMRPG.Settings.Theme.Choices.hero-dark"
+    "hero-dark": "RMRPG.Settings.Theme.Choices.hero-dark",
+    villain: "RMRPG.Settings.Theme.Choices.villain"
 });
 export const registerThemeSettings = () => {
     game.settings.register(SYSTEM_ID, WORLD_THEME_SETTING, {

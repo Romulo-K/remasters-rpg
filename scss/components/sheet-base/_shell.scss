@@ -421,7 +421,8 @@
     white-space: nowrap;
   }
 
-  .stat-value,
+  // ".stat-tile": o número da Iniciativa também tem a classe derived-value (menor); aqui o tamanho do quadro vence.
+  .stat-tile .stat-value,
   .stat-tile .stat-input {
     color: var(--rm-text);
     font-family: var(--rm-number-font);
@@ -521,6 +522,12 @@
   // ---------- Cartões da coluna ----------
   .status-card {
     @include card;
+
+    // Título não passa por baixo da engrenagem do cartão.
+    > h3 {
+      max-width: calc(100% - 1.6rem);
+    }
+
     display: flex;
     flex-direction: column;
     gap: 0.45rem;

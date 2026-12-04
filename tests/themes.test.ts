@@ -122,7 +122,7 @@ describe("SCSS dos temas", () => {
 
   it("Escuro, Punk City e as duas versões de Heróis redefinem as cores principais", () => {
     const core = ["--rm-bg", "--rm-surface", "--rm-text", "--rm-text-soft", "--rm-border", "--rm-accent", "--rm-on-accent", "--rm-header-bg", "--rm-on-header"];
-    for (const theme of ["dark", "punk-city", "hero", "hero-dark"]) {
+    for (const theme of ["dark", "punk-city", "hero", "hero-dark", "villain"]) {
       const block = blockOf(readFileSync(join(ROOT, `scss/themes/_${theme}.scss`), "utf8"), `.rmrpg-theme-${theme} {`);
       const tokens = tokensIn(block);
       expect(core.filter((t) => !tokens.has(t)), theme).toEqual([]);
@@ -150,9 +150,18 @@ describe("legendas dos temas Heróis", () => {
   // a legenda do tema precisa de um seletor mais específico, senão as letras escapam da caixa.
   it("o título dos cartões da coluna tem seletor mais específico que a estrutura", () => {
     const css = readFileSync(join(ROOT, "dist/remasters-rpg.css"), "utf8");
-    for (const theme of ["hero", "hero-dark"]) {
+    for (const theme of ["hero", "hero-dark", "villain"]) {
       expect(css).toContain(`.rmrpg-theme-${theme} .rmrpg-sheet.rmrpg-actor-sheet .status-card h3`);
     }
+  });
+
+  it("os Vilões têm acabamento próprio, diferente do herói", () => {
+    const villain = readFileSync(join(ROOT, "scss/themes/_villain-extras.scss"), "utf8");
+    const hero = readFileSync(join(ROOT, "scss/themes/_hero-extras.scss"), "utf8");
+    expect(hero).not.toContain("rmrpg-theme-villain");
+    expect(villain).not.toContain("rmrpg-theme-hero");
+    expect(villain).toContain("skewX(10deg)"); // inclinação ao contrário do herói (-8deg)
+    expect(villain).toContain("clip-path");
   });
 
   it("as fontes de impacto têm métricas fixas (iguais no Windows e no Linux)", () => {

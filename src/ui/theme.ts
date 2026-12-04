@@ -6,7 +6,7 @@ import { openApplications } from "../foundry/compat.js";
  * Temas do sistema (Etapa 11). Cada tema só redefine os tokens de cor/fonte
  * (scss/themes/); fichas, diálogos e cartões de chat usam apenas os tokens.
  */
-export const THEMES = ["light", "dark", "punk-city", "hero", "hero-dark"] as const;
+export const THEMES = ["light", "dark", "punk-city", "hero", "hero-dark", "villain"] as const;
 export type ThemeId = (typeof THEMES)[number];
 export type ColorScheme = "light" | "dark";
 
@@ -16,7 +16,8 @@ export const THEME_SCHEME: Record<ThemeId, ColorScheme> = {
   dark: "dark",
   "punk-city": "dark",
   hero: "light",
-  "hero-dark": "dark"
+  "hero-dark": "dark",
+  villain: "dark"
 };
 
 export const WORLD_THEME_SETTING = "defaultTheme";
@@ -115,7 +116,8 @@ const themeChoices = (withWorld: boolean) => ({
   dark: "RMRPG.Settings.Theme.Choices.dark",
   "punk-city": "RMRPG.Settings.Theme.Choices.punk-city",
   hero: "RMRPG.Settings.Theme.Choices.hero",
-  "hero-dark": "RMRPG.Settings.Theme.Choices.hero-dark"
+  "hero-dark": "RMRPG.Settings.Theme.Choices.hero-dark",
+  villain: "RMRPG.Settings.Theme.Choices.villain"
 });
 
 export const registerThemeSettings = () => {

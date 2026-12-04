@@ -6,7 +6,7 @@ termos do livro (Narrador, Treinamento, PJ/PN, Aliado, Vantagem…).
 - Fichas de **PJ**, **PN** e **Aliado** (ApplicationV2, com a ficha clássica como alternativa).
 - Testes, ataques, dano, reiki, habilidades com categorias e características, condições, morte, carga,
   progressão e Pontos de Protagonismo, seguindo as regras do livro.
-- Temas Claro, Escuro, Punk City, Heróis e Heróis (escuro), escolhidos pela mesa e por cada pessoa.
+- Temas Claro, Escuro, Punk City, Heróis, Heróis (escuro) e Vilões, escolhidos pela mesa e por cada pessoa.
 - Compêndios com o conteúdo do livro: armas, explosivos, equipamentos, veículos, venenos, vantagens, posturas e
   golpes especiais, efeitos de categoria e diários de regras.
 

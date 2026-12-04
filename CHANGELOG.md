@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.0-rc.2] - 2026-12-04 — Tema Vilões
+
+### Added
+- Tema **Vilões**, separado dos Heróis, com a paleta vilanesca (quase preto arroxeado, degradê roxo, verde-ácido)
+  e forma própria para destoar do herói: legendas invertidas (caixa preta, letra verde-ácido, contorno verde)
+  inclinadas para o outro lado e com cantos cortados; cartões com cantos assimétricos e sombra para a esquerda
+  com brilho roxo; abas em seta; listras de perigo no topo dos atributos; barras de HP e Reiki com listras
+  tóxicas; cabeçalho com listras diagonais e vinheta; nome verde-ácido com brilho roxo; botões que afundam para
+  a esquerda.
+
+### Fixed
+- O número da Iniciativa no cabeçalho ficava menor que VD e Movimento (a regra de atributo secundário vencia).
+- Títulos longos dos cartões da coluna não passam mais por baixo da engrenagem.
+
 ## [1.2.0-rc.1] - 2026-12-04 — Regras da casa e ajustes
 
 ### Added
