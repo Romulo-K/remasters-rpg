@@ -57,7 +57,7 @@ export const getTextEditor = (): any =>
   pick(() => ns().applications?.ux?.TextEditor?.implementation, () => ns().applications?.ux?.TextEditor, () => g.TextEditor);
 
 export const enrichHTML = (content: string, options: Record<string, unknown> = {}): Promise<string> =>
-  getTextEditor().enrichHTML(content, { async: true, ...options });
+  getTextEditor().enrichHTML(content, { ...options });
 
 export const getDragEventData = (event: DragEvent | Event): any => getTextEditor().getDragEventData(event);
 

@@ -384,7 +384,7 @@ export const getCharacteristicLimit = (modifiers) => {
     const delta = modifiers?.characteristicSlots ?? 0;
     return Math.max(0, base + delta);
 };
-export const sanitizeAbilityData = (raw, options) => {
+export const sanitizeAbilityData = (raw, _options) => {
     const ability = normalizeAbilityData(raw);
     const modifiers = collectAbilityModifiers(ability.enhancements);
     if (!castingTimeMap.has(ability.castingTime)) {
@@ -533,7 +533,7 @@ export const describeEnhancement = (id, localize) => {
     const rule = enhancementMap.get(id);
     return rule ? localize(rule.descriptionKey) : "";
 };
-export const describeCharacteristicLimits = (id, modifiers, options) => {
+export const describeCharacteristicLimits = (id, modifiers, _options) => {
     const rule = characteristicMap.get(id);
     if (!rule)
         return { min: 0, max: 0 };
@@ -544,7 +544,7 @@ export const describeCharacteristicLimits = (id, modifiers, options) => {
         max: Math.max(min, modifiedMax)
     };
 };
-export const getCharacteristicLevelChoices = (id, localize, options) => {
+export const getCharacteristicLevelChoices = (id, localize, _options) => {
     const rule = characteristicMap.get(id);
     if (!rule)
         return [];

@@ -290,6 +290,7 @@ export class RMRPGNPCActor extends RMRPGGenericActor {
 export class RMRPGSummonActor extends RMRPGGenericActor {
 }
 export class RMRPGActor extends RMRPGGenericActor {
+    // (resolveRankState e prepareProgression sobrescrevem as versões genéricas.)
     /** Comandante do Aliado (ator do mundo pelo id salvo em system.summon.commander). */
     get summonCommander() {
         if (this.type !== "summon")

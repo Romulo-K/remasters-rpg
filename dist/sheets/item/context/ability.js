@@ -25,9 +25,6 @@ const DESTRUCTION_DIE_BY_LEVEL = {
     5: "d10",
     6: "d12"
 };
-const RANK_ORDER = ["D", "C", "B", "A", "S"];
-const RANK_INDEX = new Map(RANK_ORDER.map((rank, index) => [rank, index]));
-const REACTIVE_ALLOWED_CASTING_TIMES = new Set(["1-action", "free", "reaction"]);
 export const applyAbilityItemContext = (context, item) => {
     if (!context.isAbility)
         return;
@@ -58,7 +55,6 @@ export const applyAbilityItemContext = (context, item) => {
         { value: "line", label: game.i18n.localize("RMRPG.Item.Ability.AreaType.Line") }
     ];
     const normalizedActorRank = String(actorRank ?? "").toUpperCase();
-    const actorRankIndex = RANK_INDEX.get(String(normalizedActorRank ?? ""));
     const rankBonusFromActor = Number(item.parent?.system?.rank?.bonus ?? NaN);
     const rankBonus = Number.isFinite(rankBonusFromActor)
         ? rankBonusFromActor
@@ -138,15 +134,9 @@ export const applyAbilityItemContext = (context, item) => {
             overRanking
         };
     });
-    const hasAreaCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "area");
-    const hasDestructionCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "destruicao");
-    const hasConditionCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "condicao");
     const tagNames = new Set((context.tagEntries ?? [])
         .map((entry) => String(entry?.name ?? "").trim().toLowerCase())
         .filter(Boolean));
-    const hasAreaTag = tagNames.has("area");
-    const hasDestructionTag = tagNames.has("destruicao");
-    const hasConditionTag = tagNames.has("condicao");
     const hasAttackTag = tagNames.has("ataque");
     const enhancementIds = ability.enhancements.map((entry) => String(entry.id ?? ""));
     const baseCasting = resolveCastingTime({

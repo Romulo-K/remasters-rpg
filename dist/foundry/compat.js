@@ -46,7 +46,7 @@ export const loadTemplates = (paths) => {
     return fn(paths);
 };
 export const getTextEditor = () => pick(() => ns().applications?.ux?.TextEditor?.implementation, () => ns().applications?.ux?.TextEditor, () => g.TextEditor);
-export const enrichHTML = (content, options = {}) => getTextEditor().enrichHTML(content, { async: true, ...options });
+export const enrichHTML = (content, options = {}) => getTextEditor().enrichHTML(content, { ...options });
 export const getDragEventData = (event) => getTextEditor().getDragEventData(event);
 /* ------------------------------ Registro de fichas ------------------------------ */
 const sheetConfig = () => pick(() => ns().applications?.apps?.DocumentSheetConfig, () => g.DocumentSheetConfig);

@@ -93,7 +93,7 @@ const getDiceRows = (roll: any) => {
     rows.push({
       formula: `${Math.max(1, values.length)}d${faces}`,
       values,
-      total: Number.isFinite(Number(die?.total)) ? Math.floor(Number(die.total)) : values.reduce((sum, value) => sum + value, 0)
+      total: Number.isFinite(Number(die?.total)) ? Math.floor(Number(die.total)) : values.reduce((sum: number, value: number) => sum + value, 0)
     });
   }
   return rows;

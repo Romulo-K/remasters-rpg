@@ -284,7 +284,7 @@ const buildCastChatContent = async (actor, item) => {
     const features = getAbilityFeatureState(item);
     const config = normalizeAbilityConfig(item.system?.abilityConfig);
     const tags = collectItemTags(item).map((tag) => String(tag ?? "").trim().toUpperCase()).filter(Boolean);
-    const description = await enrichHTML(String(item.system?.description ?? ""), { async: true });
+    const description = await enrichHTML(String(item.system?.description ?? ""));
     const secondaryAttribute = resolveSecondaryAttribute(config);
     const secondaryLabel = resolveSecondaryLabel(secondaryAttribute);
     const secondaryDc = resolveSecondaryDc(actor, config);

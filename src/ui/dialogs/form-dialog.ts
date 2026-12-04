@@ -1,4 +1,5 @@
 import { DialogV2 } from "../../foundry/compat.js";
+import { SYSTEM_ID } from "../../constants.js";
 import { firstElement, wrapDom } from "../dom.js";
 type FormDialogButtonConfig = {
   key?: string;
@@ -25,6 +26,14 @@ export type OpenFormDialogConfig<T> = {
   width?: number;
 };
 
+const isPunkCity = () => {
+  try {
+    return Boolean(game.settings.get(SYSTEM_ID, "punkCityTheme"));
+  } catch {
+    return false;
+  }
+};
+
 /** O DialogV2 já embrulha o conteúdo num <form>: formulários internos viram <div>. */
 const unwrapForms = (content: string) =>
   content.replace(/<form\b([^>]*)>/gi, "<div$1>").replace(/<\/form>/gi, "</div>");
@@ -44,7 +53,9 @@ export const openFormDialog = async <T>(config: OpenFormDialogConfig<T>): Promis
   const submitLabel = config.submitButton?.label ?? game.i18n.localize("RMRPG.Common.Save");
   const cancelLabel = config.cancelButton?.label ?? game.i18n.localize("RMRPG.Common.Cancel");
   const wrapperClass = "rmrpg-dialog-content";
-  const content = `<div class="${wrapperClass}">${unwrapForms(config.content)}</div>`;
+  // Tema claro dentro do diálogo (o v13 usa o escuro por padrão); no Punk City fica o escuro do sistema.
+  const themeClass = isPunkCity() ? "" : " themed theme-light";
+  const content = `<div class="${wrapperClass}${themeClass}">${unwrapForms(config.content)}</div>`;
 
   const contentOf = (root: HTMLElement | null) => {
     const wrapper = root?.querySelector<HTMLElement>(`.${wrapperClass}`) ?? root;
@@ -97,7 +108,13 @@ export const openFormDialog = async <T>(config: OpenFormDialogConfig<T>): Promis
 /** Confirmação sim/não (DialogV2.confirm). */
 export const confirmDialog = async (title: string, content: string): Promise<boolean> => {
   try {
-    const result = await DialogV2.confirm({ window: { title }, content: unwrapForms(content), classes: ["rmrpg", "rmrpg-dialog"], rejectClose: false });
+    const themeClass = isPunkCity() ? "" : " themed theme-light";
+    const result = await DialogV2.confirm({
+      window: { title },
+      content: `<div class="rmrpg-dialog-content${themeClass}">${unwrapForms(content)}</div>`,
+      classes: ["rmrpg", "rmrpg-dialog"],
+      rejectClose: false
+    });
     return result === true;
   } catch (_error) {
     return false;

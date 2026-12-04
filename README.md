@@ -1,48 +1,52 @@
-# remasters-rpg
+# Remasters RPG para Foundry VTT
 
-Starter scaffold for a Foundry VTT v13 system.
+Sistema do **Remasters RPG — Edição Gold Revisada** para Foundry VTT **v13 e v14**, todo em português e com os
+termos do livro (Narrador, Treinamento, PJ/PN, Aliado, Vantagem…).
 
-## Install via Manifest URL
+- Fichas de **PJ**, **PN** e **Aliado** (ApplicationV2, com a ficha clássica como alternativa).
+- Testes, ataques, dano, reiki, habilidades com categorias e características, condições, morte, carga,
+  progressão e Pontos de Protagonismo, seguindo as regras do livro.
+- Compêndios com o conteúdo do livro: armas, explosivos, equipamentos, veículos, venenos, vantagens, posturas e
+  golpes especiais, efeitos de categoria e diários de regras.
 
-Use this URL in Foundry's **Install System** dialog:
+## Instalação
+
+Na tela **Sistemas de Jogo → Instalar sistema** do Foundry, use o manifesto:
 
 `https://github.com/Dehrangerz9/remasters-rpg/releases/latest/download/system.json`
 
-## Included
+Ao abrir um mundo pela primeira vez, o Narrador preenche os compêndios sozinho. Para recriá-los depois, use a
+configuração **Reinstalar compêndios do livro**.
 
-- `system.json` manifest targeting v13
-- `template.json` with Actor and Item data templates
-- TypeScript source in `src/`
-- SCSS source in `scss/`
-- Runtime build output in `dist/` (loaded by Foundry)
-- Sheet templates and localization
+## Desenvolvimento
 
-## Quick start
+Requer Node.js 20 ou mais novo.
 
-1. Install dependencies: `npm install`
-2. Build assets: `npm run build`
-3. In Foundry, choose **Game Systems**.
-4. Install from this local folder or package URL.
-5. Create a world using **Remasters RPG**.
-6. Create Actors (`player`, `npc`, `summon`) and Items (`weapon`, `ability`) to test the scaffold.
+| Comando | O que faz |
+| --- | --- |
+| `npm install` | Instala as dependências |
+| `npm run build` | Gera `dist/` (TypeScript + SCSS) e `lang/pt-BR.json` |
+| `npm test` | Testes automáticos (Vitest) |
+| `npm run lint` | ESLint, incluindo as regras contra APIs obsoletas do Foundry |
+| `npm run check` | Lint + verificação de tipos + testes (rode antes de cada commit) |
+| `npm run build:compendia` | Regera os compêndios a partir do texto do livro (Python 3) |
+| `npm run watch:ts` / `npm run watch:scss` | Recompila ao salvar |
 
-## Development
+Organização do código:
 
-- TypeScript watch mode: `npm run watch:ts`
-- SCSS watch mode: `npm run watch:scss`
-- Localization source files live in `lang-src/` and are merged into `lang/*.json` by `npm run build:i18n` (already included in `npm run build`).
+- `src/rules/` — regras puras do livro, sem Foundry (é onde ficam a maioria dos testes).
+- `src/foundry/compat.ts` — **único** ponto de contato com APIs que mudam entre versões do Foundry.
+  O lint e o teste de varredura (`tests/deprecations.test.ts`) recusam APIs obsoletas fora dele.
+- `src/actions/`, `src/sheets/`, `src/ui/` — ações, fichas e interface.
+- `lang-src/pt-BR/` — textos, juntados em `lang/pt-BR.json` pelo build.
+- `compendia/` — conteúdo dos compêndios (gerado por `scripts/compendia/`).
 
-## Create Release Package
+## Release
 
-1. Run: `npm run release:package`
-2. Artifacts are generated under `release/v<version>/`:
-   - `system.json`
-   - `remasters-rpg-<version>.zip`
-3. Upload both files to a GitHub Release for that tag.
+1. Atualize a versão no `system.json` e no `package.json` e escreva a entrada no `CHANGELOG.md`
+   (o teste de release confere os três).
+2. `npm run check`
+3. `npm run release:package` — gera `release/v<versão>/system.json` e o zip.
+4. Publique os dois arquivos numa release do GitHub com a tag `v<versão>`.
 
-## Customize first
-
-- `system.json`: author, title, package metadata URLs
-- `template.json`: your real game data model
-- `src/documents/actor.ts`: roll rules and derived logic
-- `templates/actors/actor-sheet.hbs`: actor UI layout
+Antes de publicar, siga o roteiro de teste manual em `docs/ROTEIRO-DE-TESTE.md`.

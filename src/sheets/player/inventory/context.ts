@@ -51,7 +51,7 @@ export const applyPlayerInventoryContext = (context: any) => {
   context.equipmentCategories = EQUIPMENT_CATEGORIES.map((category) => ({
     key: category.key,
     label: localize(category.labelKey),
-    items: mappedEquipment.filter((item) => item.type === category.key)
+    items: mappedEquipment.filter((item: any) => item.type === category.key)
   }));
 
   // Peso e capacidade vêm do ator (regras em src/rules/encumbrance.ts).

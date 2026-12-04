@@ -3,7 +3,6 @@ import { computeParryBonus, normalizeTraits } from "../rules/attacks.js";
 import { dayDurationReikiPenalty } from "../rules/ability-rules.js";
 import {
   applyWeakened,
-  autoFailsDerived,
   conditionMovement,
   conditionRollModifiers,
   defensePenalty,
@@ -369,6 +368,7 @@ export class RMRPGNPCActor extends RMRPGGenericActor {}
 export class RMRPGSummonActor extends RMRPGGenericActor {}
 
 export class RMRPGActor extends RMRPGGenericActor {
+  // (resolveRankState e prepareProgression sobrescrevem as versões genéricas.)
   /** Comandante do Aliado (ator do mundo pelo id salvo em system.summon.commander). */
   get summonCommander(): any {
     if (this.type !== "summon") return null;
@@ -381,7 +381,7 @@ export class RMRPGActor extends RMRPGGenericActor {
     }
   }
 
-  protected resolveRankState(system: any) {
+  protected override resolveRankState(system: any) {
     if (this.type === "summon") {
       const rank = resolveSummonRank(system, readCommander(this.summonCommander));
       return { rank, bonus: RANK_BONUS_BY_RANK[rank] };
@@ -394,7 +394,7 @@ export class RMRPGActor extends RMRPGGenericActor {
     return { rank: state.rank, bonus: state.bonus };
   }
 
-  protected prepareProgression(system: any, rankState: { rank: Rank; bonus: number }) {
+  protected override prepareProgression(system: any, rankState: { rank: Rank; bonus: number }) {
     if (this.type === "npc") {
       preparePnData(system, rankState.bonus, this.activeDayPenalty());
       return;

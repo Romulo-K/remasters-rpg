@@ -2,6 +2,32 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.0-rc.1] - 2026-12-04 — Etapa 10: Blindagem
+
+Primeira versão candidata: todas as regras do livro das Etapas 1–9 implementadas, com proteções para que
+atualizações do Foundry (v14 e o futuro v15) não quebrem o sistema sem aviso.
+
+### Fixed
+- Diálogo de dano (e os outros diálogos do sistema) com texto escuro sobre fundo escuro no tema escuro do Foundry:
+  os diálogos agora usam o tema claro do sistema por dentro (ou as cores do Punk City, quando ligado).
+- Removido código morto que chamava `enrichHTML` de forma síncrona (não funciona desde o v13).
+
+### Changed
+- TypeScript em modo estrito (`strict`, `noImplicitOverride`, `noImplicitReturns`, `noUnusedLocals`…).
+- A opção `async` deixou de ser passada para `enrichHTML` (obsoleta no v14; tudo já é assíncrono).
+- README reescrito em português, com instalação, desenvolvimento e release.
+
+### Added
+- ESLint (`npm run lint`) com regras próprias que barram APIs obsoletas do Foundry fora da camada de
+  compatibilidade: jQuery/`$`, `Dialog`, `ActorSheet`/`ItemSheet`, `mergeObject` e demais globais antigos,
+  `renderChatMessage`, `_onSubmit` e `foundry.appv1`.
+- `npm run check`: lint + verificação de tipos + testes, num comando só.
+- Teste de varredura de APIs obsoletas no código e nos templates (`{{editor}}`, `{{#select}}`, `data-dtype`,
+  `render(true)`, `async: true`, hooks de ficha V1…).
+- Teste de integridade do release: caminhos do `system.json`, versão/download/package.json, compêndios
+  declarados × gerados, CHANGELOG da versão e todo template/ícone referenciado existindo dentro do zip.
+- Roteiro de teste manual completo em `docs/ROTEIRO-DE-TESTE.md`.
+
 ## [0.12.0-alpha] - 2026-12-04 — Etapa 9: Compêndios
 
 ### Added

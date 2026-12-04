@@ -1,6 +1,6 @@
 {
   "name": "remasters-rpg",
-  "version": "0.12.0-alpha",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,12 +12,18 @@
     "watch:scss": "sass --watch scss/remasters-rpg.scss:dist/remasters-rpg.css",
     "release:package": "bash scripts/prepare-release.sh",
     "test": "vitest run",
-    "build:compendia": "python3 scripts/compendia/icons.py && python3 scripts/compendia/extract.py"
+    "build:compendia": "python3 scripts/compendia/icons.py && python3 scripts/compendia/extract.py",
+    "lint": "eslint src tests",
+    "check": "npm run lint && tsc --noEmit -p tsconfig.json && vitest run"
   },
   "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "handlebars": "^4.7.10",
     "jsdom": "^25.0.1",
     "sass": "^1.93.2",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^3.2.7"
   }
 }

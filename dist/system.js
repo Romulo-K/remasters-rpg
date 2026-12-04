@@ -136,7 +136,8 @@ Hooks.once("init", () => {
             // Recalcula todos os atores e redesenha as fichas abertas.
             for (const actor of game.actors?.contents ?? []) {
                 actor.prepareData();
-                actor.sheet?.rendered && actor.sheet.render();
+                if (actor.sheet?.rendered)
+                    actor.sheet.render();
             }
         }
     });

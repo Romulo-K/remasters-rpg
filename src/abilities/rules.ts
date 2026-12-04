@@ -526,7 +526,7 @@ export const getCharacteristicLimit = (modifiers?: AbilityModifier) => {
   return Math.max(0, base + delta);
 };
 
-export const sanitizeAbilityData = (raw: any, options?: AbilityRuleContext): AbilityData => {
+export const sanitizeAbilityData = (raw: any, _options?: AbilityRuleContext): AbilityData => {
   const ability = normalizeAbilityData(raw);
   const modifiers = collectAbilityModifiers(ability.enhancements);
 
@@ -694,7 +694,7 @@ export const describeEnhancement = (id: string, localize: (key: string) => strin
   return rule ? localize(rule.descriptionKey) : "";
 };
 
-export const describeCharacteristicLimits = (id: string, modifiers?: AbilityModifier, options?: AbilityRuleContext) => {
+export const describeCharacteristicLimits = (id: string, modifiers?: AbilityModifier, _options?: AbilityRuleContext) => {
   const rule = characteristicMap.get(id);
   if (!rule) return { min: 0, max: 0 };
   const min = modifiers?.characteristicMinOverrides?.[id] ?? rule.min;
@@ -708,7 +708,7 @@ export const describeCharacteristicLimits = (id: string, modifiers?: AbilityModi
 export const getCharacteristicLevelChoices = (
   id: string,
   localize: (key: string) => string,
-  options?: AbilityRuleContext
+  _options?: AbilityRuleContext
 ): CharacteristicLevelChoice[] => {
   const rule = characteristicMap.get(id);
   if (!rule) return [];

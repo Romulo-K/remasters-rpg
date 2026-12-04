@@ -1,5 +1,14 @@
 import { DialogV2 } from "../../foundry/compat.js";
+import { SYSTEM_ID } from "../../constants.js";
 import { firstElement, wrapDom } from "../dom.js";
+const isPunkCity = () => {
+    try {
+        return Boolean(game.settings.get(SYSTEM_ID, "punkCityTheme"));
+    }
+    catch {
+        return false;
+    }
+};
 /** O DialogV2 já embrulha o conteúdo num <form>: formulários internos viram <div>. */
 const unwrapForms = (content) => content.replace(/<form\b([^>]*)>/gi, "<div$1>").replace(/<\/form>/gi, "</div>");
 const iconClass = (icon, fallback) => {
@@ -16,7 +25,9 @@ export const openFormDialog = async (config) => {
     const submitLabel = config.submitButton?.label ?? game.i18n.localize("RMRPG.Common.Save");
     const cancelLabel = config.cancelButton?.label ?? game.i18n.localize("RMRPG.Common.Cancel");
     const wrapperClass = "rmrpg-dialog-content";
-    const content = `<div class="${wrapperClass}">${unwrapForms(config.content)}</div>`;
+    // Tema claro dentro do diálogo (o v13 usa o escuro por padrão); no Punk City fica o escuro do sistema.
+    const themeClass = isPunkCity() ? "" : " themed theme-light";
+    const content = `<div class="${wrapperClass}${themeClass}">${unwrapForms(config.content)}</div>`;
     const contentOf = (root) => {
         const wrapper = root?.querySelector(`.${wrapperClass}`) ?? root;
         return wrapDom(wrapper);
@@ -70,7 +81,13 @@ export const openFormDialog = async (config) => {
 /** Confirmação sim/não (DialogV2.confirm). */
 export const confirmDialog = async (title, content) => {
     try {
-        const result = await DialogV2.confirm({ window: { title }, content: unwrapForms(content), classes: ["rmrpg", "rmrpg-dialog"], rejectClose: false });
+        const themeClass = isPunkCity() ? "" : " themed theme-light";
+        const result = await DialogV2.confirm({
+            window: { title },
+            content: `<div class="rmrpg-dialog-content${themeClass}">${unwrapForms(content)}</div>`,
+            classes: ["rmrpg", "rmrpg-dialog"],
+            rejectClose: false
+        });
         return result === true;
     }
     catch (_error) {

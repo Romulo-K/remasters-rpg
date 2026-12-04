@@ -123,7 +123,7 @@ Hooks.once("init", () => {
     config: true,
     type: Boolean,
     default: false,
-    onChange: (value) => {
+    onChange: (value: unknown) => {
       applyPunkCityTheme(Boolean(value));
       for (const app of openApplications()) {
         if (app?.rendered && typeof app.render === "function") app.render();
@@ -156,7 +156,7 @@ Hooks.once("init", () => {
       // Recalcula todos os atores e redesenha as fichas abertas.
       for (const actor of game.actors?.contents ?? []) {
         actor.prepareData();
-        actor.sheet?.rendered && actor.sheet.render();
+        if (actor.sheet?.rendered) actor.sheet.render();
       }
     }
   });

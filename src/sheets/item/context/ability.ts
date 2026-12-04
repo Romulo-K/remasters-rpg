@@ -54,9 +54,6 @@ const DESTRUCTION_DIE_BY_LEVEL: Record<number, string> = {
   6: "d12"
 };
 
-const RANK_ORDER = ["D", "C", "B", "A", "S"] as const;
-const RANK_INDEX = new Map<string, number>(RANK_ORDER.map((rank, index) => [rank, index]));
-const REACTIVE_ALLOWED_CASTING_TIMES = new Set(["1-action", "free", "reaction"]);
 
 export const applyAbilityItemContext = (context: any, item: any) => {
   if (!context.isAbility) return;
@@ -89,14 +86,13 @@ export const applyAbilityItemContext = (context: any, item: any) => {
     { value: "line", label: game.i18n.localize("RMRPG.Item.Ability.AreaType.Line") }
   ];
   const normalizedActorRank = String(actorRank ?? "").toUpperCase() as keyof typeof RANK_BONUS_BY_RANK;
-  const actorRankIndex = RANK_INDEX.get(String(normalizedActorRank ?? ""));
   const rankBonusFromActor = Number(item.parent?.system?.rank?.bonus ?? NaN);
   const rankBonus = Number.isFinite(rankBonusFromActor)
     ? rankBonusFromActor
     : (RANK_BONUS_BY_RANK[normalizedActorRank] ?? RANK_BONUS_BY_RANK.D);
   const destructionDiceCount = Math.max(1, rankBonus - 1);
 
-  const categories = resolvedCategories.map((entry) => {
+  const categories = resolvedCategories.map((entry: any) => {
     const categoryLabel = getCategoryLabel(entry.category, localize);
     return {
       ...entry,
@@ -178,17 +174,11 @@ export const applyAbilityItemContext = (context: any, item: any) => {
     };
   });
 
-  const hasAreaCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "area");
-  const hasDestructionCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "destruicao");
-  const hasConditionCharacteristic = ability.characteristics.some((characteristic) => characteristic.id === "condicao");
   const tagNames = new Set(
     ((context.tagEntries as any[]) ?? [])
       .map((entry) => String(entry?.name ?? "").trim().toLowerCase())
       .filter(Boolean)
   );
-  const hasAreaTag = tagNames.has("area");
-  const hasDestructionTag = tagNames.has("destruicao");
-  const hasConditionTag = tagNames.has("condicao");
   const hasAttackTag = tagNames.has("ataque");
 
   const enhancementIds = ability.enhancements.map((entry) => String(entry.id ?? ""));
@@ -355,11 +345,11 @@ export const applyAbilityItemContext = (context: any, item: any) => {
   }));
 
   const categoryTags = categories
-    .map((entry) => ({
+    .map((entry: any) => ({
       name: getCategoryTag(entry.category, localize),
       tooltip: getCategoryTooltip(entry.category, localize)
     }))
-    .filter((entry) => entry.name);
+    .filter((entry: { name: string }) => entry.name);
 
   const hasCarefulEnhancement = ability.enhancements.some((entry) => entry.id === "conjuracao-cuidadosa");
   const hasDestructiveEnhancement = ability.enhancements.some((entry) => entry.id === "conjuracao-destrutiva");

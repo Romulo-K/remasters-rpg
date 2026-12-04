@@ -4344,16 +4344,28 @@
   font-size: 0.85em;
 }
 
-/* DialogV2 (Etapa 7): conteúdo rolável e botões alinhados. */
+/* DialogV2 (Etapa 7): conteúdo rolável e botões alinhados; fundo claro como nas fichas (Etapa 10). */
 .application.rmrpg-dialog .window-content {
   max-height: 80vh;
   overflow-y: auto;
+  background: var(--rmrpg-bg, #f7f8f8);
+  color: #234;
+}
+.application.rmrpg-dialog .rmrpg-dialog-content {
+  background: transparent;
+  color: #234;
 }
 .application.rmrpg-dialog .rmrpg-dialog-content {
   display: block;
 }
 .application.rmrpg-dialog .form-footer button {
   flex: 1 1 0;
+}
+
+.punk-city .application.rmrpg-dialog .window-content,
+.punk-city .application.rmrpg-dialog .rmrpg-dialog-content {
+  background: var(--rmrpg-bg, #0e0a0f);
+  color: #f1d6dc;
 }
 
 .chat-message:has(.rmrpg-check-card) {
