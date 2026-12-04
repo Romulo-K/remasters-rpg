@@ -1,89 +1,90 @@
-// Tema Heróis (escuro): o mesmo quadrinho americano em edição noturna — azul-marinho, degradê de azul no
-// cabeçalho, dourado de chamada e vermelho de uniforme. Mesma organização e fontes da ficha padrão / Punk City.
-// Contraste: textos ≥ 7:1; branco em botões e abas ≥ 5,5:1.
+// Tema Heróis (escuro): o quadrinho americano em edição noturna, com a paleta "uniforme de herói" fechada —
+// azul-marinho, degradê de azuis no cabeçalho, vermelho profundo, pêssego de destaque e texto creme (mais
+// confortável que o branco puro). Mesma organização e fontes da ficha padrão / Punk City.
+// Contraste: textos ≥ 7:1; creme em botões e abas ≥ 5,7:1.
 .rmrpg-theme-hero-dark {
   color-scheme: dark;
 
-  --rm-bg: #0a0f1d;
-  --rm-bg-image: radial-gradient(rgba(150, 180, 235, 0.06) 1px, transparent 1.25px);
+  --rm-bg: #151826;
+  --rm-bg-image: radial-gradient(rgba(242, 233, 220, 0.045) 1px, transparent 1.25px);
   --rm-bg-size: 8px 8px;
-  --rm-surface: #121a2c;
-  --rm-surface-2: #182238;
-  --rm-surface-3: #22304d;
-  --rm-border: #2e3d5f;
-  --rm-border-strong: #000000;
-  --rm-card-border: #000000;
+  --rm-surface: #1b1f31;
+  --rm-surface-2: #222840;
+  --rm-surface-3: #2b334f;
+  --rm-border: #384358;
+  --rm-border-strong: #07080d;
+  --rm-card-border: #07080d;
 
-  --rm-text: #eef2f8;
-  --rm-text-soft: #cbd3e2;
-  --rm-text-muted: #9ea9bd;
+  --rm-text: #f2e9dc;
+  --rm-text-soft: #d3cabd;
+  --rm-text-muted: #a39d95;
 
-  --rm-accent: #2c63c4;
-  --rm-accent-strong: #214e9e;
-  --rm-accent-hover: #3a74d8;
-  --rm-accent-muted: #26416f;
-  --rm-accent-soft: #172443;
-  --rm-accent-text: #ffcb3d;
-  --rm-on-accent: #ffffff;
-  --rm-accent-ring: rgba(255, 203, 61, 0.45);
+  --rm-accent: #35538c;
+  --rm-accent-strong: #2a4372;
+  --rm-accent-hover: #4063a3;
+  --rm-accent-muted: #2c3d63;
+  --rm-accent-soft: #212b45;
+  --rm-accent-text: #ffa586;
+  --rm-on-accent: #f2e9dc;
+  --rm-accent-ring: rgba(255, 165, 134, 0.45);
 
-  --rm-attack: #ef5148;
-  --rm-arcane: #a596e0;
+  --rm-attack: #e2655a;
+  --rm-arcane: #a99be0;
 
-  --rm-danger: #c8342b;
-  --rm-danger-soft: #3a1a1c;
-  --rm-danger-border: #7e3532;
-  --rm-danger-text: #f4a7a0;
-  --rm-success: #2fa363;
-  --rm-success-soft: #13301f;
-  --rm-success-border: #2c6b48;
-  --rm-success-text: #a6e0bc;
-  --rm-warning: #e8b030;
+  --rm-danger: #b8323f;
+  --rm-danger-soft: #3a1b22;
+  --rm-danger-border: #7a2f39;
+  --rm-danger-text: #f2aaa6;
+  --rm-success: #3f9c6a;
+  --rm-success-soft: #16301f;
+  --rm-success-border: #2d6a4a;
+  --rm-success-text: #a6dcbc;
+  --rm-warning: #e3b04b;
   --rm-warning-soft: #33290f;
-  --rm-warning-border: #7a5f22;
-  --rm-warning-text: #f2d48a;
-  --rm-on-warning: #14110a;
+  --rm-warning-border: #7a6026;
+  --rm-warning-text: #f0d394;
+  --rm-on-warning: #151826;
 
-  --rm-hp-from: #2c9c58;
-  --rm-hp-to: #57c879;
-  --rm-reiki-from: #e0a92f;
-  --rm-reiki-to: #e36d2c;
-  --rm-temp: #7fb4ff;
-  --rm-bar-track: #070b14;
-  --rm-bar-text: #ffffff;
-  --rm-bar-text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  --rm-hp-from: #3f9c6a;
+  --rm-hp-to: #73c48a;
+  --rm-reiki-from: #ffa586;
+  --rm-reiki-to: #c94a4f;
+  --rm-temp: #9fbbe8;
+  --rm-bar-track: #0d0f18;
+  --rm-bar-text: #f2e9dc;
+  --rm-bar-text-shadow: 1px 1px 0 #07080d, -1px -1px 0 #07080d, 1px -1px 0 #07080d, -1px 1px 0 #07080d;
 
-  --rm-input-bg: #0c1222;
-  --rm-input-border: #34466d;
+  --rm-input-bg: #121522;
+  --rm-input-border: #3f4b66;
 
-  // Cabeçalho: diagonal azul-marinho → azul royal, com retícula.
-  --rm-header-bg: linear-gradient(115deg, #0a1633 0%, #153a7a 55%, #2563b8 100%);
-  --rm-header-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.3px, transparent 1.6px);
+  // Cabeçalho: diagonal azul-marinho → azul de capa, com retícula creme.
+  --rm-header-bg: linear-gradient(115deg, #161a2b 0%, #242f49 50%, #34507e 100%);
+  --rm-header-image: radial-gradient(rgba(242, 233, 220, 0.12) 1.3px, transparent 1.6px);
   --rm-header-image-size: 7px 7px;
-  --rm-on-header: #ffffff;
-  --rm-on-header-soft: rgba(238, 242, 248, 0.86);
-  --rm-tab-text: #cbd3e2;
-  --rm-tab-hover-bg: #22304d;
-  --rm-tab-active-bg: #c8342b;
-  --rm-tab-active-text: #ffffff;
+  --rm-on-header: #f2e9dc;
+  --rm-on-header-soft: rgba(242, 233, 220, 0.85);
+  --rm-tab-text: #d3cabd;
+  --rm-tab-hover-bg: #2b334f;
+  --rm-tab-active-bg: #a8283a;
+  --rm-tab-active-text: #f2e9dc;
 
   --rm-radius: 4px;
   --rm-radius-sm: 3px;
   --rm-card-border-width: 1px;
-  --rm-shadow: 3px 3px 0 #000000;
-  --rm-shadow-raised: 4px 4px 0 #000000;
-  --rm-button-shadow: 2px 2px 0 #000000;
+  --rm-shadow: 3px 3px 0 #07080d;
+  --rm-shadow-raised: 4px 4px 0 #07080d;
+  --rm-button-shadow: 2px 2px 0 #07080d;
 
-  --rm-ink: #000000;
-  --rm-pop-yellow: #ffcb3d;
-  --rm-pop-red: #c8342b;
-  --rm-pop-blue: #2c63c4;
-  --rm-on-pop: #ffffff;
-  --rm-caption-text: #eef2f8;
-  --rm-caption-icon: #ffcb3d;
-  --rm-name-outline: #050a18;
-  --rm-pill-bg: #182238;
-  --rm-pill-text: #eef2f8;
+  --rm-ink: #07080d;
+  --rm-pop-yellow: #ffa586;
+  --rm-pop-red: #a8283a;
+  --rm-pop-blue: #35538c;
+  --rm-on-pop: #f2e9dc;
+  --rm-caption-text: #f2e9dc;
+  --rm-caption-icon: #ffa586;
+  --rm-name-outline: #07080d;
+  --rm-pill-bg: #222840;
+  --rm-pill-text: #f2e9dc;
 
   --rm-font-display: "RMRPG Bebas Neue", var(--font-primary, "Signika"), sans-serif;
   --rm-display-weight: 400;

@@ -8,7 +8,16 @@
 // $number-shadow: cor da sombra chapada dos números grandes.
 // $stripes: cores das faixas no topo dos atributos (repetidas de três em três).
 // $title-line: espessura do sublinhado das chamadas.
-@mixin comic-finish($dir: 1, $number-shadow: #000000, $stripes: (), $title-line: 0.16em, $title-glow: none) {
+// $pp-bg / $pp-text: botão "Usar PP" no cabeçalho (precisa destacar da cor do cabeçalho).
+@mixin comic-finish(
+  $dir: 1,
+  $number-shadow: #000000,
+  $stripes: (),
+  $title-line: 0.16em,
+  $title-glow: none,
+  $pp-bg: var(--rm-pop-yellow),
+  $pp-text: var(--rm-ink)
+) {
   .rmrpg-sheet {
     // Botões chapados "afundam" ao toque, como um painel pressionado (só no clique; nada muda em repouso).
     button:not(:disabled):active {
@@ -91,15 +100,15 @@
     }
 
     .protagonism-use {
-      background: var(--rm-pop-yellow);
+      background: $pp-bg;
       border-color: var(--rm-ink);
       box-shadow: var(--rm-button-shadow);
-      color: var(--rm-ink);
+      color: $pp-text;
 
       &:not(:disabled):hover {
-        background: var(--rm-pop-yellow);
+        background: $pp-bg;
         border-color: var(--rm-ink);
-        color: var(--rm-ink);
+        color: $pp-text;
       }
     }
 

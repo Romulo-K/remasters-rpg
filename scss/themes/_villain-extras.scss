@@ -1,20 +1,21 @@
 // Tema Vilões — acabamento de quadrinho americano (ver _comic.scss), virado para o lado do vilão:
-// sombra de painel para a esquerda, chamadas com sublinhado verde-ácido fino e brilho, faixas roxo/carmim/ácido.
+// sombra de painel para a esquerda, chamadas com sublinhado verde-água fino e brilho suave,
+// faixas lavanda/rosado/petróleo.
 @use "comic";
 
 .rmrpg-theme-villain {
   @include comic.comic-finish(
     $dir: -1,
-    $number-shadow: #000000,
-    $stripes: (#6a2fb5, #c22a4b, #a8e05f),
+    $number-shadow: #07060c,
+    $stripes: (#9e8dd8, #d4a0c8, #3c7d8c),
     $title-line: 0.1em,
-    $title-glow: 0 0 6px rgba(168, 224, 95, 0.35)
+    $title-glow: 0 0 6px rgba(124, 199, 201, 0.3)
   );
 
-  // Nome em verde-ácido com sombra roxa, como letreiro de vilão.
+  // Nome em verde-água com brilho lavanda, como letreiro de vilão.
   .rmrpg-sheet.rmrpg-actor-sheet .charname input,
   .rmrpg-sheet.rmrpg-item-sheet .sheet-header .charname input {
-    color: #a8e05f;
-    text-shadow: -2px 2px 0 #000000, 0 0 10px rgba(126, 58, 190, 0.8);
+    color: #7cc7c9;
+    text-shadow: -2px 2px 0 #07060c, 0 0 10px rgba(158, 141, 216, 0.6);
   }
 }

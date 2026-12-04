@@ -1,19 +1,23 @@
 // Temas Heróis (claro e escuro) — acabamento de quadrinho americano (ver _comic.scss).
-// Chamadas sublinhadas de amarelo/dourado, sombra de painel para a direita, faixas vermelho/azul/amarelo.
+// Chamadas sublinhadas na cor de destaque, sombra de painel para a direita e faixas de uniforme nos atributos.
 @use "comic";
 
+// Claro: cabeçalho dourado, então o botão "Usar PP" vai em azul de capa.
 .rmrpg-theme-hero {
   @include comic.comic-finish(
     $dir: 1,
-    $number-shadow: #ffc72c,
-    $stripes: (#d0202e, #1d4fb8, #ffc72c)
+    $number-shadow: #e9c27a,
+    $stripes: (#a8283a, #2e4a7d, #e3b04b),
+    $pp-bg: var(--rm-pop-blue),
+    $pp-text: var(--rm-on-pop)
   );
 }
 
+// Escuro: vermelho, pêssego e azul nas faixas; "Usar PP" em pêssego sobre o cabeçalho azul.
 .rmrpg-theme-hero-dark {
   @include comic.comic-finish(
     $dir: 1,
-    $number-shadow: #000000,
-    $stripes: (#c8342b, #2c63c4, #ffcb3d)
+    $number-shadow: #07080d,
+    $stripes: (#a8283a, #ffa586, #4f75b8)
   );
 }

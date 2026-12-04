@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.0-rc.3] - 2026-12-04 — Paletas confortáveis para Heróis e Vilões
+
+### Changed
+- Paletas dos temas de quadrinho refeitas com cores que combinam entre si e cansam menos a vista
+  (textos com contraste ≥ 6:1, sem branco puro nem preto puro):
+  - **Heróis**: papel creme, tinta azul-marinho, cabeçalho de volta ao amarelo em dourado suave com retícula,
+    vermelho profundo na aba ativa e no Rank, azul de capa nos botões ("Usar PP" em azul para destacar do
+    cabeçalho), faixas vermelho/azul/dourado, Reiki de dourado a pêssego.
+  - **Heróis (escuro)**: paleta "uniforme de herói" — azul-marinho, cabeçalho em degradê de azuis, vermelho
+    profundo, pêssego de destaque e texto creme; Reiki de pêssego a vermelho.
+  - **Vilões**: versão suave do roxo + verde de vilão — ameixa escuro, cabeçalho de lavanda a petróleo,
+    verde-água de destaque (aba ativa, nome, chamadas), rosado no lugar do carmim, texto creme; HP em
+    verde-água e Reiki de azul a lavanda.
+
 ## [1.4.0-rc.2] - 2026-12-04 — Heróis e Vilões no estilo quadrinho americano
 
 ### Changed
