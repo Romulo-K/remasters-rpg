@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { ChatMessage, enrichHTML, fromUuid } from "../../../foundry/compat.js";
 import { DERIVED_CONFIG } from "../../actor/config.js";
 import { normalizeAbilityConfig } from "../../../abilities/normalizers.js";
@@ -517,7 +518,7 @@ export const sendCastAbilityToChat = async (sheet, item) => {
         return;
     const plan = resolveCastReikiPlan(item);
     // Conjurar exige pelo menos uma carga de reiki (livro, Conjurando uma Habilidade).
-    if (actor.type === "player") {
+    if (isCharacterActor(actor)) {
         const charges = Math.floor(Number(actor.system?.player?.reiki?.current ?? 0));
         if (charges < 1 && plan.reason !== "free") {
             ui.notifications?.warn(localize("RMRPG.Errors.NoReikiToCast"));
@@ -531,7 +532,7 @@ export const sendCastAbilityToChat = async (sheet, item) => {
         flags: { [SYSTEM_ID]: { [CAST_FLAG]: { actorUuid: String(actor.uuid ?? ""), itemId: String(item.id ?? ""), saves: [] } } }
     });
     // Custo em cargas: consome sem checagem.
-    if (plan.charges > 0 && actor.type === "player") {
+    if (plan.charges > 0 && isCharacterActor(actor)) {
         const current = Math.max(0, Math.floor(Number(actor.system?.player?.reiki?.current ?? 0)));
         const next = Math.max(0, current - plan.charges);
         await actor.update({ "system.player.reiki.current": next });

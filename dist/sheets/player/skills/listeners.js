@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { localize } from "../../global-functions/utils.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
 import { openSkillSettings } from "./dialogs.js";
@@ -70,7 +71,7 @@ export const bindPlayerSkillListeners = (sheet, html) => {
     });
     html.find("[data-action='add-skill']").on("click", async (event) => {
         event.preventDefault();
-        if (sheet.actor.type !== "player")
+        if (!isCharacterActor(sheet.actor))
             return;
         const skills = sheet.actor.system.player?.skills ?? {};
         const custom = Array.isArray(skills.custom) ? [...skills.custom] : [];
@@ -86,7 +87,7 @@ export const bindPlayerSkillListeners = (sheet, html) => {
     });
     html.find("[data-action='remove-skill']").on("click", async (event) => {
         event.preventDefault();
-        if (sheet.actor.type !== "player")
+        if (!isCharacterActor(sheet.actor))
             return;
         const index = Number(event.currentTarget.dataset.index);
         if (!Number.isFinite(index) || index < 0)

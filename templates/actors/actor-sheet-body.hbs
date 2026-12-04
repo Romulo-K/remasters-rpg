@@ -9,12 +9,20 @@
       <section class="sheet-body">
         {{> "systems/remasters-rpg/templates/actors/partials/tabs/main.hbs"}}
 
-        {{#if isPlayer}}
+        {{#if isSummon}}
+        {{> "systems/remasters-rpg/templates/actors/partials/tabs/summon.hbs"}}
+        {{/if}}
+        {{#if isCharacter}}
         {{> "systems/remasters-rpg/templates/actors/partials/tabs/actions.hbs"}}
         {{> "systems/remasters-rpg/templates/actors/partials/tabs/inventory.hbs"}}
         {{> "systems/remasters-rpg/templates/actors/partials/tabs/abilities.hbs"}}
+        {{/if}}
+        {{#if isPlayer}}
         {{> "systems/remasters-rpg/templates/actors/partials/tabs/personal.hbs"}}
         {{> "systems/remasters-rpg/templates/actors/partials/tabs/advancements.hbs"}}
+        {{/if}}
+        {{#if isNPC}}
+        {{> "systems/remasters-rpg/templates/actors/partials/tabs/npc-notes.hbs"}}
         {{/if}}
         {{> "systems/remasters-rpg/templates/actors/partials/tabs/effects.hbs"}}
       </section>

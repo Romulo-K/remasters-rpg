@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { bindPlayerListeners } from "../../player/listeners.js";
 import { bindNpcListeners } from "../../npc/sheet.js";
 import { bindSummonListeners } from "../../summon/sheet.js";
@@ -21,15 +22,13 @@ export const bindActorInlineActions = (sheet, html) => {
             await sheet.actor.update({ [`system.attributes.${attribute.key}.value`]: value });
         });
     }
-    if (sheet.actor.type === "player") {
+    // PJ, PN e Aliado compartilham treinamentos, Reiki, ataques, habilidades e inventário.
+    if (isCharacterActor(sheet.actor))
         bindPlayerListeners(sheet, html);
-    }
-    else if (sheet.actor.type === "npc") {
+    if (sheet.actor.type === "npc")
         bindNpcListeners(sheet, html);
-    }
-    else if (sheet.actor.type === "summon") {
+    if (sheet.actor.type === "summon")
         bindSummonListeners(sheet, html);
-    }
     html.find(".equipment-category").each((_, element) => {
         const details = element;
         const key = String(details.dataset.category ?? "");

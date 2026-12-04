@@ -1,0 +1,157 @@
+<div class="tab rmrpg-summon" data-group="primary" data-tab="summon">
+  {{#each summon.presenceWarnings}}
+  <div class="summon-warning"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{this}}</div>
+  {{/each}}
+
+  <section class="summon-card summon-identity">
+    <h3>{{localize "RMRPG.Summon.Title"}}</h3>
+    <div class="summon-grid">
+      <label class="summon-field">
+        <span>{{localize "RMRPG.Summon.Origin"}}</span>
+        <select name="system.summon.origin">
+          {{#each summon.originOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="summon-field">
+        <span>{{localize "RMRPG.Summon.Kind"}}</span>
+        <select name="system.summon.kind">
+          {{#each summon.kindOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="summon-field">
+        <span>{{localize "RMRPG.Summon.Size"}}</span>
+        <select name="system.summon.size">
+          {{#each summon.sizeOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="summon-field">
+        <span>{{localize "RMRPG.Summon.Commander"}}</span>
+        <select name="system.summon.commander">
+          {{#each summon.commanderOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </label>
+      {{#if summon.isAnimal}}
+      <label class="summon-field">
+        <span>{{localize "RMRPG.Summon.StartingSense"}}</span>
+        <select name="system.summon.startingSense">
+          {{#each summon.senseOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="summon-field">
+        <span>{{localize "RMRPG.Summon.StartingMove"}}</span>
+        <select name="system.summon.startingMove">
+          {{#each summon.moveOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </label>
+      {{/if}}
+      {{#if summon.hasPrincipalChoice}}
+      <label class="summon-field">
+        <span>{{localize "RMRPG.Summon.Principal"}}</span>
+        <select name="system.summon.principal">
+          {{#each summon.principalOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </label>
+      {{/if}}
+      {{#if summon.isAbility}}
+      <label class="summon-field summon-check" title="{{localize 'RMRPG.Summon.EvokedHint'}}">
+        <input type="checkbox" name="system.summon.evoked" {{checked summon.evoked}} />
+        <span>{{localize "RMRPG.Summon.Evoked"}}</span>
+      </label>
+      {{/if}}
+    </div>
+    <p class="summon-hint">{{summon.originHint}}</p>
+    {{#if summon.hasCommander}}
+    <p class="summon-hint">{{localize "RMRPG.Summon.RankFollowsCommander"}} ({{summon.commanderName}}: Rank {{summon.rank}})</p>
+    {{/if}}
+
+    <div class="summon-actions">
+      <button type="button" data-action="summon-command" title="{{localize 'RMRPG.Summon.Command.Hint'}}">
+        <i class="fas fa-bullhorn" aria-hidden="true"></i> {{localize "RMRPG.Summon.Command.Button"}}
+      </button>
+      {{#if summon.isAbility}}
+      <button type="button" data-action="summon-reevoke" title="{{localize 'RMRPG.Summon.Reevoke.Hint'}}">
+        <i class="fas fa-rotate" aria-hidden="true"></i> {{localize "RMRPG.Summon.Reevoke.Button"}}
+      </button>
+      {{/if}}
+    </div>
+  </section>
+
+  <section class="summon-card summon-base">
+    <h3>{{localize "RMRPG.Summon.BaseSheet"}}</h3>
+    <dl class="summon-facts">
+      <dt>{{localize "RMRPG.Summon.BaseHp"}}</dt><dd>{{summon.base.hp}}</dd>
+      <dt>{{localize "RMRPG.Summon.TypeResistance"}}</dt><dd>{{summon.base.resistance}} = BR (+{{rankBonus}})</dd>
+      {{#if summon.base.fixedSkills}}<dt>{{localize "RMRPG.Summon.FixedSkills"}}</dt><dd>{{summon.base.fixedSkills}}</dd>{{/if}}
+      <dt>{{localize "RMRPG.Summon.SkillChoices"}}</dt><dd>{{summon.base.skillChoices}} {{localize "RMRPG.Summon.SkillChoicesFrom"}} {{summon.base.skillChoiceOptions}}</dd>
+      {{#if summon.base.freeTraits}}<dt>{{localize "RMRPG.Summon.FreeTraits"}}</dt><dd>{{summon.base.freeTraits}}</dd>{{/if}}
+      <dt>{{localize "RMRPG.Summon.Senses"}}</dt><dd>{{#if summon.senses}}{{summon.senses}}{{else}}{{localize "RMRPG.Summon.None"}}{{/if}}</dd>
+      <dt>{{localize "RMRPG.Summon.Locomotions"}}</dt><dd>{{#if summon.locomotions}}{{summon.locomotions}}{{else}}{{localize "RMRPG.Summon.None"}}{{/if}}</dd>
+      <dt>{{localize "RMRPG.Summon.Attributes"}}</dt>
+      <dd class="{{#if summon.attributes.warn}}is-warning{{/if}}">
+        {{summon.attributes.text}}{{#if summon.attributes.overMax}} — {{localize "RMRPG.Summon.AttributesOverMax"}}{{/if}}
+      </dd>
+    </dl>
+
+    <h4>{{localize "RMRPG.Summon.StrikesTitle"}}</h4>
+    <ul class="summon-strikes">
+      {{#each summon.strikes}}
+      <li>
+        <strong>{{this.name}}</strong>
+        <span class="summon-strike-role">{{this.role}}</span>
+        <span class="summon-strike-formula">{{this.formula}} {{this.type}}</span>
+        {{#if this.distance}}<span class="summon-strike-meta">{{this.distance}}</span>{{/if}}
+        {{#if this.traits}}<span class="summon-strike-meta">{{this.traits}}</span>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    <p class="summon-hint">{{localize "RMRPG.Summon.StrikesHint"}}</p>
+  </section>
+
+  <section class="summon-card summon-traits">
+    <div class="summon-traits-header">
+      <h3>{{localize "RMRPG.Summon.Traits"}}</h3>
+      <div class="summon-pa {{#if summon.pa.over}}is-over{{/if}}" title="{{localize 'RMRPG.Summon.Pa'}}">
+        {{localize "RMRPG.Summon.Pa"}}: {{summon.pa.spent}} / {{summon.pa.budget}}
+        {{#if summon.pa.over}} — {{localize "RMRPG.Summon.PaOver"}}{{else}} ({{localize "RMRPG.Summon.PaRemaining"}} {{summon.pa.remaining}}){{/if}}
+      </div>
+      <label class="summon-pa-bonus" title="{{localize 'RMRPG.Summon.PaBonusHint'}}">
+        <span>{{localize "RMRPG.Summon.PaBonus"}}</span>
+        <input type="number" name="system.summon.paBonus" value="{{summon.paBonus}}" step="1" />
+      </label>
+    </div>
+
+    {{#if summon.traits.length}}
+    <ul class="summon-trait-list">
+      {{#each summon.traits}}
+      <li class="summon-trait-row {{#if this.hasIssues}}has-issues{{/if}}">
+        <div class="summon-trait-main">
+          <strong>{{this.name}}</strong>{{#if this.choiceLabel}} <span class="summon-trait-choice">({{this.choiceLabel}})</span>{{/if}}
+          <span class="summon-trait-cost">{{this.cost}} PA</span>
+          <span class="summon-trait-group">{{this.group}}{{#if this.rankLabel}} · {{this.rankLabel}}{{/if}}</span>
+          <button type="button" class="summon-trait-remove" data-action="summon-trait-remove" data-index="{{this.index}}" title="{{localize 'RMRPG.Summon.RemoveTrait'}}" aria-label="{{localize 'RMRPG.Summon.RemoveTrait'}}">
+            <i class="fas fa-trash" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="summon-trait-summary">{{this.summary}}</p>
+        {{#each this.issues}}<p class="summon-trait-issue"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{this}}</p>{{/each}}
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="summon-hint">{{localize "RMRPG.Summon.NoTraits"}}</p>
+    {{/if}}
+    <button type="button" class="summon-trait-add" data-action="summon-trait-add">
+      <i class="fas fa-plus" aria-hidden="true"></i> {{localize "RMRPG.Summon.AddTrait"}}
+    </button>
+  </section>
+
+  <section class="summon-card summon-details">
+    <label class="summon-field summon-field-wide">
+      <span>{{localize "RMRPG.Actor.Personal.Personality.Title"}}</span>
+      <input type="text" name="system.summon.personality" value="{{system.summon.personality}}" />
+    </label>
+    <div class="personal-editor">
+      {{rmrpgEditor name="system.summon.description" value=system.summon.description enriched=enriched.summonDescription editable=editable v2=isV2Sheet documentUUID=documentUuid}}
+    </div>
+  </section>
+</div>

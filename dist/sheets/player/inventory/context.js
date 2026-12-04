@@ -1,3 +1,4 @@
+import { isSummonStrike } from "../../../actions/summon.js";
 import { EQUIPMENT_TYPES, EQUIPMENT_CATEGORIES, ITEM_STATUS_ORDER, ITEM_STATUS_ICONS } from "../../actor/config.js";
 import { clampInteger, localize } from "../../global-functions/utils.js";
 import { collectItemTags, getItemDescriptionText } from "../item-summary.js";
@@ -7,7 +8,8 @@ export const applyPlayerInventoryContext = (context) => {
         hand: localize("RMRPG.Item.Status.InHand"),
         dropped: localize("RMRPG.Item.Status.Dropped")
     };
-    const equipmentItems = context.actor.items?.filter((item) => EQUIPMENT_TYPES.includes(item.type)) ?? [];
+    // Golpes do Aliado são armas naturais: não aparecem no inventário.
+    const equipmentItems = context.actor.items?.filter((item) => EQUIPMENT_TYPES.includes(item.type) && !isSummonStrike(item)) ?? [];
     equipmentItems.sort((a, b) => {
         const aSort = Number(a.sort ?? 0);
         const bSort = Number(b.sort ?? 0);

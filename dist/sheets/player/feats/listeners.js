@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { sendFeatToChat } from "./chat.js";
 import { handleFeatDrop } from "./drop.js";
 import { bindDataActions, getTabContentRoot, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
@@ -9,7 +10,7 @@ export const bindPlayerFeatListeners = (sheet, html) => {
     bindDataActions(root, {
         "add-feat": async (event) => {
             event.preventDefault();
-            if (sheet.actor.type !== "player")
+            if (!isCharacterActor(sheet.actor))
                 return;
             await sheet.actor.createEmbeddedDocuments("Item", [
                 {

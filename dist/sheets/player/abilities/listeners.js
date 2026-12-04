@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { endActiveAbility, sendCastAbilityToChat } from "./chat.js";
 import { bindDataActions, getTabContentRoot, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
 import { confirmDeleteItem, getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
@@ -8,7 +9,7 @@ export const bindPlayerAbilityListeners = (sheet, html) => {
     bindDataActions(root, {
         "add-ability": async (event) => {
             event.preventDefault();
-            if (sheet.actor.type !== "player")
+            if (!isCharacterActor(sheet.actor))
                 return;
             const created = await sheet.actor.createEmbeddedDocuments("Item", [
                 {
@@ -56,7 +57,7 @@ export const bindPlayerAbilityListeners = (sheet, html) => {
     root.querySelectorAll("[data-action='casting-attr']").forEach((select) => {
         select.addEventListener("change", async (event) => {
             event.preventDefault();
-            if (sheet.actor.type !== "player")
+            if (!isCharacterActor(sheet.actor))
                 return;
             const value = String(select.value ?? "mente");
             await sheet.actor.update({ "system.player.casting.attribute": value });

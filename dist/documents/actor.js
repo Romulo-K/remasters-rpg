@@ -17,6 +17,7 @@ import { computeInitiativeTiebreak } from "../rules/initiative.js";
 import { ATTRIBUTE_KEYS, applyAttributeIncrease, computeAllowances, computeAttributeIncreases, computePcTotal, computePlayerHpMax, computeReikiMax, FINAL_TOUCHES, listAdvancements, rankFromEvolutions } from "../rules/progression.js";
 import { computeCarriedWeight, computeCarryCapacity, computeEffectiveMovement, resolveEncumbrance } from "../rules/encumbrance.js";
 import { clampProtagonism } from "../rules/protagonism.js";
+import { preparePnData, prepareSummonData, readCommander, resolveSummonRank } from "../actors/prepare.js";
 const EQUIPMENT_TYPES = new Set(["weapon", "consumable", "misc", "item"]);
 export const ENCUMBRANCE_SETTING = "encumbranceRules";
 /** Regra de carga ligada no mundo? (padrão: sim). */
@@ -289,7 +290,25 @@ export class RMRPGNPCActor extends RMRPGGenericActor {
 export class RMRPGSummonActor extends RMRPGGenericActor {
 }
 export class RMRPGActor extends RMRPGGenericActor {
+    /** Comandante do Aliado (ator do mundo pelo id salvo em system.summon.commander). */
+    get summonCommander() {
+        if (this.type !== "summon")
+            return null;
+        const id = String(this._source?.system?.summon?.commander ?? "");
+        if (!id || id === this.id)
+            return null;
+        try {
+            return game.actors?.get?.(id) ?? null;
+        }
+        catch (_error) {
+            return null;
+        }
+    }
     resolveRankState(system) {
+        if (this.type === "summon") {
+            const rank = resolveSummonRank(system, readCommander(this.summonCommander));
+            return { rank, bonus: RANK_BONUS_BY_RANK[rank] };
+        }
         if (this.type !== "player") {
             return super.resolveRankState(system);
         }
@@ -298,6 +317,14 @@ export class RMRPGActor extends RMRPGGenericActor {
         return { rank: state.rank, bonus: state.bonus };
     }
     prepareProgression(system, rankState) {
+        if (this.type === "npc") {
+            preparePnData(system, rankState.bonus, this.activeDayPenalty());
+            return;
+        }
+        if (this.type === "summon") {
+            prepareSummonData(system, rankState.rank, readCommander(this.summonCommander));
+            return;
+        }
         if (this.type !== "player")
             return;
         system.player ??= {};
@@ -331,10 +358,7 @@ export class RMRPGActor extends RMRPGGenericActor {
         system.player.reiki ??= {};
         system.player.reiki.bonus = this.asNumber(system.player.reiki.bonus);
         // Habilidade ativa com Duração (Dia): −1 carga máxima enquanto ativa (não acumula).
-        const activeDurations = (this.items?.contents ?? [])
-            .filter((item) => item.type === "ability")
-            .map((item) => Number(item.getFlag?.(SYSTEM_ID, ACTIVE_ABILITY_FLAG)?.duration ?? 0));
-        const dayPenalty = dayDurationReikiPenalty(activeDurations);
+        const dayPenalty = this.activeDayPenalty();
         system.player.reiki.dayPenalty = dayPenalty;
         const reikiMax = Math.max(0, computeReikiMax(rankState.bonus, system.player.reiki.bonus) - dayPenalty);
         let reikiCurrent;
@@ -351,5 +375,23 @@ export class RMRPGActor extends RMRPGGenericActor {
         system.player.reiki.current = Math.min(reikiCurrent, reikiMax);
         system.player.rest ??= {};
         system.player.rest.pausesUsed = Math.max(0, Math.floor(this.asNumber(system.player.rest.pausesUsed)));
+    }
+    /** PN novo começa com as cargas de reiki cheias (BR + 1). */
+    async _preCreate(data, options, user) {
+        const allowed = await super._preCreate?.call(this, data, options, user);
+        if (allowed === false)
+            return false;
+        if (this.type === "npc" && data?.system?.player?.reiki?.current === undefined) {
+            const rank = this.normalizeRank(data?.system?.rank?.value);
+            this.updateSource({ "system.player.reiki.current": computeReikiMax(RANK_BONUS_BY_RANK[rank], 0) });
+        }
+        return allowed;
+    }
+    /** Habilidade ativa com Duração (Dia): −1 carga máxima enquanto ativa (não acumula). */
+    activeDayPenalty() {
+        const activeDurations = (this.items?.contents ?? [])
+            .filter((item) => item.type === "ability")
+            .map((item) => Number(item.getFlag?.(SYSTEM_ID, ACTIVE_ABILITY_FLAG)?.duration ?? 0));
+        return dayDurationReikiPenalty(activeDurations);
     }
 }

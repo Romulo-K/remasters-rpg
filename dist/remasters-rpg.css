@@ -2611,6 +2611,232 @@
   flex-basis: 100%;
 }
 
+.rmrpg-sheet .rmrpg-summon,
+.rmrpg-sheet .rmrpg-npc-notes {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.rmrpg-sheet .summon-card {
+  background: var(--rmrpg-surface);
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+}
+.rmrpg-sheet .summon-card h3 {
+  color: var(--rmrpg-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.45rem;
+  text-transform: uppercase;
+  border: 0;
+}
+.rmrpg-sheet .summon-card h4 {
+  font-size: 0.75rem;
+  margin: 0.55rem 0 0.25rem;
+  text-transform: uppercase;
+  color: var(--rmrpg-text-soft);
+  border: 0;
+}
+.rmrpg-sheet .summon-grid {
+  display: grid;
+  gap: 0.45rem 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.rmrpg-sheet .summon-field {
+  display: grid;
+  gap: 0.2rem;
+}
+.rmrpg-sheet .summon-field > span {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rmrpg-sheet .summon-field select,
+.rmrpg-sheet .summon-field input[type=text] {
+  width: 100%;
+}
+.rmrpg-sheet .summon-check {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+  align-self: end;
+}
+.rmrpg-sheet .summon-field-wide {
+  margin-bottom: 0.5rem;
+}
+.rmrpg-sheet .summon-hint {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+  margin: 0.35rem 0 0;
+}
+.rmrpg-sheet .summon-warning {
+  background: #fdecec;
+  border: 1px solid #e5a3a3;
+  border-radius: 8px;
+  color: #8a1f1f;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.6rem;
+}
+.rmrpg-sheet .summon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+.rmrpg-sheet .summon-actions button {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+}
+.rmrpg-sheet .summon-facts {
+  display: grid;
+  gap: 0.2rem 0.75rem;
+  grid-template-columns: max-content 1fr;
+  margin: 0;
+  font-size: 0.8rem;
+}
+.rmrpg-sheet .summon-facts dt {
+  color: var(--rmrpg-text-soft);
+  font-weight: 700;
+}
+.rmrpg-sheet .summon-facts dd {
+  margin: 0;
+}
+.rmrpg-sheet .summon-facts dd.is-warning {
+  color: #b3261e;
+  font-weight: 700;
+}
+.rmrpg-sheet .summon-strikes {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+}
+.rmrpg-sheet .summon-strikes li {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+}
+.rmrpg-sheet .summon-strike-role,
+.rmrpg-sheet .summon-strike-meta {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.72rem;
+}
+.rmrpg-sheet .summon-strike-formula {
+  font-weight: 700;
+}
+.rmrpg-sheet .summon-traits-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.45rem;
+}
+.rmrpg-sheet .summon-traits-header h3 {
+  margin: 0;
+}
+.rmrpg-sheet .summon-pa {
+  background: var(--rmrpg-accent-soft);
+  border-radius: 999px;
+  color: var(--rmrpg-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+}
+.rmrpg-sheet .summon-pa.is-over {
+  background: #fdecec;
+  color: #b3261e;
+}
+.rmrpg-sheet .summon-pa-bonus {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--rmrpg-text-soft);
+}
+.rmrpg-sheet .summon-pa-bonus input {
+  width: 3.5rem;
+}
+.rmrpg-sheet .summon-trait-list {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+.rmrpg-sheet .summon-trait-row {
+  border: 1px solid var(--rmrpg-border);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+}
+.rmrpg-sheet .summon-trait-row.has-issues {
+  border-color: #e5a3a3;
+  background: #fff7f7;
+}
+.rmrpg-sheet .summon-trait-main {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+}
+.rmrpg-sheet .summon-trait-choice,
+.rmrpg-sheet .summon-trait-group {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.72rem;
+}
+.rmrpg-sheet .summon-trait-cost {
+  background: var(--rmrpg-accent-soft);
+  border-radius: 999px;
+  color: var(--rmrpg-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0 0.45rem;
+}
+.rmrpg-sheet .summon-trait-remove {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  color: var(--rmrpg-text-soft);
+  padding: 0 0.25rem;
+  width: auto;
+}
+.rmrpg-sheet .summon-trait-remove:hover {
+  color: #b3261e;
+  background: transparent;
+}
+.rmrpg-sheet .summon-trait-summary {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.74rem;
+  margin: 0.2rem 0 0;
+}
+.rmrpg-sheet .summon-trait-issue {
+  color: #b3261e;
+  font-size: 0.72rem;
+  margin: 0.15rem 0 0;
+}
+.rmrpg-sheet .summon-trait-add {
+  width: 100%;
+}
+.rmrpg-sheet .rmrpg-hint {
+  color: var(--rmrpg-text-soft);
+  font-size: 0.75rem;
+  margin: 0.3rem 0;
+}
+
+.punk-city .rmrpg-sheet .summon-warning,
+.punk-city .rmrpg-sheet .summon-trait-row.has-issues,
+.punk-city .rmrpg-sheet .summon-pa.is-over {
+  background: #3a151c;
+  color: #ffb4b4;
+}
+
 .rmrpg-sheet .grid-2 {
   align-items: center;
   column-gap: 0.75rem;

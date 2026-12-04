@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { Roll, ChatMessage } from "../../../foundry/compat.js";
 import { localize } from "../../global-functions/utils.js";
 import { escapeHtml } from "../item-summary.js";
@@ -43,7 +44,7 @@ export const rollReikiSurge = async (sheet, options = {}) => {
         messageKey = "RMRPG.Chat.ReikiLoss";
     }
     let updated = false;
-    if (sheet.actor.type === "player") {
+    if (isCharacterActor(sheet.actor)) {
         await sheet.actor.update({ "system.player.reiki.current": Math.min(next, max) });
         updated = true;
     }

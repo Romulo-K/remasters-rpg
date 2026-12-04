@@ -28,7 +28,10 @@ export const enrichActorContext = async (actor, context) => {
         campaign: personal.notes?.campaign,
         allies: personal.notes?.allies,
         enemies: personal.notes?.enemies,
-        places: personal.notes?.places
+        places: personal.notes?.places,
+        npcDescription: actor?.system?.npc?.description,
+        npcNotes: actor?.system?.npc?.notes,
+        summonDescription: actor?.system?.summon?.description
     });
     context.documentUuid = actor?.uuid ?? "";
     return context;

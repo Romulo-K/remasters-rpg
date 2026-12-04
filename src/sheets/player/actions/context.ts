@@ -3,6 +3,7 @@ import { SYSTEM_ID } from "../../../constants.js";
 import { computePraPenalty, hasTrait, RANK_BONUS_ATTRIBUTE, resolveWeaponDie, VALUED_TRAITS } from "../../../rules/attacks.js";
 import { normalizeWeaponData, type NormalizedWeapon } from "../../../rules/weapon-data.js";
 import { getAttackWeapon, getPraState, OSCILLATING_FLAG } from "../../../actions/attack.js";
+import { isSummonStrike } from "../../../actions/summon.js";
 import { collectTagNames } from "../../../utils/tags.js";
 
 const getItemTags = (item: any) => {
@@ -104,7 +105,9 @@ export const applyPlayerActionsContext = (context: any) => {
             categoryLabel: ""
           };
 
-      const status = String(item.system?.status ?? "stowed");
+      // Golpes do Aliado: armas naturais gerenciadas pela ficha (sempre prontas, sem sacar/guardar/soltar).
+      const naturalStrike = isSummonStrike(item);
+      const status = naturalStrike ? "hand" : String(item.system?.status ?? "stowed");
       const isReady = !isWeapon || status === "hand";
 
       return {
@@ -116,9 +119,10 @@ export const applyPlayerActionsContext = (context: any) => {
         canDelete: !isWeapon,
         isReady,
         isStowed: isWeapon && status !== "hand",
-        canDraw: isWeapon && status !== "hand",
-        canSheathe: isWeapon && status === "hand",
-        canDrop: isWeapon && status === "hand",
+        canDraw: isWeapon && !naturalStrike && status !== "hand",
+        canSheathe: isWeapon && !naturalStrike && status === "hand",
+        canDrop: isWeapon && !naturalStrike && status === "hand",
+        naturalStrike,
         ...row,
         usesAmmo: Boolean(weapon?.usesAmmo),
         ammoValue: weapon?.ammo.value ?? 0,

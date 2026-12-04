@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../actors/kinds.js";
 import { ATTRIBUTE_CONFIG, DERIVED_CONFIG, RESISTANCE_CONFIG } from "./config.js";
 import { clampInteger, parseNumericInput } from "../global-functions/utils.js";
 import { readDialogNumber, readDialogRawValue } from "./dialog-utils.js";
@@ -14,6 +15,9 @@ const showActorFormDialog = (title: string, content: string) =>
 export const openAttributeDialog = async (sheet: any) => {
   const actor = sheet.actor;
   const isPlayer = actor.type === "player";
+  // Aliado: mesmo máximo por atributo dos personagens (livro, pág. 135).
+  const clamped = isPlayer || actor.type === "summon";
+  const summonCheck = actor.type === "summon" ? actor.system.summon?.computed?.attributes : null;
   const sourceAttributes = actor._source?.system?.attributes ?? {};
   const increaseLabel = game.i18n.localize("RMRPG.Dialogs.Attributes.EvolutionIncrease");
 
@@ -22,11 +26,16 @@ export const openAttributeDialog = async (sheet: any) => {
     `
       <form class="rmrpg-dialog-form">
         ${isPlayer ? `<p class="notes">${game.i18n.localize("RMRPG.Dialogs.Attributes.Hint")}</p>` : ""}
+        ${
+          summonCheck
+            ? `<p class="notes">${game.i18n.format("RMRPG.Summon.AttributesHint", { expected: summonCheck.expected })}</p>`
+            : ""
+        }
         ${ATTRIBUTE_CONFIG.map((attribute) => {
           const label = game.i18n.localize(attribute.labelKey);
           const base = Number(sourceAttributes?.[attribute.key]?.value ?? 0);
           const increase = Number(actor.system.attributes?.[attribute.key]?.increase ?? 0);
-          const limits = isPlayer ? `min="${ATTRIBUTE_MIN}" max="${ATTRIBUTE_MAX}"` : "";
+          const limits = clamped ? `min="${ATTRIBUTE_MIN}" max="${ATTRIBUTE_MAX}"` : "";
           return `
             <div class="form-group">
               <label>${label}${increase > 0 ? ` <small>(+${increase} ${increaseLabel})</small>` : ""}</label>
@@ -46,7 +55,7 @@ export const openAttributeDialog = async (sheet: any) => {
     const parsed = readDialogNumber(dialog, attribute.key, fallback);
     if (parsed === null) return;
     // Atributos de personagem vão de 1 a 10 (livro, Cap. 1).
-    updateData[`system.attributes.${attribute.key}.value`] = isPlayer ? clampAttribute(parsed) : Math.floor(parsed);
+    updateData[`system.attributes.${attribute.key}.value`] = clamped ? clampAttribute(parsed) : Math.floor(parsed);
   }
 
   await actor.update(updateData);
@@ -54,7 +63,8 @@ export const openAttributeDialog = async (sheet: any) => {
 
 export const openHpDialog = async (sheet: any) => {
   const actor = sheet.actor;
-  const isPlayer = actor.type === "player";
+  // PJ e Aliado têm HP máximo calculado pelas regras: só o ajuste é editável. PN: máximo livre.
+  const isPlayer = actor.type === "player" || actor.type === "summon";
   const hp = actor.system.hp ?? {};
   const maxField = isPlayer
     ? `
@@ -188,7 +198,10 @@ export const openDerivedDialog = async (sheet: any) => {
 };
 
 export const openResistanceDialog = async (sheet: any) => {
-  const resistance = sheet.actor.system.resistance ?? {};
+  // Valor salvo (sem as resistências automáticas do Aliado), para não somar de novo a cada edição.
+  const resistance = sheet.actor._source?.system?.resistance ?? sheet.actor.system.resistance ?? {};
+  const auto = (sheet.actor.system.resistanceAuto ?? {}) as Record<string, number>;
+  const hasAuto = Object.values(auto).some((value) => Number(value) > 0);
 
   const dialog = await showActorFormDialog(
     game.i18n.localize("RMRPG.Dialogs.Resistance.Title"),
@@ -197,13 +210,16 @@ export const openResistanceDialog = async (sheet: any) => {
         ${RESISTANCE_CONFIG.map((entry) => {
           const label = game.i18n.localize(entry.labelKey);
           const current = Number(resistance?.[entry.key] ?? 0);
+          const autoValue = Number(auto?.[entry.key] ?? 0);
           return `
             <div class="form-group">
               <label>${label}</label>
               <input type="number" name="res_${entry.key}" value="${current}" step="1" />
+              ${autoValue ? `<span class="hint">+${autoValue} ${game.i18n.localize("RMRPG.Summon.AutoResistance")}</span>` : ""}
             </div>
           `;
         }).join("")}
+        ${hasAuto ? `<p class="notes">${game.i18n.localize("RMRPG.Summon.AutoResistanceHint")}</p>` : ""}
       </form>
       `
   );
@@ -222,7 +238,7 @@ export const openResistanceDialog = async (sheet: any) => {
 };
 
 export const openReikiDialog = async (sheet: any) => {
-  if (sheet.actor.type !== "player") return;
+  if (!isCharacterActor(sheet.actor)) return;
 
   const reiki = sheet.actor.system.player?.reiki ?? {};
   const current = Math.max(0, Math.floor(Number(reiki.current ?? 0)));

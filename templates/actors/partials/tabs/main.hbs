@@ -24,7 +24,7 @@
     </div>
   </section>
 
-  {{#if isPlayer}}
+  {{#if isCharacter}}
   <div class="main-sections">
     <section class="skills-section">
       {{> "systems/remasters-rpg/templates/actors/partials/components/section-header.hbs"
@@ -35,9 +35,11 @@
         buttonIcon="fas fa-gear"
       }}
 
+      {{#if showTrainingAllowance}}
       <div class="skills-allowance {{#if trainingSummary.over}}is-over{{/if}}" title="{{localize 'RMRPG.Actor.Skills.AllowanceHint'}}">
         {{localize "RMRPG.Actor.Skills.Proficient"}}: {{trainingSummary.used}} / {{trainingSummary.allowed}}
       </div>
+      {{/if}}
 
       <div class="skills-list">
         {{#each skillEntries}}
@@ -69,7 +71,7 @@
           <select class="skill-attribute-select" name="{{this.attributePath}}">
             {{selectOptions ../attributeOptions selected=this.attribute valueAttr="value" labelAttr="label"}}
           </select>
-          <input class="skill-trained-toggle" type="checkbox" name="{{this.trainedPath}}" {{checked this.trained}} />
+          <input class="skill-trained-toggle" type="checkbox" name="{{this.trainedPath}}" {{checked this.trained}} {{#if this.locked}}disabled title="{{localize 'RMRPG.Summon.FixedSkills'}}"{{/if}} />
         </div>
         {{/each}}
       </div>
@@ -77,6 +79,7 @@
       <button type="button" class="add-skill" data-action="add-skill">{{localize "RMRPG.Actor.Skills.Add"}}</button>
     </section>
 
+    {{#if showFeats}}
     <section class="advantages-section">
       {{> "systems/remasters-rpg/templates/actors/partials/components/section-header.hbs"
         title=(localize "RMRPG.Actor.Advantages.Title")
@@ -142,6 +145,7 @@
       </div>
       <button type="button" class="add-feat" data-action="add-feat">{{localize "RMRPG.Actor.Feats.AddLabel"}}</button>
     </section>
+    {{/if}}
   </div>
   {{/if}}
 </div>

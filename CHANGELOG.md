@@ -2,6 +2,38 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.11.0-alpha] - 2026-12-04 — Etapa 8: Fichas de PN e Aliado
+
+### Added
+- **Aliado** completo pelo livro (págs. 135–146):
+  - Origem (Vantagem 6 PA / Habilidade 4 PA), tipo (Animal, Humanoide, Máquina) com a ficha base: HP, resistência
+    igual ao BR, treinamentos do tipo (travados na ficha), características iniciais e golpes.
+  - Escolhas iniciais do Animal (sentido e movimento) e golpe principal.
+  - As 43 características com custo, requisitos (tipo, origem, Rank, outra característica, sentido, locomoção,
+    tamanho), limites de compra e escolhas (Resiliente, Locomoção, Sentido, Golpe Aprimorado/Adicional).
+    A janela de compra mostra o motivo quando algo está indisponível; compras inválidas ficam marcadas.
+  - Orçamento de PA (+2 por Rank, mais ajuste), distribuição de atributos (4,3,3,2,2,1 + 2 por Rank),
+    HP calculado (tipo + 10 por Rank + Durão + 4 a cada 2 evoluções do comandante na origem Vantagem),
+    resistências automáticas, movimento 7 com Veloz, cargas de reiki (Básico/Avançado/Mestre).
+  - Golpes viram ataques automáticos em Ações → Ataques, com dados extras de Rank (B +1, A +1, S +2) e de
+    Golpe Aprimorado; usam o fluxo normal de ataque, dano, PRA, munição e traços.
+  - Rank sempre igual ao do comandante (recalculado quando o comandante evolui).
+  - Comandar (uma vez por rodada; cartão com duas ações e reações recuperadas), Reevocar (metade do HP),
+    aviso de limites de presença (1 aliado de vantagem; evocações ativas até o BR).
+  - Aliados não entram na ordem de iniciativa. A 0 HP, o de habilidade se dissipa; o de vantagem com
+    Inquebrável entra em Torpor ou foge.
+- **PN**: mesmos números de personagem do PJ (treinamentos, Reiki = BR + 1, ataques, habilidades, inventário,
+  Vantagens, descanso) e aba Anotações (descrição e notas do Narrador). O livro não traz regras próprias de PN,
+  então não há limite de Pontos de Criação nem de treinamentos.
+- Tipo do ator traduzido no cabeçalho; Rank editável só onde o livro permite (PN e Aliado sem comandante).
+- Testes: regras do Aliado com os três exemplos do livro (Lobo de Caça, Cavaleiro de Cartas, Drone Batedor),
+  preparação de PN e Aliado, golpes como armas e renderização da ficha para os três tipos.
+
+### Notes
+- Divergências internas do livro, resolvidas pela tabela de regras: HP por Rank do Aliado de vantagem
+  (+10, não +8); Golpe Adicional à distância 2d6 (o exemplo do Cavaleiro cita 1d6); Arma Principal da Máquina
+  2d8 (o exemplo do Drone cita 2d6).
+
 ## [0.10.0-alpha] - 2026-12-04 — Etapa 7: Interface v14
 
 ### Changed

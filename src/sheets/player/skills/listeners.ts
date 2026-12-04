@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import type { RollModifier } from "../../actor/config.js";
 import { localize } from "../../global-functions/utils.js";
 import { getAttributeLabel } from "../../actor/helpers.js";
@@ -83,7 +84,7 @@ export const bindPlayerSkillListeners = (sheet: any, html: JQuery) => {
 
   html.find("[data-action='add-skill']").on("click", async (event: any) => {
     event.preventDefault();
-    if (sheet.actor.type !== "player") return;
+    if (!isCharacterActor(sheet.actor)) return;
 
     const skills = sheet.actor.system.player?.skills ?? {};
     const custom = Array.isArray(skills.custom) ? [...skills.custom] : [];
@@ -102,7 +103,7 @@ export const bindPlayerSkillListeners = (sheet: any, html: JQuery) => {
 
   html.find("[data-action='remove-skill']").on("click", async (event: any) => {
     event.preventDefault();
-    if (sheet.actor.type !== "player") return;
+    if (!isCharacterActor(sheet.actor)) return;
 
     const index = Number(event.currentTarget.dataset.index);
     if (!Number.isFinite(index) || index < 0) return;

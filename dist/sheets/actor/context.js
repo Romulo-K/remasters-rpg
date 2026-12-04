@@ -10,6 +10,14 @@ export const buildActorContext = async (sheet, context) => {
     context.isPlayer = context.actor.type === "player";
     context.isNPC = context.actor.type === "npc";
     context.isSummon = context.actor.type === "summon";
+    context.isCharacter = context.isPlayer || context.isNPC || context.isSummon;
+    context.typeLabel = game.i18n.localize(`TYPES.Actor.${context.actor.type}`);
+    // Vantagens: PJ e PN. Aliado usa características compradas com PA.
+    context.showFeats = context.isPlayer || context.isNPC;
+    // Limite de treinamentos: PJ (evoluções) e Aliado (tipo + Especialista). PN: sem limite no livro.
+    context.showTrainingAllowance = context.isPlayer || context.isSummon;
+    // Rank: PJ pelas evoluções; Aliado pelo comandante; PN escolhido na ficha.
+    context.rankEditable = context.isNPC || (context.isSummon && !context.actor.system?.summon?.computed?.commander);
     context.rankOptions = RANKS.map((rank) => ({
         value: rank,
         label: rank
@@ -27,7 +35,15 @@ export const buildActorContext = async (sheet, context) => {
     context.defenseParry = Number(context.system.defense?.parry ?? 0);
     context.defenseManual = Number(context.system.defense?.value ?? 0);
     context.hasManualDefense = context.defenseManual > 0;
-    context.movementRate = Number(context.system.movement?.rate ?? 5);
+    // Campo editável mostra o valor salvo; no Aliado, Veloz (7) é aplicado por cima, sem ser gravado no campo.
+    const storedRate = Number(context.actor._source?.system?.movement?.rate ?? context.system.movement?.rate ?? 5);
+    const preparedRate = Number(context.system.movement?.rate ?? storedRate);
+    context.movementRate = Number.isFinite(storedRate) ? storedRate : 5;
+    context.movementAuto = context.isSummon && preparedRate > context.movementRate ? preparedRate : 0;
+    // Movimento efetivo (carga e condições). Antes estes dois valores nunca eram preenchidos.
+    const effective = Number(context.system.movement?.effective ?? preparedRate);
+    context.movementEffective = Number.isFinite(effective) ? effective : preparedRate;
+    context.movementReduced = context.movementEffective < preparedRate;
     const resistance = context.system.resistance ?? {};
     context.resistanceEntries = RESISTANCE_CONFIG.map((entry) => ({
         key: entry.key,
@@ -73,14 +89,12 @@ export const buildActorContext = async (sheet, context) => {
     context.carryWeight = 0;
     context.carryPercent = 0;
     applyEffectsContext(context);
-    if (context.isPlayer) {
+    // Partes de personagem (treinamentos, Reiki, ataques, habilidades, inventário) valem para PJ, PN e Aliado.
+    if (context.isCharacter)
         applyPlayerContext(sheet, context);
-    }
-    else if (context.isNPC) {
+    if (context.isNPC)
         applyNpcContext(sheet, context);
-    }
-    else if (context.isSummon) {
+    if (context.isSummon)
         applySummonContext(sheet, context);
-    }
     return context;
 };

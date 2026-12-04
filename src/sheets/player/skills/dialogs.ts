@@ -1,10 +1,11 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { SKILL_DEFS } from "../../actor/config.js";
 import { localize } from "../../global-functions/utils.js";
 import { readDialogRawValue } from "../../actor/dialog-utils.js";
 import { openFormDialog } from "../../../ui/dialogs/form-dialog.js";
 
 export const openSkillSettings = async (sheet: any) => {
-  if (sheet.actor.type !== "player") return;
+  if (!isCharacterActor(sheet.actor)) return;
 
   const skills = sheet.actor.system.player?.skills ?? {};
   const customSkills = Array.isArray(skills.custom) ? skills.custom : [];

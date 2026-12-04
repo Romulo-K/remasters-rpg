@@ -1,6 +1,7 @@
 import { Roll, ChatMessage } from "../foundry/compat.js";
 import { SYSTEM_ID } from "../constants.js";
 import { localize } from "../sheets/global-functions/utils.js";
+import { normalizeSummonConfig } from "../rules/summon.js";
 import { postNotice } from "./notice.js";
 import {
   conditionRollModifiers,
@@ -49,6 +50,21 @@ const markDefeated = async (actor: any) => {
 /** Chegou a 0 HP: Derrubado + Incapacitado e solta o que estava empunhando. PN secundário cai direto. */
 export const handleDropToZero = async (actor: any) => {
   if (!actor?.isOwner) return;
+  // Aliados (livro, pág. 135): o de habilidade se dissipa; o de vantagem com Inquebrável entra em Torpor ou foge.
+  if (actor.type === "summon") {
+    const config = normalizeSummonConfig(actor.system?.summon);
+    if (config.origin === "ability") {
+      await markDefeated(actor);
+      await actor.update({ "system.summon.evoked": false });
+      await postNotice(actor, { title: localize("RMRPG.Death.Title"), description: localize("RMRPG.Summon.Dissipated", { name: actor.name }) });
+      return;
+    }
+    if (config.traits.some((entry) => entry.id === "inquebravel")) {
+      await markDefeated(actor);
+      await postNotice(actor, { title: localize("RMRPG.Death.Title"), description: localize("RMRPG.Summon.Unbreakable", { name: actor.name }) });
+      return;
+    }
+  }
   if (!actorFollowsDeathRules(actor)) {
     await markDefeated(actor);
     await postNotice(actor, {

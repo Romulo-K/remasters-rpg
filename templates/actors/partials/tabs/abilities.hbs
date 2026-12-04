@@ -1,6 +1,7 @@
 <div class="tab" data-group="primary" data-tab="abilities">
   <div class="abilities-section">
     <div class="pc-summary">
+      {{#if isPlayer}}
       <div class="pc-card">
         <span class="pc-label">{{localize "RMRPG.Actor.Abilities.Total"}}</span>
         <span class="pc-value" title="{{localize 'RMRPG.Actor.Abilities.TotalHint'}}">{{pcTotal}}</span>
@@ -9,15 +10,21 @@
           <input type="number" class="pc-input" name="system.player.pc.bonus" value="{{pcBonus}}" step="1" />
         </label>
       </div>
+      {{/if}}
       <div class="pc-card">
         <span class="pc-label">{{localize "RMRPG.Actor.Abilities.Spent"}}</span>
         <span class="pc-value">{{pcSpent}}</span>
       </div>
+      {{#if isPlayer}}
       <div class="pc-card">
         <span class="pc-label">{{localize "RMRPG.Actor.Abilities.Remaining"}}</span>
         <span class="pc-value">{{pcRemaining}}</span>
       </div>
+      {{/if}}
     </div>
+    {{#if isNPC}}
+    <p class="notes rmrpg-hint">{{localize "RMRPG.Npc.NoCreationLimit"}}</p>
+    {{/if}}
 
     {{#if pcOverspent}}
     <div class="pc-overspent-warning">{{pcOverspentLabel}}</div>

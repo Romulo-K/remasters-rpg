@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import type { RollModifier } from "../../actor/config.js";
 import { localize } from "../../global-functions/utils.js";
 import { rollDamageWithDialog } from "../rolls/damage.js";
@@ -161,7 +162,7 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
     },
     "action-item-add": async (event, trigger) => {
       event.preventDefault();
-      if (sheet.actor.type !== "player") return;
+      if (!isCharacterActor(sheet.actor)) return;
       const group = String(trigger.dataset.group ?? "");
       const config = ACTION_CREATE_MAP[group];
       if (!config) return;

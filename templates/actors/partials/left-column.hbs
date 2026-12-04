@@ -34,7 +34,7 @@
     </section>
     {{/if}}
 
-    {{#if isPlayer}}
+    {{#if isCharacter}}
     <section class="status-card reiki-card">
       <button type="button" class="card-cog" data-action="set-reiki" aria-label="{{localize 'RMRPG.Common.Aria.SetReiki'}}" title="{{localize 'RMRPG.Common.Aria.SetReiki'}}">⚙</button>
       <h3 class="reiki-label reiki-roll" data-action="roll-reiki" role="button" tabindex="0">
@@ -101,6 +101,9 @@
           value="{{movementRate}}"
           step="1"
         />
+        {{#if movementAuto}}
+        <small class="movement-effective">{{localize "RMRPG.Summon.Moves.veloz"}}</small>
+        {{/if}}
         {{#if movementReduced}}
         <small class="movement-effective {{#if isImmobile}}is-immobile{{/if}}">
           {{localize "RMRPG.Actor.Movement.Effective"}} {{movementEffective}}
@@ -203,13 +206,13 @@
     </section>
 
 
-    {{#unless isPlayer}}
+    {{#if rankEditable}}
     <section class="status-card">
       <h3>{{localize "RMRPG.Actor.Rank"}}</h3>
       <select name="system.rank.value">
         {{selectOptions rankOptions selected=system.rank.value valueAttr="value" labelAttr="label"}}
       </select>
     </section>
-    {{/unless}}
+    {{/if}}
   </div>
 </aside>

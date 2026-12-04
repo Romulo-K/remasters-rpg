@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { clampInteger } from "../../global-functions/utils.js";
 import { ITEM_STATUS_ORDER } from "../../actor/config.js";
 import { sendInventoryItemToChat } from "./chat.js";
@@ -43,7 +44,7 @@ export const bindPlayerInventoryListeners = (sheet: any, html: JQuery) => {
     "category-add": async (event, trigger) => {
       event.preventDefault();
       event.stopPropagation();
-      if (sheet.actor.type !== "player") return;
+      if (!isCharacterActor(sheet.actor)) return;
       const category = String(trigger.dataset.category ?? "");
       if (!category) return;
       await sheet.actor.createEmbeddedDocuments("Item", [

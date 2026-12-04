@@ -1,10 +1,11 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { ATTRIBUTE_CONFIG } from "../../actor/config.js";
 import { localize } from "../../global-functions/utils.js";
 import { readDialogRawValue } from "../../actor/dialog-utils.js";
 import { openFormDialog } from "../../../ui/dialogs/form-dialog.js";
 
 export const openCastingAttributeDialog = async (sheet: any) => {
-  if (sheet.actor.type !== "player") return;
+  if (!isCharacterActor(sheet.actor)) return;
 
   const current = String(sheet.actor.system.player?.casting?.attribute ?? "mente");
   const dialog = await openFormDialog<JQuery>({

@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../../../actors/kinds.js";
 import { localize } from "../../global-functions/utils.js";
 import { rollDamageWithDialog } from "../rolls/damage.js";
 import { runCheckFlow } from "../rolls/flow.js";
@@ -156,7 +157,7 @@ export const bindPlayerActionListeners = (sheet, html) => {
         },
         "action-item-add": async (event, trigger) => {
             event.preventDefault();
-            if (sheet.actor.type !== "player")
+            if (!isCharacterActor(sheet.actor))
                 return;
             const group = String(trigger.dataset.group ?? "");
             const config = ACTION_CREATE_MAP[group];

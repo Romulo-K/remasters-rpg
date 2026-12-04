@@ -104,8 +104,50 @@ export const playerActorSchema = (f: FieldFactory) => ({
   })
 });
 
-export const npcActorSchema = (f: FieldFactory) => commonActorSchema(f);
-export const summonActorSchema = (f: FieldFactory) => commonActorSchema(f);
+/**
+ * Dados de personagem compartilhados por PN e Aliado (treinamentos, Reiki, conjuração, créditos, descanso).
+ * Ficam no mesmo caminho do PJ (system.player.*) para que testes, ataques, habilidades e inventário
+ * funcionem igual nos três tipos. O que é exclusivo do PJ (Protagonismo, evoluções, Toques Finais) não entra.
+ */
+const sharedCharacterSchema = (f: FieldFactory) =>
+  f.schema({
+    skills: f.schema({
+      ...Object.fromEntries(SKILLS.map(([key, attribute]) => [key, skillSchema(f, attribute, key === "oficios")])),
+      custom: f.any([])
+    }),
+    reiki: f.schema({ current: f.number(0), max: f.number(0), bonus: f.number(0) }),
+    credits: f.number(0),
+    pc: f.schema({ total: f.number(0), bonus: f.number(0) }),
+    casting: f.schema({ attribute: f.string("mente") }),
+    rest: f.schema({ pausesUsed: f.number(0) })
+  });
+
+/** Personagem do Narrador: números de personagem + anotações do Narrador (o livro não traz regras próprias de PN). */
+export const npcActorSchema = (f: FieldFactory) => ({
+  ...commonActorSchema(f),
+  player: sharedCharacterSchema(f),
+  npc: f.schema({ description: f.html(), notes: f.html() })
+});
+
+/** Aliado (livro, págs. 135–146): origem, tipo, características compradas com PA e comandante. */
+export const summonActorSchema = (f: FieldFactory) => ({
+  ...commonActorSchema(f),
+  player: sharedCharacterSchema(f),
+  summon: f.schema({
+    origin: f.string("advantage"),
+    kind: f.string("animal"),
+    size: f.string("medio"),
+    startingSense: f.string("faro-agucado"),
+    startingMove: f.string("veloz"),
+    principal: f.string("mordida"),
+    traits: f.any([]),
+    paBonus: f.number(0),
+    commander: f.string(""),
+    evoked: f.boolean(true),
+    description: f.html(),
+    personality: f.string("")
+  })
+});
 
 /* ------------------------------------------------------------------ */
 /* Itens                                                                */
@@ -209,8 +251,8 @@ export const HTML_FIELDS = {
       "player.personal.notes.enemies",
       "player.personal.notes.places"
     ],
-    npc: [],
-    summon: []
+    npc: ["npc.description", "npc.notes"],
+    summon: ["summon.description"]
   },
   Item: Object.fromEntries(
     Object.keys(ITEM_SCHEMAS).map((type) => [type, type === "ability" ? ["description", "ability.restrictions.description"] : ["description"]])

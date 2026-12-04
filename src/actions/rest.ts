@@ -1,3 +1,4 @@
+import { isCharacterActor } from "../actors/kinds.js";
 import { Roll } from "../foundry/compat.js";
 import { localize } from "../sheets/global-functions/utils.js";
 import { openFormDialog } from "../ui/dialogs/form-dialog.js";
@@ -45,7 +46,7 @@ export const performRest = async (actor: any) => {
     { label: localize("RMRPG.Actor.HitPoints"), value: `${before} → ${after}/${hp.max}` }
   ];
 
-  if (actor.type === "player") {
+  if (isCharacterActor(actor)) {
     const reiki = actor.system?.player?.reiki ?? {};
     updates["system.player.reiki.current"] = Number(reiki.max ?? 0);
     updates["system.player.rest.pausesUsed"] = 0;
@@ -74,7 +75,7 @@ export const performPause = async (actor: any) => {
   const br = getRankBonus(actor);
   const used = Math.floor(Number(actor.system?.player?.rest?.pausesUsed ?? 0));
   const limit = maxPausesPerDay(br);
-  if (actor.type === "player" && used >= limit) {
+  if (isCharacterActor(actor) && used >= limit) {
     ui.notifications?.warn(localize("RMRPG.Rest.Pause.Limit"));
     return;
   }
@@ -90,7 +91,7 @@ export const performPause = async (actor: any) => {
     { label: localize("RMRPG.Rest.Pause.Healing"), value: amount },
     { label: localize("RMRPG.Actor.HitPoints"), value: `${before} → ${after}/${hp.max}` }
   ];
-  if (actor.type === "player") {
+  if (isCharacterActor(actor)) {
     updates["system.player.rest.pausesUsed"] = used + 1;
     lines.push({ label: localize("RMRPG.Rest.Pause.Used"), value: `${used + 1}/${limit}` });
   }
@@ -101,7 +102,7 @@ export const performPause = async (actor: any) => {
 
 /** Meditação (~10 min): recupera uma carga de reiki. */
 export const performMeditation = async (actor: any) => {
-  if (!actor || actor.type !== "player") return;
+  if (!actor || !isCharacterActor(actor)) return;
   const reiki = actor.system?.player?.reiki ?? {};
   const current = Math.floor(Number(reiki.current ?? 0));
   const max = Math.floor(Number(reiki.max ?? 0));

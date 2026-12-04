@@ -16,6 +16,7 @@ import { INITIATIVE_DECIMALS, INITIATIVE_FORMULA } from "./rules/initiative.js";
 import { registerMigrationSetting, runPendingMigrations } from "./migrations/runner.js";
 import { registerConditionHooks, registerConditionSocket, registerStatusEffects } from "./actions/conditions.js";
 import { registerHpThresholdHooks } from "./actions/death.js";
+import { registerSummonHooks } from "./actions/summon.js";
 import { CONDITION_AUTOMATION_SETTING, RMRPGCombat } from "./documents/combat.js";
 const applyPunkCityTheme = (enabled) => {
     document.body?.classList.toggle("punk-city", enabled);
@@ -61,6 +62,8 @@ Hooks.once("init", () => {
         `systems/${SYSTEM_ID}/templates/actors/partials/tabs/personal.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/tabs/advancements.hbs`,
         `systems/${SYSTEM_ID}/templates/actors/partials/tabs/effects.hbs`,
+        `systems/${SYSTEM_ID}/templates/actors/partials/tabs/summon.hbs`,
+        `systems/${SYSTEM_ID}/templates/actors/partials/tabs/npc-notes.hbs`,
         `systems/${SYSTEM_ID}/templates/items/partials/header.hbs`,
         `systems/${SYSTEM_ID}/templates/items/partials/weapon.hbs`,
         `systems/${SYSTEM_ID}/templates/items/partials/ability.hbs`,
@@ -81,6 +84,8 @@ Hooks.once("init", () => {
     CONFIG.Combat.documentClass = RMRPGCombat;
     registerConditionHooks();
     registerHpThresholdHooks();
+    // Aliados: golpes automáticos, Rank do comandante e fora da iniciativa.
+    registerSummonHooks();
     CONFIG.Combat.initiative = {
         formula: INITIATIVE_FORMULA,
         decimals: INITIATIVE_DECIMALS
