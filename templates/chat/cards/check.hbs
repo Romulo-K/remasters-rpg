@@ -66,6 +66,14 @@
 
   <div class="rmrpg-check-total">{{rollTotal}}</div>
 
+  {{#if showSecondChance}}
+    <div class="rmrpg-check-actions rmrpg-check-second-chance">
+      <button type="button" class="rmrpg-check-second-chance-btn" data-action="check-second-chance">
+        <i class="fas fa-star" aria-hidden="true"></i> {{secondChanceLabel}}
+      </button>
+    </div>
+  {{/if}}
+
   {{#if hasDamageButton}}
     <div class="rmrpg-check-actions">
       <button

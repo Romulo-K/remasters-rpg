@@ -3,14 +3,11 @@
     <div class="pc-summary">
       <div class="pc-card">
         <span class="pc-label">{{localize "RMRPG.Actor.Abilities.Total"}}</span>
-        <input
-          type="number"
-          class="pc-input"
-          name="system.player.pc.total"
-          value="{{pcTotal}}"
-          min="0"
-          step="1"
-        />
+        <span class="pc-value" title="{{localize 'RMRPG.Actor.Abilities.TotalHint'}}">{{pcTotal}}</span>
+        <label class="pc-bonus">
+          <span>{{localize "RMRPG.Actor.Abilities.Bonus"}}</span>
+          <input type="number" class="pc-input" name="system.player.pc.bonus" value="{{pcBonus}}" step="1" />
+        </label>
       </div>
       <div class="pc-card">
         <span class="pc-label">{{localize "RMRPG.Actor.Abilities.Spent"}}</span>

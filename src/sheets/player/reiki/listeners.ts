@@ -1,6 +1,8 @@
 import { clampInteger } from "../../global-functions/utils.js";
 import { MAX_PROTAGONISM_POINTS } from "../../actor/config.js";
 import { rollReikiSurge } from "../rolls/reiki.js";
+import { openProtagonismDialog } from "../../../actions/protagonism.js";
+import { performMeditation, performPause, performRest } from "../../../actions/rest.js";
 
 export const bindPlayerReikiListeners = (sheet: any, html: JQuery) => {
   html.find("[data-action='roll-reiki']").on("click", async (event: any) => {
@@ -22,5 +24,25 @@ export const bindPlayerReikiListeners = (sheet: any, html: JQuery) => {
 
     const current = clampInteger(Number(sheet.actor.system.player?.protagonismPoints ?? 1), 0, MAX_PROTAGONISM_POINTS);
     await sheet.actor.update({ "system.player.protagonismPoints": Math.max(0, current - 1) });
+  });
+
+  html.find("[data-action='use-protagonism']").on("click", async (event: any) => {
+    event.preventDefault();
+    await openProtagonismDialog(sheet.actor);
+  });
+
+  html.find("[data-action='rest-full']").on("click", async (event: any) => {
+    event.preventDefault();
+    await performRest(sheet.actor);
+  });
+
+  html.find("[data-action='rest-pause']").on("click", async (event: any) => {
+    event.preventDefault();
+    await performPause(sheet.actor);
+  });
+
+  html.find("[data-action='rest-meditate']").on("click", async (event: any) => {
+    event.preventDefault();
+    await performMeditation(sheet.actor);
   });
 };

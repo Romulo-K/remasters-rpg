@@ -1,0 +1,184 @@
+{
+  "RMRPG": {
+    "Actor": {
+      "Abilities": {
+        "Bonus": "Adjustment",
+        "TotalHint": "30 starting CP + 12 CP per evolution + adjustment"
+      },
+      "Advancements": {
+        "Count": "Evolutions",
+        "NextRankAt": "Next rank at evolution",
+        "Gains": "Automatic gains",
+        "Trainings": "Proficient trainings",
+        "Feats": "Feats",
+        "Enhancements": "Enhancements",
+        "BenefitTitle": "Benefit of this evolution",
+        "AttributeIncrease": "Attribute increase (+1 to two different attributes)",
+        "AttributeConflict": "Pick two different attributes.",
+        "NewTraining": "One new training",
+        "Benefit": {
+          "None": "Benefit…",
+          "Feat": "One Feat",
+          "Hp": "+10 HP",
+          "Enhancement": "One Enhancement"
+        }
+      },
+      "FinalTouch": {
+        "Title": "Final Touches",
+        "Hint": "One-time choice at character creation.",
+        "None": "Not chosen",
+        "Hp": "+15 HP",
+        "Feat": "One Feat",
+        "Enhancement": "One Enhancement"
+      },
+      "Inventory": {
+        "Category": {
+          "Items": "General Items"
+        },
+        "OverloadedWarning": "Overloaded: −2 to simple tests using physical attributes and half movement.",
+        "ImmobileWarning": "Carrying 5 or more over capacity: Movement Rate 0."
+      },
+      "Movement": {
+        "Effective": "Effective:",
+        "Immobile": "Immobile"
+      },
+      "Skills": {
+        "Proficient": "Proficient",
+        "AllowanceHint": "4 at creation + 1 every four evolutions (up to Rank A)."
+      }
+    },
+    "Conditions": {
+      "Overloaded": "Overloaded"
+    },
+    "Dialogs": {
+      "Attributes": {
+        "Hint": "Creation values (1 to 10). Evolution increases are added automatically.",
+        "EvolutionIncrease": "from evolutions"
+      },
+      "HP": {
+        "Bonus": "Max HP adjustment",
+        "BonusHint": "Max is 20 + 5 per evolution + 10 per +10 HP evolution + 15 from Final Touches. Use the adjustment for feats and other effects."
+      },
+      "Reiki": {
+        "Bonus": "Charge adjustment",
+        "BonusHint": "Max is RB + 1. Use the adjustment for feats and other effects."
+      }
+    },
+    "Errors": {
+      "NoReikiToCast": "No Reiki charges: you cannot cast abilities."
+    },
+    "Migration": {
+      "Started": "Remasters RPG: updating world data. Do not close Foundry.",
+      "Finished": "Remasters RPG: update finished ({count} documents).",
+      "Failed": "Remasters RPG: {count} documents could not be updated. See the console (F12)."
+    },
+    "Protagonism": {
+      "DialogTitle": "Spend a Protagonism Point",
+      "Use": "Use PP",
+      "Used": "Protagonism Point spent",
+      "AspectUse": "use",
+      "NoPoints": "No Protagonism Points.",
+      "NoAspect": "Choose an Aspect in the Personal tab to unlock its exclusive uses.",
+      "StillFight": {
+        "Name": "I Can Still Fight!",
+        "Description": "A character at 0 HP at the start of their turn returns with 1 HP and ends all conditions on themselves.",
+        "NeedsZeroHp": "This use only works at 0 HP."
+      },
+      "SecondChance": {
+        "Name": "Second Chance",
+        "Description": "When you fail an attack or test, roll again; a die result of 9 or lower counts as 10.",
+        "Hint": "Use the “Second Chance” button on the failed roll card.",
+        "Button": "Second Chance (1 PP)",
+        "Tag": "Second Chance: minimum die 10"
+      },
+      "Adrenaline": {
+        "Name": "Adrenaline Rush",
+        "Description": "The character gains one additional action until the end of their turn."
+      },
+      "Rekindle": {
+        "Name": "Rekindle the Flame",
+        "Description": "The character regains focus and recovers one Reiki charge.",
+        "Full": "Reiki charges are already full."
+      }
+    },
+    "Aspects": {
+      "Title": "Aspect",
+      "None": "No aspect",
+      "Hint": "Each aspect grants two exclusive Protagonism Point uses.",
+      "covarde": {
+        "Name": "Coward",
+        "Flavor": "Faith can move mountains, but your legs can carry you away from the maniac destroying the city.",
+        "Use1": "For a scene, add your RB to your movement rate.",
+        "Use2": "For a scene, you step out of the spotlight. Creatures tend to ignore you while you do nothing to draw attention."
+      },
+      "estrategista": {
+        "Name": "Strategist",
+        "Flavor": "Your mind is always drawing up new battlefield strategies.",
+        "Use1": "Choose up to RB creatures. Add or subtract 1d6 from their initiatives.",
+        "Use2": "Choose a creature you can see. Learn its intentions, good or bad."
+      },
+      "inabalavel": {
+        "Name": "Unshakable",
+        "Flavor": "They may destroy your body, but not your spirit.",
+        "Use1": "When you fail a check against a condition, roll it again and keep the better result.",
+        "Use2": "For a scene, when testing against Mental Control abilities or effects that cause Fear, roll twice and keep the better result."
+      },
+      "lider": {
+        "Name": "Leader",
+        "Flavor": "Your burning soul inspires your group; while you stand, nothing bad will happen.",
+        "Use1": "Choose up to RB creatures. Each gains Temporary HP equal to 5 times your RB.",
+        "Use2": "Choose up to RB creatures. Until the end of the scene, each may once add 1d6 to a Simple Test or Attack."
+      },
+      "protetor": {
+        "Name": "Protector",
+        "Flavor": "You are your group's shield; while you stand, no one touches what is precious to you.",
+        "Use1": "If one of your allies is targeted by an attack, the attacker must roll twice and keep the worse result.",
+        "Use2": "Choose up to RB creatures. During a pause or rest they heal the maximum on recovery dice."
+      },
+      "sabio": {
+        "Name": "Sage",
+        "Flavor": "Years of experience let you spot patterns and unravel mysteries.",
+        "Use1": "Choose a creature you can see; for a scene, gain a +2 state bonus to attacks and damage against it.",
+        "Use2": "Get an answer about a subject (history, an ability's effects, legends…). The Narrator may veto very obscure knowledge — if so, your PP is restored."
+      },
+      "raiva": {
+        "Name": "Rage",
+        "Flavor": "Patience is not your strength. Your fuel is the power of hatred.",
+        "Use1": "For a scene, your next attack has its damage dice raised one step.",
+        "Use2": "For a scene, trainings using physical attributes and Intimidate gain a state bonus equal to your RB."
+      },
+      "estrela": {
+        "Name": "Star",
+        "Flavor": "Your presence outshines any other.",
+        "Use1": "Choose up to RB+1 creatures. For one round they take a −2 state penalty to simple tests and attacks.",
+        "Use2": "A conscious creature does you a favor, as long as it doesn't cause it great trouble or go against its nature."
+      }
+    },
+    "Rest": {
+      "Title": "Recovery",
+      "HealRoll": "Healing",
+      "Rest": {
+        "Name": "Rest",
+        "Title": "Rest (about 8 hours)",
+        "Tooltip": "Recover HP (d6s equal to Vigor) and all Reiki charges. Once per day.",
+        "Description": "Recover HP with d6s equal to Vigor (half in an unsuitable or unsafe place) and all Reiki charges. Only one Rest per day.",
+        "SafeLocation": "Suitable and safe place",
+        "Safe": "Safe place",
+        "Unsafe": "Unsuitable or unsafe place (half dice)",
+        "Reminder": "Rest is interrupted by more than five minutes of intense activity or by combat. Only one per day."
+      },
+      "Pause": {
+        "Name": "Pause",
+        "Tooltip": "Recover Vigor + RB HP. Up to RB pauses per day.",
+        "Healing": "Recovery (Vigor + RB)",
+        "Used": "Pauses used today",
+        "Limit": "Daily pause limit reached (equal to RB). Take a Rest to renew."
+      },
+      "Meditation": {
+        "Name": "Meditation",
+        "Tooltip": "About ten minutes: recover one Reiki charge.",
+        "Full": "Reiki charges are already full."
+      }
+    }
+  }
+}

@@ -10,7 +10,9 @@ export const bindPlayerAdvancementListeners = (sheet: any, html: JQuery) => {
     const highest = existingKeys.reduce((max: number, key: string) => Math.max(max, extractAdvancementIndex(key)), 0);
     const nextKey = `e${highest + 1}`;
 
-    await sheet.actor.update({ [`system.player.advancements.${nextKey}`]: "" });
+    await sheet.actor.update({
+      [`system.player.advancements.${nextKey}`]: { description: "", benefit: "", attrA: "", attrB: "" }
+    });
   });
 
   html.find("[data-action='remove-advancement']").on("click", async (event: any) => {

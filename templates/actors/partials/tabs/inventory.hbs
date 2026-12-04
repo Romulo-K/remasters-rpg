@@ -76,11 +76,16 @@
       </div>
     </section>
 
-    <div class="carry-capacity">
+    <div class="carry-capacity {{#if isOverloaded}}is-overloaded{{/if}} {{#if isImmobile}}is-immobile{{/if}}">
       <div class="carry-meta">
         <span>{{localize "RMRPG.Actor.Inventory.CarryCapacity"}}</span>
         <span>{{carryWeight}} / {{carryCapacity}}</span>
       </div>
+      {{#if isOverloaded}}
+      <div class="carry-warning">
+        {{#if isImmobile}}{{localize "RMRPG.Actor.Inventory.ImmobileWarning"}}{{else}}{{localize "RMRPG.Actor.Inventory.OverloadedWarning"}}{{/if}}
+      </div>
+      {{/if}}
       <div class="carry-bar">
         <div class="carry-fill" style="width: {{carryPercent}}%;"></div>
       </div>

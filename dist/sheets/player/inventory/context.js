@@ -46,10 +46,13 @@ export const applyPlayerInventoryContext = (context) => {
         label: localize(category.labelKey),
         items: mappedEquipment.filter((item) => item.type === category.key)
     }));
-    const totalWeight = mappedEquipment.reduce((sum, item) => sum + (item.status === "dropped" ? 0 : item.totalWeight), 0);
-    const corpo = Number(context.system.attributes?.corpo?.value ?? 0);
-    const carryCapacity = Math.max(0, 5 + corpo);
+    // Peso e capacidade vêm do ator (regras em src/rules/encumbrance.ts).
+    const encumbrance = context.system.encumbrance ?? {};
+    const carryCapacity = Math.max(0, Number(encumbrance.max ?? 0));
+    const carryWeight = Math.max(0, Number(encumbrance.value ?? 0));
     context.carryCapacity = carryCapacity;
-    context.carryWeight = Math.round(totalWeight * 10) / 10;
-    context.carryPercent = carryCapacity > 0 ? Math.min(100, (totalWeight / carryCapacity) * 100) : 0;
+    context.carryWeight = carryWeight;
+    context.carryPercent = carryCapacity > 0 ? Math.min(100, (carryWeight / carryCapacity) * 100) : 100;
+    context.isOverloaded = Boolean(encumbrance.overloaded);
+    context.isImmobile = Boolean(encumbrance.immobile);
 };

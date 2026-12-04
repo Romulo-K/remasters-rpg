@@ -7,6 +7,7 @@ import { syncAbilitiesForCategoryEffect } from "./abilities/category-effects.js"
 import { setupCheckChatInteractions } from "./sheets/player/rolls/chat.js";
 import { setupAbilityCastChatInteractions } from "./sheets/player/abilities/chat.js";
 import { INITIATIVE_DECIMALS, INITIATIVE_FORMULA } from "./rules/initiative.js";
+import { registerMigrationSetting, runPendingMigrations } from "./migrations/runner.js";
 const applyPunkCityTheme = (enabled) => {
     document.body?.classList.toggle("punk-city", enabled);
 };
@@ -55,7 +56,8 @@ Hooks.once("init", () => {
         `systems/${SYSTEM_ID}/templates/chat/cards/inventory-item.hbs`,
         `systems/${SYSTEM_ID}/templates/chat/cards/check.hbs`,
         `systems/${SYSTEM_ID}/templates/chat/cards/damage.hbs`,
-        `systems/${SYSTEM_ID}/templates/chat/cards/cast.hbs`
+        `systems/${SYSTEM_ID}/templates/chat/cards/cast.hbs`,
+        `systems/${SYSTEM_ID}/templates/chat/cards/notice.hbs`
     ]);
     // Iniciativa: d20 + Atenção, com desempate por Atenção e PJ antes de PN (livro, Cap. 6).
     CONFIG.Combat.initiative = {
@@ -91,6 +93,7 @@ Hooks.once("init", () => {
             }
         }
     });
+    registerMigrationSetting();
     game.settings.register(SYSTEM_ID, "gmSecretTargetInfo", {
         name: "RMRPG.Settings.GMSecretTargetInfo.Name",
         hint: "RMRPG.Settings.GMSecretTargetInfo.Hint",
@@ -108,6 +111,7 @@ Hooks.once("ready", () => {
     applyPunkCityTheme(Boolean(game.settings.get(SYSTEM_ID, "punkCityTheme")));
     setupCheckChatInteractions();
     setupAbilityCastChatInteractions();
+    void runPendingMigrations();
 });
 Hooks.on("updateItem", (item) => {
     void syncAbilitiesForCategoryEffect(item);

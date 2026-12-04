@@ -1,5 +1,25 @@
 <div class="tab" data-group="primary" data-tab="personal">
   <div class="personal-info">
+    <section class="personal-section personal-section--aspect">
+      <h3>{{localize "RMRPG.Aspects.Title"}}</h3>
+      <div class="personal-field">
+        <select name="system.player.aspect">
+          {{selectOptions aspectOptions selected=aspect valueAttr="value" labelAttr="label"}}
+        </select>
+      </div>
+      {{#if aspectInfo}}
+      <div class="aspect-info">
+        <p class="aspect-flavor"><em>{{aspectInfo.flavor}}</em></p>
+        <ul class="aspect-uses">
+          <li>{{aspectInfo.use1}}</li>
+          <li>{{aspectInfo.use2}}</li>
+        </ul>
+      </div>
+      {{else}}
+      <p class="notes">{{localize "RMRPG.Aspects.Hint"}}</p>
+      {{/if}}
+    </section>
+
     <section class="personal-section personal-section--appearance">
       <h3>{{localize "RMRPG.Actor.Personal.Appearance.Title"}}</h3>
       <div class="personal-editor">

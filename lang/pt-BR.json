@@ -88,7 +88,23 @@
         "Placeholder": "Descreva o que foi comprado",
         "Add": "Adicionar Evolução",
         "Remove": "Remover",
-        "Empty": "Nenhuma evolução ainda. Adicione uma para iniciar a progressão."
+        "Empty": "Nenhuma evolução ainda. Adicione uma para iniciar a progressão.",
+        "Count": "Evoluções",
+        "NextRankAt": "Próximo rank na evolução",
+        "Gains": "Ganhos automáticos",
+        "Trainings": "Treinamentos proficientes",
+        "Feats": "Vantagens",
+        "Enhancements": "Aprimoramentos",
+        "BenefitTitle": "Benefício desta evolução",
+        "AttributeIncrease": "Aumento de atributo (+1 em dois atributos diferentes)",
+        "AttributeConflict": "Escolha dois atributos diferentes.",
+        "NewTraining": "Um treinamento novo",
+        "Benefit": {
+          "None": "Benefício…",
+          "Feat": "Uma Vantagem",
+          "Hp": "+10 HP",
+          "Enhancement": "Um Aprimoramento"
+        }
       },
       "Advantages": {
         "Title": "Vantagens"
@@ -117,7 +133,9 @@
         "Columns": {
           "Name": "Habilidade",
           "Cost": "Custo"
-        }
+        },
+        "Bonus": "Ajuste",
+        "TotalHint": "30 PC iniciais + 12 PC por evolução + ajuste"
       },
       "Feats": {
         "DropHint": "Solte uma vantagem aqui",
@@ -152,8 +170,11 @@
         "Category": {
           "Weapons": "Armas",
           "Consumables": "Consumíveis",
-          "Misc": "Diversos"
-        }
+          "Misc": "Diversos",
+          "Items": "Itens Gerais"
+        },
+        "OverloadedWarning": "Sobrecarregado: −2 em testes simples com atributos físicos e movimento pela metade.",
+        "ImmobileWarning": "Carga excedida em 5 ou mais: Taxa de Movimento 0."
       },
       "Skills": {
         "Title": "Treinamentos",
@@ -177,7 +198,9 @@
         "Persuadir": "Persuadir",
         "Sobrevivencia": "Sobrevivência",
         "Reiki": "Reiki",
-        "Tecnologia": "Tecnologia"
+        "Tecnologia": "Tecnologia",
+        "Proficient": "Proficientes",
+        "AllowanceHint": "4 na criação + 1 a cada quatro evoluções (até o Rank A)."
       },
       "Personal": {
         "Appearance": {
@@ -205,6 +228,18 @@
           "Enemies": "Inimigos",
           "Places": "Locais"
         }
+      },
+      "FinalTouch": {
+        "Title": "Toques Finais",
+        "Hint": "Escolha única da criação de personagem.",
+        "None": "Não escolhido",
+        "Hp": "+15 HP",
+        "Feat": "Uma Vantagem",
+        "Enhancement": "Um Aprimoramento"
+      },
+      "Movement": {
+        "Effective": "Efetivo:",
+        "Immobile": "Imóvel"
       }
     },
     "Chat": {
@@ -221,13 +256,17 @@
     "Dialogs": {
       "InvalidNumber": "Insira valores numéricos válidos.",
       "Attributes": {
-        "Title": "Definir Atributos"
+        "Title": "Definir Atributos",
+        "Hint": "Valores de criação (1 a 10). Os aumentos das evoluções são somados automaticamente.",
+        "EvolutionIncrease": "das evoluções"
       },
       "HP": {
         "Title": "Definir Pontos de Vida",
         "Current": "PV Atual",
         "Max": "PV Máximo",
-        "Temp": "PV Temporário"
+        "Temp": "PV Temporário",
+        "Bonus": "Ajuste de HP máximo",
+        "BonusHint": "O máximo é 20 + 5 por evolução + 10 por evolução com +10 HP + 15 dos Toques Finais. Use o ajuste para vantagens e outros efeitos."
       },
       "Defense": {
         "Title": "Definir VD",
@@ -237,7 +276,9 @@
       "Reiki": {
         "Title": "Definir Cargas de Reiki",
         "Current": "Cargas Atuais",
-        "Max": "Cargas Máximas"
+        "Max": "Cargas Máximas",
+        "Bonus": "Ajuste de cargas",
+        "BonusHint": "O máximo é BR + 1. Use o ajuste para vantagens e outros efeitos."
       },
       "Derived": {
         "Title": "Configurar Derivados",
@@ -296,7 +337,8 @@
     "Errors": {
       "SelectSingleTarget": "Selecione exatamente um alvo ou token controlado.",
       "SelectOneOrMoreTargets": "Selecione um ou mais alvos ou tokens controlados.",
-      "CastSourceNotFound": "Nao foi possivel resolver a origem da conjuracao neste card do chat."
+      "CastSourceNotFound": "Nao foi possivel resolver a origem da conjuracao neste card do chat.",
+      "NoReikiToCast": "Sem cargas de reiki: não é possível conjurar habilidades."
     },
     "Item": {
       "Name": "Nome do Item",
@@ -591,6 +633,122 @@
         "CategoryLabel": "Efeito de Categoria",
         "CostLabel": "Custo PC",
         "NewName": "Novo Efeito de Categoria"
+      }
+    },
+    "Conditions": {
+      "Overloaded": "Sobrecarregado"
+    },
+    "Migration": {
+      "Started": "Remasters RPG: atualizando os dados do mundo. Não feche o Foundry.",
+      "Finished": "Remasters RPG: atualização concluída ({count} documentos).",
+      "Failed": "Remasters RPG: {count} documentos não puderam ser atualizados. Veja o console (F12)."
+    },
+    "Protagonism": {
+      "DialogTitle": "Usar Ponto de Protagonismo",
+      "Use": "Usar PP",
+      "Used": "Ponto de Protagonismo usado",
+      "AspectUse": "uso",
+      "NoPoints": "Sem Pontos de Protagonismo.",
+      "NoAspect": "Escolha um Aspecto na aba Pessoal para liberar os usos exclusivos dele.",
+      "StillFight": {
+        "Name": "Eu Ainda Posso Lutar!",
+        "Description": "Um personagem que estiver com 0 HP no início de seu turno retorna com 1 HP e encerra todas as condições sobre si.",
+        "NeedsZeroHp": "Este uso só funciona com 0 HP."
+      },
+      "SecondChance": {
+        "Name": "Segunda Chance",
+        "Description": "Quando fracassar em um ataque ou teste, role novamente; um resultado 9 ou menor no dado conta como 10.",
+        "Hint": "Use pelo botão “Segunda Chance” no cartão da rolagem que falhou.",
+        "Button": "Segunda Chance (1 PP)",
+        "Tag": "Segunda Chance: dado mínimo 10"
+      },
+      "Adrenaline": {
+        "Name": "Surto de Adrenalina",
+        "Description": "O personagem recebe uma ação adicional até o final do seu turno."
+      },
+      "Rekindle": {
+        "Name": "Reacender Chama",
+        "Description": "O personagem recupera o foco na batalha e recupera uma carga de reiki.",
+        "Full": "As cargas de reiki já estão cheias."
+      }
+    },
+    "Aspects": {
+      "Title": "Aspecto",
+      "None": "Nenhum aspecto",
+      "Hint": "Cada aspecto concede dois usos exclusivos de Ponto de Protagonismo.",
+      "covarde": {
+        "Name": "Covarde",
+        "Flavor": "A fé pode mover montanhas, mas suas pernas podem te levar para longe do maníaco que está destruindo a cidade.",
+        "Use1": "Durante uma cena, adicione seu BR à sua taxa de movimento.",
+        "Use2": "Durante uma cena, o personagem se omite ou sai dos holofotes. As criaturas tendem a ignorar sua presença enquanto você não fizer nada que chame a atenção."
+      },
+      "estrategista": {
+        "Name": "Estrategista",
+        "Flavor": "Sua mente está sempre traçando novas estratégias para o campo de batalha.",
+        "Use1": "Escolha uma quantidade de criaturas igual ou inferior a seu BR. Adicione ou subtraia 1d6 de suas iniciativas.",
+        "Use2": "Escolha uma criatura que possa ver. Descubra as intenções dela, sejam boas ou ruins."
+      },
+      "inabalavel": {
+        "Name": "Inabalável",
+        "Flavor": "Podem destruir o seu corpo, mas não seu espírito.",
+        "Use1": "Ao falhar em uma checagem contra uma condição, realize-a novamente e permaneça com o melhor resultado.",
+        "Use2": "Durante uma cena, ao realizar um teste contra habilidades da categoria Controle Mental ou efeitos que causem a condição Medo, role duas vezes e permaneça com o melhor resultado."
+      },
+      "lider": {
+        "Name": "Líder",
+        "Flavor": "Sua alma ardente é inspiração do seu grupo, enquanto você estiver de pé nada de ruim acontecerá.",
+        "Use1": "Escolha uma quantidade de criaturas igual ou inferior a seu BR. Todos os alvos recebem HP Temporário igual a 5 vezes seu BR.",
+        "Use2": "Escolha uma quantidade de criaturas igual ou inferior a seu BR. Até o fim da cena essas criaturas podem adicionar uma vez 1d6 a Testes Simples ou Ataques."
+      },
+      "protetor": {
+        "Name": "Protetor",
+        "Flavor": "Você é o escudo do seu grupo, enquanto você estiver de pé nada e nem ninguém encosta no que é precioso para você.",
+        "Use1": "Se um de seus aliados for alvo de um ataque, o atacante deve rolar duas vezes e manter o pior resultado.",
+        "Use2": "Escolha uma quantidade de criaturas igual ou inferior a seu BR. Durante uma pausa ou descanso elas curam o valor máximo nos dados de recuperação."
+      },
+      "sabio": {
+        "Name": "Sábio",
+        "Flavor": "Anos de experiência lhe garantiram o conhecimento para identificar padrões e desvendar mistérios.",
+        "Use1": "Escolha uma criatura que possa ver e durante uma cena receba um bônus de estado de +2 para ataques e dano.",
+        "Use2": "Obtenha uma resposta sobre um determinado assunto (eventos históricos, efeitos de uma habilidade, lendas etc.). Conhecimentos muito obscuros podem ser vetados pelo Narrador — se isso acontecer, seu PP é restaurado."
+      },
+      "raiva": {
+        "Name": "Raiva",
+        "Flavor": "Paciência não é seu forte. Seu combustível é a força do ódio.",
+        "Use1": "Durante uma cena, seu próximo ataque tem seus dados de dano aumentados em um passo.",
+        "Use2": "Durante uma cena, treinamentos que utilizem atributos físicos e o treinamento Intimidar recebem um bônus de estado igual ao seu BR."
+      },
+      "estrela": {
+        "Name": "Estrela",
+        "Flavor": "Sua presença ofusca o brilho de qualquer outra.",
+        "Use1": "Escolha uma quantidade de criaturas igual ou inferior a seu BR+1. Durante uma rodada, elas recebem uma penalidade de estado de −2 em qualquer teste simples e ataque.",
+        "Use2": "Uma criatura com consciência faz um favor para você, desde que não lhe cause grandes empecilhos e não vá contra sua tendência natural (dar um cartão de acesso, emprestar uma quantia razoável de dinheiro, fazer vista grossa etc.)."
+      }
+    },
+    "Rest": {
+      "Title": "Recuperação",
+      "HealRoll": "Cura",
+      "Rest": {
+        "Name": "Descanso",
+        "Title": "Descanso (cerca de 8 horas)",
+        "Tooltip": "Recupera HP (d6s iguais ao Vigor) e todas as cargas de reiki. Um por dia.",
+        "Description": "Recupera HP em d6s iguais ao Vigor (metade em local inapropriado ou inseguro) e todas as cargas de reiki. Só é possível um Descanso por dia.",
+        "SafeLocation": "Local apropriado e seguro",
+        "Safe": "Local seguro",
+        "Unsafe": "Local inapropriado ou inseguro (metade dos dados)",
+        "Reminder": "O Descanso é interrompido por atividade intensa por mais de cinco minutos ou combate. Só um por dia."
+      },
+      "Pause": {
+        "Name": "Pausa",
+        "Tooltip": "Recupera Vigor + BR de HP. Até BR pausas por dia.",
+        "Healing": "Recuperação (Vigor + BR)",
+        "Used": "Pausas usadas hoje",
+        "Limit": "Limite diário de pausas atingido (igual ao BR). Faça um Descanso para renovar."
+      },
+      "Meditation": {
+        "Name": "Meditação",
+        "Tooltip": "Cerca de dez minutos: recupera uma carga de reiki.",
+        "Full": "As cargas de reiki já estão cheias."
       }
     },
     "Settings": {

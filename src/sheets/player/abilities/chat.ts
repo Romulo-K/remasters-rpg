@@ -409,6 +409,16 @@ export const setupAbilityCastChatInteractions = () => {
 
 export const sendCastAbilityToChat = async (sheet: any, item: any) => {
   if (!sheet?.actor || !item || item.type !== "ability") return;
+
+  // Conjurar exige pelo menos uma carga de reiki (livro, Cap. 3 e ação Conjurar).
+  if (sheet.actor.type === "player") {
+    const charges = Math.floor(Number(sheet.actor.system?.player?.reiki?.current ?? 0));
+    if (charges < 1) {
+      ui.notifications?.warn(localize("RMRPG.Errors.NoReikiToCast"));
+      return;
+    }
+  }
+
   const content = await buildCastChatContent(sheet.actor, item);
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: sheet.actor }),

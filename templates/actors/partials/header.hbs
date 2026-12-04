@@ -37,6 +37,15 @@
       ></button>
       {{/each}}
     </div>
+    <button
+      type="button"
+      class="protagonism-use"
+      data-action="use-protagonism"
+      title="{{localize 'RMRPG.Protagonism.DialogTitle'}}"
+      {{#unless hasProtagonism}}disabled{{/unless}}
+    >
+      <i class="fas fa-star" aria-hidden="true"></i> {{localize "RMRPG.Protagonism.Use"}}
+    </button>
   </div>
   {{/if}}
 </header>

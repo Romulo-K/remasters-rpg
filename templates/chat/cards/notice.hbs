@@ -1,0 +1,24 @@
+<article class="rmrpg-check-card rmrpg-notice-card {{cardClass}}">
+  {{> "systems/remasters-rpg/templates/chat/cards/_meta-header.hbs"
+    headerClass="rmrpg-check-header"
+    avatarClass="rmrpg-check-avatar"
+    metaClass="rmrpg-check-meta"
+    nameClass="rmrpg-check-name"
+    userClass="rmrpg-check-user"
+    actorImg=actorImg
+    actorName=actorName
+    createdBy=createdBy
+  }}
+  <h3 class="rmrpg-check-title">{{title}}</h3>
+  {{#if subtitle}}<div class="rmrpg-notice-subtitle">{{subtitle}}</div>{{/if}}
+  <div class="rmrpg-check-divider"></div>
+  {{#if description}}<p class="rmrpg-notice-description">{{description}}</p>{{/if}}
+  {{#if hasLines}}
+    <ul class="rmrpg-notice-lines">
+      {{#each lines}}
+        <li><span class="rmrpg-notice-label">{{this.label}}</span> <strong class="rmrpg-notice-value">{{this.value}}</strong></li>
+      {{/each}}
+    </ul>
+  {{/if}}
+  {{#if total}}<div class="rmrpg-check-total">{{total}}</div>{{/if}}
+</article>

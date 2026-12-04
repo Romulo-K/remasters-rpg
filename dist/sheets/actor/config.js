@@ -40,7 +40,8 @@ export const EQUIPMENT_TYPES = ["weapon", "consumable", "misc", "item"];
 export const EQUIPMENT_CATEGORIES = [
     { key: "weapon", labelKey: "RMRPG.Actor.Inventory.Category.Weapons" },
     { key: "consumable", labelKey: "RMRPG.Actor.Inventory.Category.Consumables" },
-    { key: "misc", labelKey: "RMRPG.Actor.Inventory.Category.Misc" }
+    { key: "misc", labelKey: "RMRPG.Actor.Inventory.Category.Misc" },
+    { key: "item", labelKey: "RMRPG.Actor.Inventory.Category.Items" }
 ];
 export const ITEM_STATUS_ORDER = ["stowed", "hand", "dropped"];
 export const ITEM_STATUS_ICONS = {

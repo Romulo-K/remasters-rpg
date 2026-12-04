@@ -76,4 +76,10 @@ export const applyPlayerSkillsContext = (context: any) => {
   });
 
   context.skillEntries = [...baseSkills, ...customEntries];
+
+  // Treinamentos proficientes x permitidos (4 na criação + 1 a cada 4 evoluções até o Rank A).
+  const trainedCount = context.skillEntries.filter((entry: any) => entry.trained).length;
+  const allowed = Number(context.system.player?.progression?.allowances?.trainings ?? 4);
+  context.trainedSkillCount = trainedCount;
+  context.trainingSummary = { used: trainedCount, allowed, over: trainedCount > allowed };
 };

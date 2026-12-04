@@ -1,15 +1,75 @@
 <div class="tab" data-group="primary" data-tab="advancements">
+  <section class="progression-summary">
+    <div class="progression-cards">
+      <article class="progression-card">
+        <span class="progression-label">{{localize "RMRPG.Actor.Advancements.Count"}}</span>
+        <strong class="progression-value">{{progressionSummary.evolutions}}</strong>
+        {{#if progressionSummary.nextRankAt}}
+        <small>{{localize "RMRPG.Actor.Advancements.NextRankAt"}} {{progressionSummary.nextRankAt}}</small>
+        {{/if}}
+      </article>
+      <article class="progression-card">
+        <span class="progression-label">{{localize "RMRPG.Actor.Advancements.Gains"}}</span>
+        <strong class="progression-value">+{{progressionSummary.pcFromEvolutions}} PC · +{{progressionSummary.hpFromEvolutions}} HP</strong>
+      </article>
+      <article class="progression-card {{#if progressionSummary.trainings.over}}is-over{{/if}}">
+        <span class="progression-label">{{localize "RMRPG.Actor.Advancements.Trainings"}}</span>
+        <strong class="progression-value">{{progressionSummary.trainings.used}} / {{progressionSummary.trainings.allowed}}</strong>
+      </article>
+      <article class="progression-card {{#if progressionSummary.feats.over}}is-over{{/if}}">
+        <span class="progression-label">{{localize "RMRPG.Actor.Advancements.Feats"}}</span>
+        <strong class="progression-value">{{progressionSummary.feats.used}} / {{progressionSummary.feats.allowed}}</strong>
+      </article>
+      <article class="progression-card {{#if progressionSummary.enhancements.over}}is-over{{/if}}">
+        <span class="progression-label">{{localize "RMRPG.Actor.Advancements.Enhancements"}}</span>
+        <strong class="progression-value">{{progressionSummary.enhancements.used}} / {{progressionSummary.enhancements.allowed}}</strong>
+      </article>
+    </div>
+
+    <div class="final-touch-row">
+      <label for="final-touch-{{actor.id}}">{{localize "RMRPG.Actor.FinalTouch.Title"}}</label>
+      <select id="final-touch-{{actor.id}}" name="system.player.finalTouch">
+        {{selectOptions finalTouchOptions selected=finalTouch valueAttr="value" labelAttr="label"}}
+      </select>
+      <small>{{localize "RMRPG.Actor.FinalTouch.Hint"}}</small>
+    </div>
+  </section>
+
   {{#if hasAdvancements}}
   <div class="advancement-list">
     {{#each advancementEntries}}
-    <div class="advancement-row">
+    <div class="advancement-row {{#if this.isAttributeMilestone}}is-milestone{{/if}}">
       <label class="advancement-code">{{this.code}}</label>
-      <input
-        type="text"
-        name="{{this.path}}"
-        value="{{this.value}}"
-        placeholder="{{localize 'RMRPG.Actor.Advancements.Placeholder'}}"
-      />
+      <div class="advancement-body">
+        <div class="advancement-main">
+          <input
+            type="text"
+            name="{{this.path}}.description"
+            value="{{this.description}}"
+            placeholder="{{localize 'RMRPG.Actor.Advancements.Placeholder'}}"
+          />
+          <select name="{{this.path}}.benefit" title="{{localize 'RMRPG.Actor.Advancements.BenefitTitle'}}">
+            {{selectOptions this.benefitOptions selected=this.benefit valueAttr="value" labelAttr="label"}}
+          </select>
+        </div>
+        {{#if this.isAttributeMilestone}}
+        <div class="advancement-milestone">
+          <span class="milestone-label"><i class="fas fa-arrow-up" aria-hidden="true"></i> {{localize "RMRPG.Actor.Advancements.AttributeIncrease"}}</span>
+          <select name="{{this.path}}.attrA">
+            {{selectOptions this.attributeOptions selected=this.attrA valueAttr="value" labelAttr="label"}}
+          </select>
+          <select name="{{this.path}}.attrB">
+            {{selectOptions this.attributeOptions selected=this.attrB valueAttr="value" labelAttr="label"}}
+          </select>
+          {{#if this.attributeConflict}}
+          <span class="milestone-warning">{{localize "RMRPG.Actor.Advancements.AttributeConflict"}}</span>
+          {{/if}}
+          {{#if this.isTrainingMilestone}}
+          <span class="milestone-label"><i class="fas fa-graduation-cap" aria-hidden="true"></i> {{localize "RMRPG.Actor.Advancements.NewTraining"}}</span>
+          {{/if}}
+        </div>
+        {{/if}}
+      </div>
       <button type="button" class="advancement-remove" data-action="remove-advancement" data-key="{{this.key}}" aria-label="Remove">
         <i class="fas fa-trash"></i>
       </button>

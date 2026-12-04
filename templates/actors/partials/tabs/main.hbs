@@ -35,6 +35,10 @@
         buttonIcon="fas fa-gear"
       }}
 
+      <div class="skills-allowance {{#if trainingSummary.over}}is-over{{/if}}" title="{{localize 'RMRPG.Actor.Skills.AllowanceHint'}}">
+        {{localize "RMRPG.Actor.Skills.Proficient"}}: {{trainingSummary.used}} / {{trainingSummary.allowed}}
+      </div>
+
       <div class="skills-list">
         {{#each skillEntries}}
         <div class="skill-row">

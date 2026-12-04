@@ -3,6 +3,7 @@ import { SYSTEM_ID } from "../../../constants.js";
 import { formatSigned } from "../../../utils/text.js";
 import { getChatMeta, renderChatCard } from "../../../ui/chat/render.js";
 import { resolveCheckOutcome } from "../../../rules/checks.js";
+export const CHECK_FLAG = "check";
 const OUTCOME_LABEL_KEY = {
     "critical-success": "RMRPG.Dialogs.Roll.Outcomes.CriticalSuccess",
     success: "RMRPG.Dialogs.Roll.Outcomes.Success",
@@ -99,12 +100,16 @@ const buildCheckChatContent = async (params) => {
         damageFormula: String(damageButton?.formula ?? ""),
         damageActorId: String(actor?.id ?? ""),
         damageItemName: String(damageButton?.itemName ?? ""),
-        damageItemId: String(damageButton?.itemId ?? "")
+        damageItemId: String(damageButton?.itemId ?? ""),
+        showSecondChance: params.showSecondChance,
+        secondChanceLabel: localize("RMRPG.Protagonism.SecondChance.Button")
     });
 };
-export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc = null, targetInfoLabel = "", passosDeSucessos = 0, passosDeFalha = 0, breakdownTags = [], damageButton = null }) => {
+export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc = null, targetInfoLabel = "", passosDeSucessos = 0, passosDeFalha = 0, breakdownTags = [], damageButton = null, minDie = null, isSecondChance = false }) => {
     const total = Number.isFinite(Number(totalModifier)) ? Math.floor(Number(totalModifier)) : 0;
-    const roll = await new Roll("1d20 + @total", { total }).evaluate();
+    const safeMinDie = Number.isFinite(Number(minDie)) && Number(minDie) > 1 ? Math.min(20, Math.floor(Number(minDie))) : null;
+    const dieFormula = safeMinDie ? `1d20min${safeMinDie}` : "1d20";
+    const roll = await new Roll(`${dieFormula} + @total`, { total }).evaluate();
     const rollTotal = Math.floor(Number(roll.total ?? 0));
     const naturalD20 = extractNaturalD20(roll);
     const normalizedDc = normalizeOptionalDc(dc);
@@ -120,6 +125,9 @@ export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc 
             failureSteps
         });
     }
+    // Segunda Chance (PP): oferecida a personagens jogadores em falhas ou em testes sem CD conhecida.
+    const failed = outcome === "failure" || outcome === "critical-failure";
+    const canOfferSecondChance = actor?.type === "player" && !isSecondChance && (normalizedDc === null || failed);
     const content = await buildCheckChatContent({
         actor,
         label,
@@ -131,11 +139,30 @@ export const rollSkillOrDerivedCheck = async ({ actor, label, totalModifier, dc 
         naturalD20,
         targetInfoLabel: String(targetInfoLabel ?? "").trim(),
         breakdownTags,
-        damageButton
+        damageButton,
+        showSecondChance: canOfferSecondChance
     });
     await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor }),
-        content
+        content,
+        flags: {
+            [SYSTEM_ID]: {
+                [CHECK_FLAG]: {
+                    actorUuid: String(actor?.uuid ?? ""),
+                    label,
+                    totalModifier: total,
+                    dc: normalizedDc,
+                    targetInfoLabel: String(targetInfoLabel ?? "").trim(),
+                    passosDeSucessos: successSteps,
+                    passosDeFalha: failureSteps,
+                    breakdownTags,
+                    damageButton,
+                    outcome,
+                    isSecondChance: Boolean(isSecondChance),
+                    secondChanceUsed: false
+                }
+            }
+        }
     });
     return {
         roll,

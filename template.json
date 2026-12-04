@@ -10,26 +10,27 @@
         "hp": {
           "value": 20,
           "max": 20,
-          "temp": 0
+          "temp": 0,
+          "bonus": 0
         },
         "attributes": {
           "corpo": {
-            "value": 0
+            "value": 1
           },
           "coordenacao": {
-            "value": 0
+            "value": 1
           },
           "agilidade": {
-            "value": 0
+            "value": 1
           },
           "atencao": {
-            "value": 0
+            "value": 1
           },
           "mente": {
-            "value": 0
+            "value": 1
           },
           "carisma": {
-            "value": 0
+            "value": 1
           }
         },
         "rank": {
@@ -71,7 +72,7 @@
         "protagonismPoints": 1,
         "progression": {
           "advancementCount": 0,
-          "nextRankAt": 4
+          "nextRankAt": 5
         },
         "personal": {
           "appearance": {
@@ -195,14 +196,21 @@
         "advancements": {},
         "reiki": {
           "current": 3,
-          "max": 3
+          "max": 3,
+          "bonus": 0
         },
-        "credits": 0,
+        "credits": 40,
         "pc": {
-          "total": 0
+          "total": 30,
+          "bonus": 0
         },
         "casting": {
           "attribute": "mente"
+        },
+        "finalTouch": "",
+        "aspect": "",
+        "rest": {
+          "pausesUsed": 0
         }
       }
     },

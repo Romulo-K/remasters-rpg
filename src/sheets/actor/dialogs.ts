@@ -2,6 +2,7 @@ import { ATTRIBUTE_CONFIG, DERIVED_CONFIG, RESISTANCE_CONFIG } from "./config.js
 import { clampInteger, parseNumericInput } from "../global-functions/utils.js";
 import { readDialogNumber, readDialogRawValue } from "./dialog-utils.js";
 import { openFormDialog } from "../../ui/dialogs/form-dialog.js";
+import { ATTRIBUTE_MAX, ATTRIBUTE_MIN, clampAttribute } from "../../rules/progression.js";
 
 const showActorFormDialog = (title: string, content: string) =>
   openFormDialog<JQuery>({
@@ -11,17 +12,25 @@ const showActorFormDialog = (title: string, content: string) =>
   });
 
 export const openAttributeDialog = async (sheet: any) => {
+  const actor = sheet.actor;
+  const isPlayer = actor.type === "player";
+  const sourceAttributes = actor._source?.system?.attributes ?? {};
+  const increaseLabel = game.i18n.localize("RMRPG.Dialogs.Attributes.EvolutionIncrease");
+
   const dialog = await showActorFormDialog(
     game.i18n.localize("RMRPG.Dialogs.Attributes.Title"),
     `
       <form class="rmrpg-dialog-form">
+        ${isPlayer ? `<p class="notes">${game.i18n.localize("RMRPG.Dialogs.Attributes.Hint")}</p>` : ""}
         ${ATTRIBUTE_CONFIG.map((attribute) => {
           const label = game.i18n.localize(attribute.labelKey);
-          const current = Number(sheet.actor.system.attributes?.[attribute.key]?.value ?? 0);
+          const base = Number(sourceAttributes?.[attribute.key]?.value ?? 0);
+          const increase = Number(actor.system.attributes?.[attribute.key]?.increase ?? 0);
+          const limits = isPlayer ? `min="${ATTRIBUTE_MIN}" max="${ATTRIBUTE_MAX}"` : "";
           return `
             <div class="form-group">
-              <label>${label}</label>
-              <input type="number" name="${attribute.key}" value="${current}" step="1" />
+              <label>${label}${increase > 0 ? ` <small>(+${increase} ${increaseLabel})</small>` : ""}</label>
+              <input type="number" name="${attribute.key}" value="${base}" step="1" ${limits} />
             </div>
           `;
         }).join("")}
@@ -33,31 +42,49 @@ export const openAttributeDialog = async (sheet: any) => {
 
   const updateData: Record<string, number> = {};
   for (const attribute of ATTRIBUTE_CONFIG) {
-    const fallback = Number(sheet.actor.system.attributes?.[attribute.key]?.value ?? 0);
+    const fallback = Number(sourceAttributes?.[attribute.key]?.value ?? 0);
     const parsed = readDialogNumber(dialog, attribute.key, fallback);
     if (parsed === null) return;
-    updateData[`system.attributes.${attribute.key}.value`] = Math.floor(parsed);
+    // Atributos de personagem vão de 1 a 10 (livro, Cap. 1).
+    updateData[`system.attributes.${attribute.key}.value`] = isPlayer ? clampAttribute(parsed) : Math.floor(parsed);
   }
 
-  await sheet.actor.update(updateData);
+  await actor.update(updateData);
 };
 
 export const openHpDialog = async (sheet: any) => {
+  const actor = sheet.actor;
+  const isPlayer = actor.type === "player";
+  const hp = actor.system.hp ?? {};
+  const maxField = isPlayer
+    ? `
+        <div class="form-group">
+          <label>${game.i18n.localize("RMRPG.Dialogs.HP.Max")}</label>
+          <span class="form-fields"><strong>${Number(hp.max ?? 1)}</strong></span>
+        </div>
+        <div class="form-group">
+          <label>${game.i18n.localize("RMRPG.Dialogs.HP.Bonus")}</label>
+          <input type="number" name="hpBonus" value="${Number(hp.bonus ?? 0)}" step="1" />
+        </div>
+        <p class="notes">${game.i18n.localize("RMRPG.Dialogs.HP.BonusHint")}</p>`
+    : `
+        <div class="form-group">
+          <label>${game.i18n.localize("RMRPG.Dialogs.HP.Max")}</label>
+          <input type="number" name="hpMax" value="${Number(hp.max ?? 1)}" step="1" />
+        </div>`;
+
   const dialog = await showActorFormDialog(
     game.i18n.localize("RMRPG.Dialogs.HP.Title"),
     `
       <form class="rmrpg-dialog-form">
         <div class="form-group">
           <label>${game.i18n.localize("RMRPG.Dialogs.HP.Current")}</label>
-          <input type="number" name="hpValue" value="${Number(sheet.actor.system.hp?.value ?? 0)}" step="1" />
+          <input type="number" name="hpValue" value="${Number(hp.value ?? 0)}" step="1" />
         </div>
-        <div class="form-group">
-          <label>${game.i18n.localize("RMRPG.Dialogs.HP.Max")}</label>
-          <input type="number" name="hpMax" value="${Number(sheet.actor.system.hp?.max ?? 1)}" step="1" />
-        </div>
+        ${maxField}
         <div class="form-group">
           <label>${game.i18n.localize("RMRPG.Dialogs.HP.Temp")}</label>
-          <input type="number" name="hpTemp" value="${Number(sheet.actor.system.hp?.temp ?? 0)}" step="1" />
+          <input type="number" name="hpTemp" value="${Number(hp.temp ?? 0)}" step="1" />
         </div>
       </form>
       `
@@ -65,14 +92,27 @@ export const openHpDialog = async (sheet: any) => {
 
   if (!dialog) return;
 
-  const hpValue = readDialogNumber(dialog, "hpValue", Number(sheet.actor.system.hp?.value ?? 0));
-  const hpMax = readDialogNumber(dialog, "hpMax", Number(sheet.actor.system.hp?.max ?? 1));
-  const hpTemp = readDialogNumber(dialog, "hpTemp", Number(sheet.actor.system.hp?.temp ?? 0));
-  if (hpValue === null || hpMax === null || hpTemp === null) return;
+  const hpValue = readDialogNumber(dialog, "hpValue", Number(hp.value ?? 0));
+  const hpTemp = readDialogNumber(dialog, "hpTemp", Number(hp.temp ?? 0));
+  if (hpValue === null || hpTemp === null) return;
 
+  if (isPlayer) {
+    const hpBonus = readDialogNumber(dialog, "hpBonus", Number(hp.bonus ?? 0));
+    if (hpBonus === null) return;
+    const bonus = Math.floor(hpBonus);
+    const projectedMax = Math.max(1, Number(hp.max ?? 1) - Number(hp.bonus ?? 0) + bonus);
+    await actor.update({
+      "system.hp.value": clampInteger(Math.floor(hpValue), 0, projectedMax),
+      "system.hp.bonus": bonus,
+      "system.hp.temp": Math.max(0, Math.floor(hpTemp))
+    });
+    return;
+  }
+
+  const hpMax = readDialogNumber(dialog, "hpMax", Number(hp.max ?? 1));
+  if (hpMax === null) return;
   const safeMax = Math.max(1, Math.floor(hpMax));
-
-  await sheet.actor.update({
+  await actor.update({
     "system.hp.value": clampInteger(Math.floor(hpValue), 0, safeMax),
     "system.hp.max": safeMax,
     "system.hp.temp": Math.max(0, Math.floor(hpTemp))
@@ -184,8 +224,10 @@ export const openResistanceDialog = async (sheet: any) => {
 export const openReikiDialog = async (sheet: any) => {
   if (sheet.actor.type !== "player") return;
 
-  const current = Math.max(0, Math.floor(Number(sheet.actor.system.player?.reiki?.current ?? 0)));
-  const max = Math.max(0, Math.floor(Number(sheet.actor.system.player?.reiki?.max ?? 0)));
+  const reiki = sheet.actor.system.player?.reiki ?? {};
+  const current = Math.max(0, Math.floor(Number(reiki.current ?? 0)));
+  const max = Math.max(0, Math.floor(Number(reiki.max ?? 0)));
+  const bonus = Math.floor(Number(reiki.bonus ?? 0));
 
   const dialog = await showActorFormDialog(
     game.i18n.localize("RMRPG.Dialogs.Reiki.Title"),
@@ -197,8 +239,13 @@ export const openReikiDialog = async (sheet: any) => {
         </div>
         <div class="form-group">
           <label>${game.i18n.localize("RMRPG.Dialogs.Reiki.Max")}</label>
-          <input type="number" name="reikiMax" value="${max}" min="0" step="1" />
+          <span class="form-fields"><strong>${max}</strong></span>
         </div>
+        <div class="form-group">
+          <label>${game.i18n.localize("RMRPG.Dialogs.Reiki.Bonus")}</label>
+          <input type="number" name="reikiBonus" value="${bonus}" step="1" />
+        </div>
+        <p class="notes">${game.i18n.localize("RMRPG.Dialogs.Reiki.BonusHint")}</p>
       </form>
       `
   );
@@ -206,14 +253,14 @@ export const openReikiDialog = async (sheet: any) => {
   if (!dialog) return;
 
   const parsedCurrent = readDialogNumber(dialog, "reikiCurrent", current);
-  const parsedMax = readDialogNumber(dialog, "reikiMax", max);
-  if (parsedCurrent === null || parsedMax === null) return;
+  const parsedBonus = readDialogNumber(dialog, "reikiBonus", bonus);
+  if (parsedCurrent === null || parsedBonus === null) return;
 
-  const safeMax = Math.max(0, Math.floor(parsedMax));
-  const safeCurrent = clampInteger(Math.floor(parsedCurrent), 0, safeMax);
+  const nextBonus = Math.floor(parsedBonus);
+  const projectedMax = Math.max(0, max - bonus + nextBonus);
 
   await sheet.actor.update({
-    "system.player.reiki.current": safeCurrent,
-    "system.player.reiki.max": safeMax
+    "system.player.reiki.current": clampInteger(Math.floor(parsedCurrent), 0, projectedMax),
+    "system.player.reiki.bonus": nextBonus
   });
 };

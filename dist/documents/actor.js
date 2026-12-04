@@ -1,4 +1,4 @@
-import { ADVANCEMENTS_PER_RANK, RANK_BONUS_BY_RANK, RANKS } from "../constants.js";
+import { RANK_BONUS_BY_RANK } from "../constants.js";
 import { calculateAbilityCost, normalizeAbilityData, sanitizeAbilityData } from "../abilities/rules.js";
 import { resolveAbilityCategories } from "../abilities/category-links.js";
 import { rollSkillOrDerivedCheck } from "../sheets/player/rolls/check.js";
@@ -7,6 +7,10 @@ import { formatSigned } from "../sheets/global-functions/utils.js";
 import { runCheckFlow } from "../sheets/player/rolls/flow.js";
 import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../sheets/player/rolls/modifiers.js";
 import { computeInitiativeTiebreak } from "../rules/initiative.js";
+import { ATTRIBUTE_KEYS, applyAttributeIncrease, computeAllowances, computeAttributeIncreases, computePcTotal, computePlayerHpMax, computeReikiMax, FINAL_TOUCHES, listAdvancements, rankFromEvolutions } from "../rules/progression.js";
+import { computeCarriedWeight, computeCarryCapacity, computeEffectiveMovement, resolveEncumbrance } from "../rules/encumbrance.js";
+import { clampProtagonism } from "../rules/protagonism.js";
+const EQUIPMENT_TYPES = new Set(["weapon", "consumable", "misc", "item"]);
 const DERIVED_LABEL_BY_KEY = new Map(DERIVED_CONFIG.map((entry) => [entry.key, entry.labelKey]));
 class RMRPGGenericActor extends Actor {
     prepareDerivedData() {
@@ -16,6 +20,15 @@ class RMRPGGenericActor extends Actor {
         system.rank ??= {};
         system.rank.value = rankState.rank;
         system.rank.bonus = rankState.bonus;
+        // Atributos: o valor salvo é a base; aumentos de evolução são somados em memória.
+        system.attributes ??= {};
+        for (const key of ATTRIBUTE_KEYS) {
+            system.attributes[key] ??= {};
+            const base = this.asNumber(system.attributes[key].value);
+            system.attributes[key].base = base;
+            system.attributes[key].increase = 0;
+        }
+        this.prepareProgression(system, rankState);
         system.hp ??= {};
         const rawHpMax = Number(system.hp.max);
         const safeHpMax = Number.isFinite(rawHpMax) ? Math.max(1, Math.floor(rawHpMax)) : 20;
@@ -59,6 +72,24 @@ class RMRPGGenericActor extends Actor {
         system.movement ??= {};
         const rawMovementRate = Number(system.movement.rate);
         system.movement.rate = Number.isFinite(rawMovementRate) ? rawMovementRate : 5;
+        // Capacidade de carga: 5 + Corpo. Acima dela, Sobrecarregado; 5 ou mais acima, movimento 0.
+        const carriedItems = (this.items?.contents ?? [])
+            .filter((item) => EQUIPMENT_TYPES.has(item.type))
+            .map((item) => ({
+            weight: Number(item.system?.weight ?? 0),
+            quantity: Number(item.system?.quantity ?? 1),
+            status: String(item.system?.status ?? "stowed")
+        }));
+        const carryCapacity = computeCarryCapacity(corpo);
+        const carriedWeight = computeCarriedWeight(carriedItems);
+        const encumbrance = resolveEncumbrance(carriedWeight, carryCapacity);
+        system.encumbrance = {
+            value: carriedWeight,
+            max: carryCapacity,
+            overloaded: encumbrance.overloaded,
+            immobile: encumbrance.immobile
+        };
+        system.movement.effective = computeEffectiveMovement(system.movement.rate, encumbrance);
         const manualDefense = this.asNumber(system.defense?.value);
         const calculatedDefense = manualDefense > 0 ? this.roundDown(manualDefense) : this.roundDown(12 + reflexo);
         system.defense ??= {};
@@ -84,6 +115,8 @@ class RMRPGGenericActor extends Actor {
             abilityItem.system.cost = calculateAbilityCost(sanitized, { actorRank }).totalCost;
         }
     }
+    /** Progressão automática (apenas personagens jogadores). */
+    prepareProgression(_system, _rankState) { }
     resolveRankState(system) {
         const rank = this.normalizeRank(system.rank?.value);
         return {
@@ -175,19 +208,14 @@ class RMRPGGenericActor extends Actor {
 }
 export class RMRPGPlayerActor extends RMRPGGenericActor {
     static getProgressionState(system) {
-        const advancements = system.player?.advancements ?? {};
-        const advancementCount = Object.keys(advancements).length;
-        const completedSteps = Math.max(advancementCount - 1, 0);
-        const rankIndex = Math.min(RANKS.length - 1, Math.floor(completedSteps / ADVANCEMENTS_PER_RANK));
-        const rank = RANKS[rankIndex];
-        const bonus = RANK_BONUS_BY_RANK[rank];
-        const nextRankAt = rankIndex < RANKS.length - 1 ? (rankIndex + 1) * ADVANCEMENTS_PER_RANK + 1 : null;
+        const advancements = listAdvancements(system.player?.advancements);
+        const state = rankFromEvolutions(advancements.length);
         return {
-            advancementCount,
-            nextRankAt,
-            rank,
-            bonus,
-            reikiDefaultMax: 1 + bonus
+            advancementCount: advancements.length,
+            nextRankAt: state.nextRankAt,
+            rank: state.rank,
+            bonus: state.bonus,
+            reikiDefaultMax: computeReikiMax(state.bonus, 0)
         };
     }
 }
@@ -200,21 +228,44 @@ export class RMRPGActor extends RMRPGGenericActor {
         if (this.type !== "player") {
             return super.resolveRankState(system);
         }
-        const progression = RMRPGPlayerActor.getProgressionState(system);
+        const advancements = listAdvancements(system.player?.advancements);
+        const state = rankFromEvolutions(advancements.length);
+        return { rank: state.rank, bonus: state.bonus };
+    }
+    prepareProgression(system, rankState) {
+        if (this.type !== "player")
+            return;
         system.player ??= {};
+        const advancements = listAdvancements(system.player.advancements);
+        const state = rankFromEvolutions(advancements.length);
+        const finalTouch = FINAL_TOUCHES.includes(system.player.finalTouch) ? system.player.finalTouch : "";
         system.player.progression ??= {};
-        system.player.progression.advancementCount = progression.advancementCount;
-        system.player.progression.nextRankAt = progression.nextRankAt;
-        const protagonism = Number(system.player.protagonismPoints);
-        if (Number.isFinite(protagonism)) {
-            system.player.protagonismPoints = Math.max(0, Math.min(3, Math.floor(protagonism)));
+        system.player.progression.advancementCount = advancements.length;
+        system.player.progression.nextRankAt = state.nextRankAt;
+        system.player.progression.allowances = computeAllowances(advancements, finalTouch);
+        system.player.finalTouch = finalTouch;
+        // Aumentos de atributo das evoluções (máximo 10).
+        const increases = computeAttributeIncreases(advancements);
+        for (const key of ATTRIBUTE_KEYS) {
+            const base = this.asNumber(system.attributes[key].base);
+            system.attributes[key].increase = increases[key];
+            system.attributes[key].value = applyAttributeIncrease(base, increases[key]);
         }
-        else {
-            system.player.protagonismPoints = 1;
-        }
+        // HP máximo: 20 + 5 por evolução + 10 por evolução com +10 HP + 15 dos Toques Finais + ajuste.
+        system.hp ??= {};
+        system.hp.bonus = this.asNumber(system.hp.bonus);
+        system.hp.max = computePlayerHpMax({ advancements, finalTouch, bonus: system.hp.bonus });
+        // Pontos de Criação: 30 + 12 por evolução + ajuste.
+        system.player.pc ??= {};
+        system.player.pc.bonus = this.asNumber(system.player.pc.bonus);
+        system.player.pc.total = computePcTotal(advancements.length, system.player.pc.bonus);
+        system.player.protagonismPoints = Number.isFinite(Number(system.player.protagonismPoints))
+            ? clampProtagonism(Number(system.player.protagonismPoints))
+            : 1;
+        // Cargas de Reiki = BR + 1 + ajuste.
         system.player.reiki ??= {};
-        const rawMax = Number(system.player.reiki.max);
-        const reikiMax = Number.isFinite(rawMax) ? Math.max(0, Math.floor(rawMax)) : progression.reikiDefaultMax;
+        system.player.reiki.bonus = this.asNumber(system.player.reiki.bonus);
+        const reikiMax = computeReikiMax(rankState.bonus, system.player.reiki.bonus);
         let reikiCurrent;
         const rawCurrent = Number(system.player.reiki.current);
         if (Number.isFinite(rawCurrent)) {
@@ -227,9 +278,7 @@ export class RMRPGActor extends RMRPGGenericActor {
         }
         system.player.reiki.max = reikiMax;
         system.player.reiki.current = Math.min(reikiCurrent, reikiMax);
-        return {
-            rank: progression.rank,
-            bonus: progression.bonus
-        };
+        system.player.rest ??= {};
+        system.player.rest.pausesUsed = Math.max(0, Math.floor(this.asNumber(system.player.rest.pausesUsed)));
     }
 }

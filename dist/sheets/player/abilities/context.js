@@ -34,6 +34,7 @@ export const applyPlayerAbilitiesContext = (context) => {
     const pcTotal = clampInteger(Number(context.system.player?.pc?.total ?? 0), 0, 9999);
     const pcSpent = context.abilityItems.reduce((sum, item) => sum + Number(item.cost ?? 0), 0);
     context.pcTotal = pcTotal;
+    context.pcBonus = Math.floor(Number(context.system.player?.pc?.bonus ?? 0));
     context.pcSpent = pcSpent;
     context.pcRemaining = Math.max(0, pcTotal - pcSpent);
     const castingAttribute = String(context.system.player?.casting?.attribute ?? "mente");

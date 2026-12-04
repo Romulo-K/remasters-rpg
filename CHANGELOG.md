@@ -2,6 +2,31 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.5.0-alpha] - 2026-12-03 — Etapa 2: Ficha e progressão
+
+### Added
+- Evoluções estruturadas: cada evolução tem descrição e benefício (Vantagem, +10 HP ou Aprimoramento).
+  A cada quatro evoluções (a cada três no Rank S) a linha pede o aumento de atributo (+1 em dois atributos
+  diferentes) e avisa o treinamento novo (até o Rank A).
+- Toques Finais (+15 HP, Vantagem ou Aprimoramento) na aba de Evoluções, com resumo de evoluções, ganhos e
+  contadores de treinamentos, vantagens e aprimoramentos permitidos x usados.
+- Cálculos automáticos do jogador: HP máximo (20 + 5/evolução + 10 por escolha de HP + 15 dos Toques Finais),
+  PC (30 + 12/evolução) e Cargas de Reiki (BR + 1). Cada um tem um campo de ajuste para efeitos extras.
+- Aumentos de atributo das evoluções somados automaticamente (máximo 10); atributos de jogador limitados a 1–10.
+- Aspectos (os 8 do livro) na aba Pessoal e diálogo "Usar PP" com os quatro usos gerais e os dois usos do aspecto.
+  "Eu Ainda Posso Lutar!" e "Reacender Chama" aplicam o efeito; "Segunda Chance" aparece como botão nos cartões de
+  testes que falharam (rola de novo com dado mínimo 10).
+- Descanso, Pausa (até BR por dia) e Meditação na coluna lateral.
+- Carga: itens de peso zero contam 1 a cada 5; acima da capacidade o personagem fica Sobrecarregado (−2 em testes
+  simples físicos e movimento pela metade); 5 ou mais acima, movimento 0.
+- Categoria "Itens Gerais" no inventário (itens desse tipo não apareciam antes).
+- Sistema de migração de dados com versão: fichas antigas são convertidas automaticamente ao abrir o mundo (pelo Mestre),
+  preservando HP máximo, PC e reiki digitados como ajuste.
+
+### Changed
+- Ficha nova começa com 30 PC, 40 créditos, HP 20 e atributos em 1.
+- Conjurar habilidade sem cargas de reiki é bloqueado.
+
 ## [0.4.0-alpha] - 2026-12-03 — Etapa 1: Testes e rolagens
 
 ### Changed (alinhamento com o livro Remasters — Edição Gold Revisada)

@@ -37,6 +37,33 @@
         </span>
       </div>
     </section>
+
+    <section class="status-card recovery-card">
+      <h3>{{localize "RMRPG.Rest.Title"}}</h3>
+      <div class="recovery-actions">
+        <button type="button" class="recovery-btn" data-action="rest-full" title="{{localize 'RMRPG.Rest.Rest.Tooltip'}}">
+          <i class="fas fa-bed" aria-hidden="true"></i> {{localize "RMRPG.Rest.Rest.Name"}}
+        </button>
+        <button
+          type="button"
+          class="recovery-btn"
+          data-action="rest-pause"
+          title="{{localize 'RMRPG.Rest.Pause.Tooltip'}}"
+          {{#unless canPause}}disabled{{/unless}}
+        >
+          <i class="fas fa-mug-hot" aria-hidden="true"></i> {{localize "RMRPG.Rest.Pause.Name"}} {{pausesUsed}}/{{pausesMax}}
+        </button>
+        <button
+          type="button"
+          class="recovery-btn"
+          data-action="rest-meditate"
+          title="{{localize 'RMRPG.Rest.Meditation.Tooltip'}}"
+          {{#unless canMeditate}}disabled{{/unless}}
+        >
+          <i class="fas fa-spa" aria-hidden="true"></i> {{localize "RMRPG.Rest.Meditation.Name"}}
+        </button>
+      </div>
+    </section>
     {{/if}}
 
     <div class="status-row">
@@ -58,6 +85,12 @@
           value="{{movementRate}}"
           step="1"
         />
+        {{#if movementReduced}}
+        <small class="movement-effective {{#if isImmobile}}is-immobile{{/if}}">
+          {{localize "RMRPG.Actor.Movement.Effective"}} {{movementEffective}}
+          ({{#if isImmobile}}{{localize "RMRPG.Actor.Movement.Immobile"}}{{else}}{{localize "RMRPG.Conditions.Overloaded"}}{{/if}})
+        </small>
+        {{/if}}
       </section>
     </div>
 

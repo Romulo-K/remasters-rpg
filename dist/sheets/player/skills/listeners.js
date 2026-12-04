@@ -3,6 +3,7 @@ import { getAttributeLabel } from "../../actor/helpers.js";
 import { openSkillSettings } from "./dialogs.js";
 import { runCheckFlow } from "../rolls/flow.js";
 import { createModifier, createSurgeModifier, REIKI_SURGE_MODIFIER_KEY } from "../rolls/modifiers.js";
+import { OVERLOADED_PENALTY, PHYSICAL_ATTRIBUTES } from "../../../rules/encumbrance.js";
 export const bindPlayerSkillListeners = (sheet, html) => {
     html.find("[data-action='roll-skill']").on("click", async (event) => {
         event.preventDefault();
@@ -39,6 +40,15 @@ export const bindPlayerSkillListeners = (sheet, html) => {
             }),
             createSurgeModifier(sheet.actor)
         ];
+        // Sobrecarregado: −2 situacional em testes simples com atributos físicos (livro, Condições Especiais).
+        if (sheet.actor.system.encumbrance?.overloaded && PHYSICAL_ATTRIBUTES.has(attribute)) {
+            modifiers.push(createModifier({
+                key: "overloaded",
+                name: localize("RMRPG.Conditions.Overloaded"),
+                kind: "situational",
+                value: OVERLOADED_PENALTY
+            }));
+        }
         const title = localize("RMRPG.Dialogs.Roll.Title", { label: label || localize("RMRPG.Actor.Skills.Title") });
         await runCheckFlow({
             actor: sheet.actor,

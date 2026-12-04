@@ -1,11 +1,52 @@
 import { rollDamageWithDialog } from "./damage.js";
 import { bindChatCardActions, registerChatMessageHook } from "../../../ui/chat/hooks.js";
+import { CHECK_FLAG, rollSkillOrDerivedCheck } from "./check.js";
+import { SYSTEM_ID } from "../../../constants.js";
+import { spendProtagonism } from "../../../actions/protagonism.js";
+import { SECOND_CHANCE_MIN_DIE } from "../../../rules/protagonism.js";
+
+const resolveActor = async (uuid: string) => {
+  if (!uuid) return null;
+  try {
+    const doc: any = await fromUuid(uuid);
+    return doc?.documentName === "Actor" ? doc : doc?.actor ?? null;
+  } catch (_error) {
+    return null;
+  }
+};
+
+/** Segunda Chance: gasta 1 PP e rola novamente; 9 ou menos no dado conta como 10. */
+const handleSecondChance = async (chatItem: any) => {
+  const data = chatItem?.getFlag?.(SYSTEM_ID, CHECK_FLAG);
+  if (!data || data.isSecondChance || data.secondChanceUsed) return;
+  const actor = await resolveActor(String(data.actorUuid ?? ""));
+  if (!actor || actor.type !== "player" || !actor.isOwner) return;
+  if (!(await spendProtagonism(actor))) return;
+
+  await chatItem.setFlag(SYSTEM_ID, CHECK_FLAG, { ...data, secondChanceUsed: true });
+  await rollSkillOrDerivedCheck({
+    actor,
+    label: `${data.label} — ${game.i18n.localize("RMRPG.Protagonism.SecondChance.Name")}`,
+    totalModifier: Number(data.totalModifier ?? 0),
+    dc: data.dc ?? null,
+    targetInfoLabel: String(data.targetInfoLabel ?? ""),
+    passosDeSucessos: Number(data.passosDeSucessos ?? 0),
+    passosDeFalha: Number(data.passosDeFalha ?? 0),
+    breakdownTags: [...(Array.isArray(data.breakdownTags) ? data.breakdownTags : []), game.i18n.localize("RMRPG.Protagonism.SecondChance.Tag")],
+    damageButton: data.damageButton ?? null,
+    minDie: SECOND_CHANCE_MIN_DIE,
+    isSecondChance: true
+  });
+};
 
 export const setupCheckChatInteractions = () => {
   registerChatMessageHook("rmrpg-check-chat-actions", async (chatItem, html) => {
     const card = html.find(".rmrpg-check-card, .rmrpg-feat-card");
     if (!card.length) return;
-    if (!chatItem?.isOwner) return;
+    if (!chatItem?.isOwner) {
+      card.find(".rmrpg-check-second-chance").remove();
+      return;
+    }
     if (card.find(".rmrpg-check-delete").length) return;
 
     const button = document.createElement("button");
@@ -32,9 +73,19 @@ export const setupCheckChatInteractions = () => {
       card.find(".rmrpg-check-outcome .reveal, .rmrpg-check-outcome .secret-reveal").remove();
     }
 
+    const checkData = chatItem?.getFlag?.(SYSTEM_ID, CHECK_FLAG);
+    if (!checkData || checkData.secondChanceUsed || checkData.isSecondChance) {
+      card.find(".rmrpg-check-second-chance").remove();
+    }
+
     card.each((_index, element) => {
       const root = element as HTMLElement;
       bindChatCardActions(root, {
+        "check-second-chance": async (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          await handleSecondChance(chatItem);
+        },
         "check-roll-damage": async (event, trigger) => {
           event.preventDefault();
           event.stopPropagation();
