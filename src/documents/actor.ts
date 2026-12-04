@@ -1,4 +1,4 @@
-import { RANK_BONUS_BY_RANK, RANKS } from "../constants.js";
+import { RANK_BONUS_BY_RANK, RANKS, SYSTEM_ID } from "../constants.js";
 import { calculateAbilityCost, normalizeAbilityData, sanitizeAbilityData } from "../abilities/rules.js";
 import { resolveAbilityCategories } from "../abilities/category-links.js";
 import { rollSkillOrDerivedCheck } from "../sheets/player/rolls/check.js";
@@ -29,6 +29,17 @@ import {
 import { clampProtagonism } from "../rules/protagonism.js";
 
 const EQUIPMENT_TYPES = new Set(["weapon", "consumable", "misc", "item"]);
+
+export const ENCUMBRANCE_SETTING = "encumbranceRules";
+
+/** Regra de carga ligada no mundo? (padrão: sim). */
+const isEncumbranceRuleEnabled = () => {
+  try {
+    return game.settings.get(SYSTEM_ID, ENCUMBRANCE_SETTING) !== false;
+  } catch (_error) {
+    return true;
+  }
+};
 
 type Rank = (typeof RANKS)[number];
 const DERIVED_LABEL_BY_KEY = new Map(DERIVED_CONFIG.map((entry) => [entry.key, entry.labelKey]));
@@ -115,12 +126,17 @@ class RMRPGGenericActor extends Actor {
       }));
     const carryCapacity = computeCarryCapacity(corpo);
     const carriedWeight = computeCarriedWeight(carriedItems);
-    const encumbrance = resolveEncumbrance(carriedWeight, carryCapacity);
+    // Opções para ignorar a carga: regra desligada no mundo ou marcada na ficha.
+    const ignoreEncumbrance = Boolean(system.ignoreEncumbrance) || !isEncumbranceRuleEnabled();
+    const encumbrance = ignoreEncumbrance
+      ? { overloaded: false, immobile: false }
+      : resolveEncumbrance(carriedWeight, carryCapacity);
     system.encumbrance = {
       value: carriedWeight,
       max: carryCapacity,
       overloaded: encumbrance.overloaded,
-      immobile: encumbrance.immobile
+      immobile: encumbrance.immobile,
+      ignored: ignoreEncumbrance
     };
     system.movement.effective = computeEffectiveMovement(system.movement.rate, encumbrance);
 

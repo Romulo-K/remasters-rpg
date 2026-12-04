@@ -1,11 +1,18 @@
-export const getOwnedItemFromEvent = (actor, event) => {
+/**
+ * Resolve o item do ator a partir do elemento clicado.
+ * Os cliques chegam por delegação (o ouvinte fica na aba inteira), então `event.currentTarget`
+ * é o contêiner e não o botão: o id precisa vir do elemento clicado (`event.target`) ou do
+ * botão disparador informado pelo roteador.
+ */
+export const getOwnedItemFromEvent = (actor, event, trigger) => {
     if (!actor)
         return null;
-    const trigger = event.currentTarget ??
-        event.target?.closest("[data-id]");
-    if (!trigger)
+    const source = trigger?.closest?.("[data-id]") ??
+        event.target?.closest?.("[data-id]") ??
+        event.currentTarget?.closest?.("[data-id]");
+    if (!source)
         return null;
-    const id = String(trigger.dataset.id ?? "").trim();
+    const id = String(source.dataset.id ?? "").trim();
     if (!id)
         return null;
     return actor.items?.get(id) ?? null;

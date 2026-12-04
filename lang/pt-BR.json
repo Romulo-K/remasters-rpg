@@ -174,7 +174,9 @@
           "Items": "Itens Gerais"
         },
         "OverloadedWarning": "Sobrecarregado: −2 em testes simples com atributos físicos e movimento pela metade.",
-        "ImmobileWarning": "Carga excedida em 5 ou mais: Taxa de Movimento 0."
+        "ImmobileWarning": "Carga excedida em 5 ou mais: Taxa de Movimento 0.",
+        "IgnoreEncumbrance": "Ignorar peso acima da carga",
+        "EncumbranceRuleOff": "As regras de carga estão desligadas nas configurações do mundo."
       },
       "Skills": {
         "Title": "Treinamentos",
@@ -752,6 +754,10 @@
       }
     },
     "Settings": {
+      "Encumbrance": {
+        "Name": "Aplicar regras de carga",
+        "Hint": "Quando ligado, quem passa da Capacidade de Carga fica Sobrecarregado (−2 em testes simples físicos e movimento pela metade) e, com 5 ou mais acima, fica com movimento 0. Desligue para ignorar o peso em todo o mundo."
+      },
       "PunkCity": {
         "Name": "Tema Punk City",
         "Hint": "Ativa o tema cyberpunk vermelho/escuro nas fichas."

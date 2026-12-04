@@ -1,5 +1,5 @@
 import { ABILITY_PARENT_FLAG, SYSTEM_ID } from "./constants.js";
-import { RMRPGActor } from "./documents/actor.js";
+import { ENCUMBRANCE_SETTING, RMRPGActor } from "./documents/actor.js";
 import { RMRPGItem } from "./documents/item.js";
 import { RMRPGActorSheet } from "./sheets/actor/sheet.js";
 import { RMRPGItemSheet } from "./sheets/item/sheet.js";
@@ -94,6 +94,21 @@ Hooks.once("init", () => {
         }
     });
     registerMigrationSetting();
+    game.settings.register(SYSTEM_ID, ENCUMBRANCE_SETTING, {
+        name: "RMRPG.Settings.Encumbrance.Name",
+        hint: "RMRPG.Settings.Encumbrance.Hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: true,
+        onChange: () => {
+            // Recalcula todos os atores e redesenha as fichas abertas.
+            for (const actor of game.actors?.contents ?? []) {
+                actor.prepareData();
+                actor.sheet?.rendered && actor.sheet.render(false);
+            }
+        }
+    });
     game.settings.register(SYSTEM_ID, "gmSecretTargetInfo", {
         name: "RMRPG.Settings.GMSecretTargetInfo.Name",
         hint: "RMRPG.Settings.GMSecretTargetInfo.Hint",

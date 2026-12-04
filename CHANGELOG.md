@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.5.1-alpha] - 2026-12-03 — Etapa 2.5: Ajustes
+
+### Fixed
+- Botões das abas Habilidades, Inventário e da lista de Vantagens não respondiam (Adicionar Habilidade, Conjurar,
+  quantidade, status, enviar ao chat, excluir, detalhes). A busca da aba encontrava o link da barra de navegação
+  em vez do conteúdo da aba, e o item clicado era lido do contêiner em vez do botão.
+- Excluir habilidade pela lista agora funciona (pede confirmação).
+- Seleção do atributo de conjuração na aba Habilidades volta a salvar.
+
+### Added
+- Opção "Ignorar peso acima da carga" na ficha (aba Inventário) e configuração do mundo "Aplicar regras de carga".
+- Teste automático de regressão para os cliques delegados da ficha.
+
 ## [0.5.0-alpha] - 2026-12-03 — Etapa 2: Ficha e progressão
 
 ### Added

@@ -36,7 +36,9 @@
           "Items": "General Items"
         },
         "OverloadedWarning": "Overloaded: −2 to simple tests using physical attributes and half movement.",
-        "ImmobileWarning": "Carrying 5 or more over capacity: Movement Rate 0."
+        "ImmobileWarning": "Carrying 5 or more over capacity: Movement Rate 0.",
+        "IgnoreEncumbrance": "Ignore weight above capacity",
+        "EncumbranceRuleOff": "Encumbrance rules are turned off in the world settings."
       },
       "Movement": {
         "Effective": "Effective:",
@@ -178,6 +180,12 @@
         "Name": "Meditation",
         "Tooltip": "About ten minutes: recover one Reiki charge.",
         "Full": "Reiki charges are already full."
+      }
+    },
+    "Settings": {
+      "Encumbrance": {
+        "Name": "Apply encumbrance rules",
+        "Hint": "When on, characters above their Carry Capacity become Overloaded (−2 to physical simple tests and half movement) and, 5 or more above, have movement 0. Turn off to ignore weight across the world."
       }
     }
   }

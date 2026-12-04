@@ -45,6 +45,16 @@ export const bindDataActions = (root: JQuery | HTMLElement, handlers: DataAction
   }
 };
 
+/**
+ * Contêiner do conteúdo de uma aba da ficha.
+ * Atenção: o link da barra de navegação também tem `data-tab`, por isso a busca exige a classe `.tab`.
+ */
+export const getTabContentRoot = (html: JQuery | HTMLElement, tab: string): HTMLElement | null => {
+  const root = resolveRootElement(html);
+  if (!root) return null;
+  return (root.querySelector(`.tab[data-tab='${tab}']`) as HTMLElement | null) ?? null;
+};
+
 export const toggleExpandedRow = (button: HTMLElement, rowSelector: string, aria: string = "aria-expanded"): void => {
   const row = button.closest(rowSelector);
   if (!row) return;

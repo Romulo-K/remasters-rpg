@@ -6,14 +6,22 @@ type DeleteConfig = {
   bodyData?: Record<string, unknown>;
 };
 
-export const getOwnedItemFromEvent = (actor: any, event: Event): any | null => {
+/**
+ * Resolve o item do ator a partir do elemento clicado.
+ * Os cliques chegam por delegação (o ouvinte fica na aba inteira), então `event.currentTarget`
+ * é o contêiner e não o botão: o id precisa vir do elemento clicado (`event.target`) ou do
+ * botão disparador informado pelo roteador.
+ */
+export const getOwnedItemFromEvent = (actor: any, event: Event, trigger?: HTMLElement | null): any | null => {
   if (!actor) return null;
 
-  const trigger = (event.currentTarget as HTMLElement | null) ??
-    ((event.target as HTMLElement | null)?.closest("[data-id]") as HTMLElement | null);
-  if (!trigger) return null;
+  const source =
+    (trigger?.closest?.("[data-id]") as HTMLElement | null) ??
+    ((event.target as HTMLElement | null)?.closest?.("[data-id]") as HTMLElement | null) ??
+    ((event.currentTarget as HTMLElement | null)?.closest?.("[data-id]") as HTMLElement | null);
+  if (!source) return null;
 
-  const id = String(trigger.dataset.id ?? "").trim();
+  const id = String(source.dataset.id ?? "").trim();
   if (!id) return null;
 
   return actor.items?.get(id) ?? null;

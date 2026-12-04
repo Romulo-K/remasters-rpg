@@ -55,4 +55,8 @@ export const applyPlayerInventoryContext = (context) => {
     context.carryPercent = carryCapacity > 0 ? Math.min(100, (carryWeight / carryCapacity) * 100) : 100;
     context.isOverloaded = Boolean(encumbrance.overloaded);
     context.isImmobile = Boolean(encumbrance.immobile);
+    context.ignoreEncumbrance = Boolean(context.system.ignoreEncumbrance);
+    context.encumbranceIgnored = Boolean(encumbrance.ignored);
+    context.encumbranceRuleOff = Boolean(encumbrance.ignored) && !context.ignoreEncumbrance;
+    context.isOverWeight = carryWeight > carryCapacity;
 };

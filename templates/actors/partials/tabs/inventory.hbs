@@ -81,6 +81,13 @@
         <span>{{localize "RMRPG.Actor.Inventory.CarryCapacity"}}</span>
         <span>{{carryWeight}} / {{carryCapacity}}</span>
       </div>
+      <label class="carry-ignore">
+        <input type="checkbox" name="system.ignoreEncumbrance" {{checked ignoreEncumbrance}} />
+        {{localize "RMRPG.Actor.Inventory.IgnoreEncumbrance"}}
+      </label>
+      {{#if encumbranceRuleOff}}
+      <div class="carry-note">{{localize "RMRPG.Actor.Inventory.EncumbranceRuleOff"}}</div>
+      {{/if}}
       {{#if isOverloaded}}
       <div class="carry-warning">
         {{#if isImmobile}}{{localize "RMRPG.Actor.Inventory.ImmobileWarning"}}{{else}}{{localize "RMRPG.Actor.Inventory.OverloadedWarning"}}{{/if}}

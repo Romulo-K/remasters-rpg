@@ -30,27 +30,27 @@ export const bindPlayerActionListeners = (sheet: any, html: JQuery) => {
   if (!root) return;
 
   bindDataActions(root, {
-    "action-item-delete": async (event) => {
+    "action-item-delete": async (event, trigger) => {
       event.preventDefault();
-      const item = getOwnedItemFromEvent(sheet.actor, event);
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await item.delete();
     },
-    "action-item-draw": async (event) => {
+    "action-item-draw": async (event, trigger) => {
       event.preventDefault();
-      const item = getOwnedItemFromEvent(sheet.actor, event);
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await item.update({ "system.status": "hand" });
     },
-    "action-item-sheathe": async (event) => {
+    "action-item-sheathe": async (event, trigger) => {
       event.preventDefault();
-      const item = getOwnedItemFromEvent(sheet.actor, event);
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await item.update({ "system.status": "stowed" });
     },
-    "action-item-drop": async (event) => {
+    "action-item-drop": async (event, trigger) => {
       event.preventDefault();
-      const item = getOwnedItemFromEvent(sheet.actor, event);
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await item.update({ "system.status": "dropped" });
     },

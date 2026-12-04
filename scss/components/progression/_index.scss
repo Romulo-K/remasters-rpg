@@ -272,3 +272,24 @@ $warn-soft: #f6e3e3;
   font-weight: 700;
   width: 100%;
 }
+
+// Etapa 2.5 — opção de ignorar a carga.
+.rmrpg-sheet {
+  .carry-ignore {
+    align-items: center;
+    display: inline-flex;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+    margin: 0.15rem 0;
+
+    input {
+      margin: 0;
+    }
+  }
+
+  .carry-note {
+    color: var(--rmrpg-text-soft);
+    font-size: 0.75rem;
+    font-style: italic;
+  }
+}

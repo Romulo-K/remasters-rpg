@@ -1,11 +1,10 @@
 import { clampInteger } from "../../global-functions/utils.js";
 import { ITEM_STATUS_ORDER } from "../../actor/config.js";
 import { sendInventoryItemToChat } from "./chat.js";
-import { bindDataActions, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
+import { bindDataActions, getTabContentRoot, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
 import { confirmDeleteItem, getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
 export const bindPlayerInventoryListeners = (sheet, html) => {
-    const inventoryRoot = html.find("[data-tab='inventory']");
-    const root = inventoryRoot.get(0);
+    const root = getTabContentRoot(html, "inventory");
     if (!root)
         return;
     bindDataActions(root, {
@@ -14,16 +13,16 @@ export const bindPlayerInventoryListeners = (sheet, html) => {
             const delta = Number(trigger.dataset.delta ?? 0);
             if (!Number.isFinite(delta) || delta === 0)
                 return;
-            const item = getOwnedItemFromEvent(sheet.actor, event);
+            const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
             if (!item)
                 return;
             const current = Number(item.system?.quantity ?? 0);
             const next = clampInteger(current + delta, 0, 9999);
             await item.update({ "system.quantity": next });
         },
-        "item-status": async (event) => {
+        "item-status": async (event, trigger) => {
             event.preventDefault();
-            const item = getOwnedItemFromEvent(sheet.actor, event);
+            const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
             if (!item)
                 return;
             const rawStatus = String(item.system?.status ?? "stowed");
@@ -32,9 +31,9 @@ export const bindPlayerInventoryListeners = (sheet, html) => {
             const nextStatus = ITEM_STATUS_ORDER[nextIndex];
             await item.update({ "system.status": nextStatus });
         },
-        "item-delete": async (event) => {
+        "item-delete": async (event, trigger) => {
             event.preventDefault();
-            const item = getOwnedItemFromEvent(sheet.actor, event);
+            const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
             if (!item)
                 return;
             const confirmed = await confirmDeleteItem(item, {
@@ -68,9 +67,9 @@ export const bindPlayerInventoryListeners = (sheet, html) => {
             event.preventDefault();
             toggleExpandedRow(trigger, ".equipment-row");
         },
-        "item-chat": async (event) => {
+        "item-chat": async (event, trigger) => {
             event.preventDefault();
-            const item = getOwnedItemFromEvent(sheet.actor, event);
+            const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
             if (!item)
                 return;
             await sendInventoryItemToChat(sheet, item);

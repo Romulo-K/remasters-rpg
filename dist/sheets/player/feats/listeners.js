@@ -1,10 +1,9 @@
 import { sendFeatToChat } from "./chat.js";
 import { handleFeatDrop } from "./drop.js";
-import { bindDataActions, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
+import { bindDataActions, getTabContentRoot, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
 import { confirmDeleteItem, getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
 export const bindPlayerFeatListeners = (sheet, html) => {
-    const mainRoot = html.find("[data-tab='main']");
-    const root = mainRoot.get(0);
+    const root = getTabContentRoot(html, "main");
     if (!root)
         return;
     bindDataActions(root, {
@@ -20,9 +19,9 @@ export const bindPlayerFeatListeners = (sheet, html) => {
                 }
             ]);
         },
-        "feat-chat": async (event) => {
+        "feat-chat": async (event, trigger) => {
             event.preventDefault();
-            const item = getOwnedItemFromEvent(sheet.actor, event);
+            const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
             if (!item)
                 return;
             await sendFeatToChat(sheet, item);
@@ -31,16 +30,16 @@ export const bindPlayerFeatListeners = (sheet, html) => {
             event.preventDefault();
             toggleExpandedRow(trigger, ".feat-row");
         },
-        "feat-open": async (event) => {
+        "feat-open": async (event, trigger) => {
             event.preventDefault();
-            const item = getOwnedItemFromEvent(sheet.actor, event);
+            const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
             if (!item)
                 return;
             item.sheet?.render(true);
         },
-        "feat-delete": async (event) => {
+        "feat-delete": async (event, trigger) => {
             event.preventDefault();
-            const item = getOwnedItemFromEvent(sheet.actor, event);
+            const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
             if (!item)
                 return;
             const confirmed = await confirmDeleteItem(item, {

@@ -1,10 +1,9 @@
 import { sendCastAbilityToChat } from "./chat.js";
-import { bindDataActions, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
-import { getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
+import { bindDataActions, getTabContentRoot, toggleExpandedRow } from "../../../ui/events/data-action-router.js";
+import { confirmDeleteItem, getOwnedItemFromEvent } from "../../../ui/items/owned-item-actions.js";
 
 export const bindPlayerAbilityListeners = (sheet: any, html: JQuery) => {
-  const abilitiesRoot = html.find("[data-tab='abilities']");
-  const root = abilitiesRoot.get(0);
+  const root = getTabContentRoot(html, "abilities");
   if (!root) return;
 
   bindDataActions(root, {
@@ -28,18 +27,31 @@ export const bindPlayerAbilityListeners = (sheet: any, html: JQuery) => {
       event.preventDefault();
       toggleExpandedRow(trigger, ".ability-row");
     },
-    "ability-cast": async (event) => {
+    "ability-cast": async (event, trigger) => {
       event.preventDefault();
-      const item = getOwnedItemFromEvent(sheet.actor, event);
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
       if (!item) return;
       await sendCastAbilityToChat(sheet, item);
+    },
+    "item-delete": async (event, trigger) => {
+      event.preventDefault();
+      const item = getOwnedItemFromEvent(sheet.actor, event, trigger);
+      if (!item) return;
+      const confirmed = await confirmDeleteItem(item, {
+        titleKey: "RMRPG.Actor.Inventory.DeleteConfirmTitle",
+        bodyKey: "RMRPG.Actor.Inventory.DeleteConfirmBody"
+      });
+      if (!confirmed) return;
+      await item.delete();
     }
   });
 
-  abilitiesRoot.find("[data-action='casting-attr']").on("change", async (event: any) => {
-    event.preventDefault();
-    if (sheet.actor.type !== "player") return;
-    const value = String(event.currentTarget?.value ?? "mente");
-    await sheet.actor.update({ "system.player.casting.attribute": value });
+  root.querySelectorAll<HTMLSelectElement>("[data-action='casting-attr']").forEach((select) => {
+    select.addEventListener("change", async (event) => {
+      event.preventDefault();
+      if (sheet.actor.type !== "player") return;
+      const value = String(select.value ?? "mente");
+      await sheet.actor.update({ "system.player.casting.attribute": value });
+    });
   });
 };

@@ -37,6 +37,16 @@ export const bindDataActions = (root, handlers) => {
         router.handlers[action] = handler;
     }
 };
+/**
+ * Contêiner do conteúdo de uma aba da ficha.
+ * Atenção: o link da barra de navegação também tem `data-tab`, por isso a busca exige a classe `.tab`.
+ */
+export const getTabContentRoot = (html, tab) => {
+    const root = resolveRootElement(html);
+    if (!root)
+        return null;
+    return root.querySelector(`.tab[data-tab='${tab}']`) ?? null;
+};
 export const toggleExpandedRow = (button, rowSelector, aria = "aria-expanded") => {
     const row = button.closest(rowSelector);
     if (!row)

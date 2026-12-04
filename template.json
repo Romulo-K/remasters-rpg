@@ -61,7 +61,8 @@
           "elemental": 0,
           "mental": 0,
           "deteriorating": 0
-        }
+        },
+        "ignoreEncumbrance": false
       }
     },
     "player": {
