@@ -9,22 +9,41 @@
       transform: translate(2px, 2px);
     }
 
-    // Títulos de seção em caixa de legenda amarela, inclinada.
+    // Títulos de seção em caixa de legenda amarela. Só a caixa (::before) é inclinada; o texto fica reto,
+    // com folga para os acentos (até 0.2em acima das maiúsculas) e para a inclinação da própria fonte.
+    // "&.rmrpg-actor-sheet …": mais específico que a estrutura da coluna (que zera o espaçamento dos títulos).
+    &.rmrpg-actor-sheet .status-card h3,
+    &.rmrpg-actor-sheet .attributes-title,
     .status-card h3,
     .attributes-title,
     .section-header h3,
     .section-title {
+      align-items: center;
       align-self: flex-start;
-      background: var(--rm-pop-yellow);
-      border: 2px solid var(--rm-ink);
-      box-shadow: 2px 2px 0 var(--rm-ink);
+      background: none;
+      border: 0;
+      box-shadow: none;
       color: var(--rm-caption-text);
-      line-height: 1.25;
-      overflow: visible;
-      // A Bangers é inclinada: a última letra passa da largura do texto; folga à direita para não cortar.
-      padding: 0.1rem 0.85rem 0.05rem 0.5rem;
-      transform: skewX(-8deg);
+      display: inline-flex;
+      gap: 0.35em;
+      isolation: isolate;
+      line-height: 1;
+      margin: 0 0 0 0.15em;
+      padding: 0.26em 0.8em 0.15em 0.6em;
+      position: relative;
+      transform: none;
       white-space: nowrap;
+
+      &::before {
+        background: var(--rm-pop-yellow);
+        border: 2px solid var(--rm-ink);
+        box-shadow: 2px 2px 0 var(--rm-ink);
+        content: "";
+        inset: 0;
+        position: absolute;
+        transform: skewX(-8deg);
+        z-index: -1;
+      }
     }
 
     // Mais específico que a regra da estrutura (que pinta os ícones de azul).

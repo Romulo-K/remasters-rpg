@@ -4,6 +4,12 @@
   src: url("../assets/fonts/bangers.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
+  // Métricas fixas: iguais no Windows e no Linux e com as maiúsculas centradas na linha
+  // (altura das maiúsculas 721/1000 → 179 acima e 180 abaixo). Acentos sobem até 1089: quem usa a fonte
+  // em caixas reserva ~0.2em acima.
+  ascent-override: 90%;
+  descent-override: 18%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -11,4 +17,8 @@
   src: url("../assets/fonts/bebas-neue.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
+  // Métricas fixas (o Windows usaria 950/350 e o Linux 900/300): maiúsculas (700) centradas.
+  ascent-override: 88%;
+  descent-override: 18%;
+  line-gap-override: 0%;
 }

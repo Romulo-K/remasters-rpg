@@ -144,3 +144,20 @@ describe("SCSS dos temas", () => {
     expect(base).not.toMatch(/--rm-[a-z-]+:\s*var\(--rm-/);
   });
 });
+
+describe("legendas dos temas Heróis", () => {
+  // A estrutura da coluna (.rmrpg-sheet.rmrpg-actor-sheet .status-card h3) zera o espaçamento dos títulos;
+  // a legenda do tema precisa de um seletor mais específico, senão as letras escapam da caixa.
+  it("o título dos cartões da coluna tem seletor mais específico que a estrutura", () => {
+    const css = readFileSync(join(ROOT, "dist/remasters-rpg.css"), "utf8");
+    for (const theme of ["hero", "hero-dark"]) {
+      expect(css).toContain(`.rmrpg-theme-${theme} .rmrpg-sheet.rmrpg-actor-sheet .status-card h3`);
+    }
+  });
+
+  it("as fontes de impacto têm métricas fixas (iguais no Windows e no Linux)", () => {
+    const fonts = readFileSync(join(ROOT, "scss/themes/_fonts.scss"), "utf8");
+    expect(fonts.match(/ascent-override/g)?.length).toBe(2);
+    expect(fonts.match(/descent-override/g)?.length).toBe(2);
+  });
+});

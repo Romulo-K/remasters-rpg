@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.0-rc.4] - 2026-12-04 — Etapa 11: legendas alinhadas
+
+### Fixed
+- Títulos dos cartões da coluna lateral nos temas Heróis com letras escapando da caixa amarela: a estrutura
+  da coluna zerava o espaçamento da legenda (mesma prioridade, vinha depois). A legenda agora tem seletor mais
+  específico, o texto fica reto e só a caixa é inclinada, com folga para acentos e para a inclinação da fonte.
+- Métricas fixas das fontes Bangers e Bebas Neue (`ascent-override`/`descent-override`): a altura das linhas é a
+  mesma no Windows e no Linux e as maiúsculas ficam centradas.
+
 ## [1.1.0-rc.3] - 2026-12-04 — Etapa 11: ajustes finos
 
 ### Fixed
