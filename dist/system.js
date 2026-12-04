@@ -20,6 +20,7 @@ import { registerCompendiaHooks, registerCompendiaSettings } from "./compendia/s
 import { CONDITION_AUTOMATION_SETTING, RMRPGCombat } from "./documents/combat.js";
 import { initThemes, registerThemeSettings } from "./ui/theme.js";
 import { initMobileMode, registerMobileSettings } from "./ui/mobile.js";
+import { initSwipeIntegration } from "./ui/swipe.js";
 const deleteLinkedCategoryEffectsForAbility = async (abilityItem) => {
     if (!abilityItem || abilityItem.type !== "ability")
         return;
@@ -152,6 +153,7 @@ Hooks.once("ready", () => {
     console.log(`${SYSTEM_ID} | Ready`);
     void initThemes();
     initMobileMode();
+    initSwipeIntegration();
     registerDamageSocket();
     registerConditionSocket();
     void runPendingMigrations();

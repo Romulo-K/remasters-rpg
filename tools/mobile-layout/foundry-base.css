@@ -1,0 +1,35 @@
+/* Aproximação dos estilos do núcleo do Foundry v13 que afetam a ficha (só para o teste de tela). */
+:root { --font-primary: "Signika", sans-serif; --font-size-14: 14px; --input-height: 28px; --button-size: 28px; }
+.theme-dark {
+  --color-text-primary: #efe6d8; --color-text-secondary: #a8a29e;
+  --input-background-color: rgba(255,255,255,0.08); --input-border-color: #5d5a54; --input-text-color: #efe6d8;
+  --button-background-color: rgba(0,0,0,0.5); --button-border-color: #7a7971; --button-text-color: #efe6d8;
+  --color-cool-5: #0b0a13; --background: #0b0a13;
+}
+.theme-light {
+  --color-text-primary: #000; --color-text-secondary: #444;
+  --input-background-color: rgba(0,0,0,0.05); --input-border-color: #999; --input-text-color: #111;
+  --button-background-color: #ddd; --button-border-color: #999; --button-text-color: #111;
+}
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font-primary); font-size: 14px; background: #2b2d33 radial-gradient(circle at 30% 20%, #3a3d46, #1c1d22); color: var(--color-text-primary); }
+* { box-sizing: border-box; }
+.application { position: absolute; display: flex; flex-direction: column; background: var(--background, #0b0a13); border: 1px solid #3a3a44; border-radius: 6px; box-shadow: 0 0 20px #000; overflow: hidden; color: var(--color-text-primary); }
+.application .window-header { display: flex; align-items: center; gap: .5rem; height: 36px; padding: 0 .5rem; background: #1b1b22; color: #efe6d8; border-bottom: 1px solid #3a3a44; flex: none; }
+.application .window-title { flex: 1; font-size: 14px; margin: 0; font-weight: 400; }
+.application .window-header button { background: none; border: none; color: inherit; min-height: 0; }
+.application .window-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; padding: 1rem; }
+input[type="text"], input[type="number"], input:not([type]), select {
+  height: var(--input-height); padding: 0 .5rem; background: var(--input-background-color); border: 1px solid var(--input-border-color);
+  border-radius: 4px; color: var(--input-text-color); font-family: inherit; font-size: inherit;
+}
+textarea { background: var(--input-background-color); border: 1px solid var(--input-border-color); color: var(--input-text-color); }
+button { display: inline-flex; align-items: center; justify-content: center; gap: .25rem; min-height: var(--button-size); padding: 0 .5rem;
+  background: var(--button-background-color); border: 1px solid var(--button-border-color); border-radius: 4px; color: var(--button-text-color);
+  font-family: inherit; font-size: 14px; cursor: pointer; }
+h1, h2, h3, h4 { font-family: var(--font-primary); }
+.flexcol { display: flex; flex-direction: column; }
+.flexrow { display: flex; flex-direction: row; }
+img { border: none; }
+/* Sem a fonte de ícones: cada ícone ocupa o espaço aproximado de um glifo. */
+i[class*="fa-"] { display: inline-block; width: 1.15em; height: 1em; }

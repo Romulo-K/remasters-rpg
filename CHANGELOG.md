@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.6.0-rc.1] - 2026-12-04 — Integração com o Swipe e teste de tela (Etapa 15)
+
+### Added
+- **Integração com o Swipe** (opcional; sem ele nada muda), pela API pública dele:
+  - O toque duplo no token e o carrossel de personagens do Swipe abrem a ficha do sistema (o Swipe não tem ficha
+    própria do Remasters), em tela cheia no modo celular.
+  - Com a ficha aberta, o **botão de chat do Swipe** sobe para cima da barra de abas e fica por cima da ficha, junto
+    com a gaveta de chat; os botões de dado e macro e os controles rápidos dele saem da frente. Com um diálogo do
+    sistema aberto, o botão de chat também sai da frente.
+  - O modo celular automático usa a largura de tablet informada pelo Swipe.
+- **Teste de tela automático** (`npm run test:layout`): abre fichas (PJ, PN, Aliado, todas as abas), fichas de item,
+  diálogos de teste/dano e o cartão de item do chat num Chrome de verdade em 360, 390 e 820 px, em todos os temas
+  (e com o CSS do Swipe, se indicado), e falha se algo sair da tela ou se um botão/campo tiver menos de 32 px.
+- **Roteiro de teste do celular**: `docs/ROTEIRO-CELULAR.md`.
+
+### Fixed (encontrado pelo teste de tela)
+- Barra de status: PP e Iniciativa com largura mínima de toque.
+- Celular: barras de HP/Reiki mais altas (os números dentro delas viram alvos de toque), PV temporário, título
+  "Cargas de Reiki" (que rola o teste) e a engrenagem do VD com 32 px.
+
 ## [1.5.0-rc.1] - 2026-12-04 — Itens, diálogos e chat no celular (Etapa 14)
 
 ### Added

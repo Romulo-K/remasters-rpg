@@ -30,6 +30,7 @@ Requer Node.js 20 ou mais novo.
 | `npm test` | Testes automáticos (Vitest) |
 | `npm run lint` | ESLint, incluindo as regras contra APIs obsoletas do Foundry |
 | `npm run check` | Lint + verificação de tipos + testes (rode antes de cada commit) |
+| `npm run test:layout` | Teste de tela do modo celular num Chrome de verdade (celular e tablet, todos os temas) |
 | `npm run build:compendia` | Regera os compêndios a partir do texto do livro (Python 3) |
 | `npm run watch:ts` / `npm run watch:scss` | Recompila ao salvar |
 
@@ -52,4 +53,5 @@ Organização do código:
 3. `npm run release:package` — gera `release/v<versão>/system.json` e o zip.
 4. Publique os dois arquivos numa release do GitHub com a tag `v<versão>`.
 
-Antes de publicar, siga o roteiro de teste manual em `docs/ROTEIRO-DE-TESTE.md`.
+Antes de publicar, siga o roteiro de teste manual em `docs/ROTEIRO-DE-TESTE.md` e, para o celular,
+`docs/ROTEIRO-CELULAR.md` (rode também `npm run test:layout`).

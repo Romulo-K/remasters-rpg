@@ -289,10 +289,30 @@ body.rmrpg-mobile {
       width: auto;
     }
 
-    // Engrenagem do VD: área de toque menor, para não cobrir o rótulo do quadro.
+    // Engrenagem do VD: 32 px (o mínimo do teste de tela) sem cobrir o rótulo do quadro.
     .stat-tile .card-cog {
-      min-height: 28px;
-      min-width: 28px;
+      min-height: 32px;
+      min-width: 32px;
+    }
+
+    // Barras de HP/Reiki mais altas no celular: os números dentro delas viram alvos de 32 px.
+    .value-bar {
+      height: 2.3rem;
+    }
+
+    .bar-input {
+      min-height: 32px;
+    }
+
+    // PV temporário e o título "Cargas de Reiki" (que rola o teste) com altura de toque.
+    .temp-input {
+      height: 32px;
+    }
+
+    .reiki-roll {
+      align-items: center;
+      display: flex;
+      min-height: 32px;
     }
 
     .attributes-grid {
@@ -427,6 +447,33 @@ body.rmrpg-mobile {
       min-width: 0;
       width: 100%;
     }
+  }
+
+  // ---------- Etapa 15: o Swipe continua usável com a ficha em tela cheia ----------
+  // O toque duplo no token e o carrossel do Swipe abrem a nossa ficha (o Swipe não tem ficha própria do
+  // Remasters). Com ela aberta, o botão de chat do Swipe sobe para cima da barra de abas e fica acima da
+  // ficha, junto com a gaveta de chat; os botões de dado e macro somem (como o Swipe faz com o chat aberto).
+  // As classes do <body> vêm de src/ui/swipe.ts.
+  &.swipe-vtt.rmrpg-sheet-open {
+    .mobile-button-stack {
+      bottom: calc(4.6rem + 14px + env(safe-area-inset-bottom, 0px));
+      z-index: 10040;
+
+      .mobile-stack-btn:not(.chat-toggle-btn) {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .mobile-chat-drawer {
+      z-index: 10050;
+    }
+  }
+
+  // Com um diálogo do sistema aberto (teste, dano...), o botão de chat não cobre os botões dele.
+  &.swipe-vtt.rmrpg-dialog-open:not(.mobile-chat-open) .mobile-button-stack {
+    opacity: 0;
+    pointer-events: none;
   }
 
   // ---------- Etapa 14: diálogos de teste e dano simplificados ----------
@@ -800,6 +847,11 @@ body.rmrpg-mobile {
     .ms-vd {
       flex-direction: row;
       gap: 0.25rem;
+    }
+
+    .ms-pp,
+    .ms-init {
+      min-width: $touch-icon;
     }
 
     .ms-hp {

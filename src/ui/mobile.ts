@@ -1,5 +1,6 @@
 import { SYSTEM_ID } from "../constants.js";
 import { openApplications } from "../foundry/compat.js";
+import { isSwipeActive, swipeTabletWidth, syncOpenWindows } from "./swipe.js";
 
 /**
  * Modo celular (Etapa 12). Funciona sozinho, sem depender de módulos; quando o Swipe
@@ -13,7 +14,7 @@ export const MOBILE_SETTING = "mobileMode";
 export const MOBILE_CHOICES = ["auto", "always", "never"] as const;
 export type MobileChoice = (typeof MOBILE_CHOICES)[number];
 export const MOBILE_BODY_CLASS = "rmrpg-mobile";
-export const SWIPE_MODULE_ID = "swipe-vtt";
+export { SWIPE_MODULE_ID, isSwipeActive } from "./swipe.js";
 /** Classe que o Swipe põe no <body> quando está em modo celular. */
 export const SWIPE_BODY_CLASS = "swipe-vtt";
 
@@ -24,6 +25,8 @@ export type MobileEnvironment = {
   coarsePointer: boolean;
   width: number;
   height: number;
+  /** Largura até onde o Swipe vale como celular/tablet (a dele, quando disponível). */
+  swipeMaxWidth?: number;
 };
 
 /** Larguras de referência: celular até 600px no lado menor; o Swipe vale até tablets pequenos. */
@@ -38,7 +41,7 @@ export const resolveMobileMode = (choice: unknown, env: MobileEnvironment): bool
   if (choice === "always") return true;
   if (choice === "never") return false;
   const shortSide = Math.min(env.width, env.height);
-  if (env.swipeMobile && env.width < MOBILE_BREAKPOINTS.swipeMaxWidth) return true;
+  if (env.swipeMobile && env.width < (env.swipeMaxWidth ?? MOBILE_BREAKPOINTS.swipeMaxWidth)) return true;
   return env.coarsePointer && (shortSide <= MOBILE_BREAKPOINTS.phoneShortSide || env.width <= MOBILE_BREAKPOINTS.touchMaxWidth);
 };
 
@@ -49,9 +52,6 @@ const matches = (query: string) => {
     return false;
   }
 };
-
-/** O Swipe está instalado e ativo neste mundo (não diz se está em modo celular). */
-export const isSwipeActive = () => Boolean((game as any)?.modules?.get?.(SWIPE_MODULE_ID)?.active);
 
 const swipeIsMobile = () => {
   if (!isSwipeActive()) return false;
@@ -67,7 +67,8 @@ export const readMobileEnvironment = (): MobileEnvironment => ({
   swipeMobile: swipeIsMobile(),
   coarsePointer: matches("(pointer: coarse)"),
   width: Number(globalThis.innerWidth ?? 1920),
-  height: Number(globalThis.innerHeight ?? 1080)
+  height: Number(globalThis.innerHeight ?? 1080),
+  swipeMaxWidth: swipeTabletWidth(MOBILE_BREAKPOINTS.swipeMaxWidth)
 });
 
 const readChoice = (): unknown => {
@@ -91,6 +92,7 @@ export const refreshMobileMode = (options: { rerender?: boolean } = {}) => {
   document.body?.classList.toggle(MOBILE_BODY_CLASS, next);
   // Sem "voltar página" ao deslizar para o lado (o gesto troca de aba na ficha).
   if (document.documentElement) document.documentElement.style.overscrollBehaviorX = next ? "none" : "";
+  syncOpenWindows();
   if (changed && options.rerender !== false) {
     for (const app of openApplications()) {
       const classes: string[] = Array.from(app?.options?.classes ?? []);
