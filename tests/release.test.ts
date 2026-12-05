@@ -30,7 +30,9 @@ describe("system.json", () => {
 
   it("versão, download e package.json concordam", () => {
     expect(manifest.version).toBe(pkg.version);
-    expect(manifest.download).toContain(`/v${manifest.version}/remasters-rpg-${manifest.version}.zip`);
+    // Manifesto e pacote servidos direto do repositório (ver scripts/prepare-release.sh).
+    expect(manifest.manifest).toBe("https://raw.githubusercontent.com/Romulo-K/remasters-rpg/main/system.json");
+    expect(manifest.download).toBe(`https://raw.githubusercontent.com/Romulo-K/remasters-rpg/main/packages/remasters-rpg-${manifest.version}.zip`);
     expect(manifest.compatibility.minimum).toBe("13");
     expect(manifest.compatibility.verified).toBe("14");
   });
