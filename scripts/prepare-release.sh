@@ -18,6 +18,17 @@ ZIP_PATH="${RELEASE_DIR}/${ZIP_NAME}"
 rm -rf "$RELEASE_DIR"
 mkdir -p "$RELEASE_DIR"
 
+# Manifesto e pacote servidos direto do repositório (raw.githubusercontent.com): o "download" do
+# system.json aponta para packages/remasters-rpg-<versão>.zip, que é commitado junto.
+RAW_BASE="https://raw.githubusercontent.com/Romulo-K/remasters-rpg/main"
+node -e "
+const fs = require('fs');
+const m = JSON.parse(fs.readFileSync('system.json', 'utf8'));
+m.manifest = '${RAW_BASE}/system.json';
+m.download = '${RAW_BASE}/packages/${ZIP_NAME}';
+fs.writeFileSync('system.json', JSON.stringify(m, null, 2) + '\\n');
+"
+
 npm run build
 
 cp system.json "${RELEASE_DIR}/system.json"
@@ -31,11 +42,13 @@ zip -r "$ZIP_PATH" \
   -x "*.DS_Store" \
   -x "__MACOSX/*"
 
-echo "Release artifacts created:"
-echo " - ${RELEASE_DIR}/system.json"
-echo " - ${ZIP_PATH}"
+# Só o pacote da versão atual fica em packages/ (o Foundry baixa sempre o da versão do manifesto).
+mkdir -p packages
+rm -f packages/remasters-rpg-*.zip
+cp "$ZIP_PATH" "packages/${ZIP_NAME}"
+
+echo "Pacote criado:"
+echo " - packages/${ZIP_NAME}"
 echo ""
-echo "Next:"
-echo "1) Create git tag: ${TAG}"
-echo "2) Publish a GitHub release with ${ZIP_NAME} attached."
-echo "3) Upload ${RELEASE_DIR}/system.json as release asset named system.json."
+echo "Para publicar: commit de system.json e packages/${ZIP_NAME} e push na main."
+echo "Manifesto: ${RAW_BASE}/system.json"

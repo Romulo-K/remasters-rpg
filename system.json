@@ -4,8 +4,8 @@
   "description": "Sistema Remasters RPG (Edição Gold Revisada) para Foundry VTT — fichas, rolagens, habilidades, condições e combate conforme o livro.",
   "version": "1.6.0",
   "url": "https://github.com/Romulo-K/remasters-rpg",
-  "manifest": "https://github.com/Romulo-K/remasters-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/Romulo-K/remasters-rpg/releases/download/v1.6.0/remasters-rpg-1.6.0.zip",
+  "manifest": "https://raw.githubusercontent.com/Romulo-K/remasters-rpg/main/system.json",
+  "download": "https://raw.githubusercontent.com/Romulo-K/remasters-rpg/main/packages/remasters-rpg-1.6.0.zip",
   "changelog": "https://github.com/Romulo-K/remasters-rpg/blob/main/CHANGELOG.md",
   "compatibility": {
     "minimum": "13",
