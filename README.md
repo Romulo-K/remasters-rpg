@@ -14,7 +14,7 @@ termos do livro (Narrador, Treinamento, PJ/PN, Aliado, Vantagem…).
 
 Na tela **Sistemas de Jogo → Instalar sistema** do Foundry, use o manifesto:
 
-`https://github.com/Dehrangerz9/remasters-rpg/releases/latest/download/system.json`
+`https://github.com/Romulo-K/remasters-rpg/releases/latest/download/system.json`
 
 Ao abrir um mundo pela primeira vez, o Narrador preenche os compêndios sozinho. Para recriá-los depois, use a
 configuração **Reinstalar compêndios do livro**.
