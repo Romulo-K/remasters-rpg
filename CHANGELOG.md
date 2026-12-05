@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [1.6.0-rc.1] - 2026-12-04 — Integração com o Swipe e teste de tela (Etapa 15)
+## [1.6.0] - 2026-12-05 — Integração com o Swipe e teste de tela (Etapa 15)
 
 ### Added
 - **Integração com o Swipe** (opcional; sem ele nada muda), pela API pública dele:
